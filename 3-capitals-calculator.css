@@ -12,12 +12,13 @@
   align-items: start;
   margin-top: 35px;
 }
-.capitals-form, .capitals-figure {
-  margin: 0;
+.capitals-form { margin: 0; }
+.capitals-form .capital-field, .capitals-figure {
   border: 1px solid var(--line);
   border-radius: 16px;
   padding: clamp(16px, 3vw, 30px);
 }
+.capitals-figure { margin: 0; }
 .capitals-form h2 { font-size: 1.6rem; letter-spacing: -.035em; margin-bottom: 24px; }
 .human { --capital-ink: #08716d; }
 .money { --capital-ink: #485ab9; }
@@ -101,7 +102,7 @@
 .capital-circle.money span { left: 43%; top: 63%; }
 .capital-point {
   position: absolute;
-  z-index: 2;
+  z-index: 3;
   left: 50%;
   top: 55%;
   width: 9px;
@@ -111,11 +112,25 @@
   background: var(--text);
   box-shadow: 0 0 0 3px var(--bg);
 }
-.capital-point span {
+.capitals-diagram::after {
+  content: "";
   position: absolute;
-  top: 14px;
+  z-index: 2;
   left: 50%;
-  translate: -50%;
+  top: 55%;
+  width: 63.5%;
+  height: 1px;
+  background: var(--muted);
+  transform: rotate(-60deg);
+  transform-origin: left center;
+  pointer-events: none;
+}
+.capital-point-label {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  right: 0;
+  translate: 0 -50%;
   white-space: nowrap;
   padding: 2px 8px;
   border: 1px solid var(--line);
@@ -124,6 +139,8 @@
   font-size: clamp(.67rem, 1.4vw, .85rem);
   font-weight: 700;
 }
+/* Leave room around the plot for a circle at its maximum diameter. */
+.capitals-figure .capitals-diagram { width: 75%; margin: 12% auto; }
 .capitals-figure figcaption { border-top: 1px solid var(--line); padding-top: 16px; }
 .capitals-figure p { margin: 4px 0 10px; font-size: .9rem; }
 .capitals-figure summary { cursor: pointer; font-size: .85rem; }
@@ -166,10 +183,86 @@
 .classroom-totals { margin: 0; }
 .classroom-totals > div { display: flex; justify-content: space-between; gap: 8px; }
 .classroom-totals dd { margin: 0; font-weight: 700; text-align: right; }
-.classroom-diagram { max-width: 330px; margin-inline: auto; }
+.classroom-diagram { max-width: 330px; margin: 22px auto 0; }
 .classroom-diagram[data-ready="false"] .capital-point { opacity: .65; }
 #classroom-status { font-weight: 700; font-size: .95rem; margin-bottom: 8px; }
 .classroom-note, .classroom-prompt { font-size: .88rem; margin-bottom: 0; }
 @media (max-width: 750px) {
   .classroom-layout { grid-template-columns: 1fr; }
 }
+
+.capital-tasks { border: 0; margin: 0; min-width: 0; padding: 0; }
+.capital-tasks legend {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  color: var(--capital-ink);
+  font-weight: 700;
+}
+.capital-tasks legend span { color: var(--body-copy); font-size: .82rem; }
+.capital-task-head, .capital-task-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5rem 2rem;
+  gap: 6px;
+  margin-block: 5px;
+}
+.capital-task-head { font-size: .82rem; font-weight: 700; margin-top: 10px; }
+.capital-task-row input {
+  min-width: 0;
+  width: 100%;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+.capital-task-row input:invalid { border-color: var(--capital-ink); }
+.capital-task-row button { padding-inline: 0; }
+.capital-task-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  font-weight: 700;
+}
+
+.capital-contribution {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin: 8px 0 10px;
+  padding: 8px 10px;
+}
+.capital-contribution legend { display: block; width: auto; padding-inline: 4px; font-size: .85rem; }
+.capital-contribution label { display: block; margin-bottom: 5px; font-size: .84rem; }
+.capital-contribution input:not([type="checkbox"]) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 5px 7px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+}
+.capital-contribution input:invalid { border-color: var(--capital-ink); }
+.capital-contribution-amounts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  gap: 6px;
+}
+.capital-contribution-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.capital-contribution-actions label { margin: 0; }
+.capital-savings { width: 100%; border-collapse: collapse; margin-block: 8px 12px; font-size: .88rem; }
+.capital-savings :is(th, td) { padding: 5px 7px; border-bottom: 1px solid var(--line); text-align: left; }
+.capital-savings td { font-variant-numeric: tabular-nums; }
+
+.capital-limits { margin-bottom: 16px; }
+.capital-limits label { display: block; margin-top: 6px; font-size: .88rem; }
+.capital-limits .capital-input input { padding-right: 12px; }
+
+.capital-circle.capital-preview { border-style: dashed; }

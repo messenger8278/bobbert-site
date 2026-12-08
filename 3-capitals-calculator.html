@@ -48,7 +48,7 @@
     <main class="capitals-page">
       <a class="eyebrow capitals-back" href="/#laboratory">← Laboratory</a>
       <h1>Three Capitals Calculator<span class="accent">.</span></h1>
-      <p class="capitals-intro">Every project stands on three legs. Estimate the time you’ll put in, the money you’ll spend, and what others will contribute.</p>
+      <p class="capitals-intro">Every project stands on three legs, Financial Capital, Human Capital, and Social Capital. Estimate the time you’ll put in, the money you’ll spend, and what others will contribute.</p>
 
       <section class="classroom" aria-labelledby="classroom-title">
         <h2 id="classroom-title">Classroom exercise</h2>
@@ -66,7 +66,8 @@
               <div class="capital-circle social"><span>Social Capital</span></div>
               <div class="capital-circle human"><span>Human Capital</span></div>
               <div class="capital-circle money"><span>Capital</span></div>
-              <div class="capital-point"><span>Equilibrium Point</span></div>
+              <div class="capital-point"></div>
+              <span class="capital-point-label">Equilibrium Point</span>
             </div>
             <p id="classroom-status" role="status"></p>
             <p class="classroom-note">Circle size shows how much cash, team time, and partner time the plan uses against their own scales.</p>
@@ -86,37 +87,95 @@
         <form class="capitals-form" aria-labelledby="inputs-title">
           <h2 id="inputs-title">Project estimates</h2>
           <div class="capital-field human">
-            <label for="time">Human Capital <span>Time</span></label>
-            <div class="capital-input"><input id="time" type="number" min="0" step="any" value="40" aria-describedby="time-help"><span aria-hidden="true">hours</span></div>
-            <small id="time-help">Total person-hours your team will put in.</small>
+            <fieldset class="capital-tasks" aria-describedby="time-help">
+              <legend>Human Capital <span>Time</span></legend>
+              <small id="time-help">Make a list of all of the time-based tasks necessary to complete you project and enter it here.</small>
+              <div class="capital-task-head" aria-hidden="true"><span>Task name</span><span>Hours</span></div>
+              <div id="task-rows"></div>
+              <button type="button" id="add-task">Add task</button>
+              <div class="capital-task-total"><span>Total estimated hours</span><output id="time" aria-label="Total estimated hours">40</output></div>
+              <template id="task-row">
+                <div class="capital-task-row">
+                  <input type="text" aria-label="Task name">
+                  <input type="number" min="0" step="any" inputmode="decimal" aria-label="Estimated hours">
+                  <button type="button" aria-label="Remove task">×</button>
+                </div>
+              </template>
+            </fieldset>
           </div>
           <div class="capital-field money">
-            <label for="money">Capital <span>Money</span></label>
-            <div class="capital-input"><input id="money" type="number" min="0" step="any" value="1000" aria-describedby="money-help"><span aria-hidden="true">USD</span></div>
-            <small id="money-help">Out-of-pocket costs for the project, in dollars.</small>
+            <fieldset class="capital-tasks" aria-describedby="money-help">
+              <legend>Financial Capital <span>Money</span></legend>
+              <small id="money-help">Add up all of the expenses you will incur for your project and enter it here.</small>
+              <div class="capital-task-head" aria-hidden="true"><span>Expense name</span><span>Cost (USD)</span></div>
+              <div id="expense-rows"></div>
+              <button type="button" id="add-expense">Add expense</button>
+              <div class="capital-task-total"><span>Total estimated cost</span><output id="money" aria-label="Total estimated cost">$1,000.00</output></div>
+              <template id="expense-row">
+                <div class="capital-task-row">
+                  <input type="text" aria-label="Expense name">
+                  <input type="number" min="0" step="0.01" inputmode="decimal" aria-label="Estimated cost in US dollars">
+                  <button type="button" aria-label="Remove expense">×</button>
+                </div>
+              </template>
+            </fieldset>
           </div>
           <div class="capital-field social">
-            <label for="social">Social Capital <span>Externalized Costs</span></label>
-            <div class="capital-input"><input id="social" type="number" min="0" step="any" placeholder="Optional" aria-describedby="social-help"><span aria-hidden="true">USD</span></div>
-            <small id="social-help">Estimated dollar value of costs others cover, such as donated labor, space, or equipment.</small>
+            <fieldset class="capital-tasks" aria-describedby="social-help">
+              <legend>Social Capital <span>Externalized Costs</span></legend>
+              <small id="social-help">List what others can cover. Compare each contribution with what you would actually do without their help. Enter savings against the estimates above and include any extra time your team will spend coordinating.</small>
+              <div id="contribution-rows"></div>
+              <button type="button" id="add-contribution">Add contribution</button>
+              <template id="contribution-row">
+                <fieldset class="capital-contribution">
+                  <legend>Outside help</legend>
+                  <label>Contribution <input type="text" data-topic></label>
+                  <div class="capital-contribution-amounts">
+                    <label>Cash avoided (USD) <input type="number" min="0" step="0.01" inputmode="decimal" data-cash></label>
+                    <label>Team hours avoided <input type="number" min="0" step="any" inputmode="decimal" data-hours></label>
+                    <label>Extra coordination hours <input type="number" min="0" step="any" inputmode="decimal" data-coordination></label>
+                  </div>
+                  <div class="capital-contribution-actions">
+                    <label><input type="checkbox" data-committed> Committed</label>
+                    <button type="button">Remove contribution</button>
+                  </div>
+                </fieldset>
+              </template>
+            </fieldset>
           </div>
+          <fieldset class="capital-tasks capital-limits">
+            <legend>Project limits <span>Optional</span></legend>
+            <label for="cash-limit">Cash budget (USD)</label>
+            <div class="capital-input"><input id="cash-limit" type="number" min="0" step="0.01" inputmode="decimal"></div>
+            <label for="hours-limit">Team hours available</label>
+            <div class="capital-input"><input id="hours-limit" type="number" min="0" step="any" inputmode="decimal"></div>
+          </fieldset>
           <button type="reset">Reset example</button>
         </form>
 
         <figure class="capitals-figure">
+          <h3>What your team still needs</h3>
+          <table class="capital-savings">
+            <thead><tr><th scope="col">Plan</th><th scope="col">Cash</th><th scope="col">Team hours</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">With committed help</th><td><output id="remaining-cash"></output></td><td><output id="remaining-hours"></output></td></tr>
+              <tr id="pending-plan" hidden><th scope="row">If pending help comes through</th><td><output id="projected-cash"></output></td><td><output id="projected-hours"></output></td></tr>
+            </tbody>
+          </table>
+          <p>For the same deliverable, aim to spend less cash and use fewer team hours. Check that the remaining costs fit your budget and deadline.</p>
           <div class="capitals-diagram" role="img" aria-label="Three overlapping circles for Social Capital, Human Capital, and Capital. Their shared center is the Equilibrium Point.">
             <div class="capital-circle social" aria-hidden="true"><span>Social Capital</span></div>
             <div class="capital-circle human" aria-hidden="true"><span>Human Capital</span></div>
             <div class="capital-circle money" aria-hidden="true"><span>Capital</span></div>
-            <div class="capital-point" aria-hidden="true"><span>Equilibrium Point</span></div>
+            <div class="capital-point" aria-hidden="true"></div>
+            <span class="capital-point-label" aria-hidden="true">Equilibrium Point</span>
           </div>
           <figcaption>
             <strong>Equilibrium Point</strong>
             <p>The shared overlap is where time, money, and outside contributions come together. It stays visible as the circles resize.</p>
-            <details>
-              <summary>How the circles are sized</summary>
-              <p>Each circle grows against its own reference. In the starting view, 40 hours and $1,000 produce equal circles, and Social Capital uses the same size until you enter an estimate. The circles grow more slowly at higher values and keep a minimum size so the overlap stays visible.</p>
-            </details>
+            <p>A dashed Social Capital circle previews pending help. The Financial and Human Capital circles update when help is committed.</p>
+            <h3>Recommended next move</h3>
+            <p id="capital-recommendation" role="status"></p>
           </figcaption>
         </figure>
       </div>
