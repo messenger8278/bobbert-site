@@ -1,8 +1,8 @@
 const capitalsForm = document.querySelector('.capitals-form');
 const capitals = [
-  { input: document.querySelector('#time'), circle: document.querySelector('.capital-circle.human'), reference: 40 },
-  { input: document.querySelector('#money'), circle: document.querySelector('.capital-circle.money'), reference: 1000 },
-  { input: document.querySelector('#social'), circle: document.querySelector('.capital-circle.social'), reference: 1000 },
+  { input: document.querySelector('#time'), circle: document.querySelector('.capitals-figure .capital-circle.human'), reference: 40 },
+  { input: document.querySelector('#money'), circle: document.querySelector('.capitals-figure .capital-circle.money'), reference: 1000 },
+  { input: document.querySelector('#social'), circle: document.querySelector('.capitals-figure .capital-circle.social'), reference: 1000 },
 ];
 
 function resizeCircles() {

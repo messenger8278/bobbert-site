@@ -50,6 +50,38 @@
       <h1>Three Capitals Calculator<span class="accent">.</span></h1>
       <p class="capitals-intro">Every project stands on three legs. Estimate the time you’ll put in, the money you’ll spend, and what others will contribute.</p>
 
+      <section class="classroom" aria-labelledby="classroom-title">
+        <h2 id="classroom-title">Classroom exercise</h2>
+        <p>Launch a student venture by Friday. You need a landing page, a product photo, and a demo video. Choose how your team will deliver each one.</p>
+        <div class="classroom-layout">
+          <form class="classroom-choices" aria-label="Project decisions"></form>
+          <aside class="classroom-plan" aria-labelledby="plan-title">
+            <h3 id="plan-title">Your plan</h3>
+            <dl class="classroom-totals">
+              <div><dt>Cash left</dt><dd id="cash-left"></dd></div>
+              <div><dt>Team time left</dt><dd id="time-left"></dd></div>
+              <div><dt>Partner time</dt><dd id="partner-time"></dd></div>
+            </dl>
+            <div class="capitals-diagram classroom-diagram" aria-hidden="true">
+              <div class="capital-circle social"><span>Social Capital</span></div>
+              <div class="capital-circle human"><span>Human Capital</span></div>
+              <div class="capital-circle money"><span>Capital</span></div>
+              <div class="capital-point"><span>Equilibrium Point</span></div>
+            </div>
+            <p id="classroom-status" role="status"></p>
+            <p class="classroom-note">Circle size shows how much cash, team time, and partner time the plan uses against their own scales.</p>
+          </aside>
+        </div>
+        <fieldset class="classroom-scenarios">
+          <legend>Change the constraints</legend>
+          <label><input type="radio" name="scenario" value="normal" checked> Original plan</label>
+          <label><input type="radio" name="scenario" value="cut"> Lose $300 in funding</label>
+          <label><input type="radio" name="scenario" value="delay"> Designer unavailable until next week</label>
+        </fieldset>
+        <p class="classroom-prompt">Build a plan that works. Change one constraint and revise it. Which capital did you draw on, and what did you give up?</p>
+      </section>
+
+      <h2 class="capitals-estimates-title">Explore your own estimates</h2>
       <div class="capitals-layout">
         <form class="capitals-form" aria-labelledby="inputs-title">
           <h2 id="inputs-title">Project estimates</h2>
@@ -91,5 +123,6 @@
     </main>
     <script src="/script.js"></script>
     <script src="/3-capitals-calculator.js"></script>
+    <script src="/3-capitals-classroom.js"></script>
   </body>
 </html>
