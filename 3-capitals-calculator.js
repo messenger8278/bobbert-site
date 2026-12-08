@@ -11,8 +11,8 @@ function resizeCircles() {
     const share = Number.isFinite(estimate)
       ? 1 / (1 + reference / Math.max(0, estimate))
       : input.id === 'social' ? 0.5 : 0;
-    // Diameter stays between 36% and 68% so all circles contain the center.
-    circle.style.setProperty('--diameter', `${36 + 32 * share}%`);
+    // Diameter stays between 50% and 62% so all circles contain the center.
+    circle.style.setProperty('--diameter', `${50 + 12 * share}%`);
   }
 }
 

@@ -73,7 +73,7 @@
   position: absolute;
   display: grid;
   place-items: center;
-  width: var(--diameter, 52%);
+  width: var(--diameter, 56%);
   aspect-ratio: 1;
   border-radius: 50%;
   translate: -50% -50%;
@@ -92,9 +92,10 @@
   font-weight: 700;
   white-space: nowrap;
 }
-.capital-circle.social { left: 50%; top: 34%; }
-.capital-circle.human { left: 35%; top: 59%; }
-.capital-circle.money { left: 65%; top: 59%; }
+/* Circle centers are 24% from the equilibrium point at (50%, 55%). */
+.capital-circle.social { left: 50%; top: 31%; }
+.capital-circle.human { left: 29.2154%; top: 67%; }
+.capital-circle.money { left: 70.7846%; top: 67%; }
 .capital-circle.social span { top: 33%; }
 .capital-circle.human span { right: 43%; top: 63%; }
 .capital-circle.money span { left: 43%; top: 63%; }
@@ -102,7 +103,7 @@
   position: absolute;
   z-index: 2;
   left: 50%;
-  top: 50%;
+  top: 55%;
   width: 9px;
   height: 9px;
   translate: -50% -50%;

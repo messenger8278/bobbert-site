@@ -118,7 +118,7 @@
       ['human', hours, hoursAvailable],
       ['social', partnerHours, maxPartnerHours],
     ]) {
-      const diameter = 36 + 32 * used / (used + scale);
+      const diameter = 50 + 12 * used / (used + scale);
       exercise.querySelector(`.classroom-diagram .${capital}`).style.setProperty('--diameter', `${diameter}%`);
     }
   }
