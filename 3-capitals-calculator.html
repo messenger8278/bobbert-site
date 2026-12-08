@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Explore how time, money, and outside contributions come together in a project.">
+    <link rel="canonical" href="https://bobbert.com/3-capitals-calculator">
+    <title>Three Capitals Calculator | Chip Bobbert</title>
+    <script src="/theme-init.js"></script>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/3-capitals-calculator.css">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/index.html#home">
+        Chip Bobbert
+        <span class="brand-dot">
+          .
+        </span>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Switch color theme" aria-pressed="false">
+        Dark mode
+      </button>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="navigation">
+        Menu
+        <span aria-hidden="true">
+          ☰
+        </span>
+      </button>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="/index.html#about">
+          About Me
+        </a>
+        <a href="/engagements.html">
+          Engagements
+        </a>
+        <a href="/index.html#current">
+          Projects and Programs
+        </a>
+        <a href="/index.html#laboratory">
+          Laboratory
+        </a>
+        <a href="/cv.html">CV</a>
+        <a href="/portfolio.html">Portfolio</a>
+      </nav>
+    </header>
+    <main class="capitals-page">
+      <a class="eyebrow capitals-back" href="/#laboratory">← Laboratory</a>
+      <h1>Three Capitals Calculator<span class="accent">.</span></h1>
+      <p class="capitals-intro">Every project stands on three legs. Estimate the time you’ll put in, the money you’ll spend, and what others will contribute.</p>
+
+      <div class="capitals-layout">
+        <form class="capitals-form" aria-labelledby="inputs-title">
+          <h2 id="inputs-title">Project estimates</h2>
+          <div class="capital-field human">
+            <label for="time">Human Capital <span>Time</span></label>
+            <div class="capital-input"><input id="time" type="number" min="0" step="any" value="40" aria-describedby="time-help"><span aria-hidden="true">hours</span></div>
+            <small id="time-help">Total person-hours your team will put in.</small>
+          </div>
+          <div class="capital-field money">
+            <label for="money">Capital <span>Money</span></label>
+            <div class="capital-input"><input id="money" type="number" min="0" step="any" value="1000" aria-describedby="money-help"><span aria-hidden="true">USD</span></div>
+            <small id="money-help">Out-of-pocket costs for the project, in dollars.</small>
+          </div>
+          <div class="capital-field social">
+            <label for="social">Social Capital <span>Externalized Costs</span></label>
+            <div class="capital-input"><input id="social" type="number" min="0" step="any" placeholder="Optional" aria-describedby="social-help"><span aria-hidden="true">USD</span></div>
+            <small id="social-help">Estimated dollar value of costs others cover, such as donated labor, space, or equipment.</small>
+          </div>
+          <button type="reset">Reset example</button>
+        </form>
+
+        <figure class="capitals-figure">
+          <div class="capitals-diagram" role="img" aria-label="Three overlapping circles for Social Capital, Human Capital, and Capital. Their shared center is the Equilibrium Point.">
+            <div class="capital-circle social" aria-hidden="true"><span>Social Capital</span></div>
+            <div class="capital-circle human" aria-hidden="true"><span>Human Capital</span></div>
+            <div class="capital-circle money" aria-hidden="true"><span>Capital</span></div>
+            <div class="capital-point" aria-hidden="true"><span>Equilibrium Point</span></div>
+          </div>
+          <figcaption>
+            <strong>Equilibrium Point</strong>
+            <p>The shared overlap is where time, money, and outside contributions come together. It stays visible as the circles resize.</p>
+            <details>
+              <summary>How the circles are sized</summary>
+              <p>Each circle grows against its own reference. In the starting view, 40 hours and $1,000 produce equal circles, and Social Capital uses the same size until you enter an estimate. The circles grow more slowly at higher values and keep a minimum size so the overlap stays visible.</p>
+            </details>
+          </figcaption>
+        </figure>
+      </div>
+    </main>
+    <script src="/script.js"></script>
+    <script src="/3-capitals-calculator.js"></script>
+  </body>
+</html>
