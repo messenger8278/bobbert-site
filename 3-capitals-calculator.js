@@ -51,6 +51,21 @@ function applySavings(baseline, contributions) {
   };
 }
 
+function positionEquilibrium(diagram, financial, human, social) {
+  // Circle centers are (70.7846, 67), (29.2154, 67), and (50, 31).
+  const total = financial + human + social;
+  const x = total > 0 ? 50 + 20.7846 * ((financial - human) / total) : 50;
+  const y = total > 0 ? 55 + 12 * ((financial + human - 2 * social) / total) : 55;
+
+  // Connect the dot to the anchor beneath the upper-right label.
+  const dx = 82 - x;
+  const dy = -y;
+  diagram.style.setProperty('--point-x', `${x}%`);
+  diagram.style.setProperty('--point-y', `${y}%`);
+  diagram.style.setProperty('--leader-length', `${Math.hypot(dx, dy)}%`);
+  diagram.style.setProperty('--leader-angle', `${Math.atan2(dy, dx)}rad`);
+}
+
 function resizeCircle(capital, usage, pending = false) {
   const circle = document.querySelector(`.capitals-figure .capital-circle.${capital}`);
   circle.classList.toggle('capital-preview', pending);
@@ -158,6 +173,7 @@ function updateEstimates() {
   resizeCircle('money', financial);
   resizeCircle('human', human);
   resizeCircle('social', social, hasPending);
+  positionEquilibrium(document.querySelector('.capitals-figure .capitals-diagram'), financial, human, social);
 }
 
 function addContribution(example = {}) {

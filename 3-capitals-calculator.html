@@ -50,8 +50,8 @@
       <h1>Three Capitals Calculator<span class="accent">.</span></h1>
       <p class="capitals-intro">Every project stands on three legs, Financial Capital, Human Capital, and Social Capital. Estimate the time you’ll put in, the money you’ll spend, and what others will contribute.</p>
 
-      <section class="classroom" aria-labelledby="classroom-title">
-        <h2 id="classroom-title">Classroom exercise</h2>
+      <details class="classroom" open>
+        <summary>Classroom Exercise</summary>
         <p>Launch a student venture by Friday. You need a landing page, a product photo, and a demo video. Choose how your team will deliver each one.</p>
         <div class="classroom-layout">
           <form class="classroom-choices" aria-label="Project decisions"></form>
@@ -80,7 +80,7 @@
           <label><input type="radio" name="scenario" value="delay"> Designer unavailable until next week</label>
         </fieldset>
         <p class="classroom-prompt">Build a plan that works. Change one constraint and revise it. Which capital did you draw on, and what did you give up?</p>
-      </section>
+      </details>
 
       <h2 class="capitals-estimates-title">Explore your own estimates</h2>
       <div class="capitals-layout">
@@ -163,7 +163,7 @@
             </tbody>
           </table>
           <p>For the same deliverable, aim to spend less cash and use fewer team hours. Check that the remaining costs fit your budget and deadline.</p>
-          <div class="capitals-diagram" role="img" aria-label="Three overlapping circles for Social Capital, Human Capital, and Capital. Their shared center is the Equilibrium Point.">
+          <div class="capitals-diagram" role="img" aria-label="Three overlapping circles for Social Capital, Human Capital, and Capital. The Equilibrium Point moves toward the capital the plan relies on most.">
             <div class="capital-circle social" aria-hidden="true"><span>Social Capital</span></div>
             <div class="capital-circle human" aria-hidden="true"><span>Human Capital</span></div>
             <div class="capital-circle money" aria-hidden="true"><span>Capital</span></div>
@@ -172,7 +172,7 @@
           </div>
           <figcaption>
             <strong>Equilibrium Point</strong>
-            <p>The shared overlap is where time, money, and outside contributions come together. It stays visible as the circles resize.</p>
+            <p>The dot moves toward the capital your plan relies on most. It sits in the middle when the three capitals carry equal weight.</p>
             <p>A dashed Social Capital circle previews pending help. The Financial and Human Capital circles update when help is committed.</p>
             <h3>Recommended next move</h3>
             <p id="capital-recommendation" role="status"></p>

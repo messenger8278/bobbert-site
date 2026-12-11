@@ -109,9 +109,11 @@
     if (cashLeft < 0) blockers.push(`${cash.format(-cashLeft)} over budget.`);
     if (timeLeft < 0) blockers.push(`${-timeLeft} team hr over capacity.`);
     blockers.push(...dependencies);
-    status.textContent = blockers.length ? blockers.join(' ') : 'Equilibrium reached. Your plan fits the budget and team time, and all selected partners are committed.';
+    status.textContent = blockers.length ? blockers.join(' ') : 'Your plan fits the budget and team time, and all selected partners are committed.';
     status.dataset.ready = String(blockers.length === 0);
-    exercise.querySelector('.classroom-diagram').dataset.ready = status.dataset.ready;
+    const diagram = exercise.querySelector('.classroom-diagram');
+    diagram.dataset.ready = status.dataset.ready;
+    positionEquilibrium(diagram, cost / scenario.budget, hours / hoursAvailable, partnerHours / maxPartnerHours);
 
     for (const [capital, used, scale] of [
       ['money', cost, scenario.budget],
@@ -119,7 +121,7 @@
       ['social', partnerHours, maxPartnerHours],
     ]) {
       const diameter = 50 + 12 * used / (used + scale);
-      exercise.querySelector(`.classroom-diagram .${capital}`).style.setProperty('--diameter', `${diameter}%`);
+      diagram.querySelector(`.${capital}`).style.setProperty('--diameter', `${diameter}%`);
     }
   }
 

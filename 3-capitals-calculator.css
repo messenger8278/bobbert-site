@@ -103,8 +103,8 @@
 .capital-point {
   position: absolute;
   z-index: 3;
-  left: 50%;
-  top: 55%;
+  left: var(--point-x, 50%);
+  top: var(--point-y, 55%);
   width: 9px;
   height: 9px;
   translate: -50% -50%;
@@ -116,12 +116,12 @@
   content: "";
   position: absolute;
   z-index: 2;
-  left: 50%;
-  top: 55%;
-  width: 63.5%;
+  left: var(--point-x, 50%);
+  top: var(--point-y, 55%);
+  width: var(--leader-length, 63.5%);
   height: 1px;
   background: var(--muted);
-  transform: rotate(-60deg);
+  transform: rotate(var(--leader-angle, -60deg));
   transform-origin: left center;
   pointer-events: none;
 }
@@ -158,7 +158,13 @@
   border-block: 1px solid var(--line);
   padding-block: 28px;
 }
-.classroom h2, .capitals-estimates-title { margin-bottom: 12px; }
+.classroom > summary {
+  cursor: pointer;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.classroom[open] > summary, .capitals-estimates-title { margin-bottom: 12px; }
 .classroom-layout {
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
