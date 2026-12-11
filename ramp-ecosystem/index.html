@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Map</title>
+
+<meta name="viewport" content="initial-scale=1,maximum-scale=1,user-scalable=no">
+<link href="https://api.mapbox.com/mapbox-gl-js/v3.9.4/mapbox-gl.css" rel="stylesheet">
+<script src="https://api.mapbox.com/mapbox-gl-js/v3.9.4/mapbox-gl.js"></script>
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.14.1/themes/base/jquery-ui.min.css" integrity="sha512-TFee0335YRJoyiqz8hA8KV3P0tXa5CpRBSoM0Wnkn7JoJx1kaq1yXL/rb8YFpWXkMOjRcv5txv+C6UluttluCQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-autocomplete/1.0.7/jquery.auto-complete.min.css" integrity="sha512-TfnGOYsHIBHwx3Yg6u6jCWhqz79osu5accjEmw8KYID9zfWChaGyjDCmJIdy9fJjpvl9zXxZamkLam0kc5p/YQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+
+<style>
+
+
+@import url('https://fonts.googleapis.com/css?family=Lexend+Deca:300,400,600');
+.font_lexend
+{
+	font-family: "Lexend Deca", sans-serif;
+}
+
+
+
+body { margin: 0; padding: 0;
+font-family: "Lexend Deca", sans-serif;
+    background-color: #17212c;
+ }
+#map { position: absolute; top: 0; bottom: 0; width: 100%; }
+.div_row
+{
+	margin:5px;
+	vertical-align:middle;
+}
+.row_bold
+{
+
+	font-family: "Lexend Deca", sans-serif;
+}
+.row_capital
+{
+	text-transform: capitalize;
+}
+.row_lc
+{
+	text-transform: lowercase;
+}
+.rowlt a
+{
+	color: white !important;
+}
+.searchbar
+{
+	/*
+	position:absolute;
+	top:10px;
+	right:10px;
+	z-index:99999;
+	*/
+	margin-top: 10px;
+	    vertical-align: middle;
+}
+
+#address
+{
+	border: none;
+	box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    padding: 9px;
+    border-radius: 6px;
+    margin-right: 6px;
+    margin-top: 1px;
+	font-size: 15px;
+	min-width: 265px;
+	    vertical-align: middle;
+}
+
+.filter-btn {
+	box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    background-color: #fff;
+    border: none;
+    padding: 7px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+	margin-top: 1px;
+	    border-radius: 6px;
+		    vertical-align: middle;
+  }
+
+  .filter-btn:hover {
+    background-color: #eee;
+  }
+
+  .filter-btn svg {
+    pointer-events: none;
+  }
+
+.ui-menu .ui-menu-item {
+    font-size: 13px;
+}
+
+.leftbar
+	{
+		display:inline-block;
+
+		padding:10px;
+		text-align:left;
+		width:200px;
+		color:white;
+		max-height:270px;
+		overflow-y:auto;
+		box-sizing: border-box;
+		vertical-align: top;
+		overflow-x: hidden;
+
+		position:absolute;
+		top:310px;
+		left:10px;
+		z-index:99999;
+
+	}
+
+
+.scroll::-webkit-scrollbar {
+    width: 10px;
+	overflow-x: hidden;
+}
+
+.scroll::-webkit-scrollbar-track {
+
+	background-color:#eee;
+    border-radius: 10px;
+}
+
+.scroll::-webkit-scrollbar-thumb {
+
+	background-color:#89c64c;
+    border-radius: 10px;
+	border:1px solid rgba(0,0,0,0.2);
+    -webkit-box-shadow: 0 0 6px rgba(0,0,0,0.2);
+}
+.mypopup
+{
+	width:500px;
+	font-family: "Lexend Deca", sans-serif;
+	color: #333;
+}
+
+.toplayer
+{
+	z-index:9999;
+	position:absolute;
+	top:50px;
+	left:20px;
+	background:#ffffff66;
+
+	padding:10px;
+	border-radius:10px;
+}
+.locname
+{
+	background:#ffffff77;
+	color:#111;
+
+	    background: #55555577;
+    color: #ffffff;
+
+	border-radius:10px;
+	padding:5px;
+	padding-left:9px;
+	padding-right:9px;
+	margin:5px;
+	cursor:pointer;
+}
+
+#loadingbar
+{
+	position:absolute;
+	z-index:999;
+	padding:10px;
+	top:50px;
+	border-radius:10px;
+	background-color: #ffffff66;
+	color: black;
+	 top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+}
+.credits
+{
+	padding: 0 4px 0 4px;
+	color:#bbb !important;
+	background-color: #666;
+	border-radius:6px;
+}
+.mapboxgl-ctrl-attrib
+{
+	font-size:11px;
+}
+
+.eventname
+{
+	font-size:12px;
+}
+.homebtn
+{
+	margin-top:15px;
+	text-align:right;
+	margin-right:5px;
+}
+.mybtn
+{
+	width:120px;
+	text-align:center;
+	background-color: white;
+	    padding: 8px 19px;
+	border-radius:8px;
+	color: #3a345c !important;
+	font-size: 14px;
+	font-style: bold;
+	    text-decoration: none;
+	cursor:pointer;
+}
+
+.mybtnblue
+{
+	background-color: #0d434d;
+	color: white !important;
+	opacity:0.9;
+}
+
+.jdpopup
+	{
+
+		padding:0px;
+		padding-right:0px;
+		text-align: left !important;
+		background: #ffffff;
+		color:#272727;
+		background: linear-gradient(to top right, #203e10, #9acd68);
+		color:#ffffff;
+		width:80%;
+
+		max-height:90vh;
+		display:none;
+		z-index:999999;
+		box-shadow: rgba(10, 10, 11, 0.2) 0px 7px 29px 0px;
+
+		max-width: 400px;
+		position: absolute;
+		margin-left: auto;
+		margin-right: auto;
+		left: 0;
+		right: 0;
+		top: 95px;
+		text-align: center;
+
+	}
+
+	.jdpopup .close {
+	  position: absolute;
+	 top: 7px;
+    right: 16px;
+	  transition: all 200ms;
+	  font-size: 30px;
+	  font-weight: bold;
+	  text-decoration: none;
+	  color: #ccc;
+	      padding-left: 5px;
+		  cursor:pointer;
+}
+.jdpopup .close:hover {
+  color: #06D85F;
+}
+.jdpopup_inner {
+	max-height: 95%;
+	text-align: left !important;
+	line-height: 27px;
+      min-height:80px;
+	  padding: 0px;
+	  text-align: center !important;
+    text-transform: uppercase;
+    font-size: 14px;
+	    overflow-x: hidden;
+}
+
+.jdpopup_inner a
+{
+	color: #2b82cb;
+	color:rgb(5,99, 193);
+}
+
+.popupinnercontent
+{
+	overflow-y: auto;
+	max-height:400px;
+	    padding: 20px;
+}
+
+.row_lbl
+{
+	display:inline-block;
+	width:100px;
+
+}
+.row_val
+{
+	display:inline-block;
+
+}
+.dplogo
+{
+	max-width:150px;
+	position: absolute;
+	top:20px;
+	left:20px;
+	z-index: 999;
+	opacity: 0.8;
+}
+a.mapboxgl-ctrl-logo
+{
+	opacity: 0.6;
+	scale: 0.9;
+}
+
+.divbg
+{
+	background-repeat: no-repeat;
+	    height: 237px;
+    width: 400px;
+    background-size: cover;
+}
+.divlogo
+{
+	text-align:center;
+	max-height: 122px;
+	padding-top:5px;
+}
+.divlogo img
+{
+	max-height: 100px;
+    max-width: 350px;
+	padding-top: 4px;
+    padding-bottom: 4px;
+}
+.pad8
+{
+	    padding-bottom: 8px;
+    padding-top: 5px;
+}
+
+.popup_heading
+{
+	font-size: 19px;
+    padding-top: 10px;
+}
+
+#backtohome
+{
+	display:none;
+}
+
+.div_filter
+{
+	text-align:right;
+	    position: absolute;
+     top: 67px;
+    right: 3px;
+    z-index: 9999;
+	    background-color: #33333378;
+    text-align: left;
+    padding: 5px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: white;
+	    max-height: 30vh;
+    overflow-y: auto;
+	    max-width: 224px;
+}
+
+#dd_month
+{
+	padding:6px;
+	border-radius:7px;
+	    margin-right: 5px;
+		    min-width: 120px;
+}
+
+.div_filter label {
+  display: block;
+  margin-bottom: 2px;
+  padding-left: 25px; /* adjust based on checkbox width */
+  text-indent: -20px; /* pull first line back */
+}
+
+.div_filter input[type="checkbox"] {
+  margin-left: -5px; /* pull checkbox back into visible space */
+  margin-right: 5px;
+}
+
+.topbar {
+    height: 65px;
+    position: absolute;
+    z-index: 99;
+    top: 1px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    left: 0;
+    right: 0;
+    text-align: center;
+}
+
+.backdrop-blur {
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    background-color: hsla(0, 0%, 100%, .3);
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 8px;
+}
+
+#ui-id-1
+{
+	max-height: 400px;
+    overflow-y: auto;
+	font-family: "Lexend Deca", sans-serif;
+	    max-width: 300px;
+    overflow-x: hidden;
+}
+
+#sector-legend
+{
+	opacity:0.9;
+	position:absolute; bottom:18px; right:5px; background:#fff; padding:8px; font-size:12px; border-radius:5px;
+}
+
+@media only screen and (max-width: 680px) {
+
+	.div_filter
+	{
+		height: 186px;
+        overflow-y: auto;
+		display:none;
+	}
+	.leftbar
+	{
+
+		width:180px;
+
+		max-height: 200px;
+        bottom: 45px;
+        left: 1px;
+        top: unset;
+
+	}
+
+	.searchbar
+	{
+
+		top:10px;
+		right:5px;
+	}
+
+	#address
+	{
+		    min-width: 183px;
+	}
+
+	.divbg
+	{
+		height: 187px;
+		width: 345px;
+	}
+	.divlogo
+	{
+		max-height: 102px;
+		padding-top:5px;
+
+	}
+	.divlogo img
+	{
+		max-height: 80px;
+		max-width: 300px;
+	}
+	.dplogo
+	{
+		display:none;
+	}
+
+
+
+  }
+</style>
+</head>
+<body>
+	<img src="logo.png" class='dplogo' />
+	  <div id='jdpopup' class="jdpopup">
+   <a class="close" onclick='hidePopup()'>&times;</a>
+   <div class='jdpopup_inner' id="popupcontent">
+
+
+
+   </div>
+
+   </div>
+	<div class='topbar backdrop-blur'>
+	<div class='searchbar'>
+
+<input type="search" tabindex="0" id='address' class="sfa-search__input" value="" placeholder="Search by Organisation" required="" minlength="2">
+<button class="filter-btn" title="Filter" onclick='toggleFilters()'>
+  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="black" viewBox="0 0 24 24">
+    <path d="M10 18h4v-2h-4v2zm-7-8v2h18v-2H3zm3-6v2h12V4H6z"/>
+  </svg>
+</button>
+<div class='homebtn' style='display:none'>
+<a id='backtohome' class="btn mybtn mybtnblue" style='' onclick="resetMapZoom()">Reset Zoom</a>
+</div>
+
+</div>
+	</div>
+<div class='div_filter scroll'>
+<!--<select onchange='filter_month(this.value)' id='dd_month'></select>-->
+
+	</div>
+<div id="map"></div>
+<div id='loadingbar'>Loading data...</div>
+
+
+  <div class="leftbar scroll" style='display:none;'>
+
+		<div class='locname' onclick='gotoloc2([37.273913321910385, -79.96185251142951], 8)'>
+			<a class='sidebartitle' ><span class='locationtitle'>Roanoke</span></a>
+		</div>
+		<div class='locname' onclick='gotoloc2([37.22953025040139, -80.42375717777658], 8)'>
+			<a class='sidebartitle' ><span class='locationtitle'>Blacksburg</span></a>
+		</div>
+		<div class='locname' onclick='gotoloc2([37.42738939145985, -79.20673591874132], 8)'>
+			<a class='sidebartitle' ><span class='locationtitle'>Lynchburg</span></a>
+		</div>
+   </div>
+<div id="sector-legend"></div>
+
+   <script src="https://cdn.jsdelivr.net/npm/jquery@2.2.4/dist/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.14.1/jquery-ui.min.js" integrity="sha512-MSOo1aY+3pXCOCdGAYoBZ6YGI0aragoQsg1mKKBHXCYPIWxamwOE7Drh+N5CPgGI5SA9IEKJiPjdfqWFWmZtRA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-autocomplete/1.0.7/jquery.auto-complete.min.js"></script>
+
+
+
+<script>
+	function toggleFilters()
+{
+	$(".div_filter").toggle();
+}
+function hidePopup()
+{
+
+	document.getElementById('jdpopup').style.display = 'none';
+}
+
+	window.onload = function () {
+const sectorColors = {};
+const colorPalette = [
+  '#FF5733', '#33B5FF', '#8E44AD', '#28B463', '#F1C40F',
+  '#FF33A1', '#1ABC9C', '#E67E22', '#3498DB', '#E74C3C'
+];
+let colorIndex = 0;
+var markers_array = [];
+var pk5yJ1IjoicnNqdW5lIiwiYSI6ImNtMTI4Y3JvdzBjMDk = atob('cGsuZXlKMUlqb2lhbTlvYm5KaGJYQXhNak1pTENKaElqb2lZMjFqZUhWMlkyZGlNRFZxZERKcGNIbzJkSEJ1ZVhGdk1TSjkuTEdHbG9OS25faFIyc1BPTDM2YUVIUQ==');
+	mapboxgl.accessToken = pk5yJ1IjoicnNqdW5lIiwiYSI6ImNtMTI4Y3JvdzBjMDk;
+var zoomLevel;
+	var coords_array = [37.22953025040139, -80.42375717777658];
+	coords_array.reverse();
+
+	var filter_profile = [];
+	var filter_sector = [];
+var data_;
+    const map = new mapboxgl.Map({
+        container: 'map',
+        zoom: 7,
+		minZoom: 5,
+		center: coords_array,
+        pitch: 29,
+        bearing: 0,
+       // style: 'mapbox://styles/mapbox/satellite-streets-v12',
+        style: 'mapbox://styles/mapbox/streets-v12',
+		projection: 'globe',
+		customAttribution:
+    '<a style="padding: 0 2px 0 2px; color:#fff; background-color: #aaa;" target="_blank" href=https://www.mapjay.com/>MapJay.com</a>',
+
+
+
+    });
+
+var countries = [];
+
+map.on('style.load', () => {
+
+	map.setFog({
+        'color': 'rgb(186, 210, 235)', // Lower atmosphere
+        'high-color': 'rgb(36, 92, 223)', // Upper atmosphere
+        'horizon-blend': 0.02, // Atmosphere thickness (default 0.2 at low zooms)
+        'space-color': 'rgb(11, 11, 25)', // Background color
+        'star-intensity': 0.6 // Background star brightness (default 0.35 at low zoooms )
+    });
+
+map.addSource('mapbox-dem', {
+'type': 'raster-dem',
+'url': 'mapbox://mapbox.mapbox-terrain-dem-v1',
+'tileSize': 512,
+//'maxzoom': 8
+});
+// add the DEM source as a terrain layer with exaggerated height
+map.setTerrain({ 'source': 'mapbox-dem', 'exaggeration': 2.1 });
+});
+
+	let show = false; //or true, etc.
+
+
+
+
+loadData();
+
+function loadData()
+{
+	var rand = Math.floor(Math.random() * 100); //to append in csv for no cache.
+	rand = 2;
+	//$("#total_s").html("Loading....");
+	jQuery.ajax({
+		//url: "data.csv",
+		url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQcu-BtKzt03P7aOKN8WEha-FZfCGqnr5zSHkNsBZqW44FUZW-hiRRzUY7t4fPi_A-2mTo6WMHzLMC4/pub?gid=1591189633&single=true&output=csv",
+		async: false,
+		success: function (csvd) {
+			data_ = csvToArray(csvd);
+		},
+		dataType: "text",
+		complete: function () {
+
+				createMarkers();
+				$("#loadingbar").hide();
+				autocomplete1();
+			}
+
+
+		});
+}
+
+function createMarkers()
+{
+
+			var pinHtml = "";
+
+			var marker;
+				var counter = 0;
+				var sidebar_elem = "";
+
+
+				const baseSectors = new Set();
+				/*
+						for (let i = 1; i < data_.length; i++) {
+						  const raw = data_[i][7]; // sector
+						  if (!raw) continue;
+
+						  // split by comma or slash/ampersand/etc.
+						  const parts = raw.split(/[,\/&]/);
+						  parts.forEach(p => {
+							const cleaned = p.trim();
+							if (cleaned) baseSectors.add(cleaned);
+						  });
+						}
+
+						// Assign color to each base sector
+						baseSectors.forEach(sector => {
+						  sectorColors[sector] = colorPalette[colorIndex % colorPalette.length];
+						  colorIndex++;
+						});
+				*/
+					for (let i = 1; i < data_.length; i++) {
+					  const sector = data_[i][7]?.trim();
+					  if (sector) baseSectors.add(sector);
+					}
+
+					const sectorColors = {};
+					let colorIndex = 0;
+
+					baseSectors.forEach(sector => {
+					  sectorColors[sector] = colorPalette[colorIndex % colorPalette.length];
+					  colorIndex++;
+					});
+
+
+				for(var i=1; i<data_.length; i++)
+				{
+						var icon_class_name = "iconall";
+						var icon_sidebarclass_name = "iconall";
+						var iconfound = 0;
+						if(data_[i][1] == "some")
+						{
+							icon_class_name = "iconall icon_some";
+							icon_sidebarclass_name = "icon_some iconsidebar";
+							iconfound = 1;
+						}
+
+						var pinHtml = "";
+
+
+						pinHtml += "<div class='popupinnercontent scroll'>";
+						pinHtml += "<div><div class='popup_heading row_bold'>"+data_[i][0]+"<span class='popupicon'></span></div></div>";
+
+						if(data_[i][1] != '')
+						{
+							pinHtml += "<div class='row'><div class='rowit row_bold rowlt'>"+data_[i][1]+" - "+data_[i][2]+"</div></div>";
+						}
+						if(data_[i][3] != '')
+						{
+							pinHtml += "<div class='row'><div class='rowlt row_capital'>"+data_[i][3]+"</div></div>";
+						}
+						if(data_[i][7] != '')
+						{
+							pinHtml += "<div class='row'><div class='rowlt row_capital'>Sector: "+data_[i][7]+"</div></div>";
+						}
+						if(data_[i][8] != '')
+						{
+							pinHtml += "<div class='row'><div class='rowlt row_capital'>Profile: "+data_[i][8]+"</div></div>";
+						}
+						if(data_[i][11] != '')
+						{
+							pinHtml += "<div class='row'><div class='rowlt row_lc'>"+data_[i][11]+"</div></div>";
+						}
+						if(data_[i][12] != '')
+						{
+							pinHtml += "<div class='row'><div class='rowlt row_lc'><a target='_blank' href='"+data_[i][12]+"'>"+data_[i][12]+"</a></div></div>";
+						}
+
+						pinHtml += "</div>";
+
+
+
+						latlng_array = [];
+
+						if(data_[i][5] != '' && typeof data_[i][5] != 'undefined')
+						{
+							//latlng_array = data_[i][5].split(",");
+							var lat = parseFloat(data_[i][5]);
+							var lng = parseFloat(data_[i][6]);
+							latlng_array = [lng, lat];
+							//latlng_array.reverse();
+
+								const popup = new mapboxgl.Popup({ offset: 10, className: 'mypopup', anchor: 'bottom', maxWidth: '350px', autoPan:true }).setHTML(pinHtml);
+								//popup.setMaxWidth("400px");
+								counter = i;
+
+
+								el = document.createElement('div');
+								 el.className =  icon_class_name;
+								 el.index = counter;
+								 el.pinHtml = pinHtml;
+							//	 el.innerHTML = counter;
+								 el.latlng_array = latlng_array;
+								 el.addEventListener('click', function(e){
+									$('.mapboxgl-popup').remove();
+									e.stopPropagation();
+									map.setCenter(map.getCenter());
+
+									ltlng = e.target.latlng_array;
+
+									map.flyTo({
+
+											center: ltlng, //e.target.latlng_array,
+											offset: [2,15],
+											//zoom: 12,
+											duration: zoom_duration,
+											essential: true
+
+										});
+
+										setTimeout(function(){
+
+													if (!popup.isOpen()) {
+														//map.setCenter(map.getCenter());
+														//popup.setLngLat(map.getCenter());
+														popup.addTo(map);
+
+													} else {
+														popup.remove();
+													}
+
+
+										}, zoom_duration+5);
+								  });
+
+
+							const rawSector = data_[i][7]?.trim();
+							let markerColor = '#AAAAAA'; // default gray
+
+							if (rawSector && sectorColors[rawSector]) {
+							  markerColor = sectorColors[rawSector];
+							}
+
+
+							if(iconfound)
+							{
+								marker1 = new mapboxgl.Marker(el);
+							}
+							else
+							{
+								console.log("s");
+								marker1 = new mapboxgl.Marker({ "color": markerColor, "scale":"0.9" })
+							//	marker1 = new mapboxgl.Marker({ "color": "#0d434d", "scale":"0.8" })
+								//marker1 = new mapboxgl.Marker({  "scale":"0.9" })
+							}
+
+									marker1.setLngLat(latlng_array)
+									marker1.addTo(map);
+
+								if (data_[i][8] && data_[i][8].trim() !== '') {
+								  const raw = data_[i][8].trim();
+								  marker1.profile = raw; // still store full string on marker
+
+								  const splitVals = raw.split(/[,\/]/); // split by comma or slash
+								  splitVals.forEach(val => {
+									const cleaned = val.trim();
+									if (cleaned) filter_profile.push(cleaned);
+								  });
+								}
+
+
+								marker1.sector = data_[i][7];
+
+								marker1.profile = data_[i][8];
+
+								marker1.counter = counter;
+								marker1.popup = popup;
+								marker1.latlng_array = latlng_array;
+								marker1.getElement().dataset.pinHtml = pinHtml;
+								marker1.pinHtml = pinHtml;
+
+
+								marker1.getElement().addEventListener('click', function(){
+
+
+										$(".jdpopup").show();
+										$('#popupcontent').html(this.pinHtml);
+
+									}.bind(marker1));
+
+
+								markers_array.push(marker1);
+
+						} //end filter if.
+
+				}//end for loop
+
+				//filter_profile = [...new Set(filter_profile)];
+				filter_profile = [...new Set(filter_profile)].filter(v => v && v.trim() !== '').sort((a, b) => a.localeCompare(b));
+				filter_sector = [...new Set(filter_sector)];
+
+				$('.div_filter').html(''); // clear previous
+
+				// Add the Select All checkbox
+				const selectAll = $('<input>', {
+				  type: 'checkbox',
+				  id: 'select_all_profiles',
+				  checked: true
+				});
+				const selectAllLabel = $('<label>').append(selectAll).append(' <strong>Select All</strong><br>');
+				$('.div_filter').append(selectAllLabel);
+
+				// Filter drop down.
+
+				$(".div_filter").html = '';
+				for (let i = 0; i < filter_profile.length; i++) {
+				  const checkbox = $('<input>', {
+					type: 'checkbox',
+					name: 'filter_profile',
+					value: filter_profile[i],
+					checked: true,
+					class: 'profile_checkbox',
+					'data-profile': filter_profile[i]
+				  });
+
+				  const label = $('<label>').append(checkbox).append(' ' + filter_profile[i]);
+				//  $('.div_filter').append(label).append('<br>');
+				  $('.div_filter').append(label);
+				}
+
+
+				//colors
+				function renderSectorLegend() {
+				  const legend = $('#sector-legend');
+				  legend.empty();
+
+				  for (const [sector, color] of Object.entries(sectorColors)) {
+					const item = `<div style="margin-bottom:3px;">
+					  <span style="display:inline-block;width:12px;height:12px;background:${color};margin-right:6px;border-radius:2px;"></span>
+					  ${sector}
+					</div>`;
+					legend.append(item);
+				  }
+				}
+				renderSectorLegend();
+
+
+}
+
+function applyProfileFilter() {
+  const selectedProfiles = $('.profile_checkbox:checked').map(function () {
+    return $(this).val();
+  }).get();
+
+  for (let i = 0; i < markers_array.length; i++) {
+    const marker = markers_array[i];
+    const profile = marker.profile || '';
+
+    // show marker if ANY selected filter matches part of profile
+    const shouldShow = selectedProfiles.some(p => profile.includes(p));
+
+    marker.getElement().style.display = shouldShow ? '' : 'none';
+  }
+}
+
+
+// Individual checkboxes
+$(document).on('change', '.profile_checkbox', function () {
+  applyProfileFilter();
+
+  // Sync "Select All" checkbox
+  const allChecked = $('.profile_checkbox').length === $('.profile_checkbox:checked').length;
+  $('#select_all_profiles').prop('checked', allChecked);
+});
+
+// Select All checkbox
+$(document).on('change', '#select_all_profiles', function () {
+  const checked = $(this).is(':checked');
+  $('.profile_checkbox').prop('checked', checked);
+  applyProfileFilter();
+});
+
+
+
+function isValidCoordinate(coord) {
+  const regex = /^\s*-?\d+(\.\d+)?\s*,\s*-?\d+(\.\d+)?\s*$/;
+  return regex.test(coord);
+}
+
+
+
+
+function csvToArray(text) {
+    let p = '', row = [''], ret = [row], i = 0, r = 0, s = !0, l;
+    for (l of text) {
+        if ('"' === l) {
+            if (s && l === p) row[i] += l;
+            s = !s;
+        } else if (',' === l && s) l = row[++i] = '';
+        else if ('\n' === l && s) {
+            if ('\r' === p) row[i] = row[i].slice(0, -1);
+            row = ret[++r] = [l = '']; i = 0;
+        } else row[i] += l;
+        p = l;
+    }
+    return ret;
+};
+
+map.on("move", function() {
+   // console.log("Current Zoom Level:", map.getZoom());
+});
+
+/*
+map.on('zoom', function () {
+    zoomLevel = map.getZoom(); // Get current zoom level
+   console.log("Zoom LevelA:", zoomLevel);
+
+    if (zoomLevel >= 2.5 || zoomLevel < 1.9) {
+		$("#backtohome").show();
+    }
+});
+*/
+
+function removeAllMarkers()
+{
+	for(var i=0; i<markers_array.length; i++)
+	{
+		markers_array[i].remove();
+	}
+	markers_array = [];
+}
+
+
+
+
+map.on('zoomend', function () {
+    myCallbackFunction();
+});
+
+map.once('moveend', function () {
+    //console.log("FlyTo animation completed!");
+    myCallbackFunction(); // Call your function here
+});
+
+function myCallbackFunction() {
+   zoomLevel = map.getZoom(); // Get current zoom level
+   console.log("Zoom Level:", zoomLevel);
+
+    if (zoomLevel >= 2.5 || zoomLevel < 1.9) {
+     //   map.setLayoutProperty('my-layer', 'visibility', 'visible');  // Show layer
+		$("#backtohome").show();
+    } else {
+     //   map.setLayoutProperty('my-layer', 'visibility', 'none');  // Hide layer
+		$("#backtohome").hide();
+    }
+}
+
+function resetMapZoom()
+{
+	map.flyTo({center:coords_array, zoom: 7, duration: 1000, essential: true});
+	$("#backtohome").hide();
+}
+function gotoloc( lat, lng)
+{
+
+	map.flyTo({center:[lng, lat], zoom: 5, duration: 1000, essential: true});
+	$("#backtohome").show();
+}
+function gotolocZoom( lat, lng, zoom)
+{
+
+	map.flyTo({center:[lng, lat], zoom: zoom, duration: 1000, essential: true});
+	$("#backtohome").show();
+}
+function gotoloc2( coords, zoom)
+{
+	coords.reverse();
+	map.flyTo({center:coords, zoom: zoom, duration: 1000, essential: true});
+	$("#backtohome").show();
+}
+
+function gotothisloc( marker_counter)
+{
+
+	for(var i=0; i<markers_array.length; i++)
+	{
+
+		markers_array[i].popup.remove();
+		if(markers_array[i].counter == marker_counter)
+		{
+
+
+			var thisloc = markers_array[i].getLngLat();
+			map.flyTo({center:thisloc, zoom: 15, duration: 1000, essential: true});
+
+			//markers_array[i].openPopup();
+
+			$(".jdpopup").show();
+			$('#popupcontent').html(markers_array[i].pinHtml);
+
+			markers_array[i].popup.addTo(map);
+
+
+		}
+
+	}
+
+
+}
+
+
+
+
+function autocomplete1()
+{
+	var minlen = 2;
+	//populate Search_array based on radio btn selected
+	search_array = [];
+	//var checked = document.querySelector('input[name = "searchby"]:checked');
+	//if(checked.value == "name")
+	{
+		console.log("name btn selected");
+		for(var i=0;i<data_.length; i++)
+		{
+			var latlng_array = [];
+			if(data_[i][5] != '' && typeof data_[i][5] != 'undefined')// && typeof data_[i][7] != 'undefined')
+			{
+				//latlng_array = data_[i][5].split(","); //[data_[i][7], data_[i][8]];
+				//latlng_array.reverse();
+				latlng_array = [data_[i][7], data_[i][8]];
+				var obj = {label:data_[i][0], value:latlng_array, counter:i};
+				search_array.push(obj);
+			}
+
+		}
+		minlen = 1;
+	}
+
+
+	$("#address").autocomplete({
+
+		  source: search_array,
+		  minLength: minlen,
+		  select: function(event, ui) {
+			  event.preventDefault();
+
+
+			  $("#address").val(ui.item.label);
+			//  console.log(ui.item.value);
+			  var latlng = ui.item.value;
+			  var counter = ui.item.counter;
+
+			     var tempdata = {lat: latlng[0], lng: latlng[1]}
+
+			//map.flyTo({center:tempdata, zoom: 19, duration: 1000, essential: true});
+			gotothisloc(counter);
+
+
+
+		  }
+		});
+}
+};
+
+</script>
+
+</body>
+</html>
