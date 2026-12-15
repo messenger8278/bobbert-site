@@ -1,0 +1,30 @@
+/* Shared classroom application components; scoped to teacher-tool pages. */
+.teacher-tool { padding-block: 48px 64px; }
+.teacher-tool h1 { font-size: clamp(2.5rem, 7vw, 5.7rem); letter-spacing: -.065em; margin: 12px 0 18px; }
+.teacher-tool .tool-intro { margin-bottom: 28px; }
+.teacher-tool .tool-intro p:not(.eyebrow) { font-size: 1.12rem; max-width: 70ch; }
+.teacher-tool .tool-intro .eyebrow { margin: 14px 0 0; }
+.teacher-tool h2 { font-size: 1.6rem; letter-spacing: -.035em; margin: 0 0 16px; }
+.teacher-tool .panel { border: 1px solid var(--line); border-radius: 16px; padding: clamp(16px, 3vw, 30px); margin: 20px 0; min-width: 0; }
+.teacher-tool .grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(20px,4vw,48px); margin-top: 24px; }
+.teacher-tool .metric { font-size: clamp(1.6rem,4vw,2.5rem); font-weight: 650; color: var(--text); }
+.teacher-tool small, .teacher-tool .muted { color: var(--muted); }
+.teacher-tool label { display: block; font-weight: 600; }
+.teacher-tool select, .teacher-tool input, .teacher-tool button { font: inherit; color: var(--text); }
+.teacher-tool select, .teacher-tool input:not([type=range]) { display: block; width: 100%; min-width: 0; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); margin: 4px 0 10px; }
+.teacher-tool input[type=range] { width: 100%; accent-color: var(--accent); }
+.teacher-tool button { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; background: var(--bg); cursor: pointer; }
+.teacher-tool button:hover { border-color: var(--accent); color: var(--accent); }
+.teacher-tool :is(select,input,button):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.teacher-tool .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+.teacher-tool .controls label { flex: 1 1 180px; min-width: 0; }
+.teacher-tool .dimension { border-top: 1px solid var(--line); padding: 14px 0; }
+.teacher-tool .warning { color: #a33b25; font-weight: 600; }
+:root[data-theme="dark"] .teacher-tool .warning { color: #ffad81; }
+.teacher-tool svg { width: 100%; height: auto; display: block; }
+.teacher-tool table { border-collapse: collapse; width: 100%; margin-bottom: 24px; }
+.teacher-tool td, .teacher-tool th { text-align: left; padding: 9px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.teacher-tool #exposure { display: grid; grid-template-columns: repeat(auto-fit,minmax(140px,1fr)); gap: 12px; }
+.teacher-tool .tool-version { font-size: .85rem; }
+@media(max-width:700px) { .teacher-tool { padding-block: 28px 40px; } .teacher-tool .grid { grid-template-columns: 1fr; } }
+@media print { .teacher-tool button, .site-header { display:none; } .teacher-tool .panel { break-inside:avoid; } }
