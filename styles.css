@@ -422,3 +422,63 @@ nav {
 }
 
 /* END breadcrumb placement */
+
+
+
+/* BEGIN global spacing */
+
+:root {
+    --space-xs: 8px;
+    --space-sm: 12px;
+    --space-md: 20px;
+    --space-lg: 32px;
+    --space-xl: 48px;
+    --section-top: 32px;
+    --section-bottom: 40px;
+    --project-spacing: 18px;
+}
+
+.site-header {
+    padding-block: var(--space-md);
+}
+
+.hero {
+    padding-block: var(--space-xl);
+}
+
+.section {
+    padding-block:
+        var(--section-top)
+        var(--section-bottom);
+}
+
+.project {
+    padding-block: var(--project-spacing);
+}
+
+h2 {
+    margin-bottom: var(--space-md);
+}
+
+.lab-group {
+    margin-top: 24px;
+}
+
+.lab-group-title {
+    margin-bottom: var(--space-sm);
+}
+
+footer {
+    padding-block: 20px 28px;
+}
+
+@media (max-width: 540px) {
+    :root {
+        --space-xl: 32px;
+        --section-top: 24px;
+        --section-bottom: 28px;
+        --project-spacing: 14px;
+    }
+}
+
+/* END global spacing */
