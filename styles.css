@@ -1,4 +1,13 @@
 :root {
+  --space-xs:8px;
+  --space-sm:12px;
+  --space-md:20px;
+  --space-lg:32px;
+  --space-xl:48px;
+  --section-top:32px;
+  --section-bottom:40px;
+  --project-spacing:18px;
+
   --bg:#f9f9f7;
   --text:#222725;
   --muted:#6d7470;
@@ -33,7 +42,7 @@ a:hover {
 .site-header {
   max-width:var(--max);
   margin:auto;
-  padding:30px 36px;
+  padding:var(--space-md) 36px;
   display:flex;
   justify-content:space-between;
   align-items:center;
@@ -69,7 +78,7 @@ main {
   padding:0 36px
 }
 .hero {
-  padding:130px 0 140px;
+  padding:var(--space-xl) 0;
   max-width:780px
 }
 .eyebrow,.section-label {
@@ -90,7 +99,7 @@ h2 {
   font-size:clamp(32px,4vw,47px);
   line-height:1.2;
   letter-spacing:-1.7px;
-  margin:0 0 32px;
+  margin:0 0 var(--space-md);
   font-weight:600
 }
 h3 {
@@ -125,7 +134,7 @@ p {
 }
 .section {
   border-top:1px solid var(--line);
-  padding:80px 0 100px;
+  padding:var(--section-top) 0 var(--section-bottom);
   display:grid;
   grid-template-columns:240px minmax(0,1fr);
   gap:35px;
@@ -147,7 +156,7 @@ p {
   display:grid;
   grid-template-columns:40px 1fr;
   gap:18px;
-  padding:27px 0;
+  padding:var(--project-spacing) 0;
   border-top:1px solid var(--line)
 }
 .project-number {
@@ -166,7 +175,7 @@ p {
 footer {
   max-width:var(--max);
   margin:auto;
-  padding:32px 36px 55px;
+  padding:20px 36px 28px;
   border-top:1px solid var(--line);
   display:flex;
   gap:18px;
@@ -205,7 +214,7 @@ nav.open {
   padding:0
 }
 .hero {
-  padding:95px 0 110px
+  padding:var(--space-xl) 0
 }
 h1 {
   letter-spacing:-2.7px
@@ -218,10 +227,10 @@ h1 {
   padding-right:22px
 }
 .section {
-  padding:65px 0
+  padding:var(--section-top) 0 var(--section-bottom)
 }
 .hero {
-  padding:85px 0 100px
+  padding:var(--space-xl) 0
 }
 footer {
   flex-direction:column
@@ -325,13 +334,13 @@ nav {
 
 /* Laboratory groups use the existing project layout and theme colors. */
 .lab-group {
-  margin-top: 40px;
+  margin-top: 24px;
   scroll-margin-top: 25px;
 }
 .lab-group-title {
   font-size: 23px;
   font-weight: 600;
-  margin: 0 0 20px;
+  margin: 0 0 var(--space-sm);
 }
 .project h4 {
   font-size: 19px;
@@ -427,60 +436,13 @@ nav {
 
 
 
-/* BEGIN global spacing */
 
-:root {
-    --space-xs: 8px;
-    --space-sm: 12px;
-    --space-md: 20px;
-    --space-lg: 32px;
-    --space-xl: 48px;
-    --section-top: 32px;
-    --section-bottom: 40px;
-    --project-spacing: 18px;
+
+@media(max-width:540px) {
+  :root {
+    --space-xl:32px;
+    --section-top:24px;
+    --section-bottom:28px;
+    --project-spacing:14px;
+  }
 }
-
-.site-header {
-    padding-block: var(--space-md);
-}
-
-.hero {
-    padding-block: var(--space-xl);
-}
-
-.section {
-    padding-block:
-        var(--section-top)
-        var(--section-bottom);
-}
-
-.project {
-    padding-block: var(--project-spacing);
-}
-
-h2 {
-    margin-bottom: var(--space-md);
-}
-
-.lab-group {
-    margin-top: 24px;
-}
-
-.lab-group-title {
-    margin-bottom: var(--space-sm);
-}
-
-footer {
-    padding-block: 20px 28px;
-}
-
-@media (max-width: 540px) {
-    :root {
-        --space-xl: 32px;
-        --section-top: 24px;
-        --section-bottom: 28px;
-        --project-spacing: 14px;
-    }
-}
-
-/* END global spacing */
