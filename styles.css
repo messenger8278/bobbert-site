@@ -389,3 +389,36 @@ nav {
     text-decoration: underline;
 }
 /* END shared breadcrumbs */
+
+/* BEGIN breadcrumb placement */
+
+.breadcrumb-bar {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 24px clamp(24px, 5vw, 80px) 16px;
+}
+
+.breadcrumb-bar .site-breadcrumbs {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.breadcrumb-bar + main {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+}
+
+.breadcrumb-bar + main > .hero,
+.breadcrumb-bar + main > .tool-intro {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+    min-height: 0 !important;
+}
+
+.breadcrumb-bar + main h1:first-child {
+    margin-top: 0;
+}
+
+/* END breadcrumb placement */
