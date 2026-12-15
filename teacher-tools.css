@@ -28,3 +28,47 @@
 .teacher-tool .tool-version { font-size: .85rem; }
 @media(max-width:700px) { .teacher-tool { padding-block: 28px 40px; } .teacher-tool .grid { grid-template-columns: 1fr; } }
 @media print { .teacher-tool button, .site-header { display:none; } .teacher-tool .panel { break-inside:avoid; } }
+
+/* BEGIN assessment fields */
+
+.teacher-tool .controls:has(> label) {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+}
+
+.teacher-tool label {
+    line-height: 1.4;
+}
+
+.teacher-tool select,
+.teacher-tool input:not([type=range]) {
+    box-sizing: border-box;
+    height: 44px;
+    min-height: 44px;
+    padding: 8px 12px;
+    margin: 4px 0 8px;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+.teacher-tool .controls > label > select,
+.teacher-tool .controls > label > input {
+    margin-bottom: 0;
+}
+
+@media (max-width: 900px) {
+    .teacher-tool .controls:has(> label) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .teacher-tool .controls:has(> label) {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* END assessment fields */
