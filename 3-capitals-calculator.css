@@ -272,3 +272,28 @@
 .capital-limits .capital-input input { padding-right: 12px; }
 
 .capital-circle.capital-preview { border-style: dashed; }
+
+/* BEGIN attribution and limits */
+
+.capitals-credit {
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-style: italic;
+    line-height: 1.5;
+    margin: 8px 0 24px;
+    max-width: 75ch;
+}
+
+.capitals-form .project-limits {
+    --capital-ink: var(--text);
+}
+
+.project-limits .capital-limits {
+    margin: 0;
+}
+
+.project-limits legend span {
+    color: var(--muted);
+}
+
+/* END attribution and limits */

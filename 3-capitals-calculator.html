@@ -8,7 +8,7 @@
     <title>Three Capitals Calculator | Chip Bobbert</title>
     <script src="/theme-init.js"></script>
     <link rel="stylesheet" href="/styles.css?v=spacing4">
-    <link rel="stylesheet" href="/3-capitals-calculator.css">
+    <link rel="stylesheet" href="/3-capitals-calculator.css?v=limits2">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   </head>
   <body>
@@ -53,6 +53,13 @@
       
       <h1><span class="accent">3</span> Capitals Calculator</h1>
       <p class="capitals-intro">Every project stands on three legs, Financial Capital, Human Capital, and Social Capital. Estimate the time you’ll put in, the money you’ll spend, and what others will contribute.</p>
+      <p class="capitals-credit">
+        We stand on the shoulders of giants. Inspiration for
+        this model is drawn from James S. Coleman's
+        <em>Foundations of Social Theory</em> and the insights
+        of Patricia H. Thornton during my time at Duke University.
+      </p>
+
 
       <details class="classroom" open>
         <summary>Classroom Exercise</summary>
@@ -147,13 +154,15 @@
               </template>
             </fieldset>
           </div>
-          <fieldset class="capital-tasks capital-limits">
+          <div class="capital-field project-limits">
+<fieldset class="capital-tasks capital-limits">
             <legend>Project limits <span>Optional</span></legend>
             <label for="cash-limit">Cash budget (USD)</label>
             <div class="capital-input"><input id="cash-limit" type="number" min="0" step="0.01" inputmode="decimal"></div>
             <label for="hours-limit">Team hours available</label>
             <div class="capital-input"><input id="hours-limit" type="number" min="0" step="any" inputmode="decimal"></div>
           </fieldset>
+</div>
           <button type="reset">Reset example</button>
         </form>
 
