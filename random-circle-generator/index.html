@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random Circle Generator | Chip Bobbert</title>
+<link rel="canonical" href="https://bobbert.com/random-circle-generator/">
+<script src="/theme-init.js"></script>
+<link rel="stylesheet" href="/styles.css?v=spacing4">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Generate randomized circles and export dimensionally accurate vector artwork for laser engraving.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body><header class="site-header">
+      <a class="brand" href="/#home">
+        Chip Bobbert<span class="brand-dot">.</span>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Switch color theme" aria-pressed="false">
+        Dark mode
+      </button>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="navigation">
+        Menu
+        <span aria-hidden="true">
+          ☰
+        </span>
+      </button>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="/#about">
+          About Me
+        </a>
+        <a href="/engagements.html">
+          Engagements
+        </a>
+        <a href="/#current">
+          Current Projects &amp; Programs
+        </a>
+        <a href="/#laboratory">
+          Laboratory
+        </a>
+        <a href="/cv.html">CV</a>
+        <a href="/portfolio.html">Portfolio</a>
+      </nav>
+    </header>
+<div class="breadcrumb-bar"><div class="site-breadcrumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">&gt;</span><a href="/#laboratory">Laboratory</a><span aria-hidden="true">&gt;</span><a href="/tools-for-teachers/">Tools 4 Teachers</a><span aria-hidden="true">&gt;</span><span aria-current="page">Random Circle Generator</span></div></div><main class="circle-page" id="home">
+<div class="top"><div class="circle-brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span><div><h1>Random Circle Generator</h1><p>Design vector artwork for laser engraving.</p></div></div><div class="head-actions"><button id="reset" class="ghost">Reset defaults</button><button id="export" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Export SVG</button></div></div>
+<div class="circle-workbench">
+<aside class="controls">
+<div class="panel-heading"><h2>Design controls</h2><span class="live"><span></span>Live preview</span></div>
+<section class="seed-section"><h3>Random seed</h3><div class="seed-row"><input id="seed" aria-label="Random seed" type="number" min="0" max="4294967295" step="1" value="1549"><button id="shuffle" class="shuffle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3c4 0 6 12 10 12h5m-4-4 4 4-4 4M3 18h3c4 0 6-12 10-12h5m-4-4 4 4-4 4"/></svg> Randomize</button></div><small>Reuse a seed with the same settings to recreate a design.</small></section><section><h3>Canvas</h3><div class="pair"><label>Width <div class="unit"><input id="width" type="number" min="1" max="120" step=".1" value="24"><span>in</span></div></label><label>Height <div class="unit"><input id="height" type="number" min="1" max="120" step=".1" value="14"><span>in</span></div></label></div>
+<label class="switch-row" for="clip"><span><strong>Clip at canvas edges</strong><small>Let circles extend past the border</small></span><input class="switch" id="clip" type="checkbox" checked></label></section>
+<section><h3>Circles</h3><div class="range-header"><label for="count">Circle count</label><input id="countNum" class="compact" aria-label="Circle count" type="number" min="1" max="400" value="81"></div><input id="count" type="range" min="1" max="400" value="81">
+<div class="pair"><label>Min. diameter<div class="unit"><input id="minD" type="number" min=".01" max="120" step=".05" value=".4"><span>in</span></div></label><label>Max. diameter<div class="unit"><input id="maxD" type="number" min=".01" max="120" step=".05" value="6.8"><span>in</span></div></label></div></section>
+<section><h3>Line thickness</h3><div class="pair"><label>Minimum<div class="unit"><input id="minT" type="number" min=".001" max="10" step=".005" value=".025"><span>in</span></div></label><label>Maximum<div class="unit"><input id="maxT" type="number" min=".001" max="10" step=".005" value=".575"><span>in</span></div></label></div><div class="samples" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><span>Thin to thick</span></div></section>
+<section><h3>Composition</h3><div class="range-header"><label for="overlap">Allow intersecting rings</label><output id="overlapOut">100%</output></div><input id="overlap" type="range" min="0" max="100" value="100"><div class="ends"><span>Avoid</span><span>Unrestricted</span></div><div class="range-header nest"><label for="nesting">Extra nesting</label><output id="nestOut">Natural</output></div><input id="nesting" type="range" min="0" max="100" value="0"><div class="ends"><span>Natural</span><span>Clustered</span></div></section>
+
+</aside>
+<section class="workspace" aria-label="Design preview">
+<div class="workspace-head"><div><h2>Artwork preview</h2><p id="summary">24 × 14 in · 81 circles</p></div><button id="fit" class="fit" title="Switch artwork size"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></svg><span>Fit view</span></button></div>
+<div class="stage" id="stage"><div class="artwork-wrap" id="artworkWrap"><div class="measure horizontal"><span id="wLabel">24 in</span></div><div class="measure vertical"><span id="hLabel">14 in</span></div><svg id="artwork" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Random black circles on a white canvas"></svg></div></div>
+<div class="statusbar"><span><span class="dot"></span> <span id="status">81 circles generated</span></span><span id="seedLabel">Seed 1549</span></div>
+<div class="export-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></svg><div><strong>Engraving-ready geometry</strong><p>Exports filled vector rings in real-world inches, not variable-width strokes. Overlapping areas may need a union operation in your laser software.</p></div></div>
+</section>
+</div><a class="text-link circle-back" href="/tools-for-teachers/">Back to Tools 4 Teachers</a></main><footer>
+      <span>
+        ©
+        <span id="year">
+          2026
+        </span>
+        Chip Bobbert
+      </span>
+      <span>
+        Independent work, ideas, and archives.
+      </span>
+      <a href="#home">
+        Back to top ↑
+      </a>
+    </footer>
+
+<script src="/script.js"></script><script src="geometry.js"></script><script src="app.js"></script>
+</body></html>
