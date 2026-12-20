@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Box Generator | Chip Bobbert</title>
+<meta name="description" content="Generate finger-joint box panels and download SVG or DXF for laser cutting.">
+<link rel="canonical" href="https://bobbert.com/box-generator/">
+<script src="/theme-init.js"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css?v=spacing4">
+<link rel="stylesheet" href="/teacher-tools.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+      <a class="brand" href="/#home">
+        Chip Bobbert<span class="brand-dot">.</span>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Switch color theme" aria-pressed="false">
+        Dark mode
+      </button>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="navigation">
+        Menu
+        <span aria-hidden="true">
+          ☰
+        </span>
+      </button>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="/#about">
+          About Me
+        </a>
+        <a href="/engagements.html">
+          Engagements
+        </a>
+        <a href="/#current">
+          Current Projects &amp; Programs
+        </a>
+        <a href="/#laboratory">
+          Laboratory
+        </a>
+        <a href="/cv.html">CV</a>
+        <a href="/portfolio.html">Portfolio</a>
+      </nav>
+    </header>
+<nav class="breadcrumb-bar" aria-label="Breadcrumb">
+  <div class="site-breadcrumbs">
+    <a href="/">Home</a><span aria-hidden="true">&gt;</span>
+    <a href="/#laboratory">Laboratory</a><span aria-hidden="true">&gt;</span>
+    <a href="/tools-for-teachers/">Tools 4 Teachers</a><span aria-hidden="true">&gt;</span>
+    <span aria-current="page">Box Generator</span>
+  </div>
+</nav>
+<main class="teacher-tool box-tool" id="home">
+  <div class="tool-intro">
+    <h1>Box Generator</h1>
+    <p>Make finger-joint box panels for laser cutting.</p>
+  </div>
+  <div class="box-workbench">
+    <form class="panel" id="settings">
+      <h2>Box settings</h2>
+      <div class="box-fields">
+        <label>Box style<select id="style"><option value="open">Open top</option><option value="closed">Closed box</option></select></label>
+        <label>Units<select id="units"><option value="mm">Millimeters</option><option value="in">Inches</option></select></label>
+      </div>
+      <fieldset>
+        <legend>Outside dimensions</legend>
+        <div class="box-fields">
+          <label>Width<input id="width" type="number" min="0" step="any" value="150" required></label>
+          <label>Depth<input id="depth" type="number" min="0" step="any" value="100" required></label>
+          <label>Height<input id="height" type="number" min="0" step="any" value="75" required></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Material and joints</legend>
+        <div class="box-fields">
+          <label>Thickness<input id="thickness" type="number" min="0" step="any" value="3" required></label>
+          <label>Target finger width<input id="finger" type="number" min="0" step="any" value="12" required></label>
+          <label>Kerf<input id="kerf" type="number" min="0" step="any" value="0" required aria-describedby="kerf-help"></label>
+        </div>
+        <small id="kerf-help">Enter the full cut width for compensation in the exported file, or leave it at zero to apply kerf offset in LightBurn.</small>
+      </fieldset>
+      <div class="box-actions">
+        <button type="button" id="export" disabled>Download SVG</button>
+        <button type="button" id="export-dxf" disabled>Download DXF</button>
+        <button type="reset">Reset</button>
+      </div>
+      <p id="export-status" role="status"></p>
+    </form>
+    <section class="panel box-preview" aria-labelledby="preview-heading">
+      <h2 id="preview-heading">Cut layout</h2>
+      <p id="summary" role="status"></p>
+      <div id="preview"></div>
+      <p class="muted">Panel names are shown in the preview. Downloads contain cut paths only.</p>
+    </section>
+  </div>
+  <a class="text-link" href="/tools-for-teachers/">Back to Tools 4 Teachers</a>
+</main>
+<footer>
+      <span>
+        ©
+        <span id="year">
+          2026
+        </span>
+        Chip Bobbert
+      </span>
+      <span>
+        Independent work, ideas, and archives.
+      </span>
+      <a href="#home">
+        Back to top ↑
+      </a>
+    </footer>
+<script src="/script.js" defer></script>
+<script src="geometry.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
