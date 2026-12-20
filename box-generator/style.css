@@ -1,17 +1,65 @@
-.box-tool { width: min(1200px, calc(100% - 32px)); margin-inline: auto; }
-.box-workbench { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 20px; margin-bottom: 24px; align-items: start; }
-.box-workbench .panel { margin: 0; }
-.box-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
-.box-tool fieldset { border: 0; border-top: 1px solid var(--line); padding: 12px 0 0; margin: 16px 0; min-width: 0; }
-.box-tool legend { font-weight: 700; padding: 0 8px 0 0; }
-.box-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-.box-actions #export { background: #ff7034; color: #18100b; font-weight: 700; border-color: transparent; }
-.box-actions #export:hover:enabled { background: #ff915f; }
-.box-actions button:disabled { opacity: .5; cursor: default; }
-#export-status:empty { display: none; }
-#preview { padding: clamp(8px, 2vw, 24px); border-radius: 8px; background: #f5f1eb; }
-#preview:empty { display: none; }
-#preview svg { max-height: 570px; }
-.box-preview p { margin: 8px 0; }
-@media (max-width: 780px) { .box-workbench { grid-template-columns: 1fr; } }
-#preview path { vector-effect: non-scaling-stroke; }
+.box-tool .logo {
+  display: grid;
+  place-items: center;
+}
+
+.box-tool .logo svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.box-tool .pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.box-tool .pair select {
+  width: 100%;
+  margin-top: 5px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--tool-input);
+  color: var(--text);
+  font: inherit;
+}
+
+.box-tool select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.box-tool .unit input {
+  padding-right: 34px;
+}
+
+.box-tool .stage {
+  container-type: size;
+}
+
+.box-tool .artwork-wrap {
+  width: min(100cqw, calc(100cqh * var(--layout-ratio)));
+}
+
+.box-tool #preview svg {
+  height: auto;
+}
+
+.box-tool #preview path {
+  vector-effect: non-scaling-stroke;
+}
+
+.box-tool .workspace-head .warning {
+  color: var(--accent);
+}
+
+.box-tool .statusbar {
+  min-height: 1.45em;
+}
+
+.box-tool .box-field {
+  align-self: end;
+}

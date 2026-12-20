@@ -5,6 +5,12 @@ const inputs = ['width', 'depth', 'height', 'thickness', 'finger', 'kerf'].map(i
 const style = document.getElementById('style');
 const units = document.getElementById('units');
 const preview = document.getElementById('preview');
+const artwork = document.getElementById('artwork-wrap');
+const layoutWidth = document.getElementById('layout-width');
+const layoutHeight = document.getElementById('layout-height');
+const panelCount = document.getElementById('panel-count');
+const panelCountLabel = document.getElementById('panel-count-label');
+const unitLabels = document.querySelectorAll('.box-unit');
 const summary = document.getElementById('summary');
 const downloadSvg = document.getElementById('export');
 const downloadDxf = document.getElementById('export-dxf');
@@ -16,6 +22,7 @@ let layout;
 
 function update() {
   status.textContent = '';
+  for (const label of unitLabels) label.textContent = units.value;
   try {
     const box = Object.fromEntries(inputs.map(input => [input.id, input.valueAsNumber * millimeters[units.value]]));
     box.open = style.value === 'open';
@@ -23,14 +30,18 @@ function update() {
     preview.innerHTML = BoxGeometry.svg(layout, true);
     const display = value => formatter.format(value / millimeters[units.value]);
     summary.classList.remove('warning');
-    summary.textContent = layout.panels.length + ' panels · Layout size ' +
-      display(layout.width) + ' × ' + display(layout.height) + ' ' + units.value;
+    summary.textContent = display(layout.width) + ' × ' + display(layout.height) + ' ' + units.value;
+    layoutWidth.textContent = display(layout.width) + ' ' + units.value;
+    layoutHeight.textContent = display(layout.height) + ' ' + units.value;
+    panelCountLabel.textContent = layout.panels.length + ' panels generated';
+    artwork.style.setProperty('--layout-ratio', layout.width / layout.height);
   } catch (error) {
     layout = null;
     preview.replaceChildren();
     summary.classList.add('warning');
     summary.textContent = error.message;
   }
+  artwork.hidden = panelCount.hidden = !layout;
   downloadSvg.disabled = downloadDxf.disabled = !layout;
 }
 

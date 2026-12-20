@@ -9,7 +9,7 @@
 <script src="/theme-init.js"></script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css?v=spacing4">
-<link rel="stylesheet" href="/teacher-tools.css">
+<link rel="stylesheet" href="/random-circle-generator/style.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -51,50 +51,97 @@
     <span aria-current="page">Box Generator</span>
   </div>
 </nav>
-<main class="teacher-tool box-tool" id="home">
-  <div class="tool-intro">
-    <h1>Box Generator</h1>
-    <p>Make finger-joint box panels for laser cutting.</p>
-  </div>
-  <div class="box-workbench">
-    <form class="panel" id="settings">
-      <h2>Box settings</h2>
-      <div class="box-fields">
-        <label>Box style<select id="style"><option value="open">Open top</option><option value="closed">Closed box</option></select></label>
-        <label>Units<select id="units"><option value="mm">Millimeters</option><option value="in">Inches</option></select></label>
+<main class="circle-page box-tool" id="home">
+  <div class="top">
+    <div class="circle-brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M4 10 16 4 28 10 16 16Z M4 10v12l12 6 12-6V10 M16 16v12"/></svg>
+      </span>
+      <div>
+        <h1>Box Generator</h1>
+        <p>Make finger-joint box panels for laser cutting.</p>
       </div>
-      <fieldset>
-        <legend>Outside dimensions</legend>
-        <div class="box-fields">
-          <label>Width<input id="width" type="number" min="0" step="any" value="150" required></label>
-          <label>Depth<input id="depth" type="number" min="0" step="any" value="100" required></label>
-          <label>Height<input id="height" type="number" min="0" step="any" value="75" required></label>
+    </div>
+    <div class="head-actions">
+      <button type="reset" form="settings" class="ghost">Reset defaults</button>
+      <button type="button" id="export" class="primary" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Download SVG</button>
+      <button type="button" id="export-dxf" class="primary" disabled>Download DXF</button>
+    </div>
+  </div>
+  <div class="circle-workbench">
+    <form class="controls" id="settings" aria-labelledby="design-heading">
+      <div class="panel-heading">
+        <h2 id="design-heading">Design controls</h2>
+        <span class="live"><span></span>Live preview</span>
+      </div>
+      <section aria-labelledby="box-options">
+        <h3 id="box-options">Box</h3>
+        <div class="pair">
+          <label>Box style<select id="style"><option value="open">Open top</option><option value="closed">Closed box</option></select></label>
+          <label>Units<select id="units"><option value="mm">Millimeters</option><option value="in">Inches</option></select></label>
         </div>
-      </fieldset>
-      <fieldset>
-        <legend>Material and joints</legend>
-        <div class="box-fields">
-          <label>Thickness<input id="thickness" type="number" min="0" step="any" value="3" required></label>
-          <label>Target finger width<input id="finger" type="number" min="0" step="any" value="12" required></label>
-          <label>Kerf<input id="kerf" type="number" min="0" step="any" value="0" required aria-describedby="kerf-help"></label>
+      </section>
+      <section aria-labelledby="box-dimensions">
+        <h3 id="box-dimensions">Outside dimensions</h3>
+        <div class="pair">
+          <div class="box-field">
+            <label for="width">Width</label>
+            <div class="unit"><input id="width" type="number" min="0" step="any" value="150" required><span class="box-unit" aria-hidden="true">mm</span></div>
+          </div>
+          <div class="box-field">
+            <label for="depth">Depth</label>
+            <div class="unit"><input id="depth" type="number" min="0" step="any" value="100" required><span class="box-unit" aria-hidden="true">mm</span></div>
+          </div>
+          <div class="box-field">
+            <label for="height">Height</label>
+            <div class="unit"><input id="height" type="number" min="0" step="any" value="75" required><span class="box-unit" aria-hidden="true">mm</span></div>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="box-material">
+        <h3 id="box-material">Material and joints</h3>
+        <div class="pair">
+          <div class="box-field">
+            <label for="thickness">Thickness</label>
+            <div class="unit"><input id="thickness" type="number" min="0" step="any" value="3" required><span class="box-unit" aria-hidden="true">mm</span></div>
+          </div>
+          <div class="box-field">
+            <label for="finger">Target finger width</label>
+            <div class="unit"><input id="finger" type="number" min="0" step="any" value="12" required><span class="box-unit" aria-hidden="true">mm</span></div>
+          </div>
+          <div class="box-field">
+            <label for="kerf">Kerf</label>
+            <div class="unit"><input id="kerf" type="number" min="0" step="any" value="0" required aria-describedby="kerf-help"><span class="box-unit" aria-hidden="true">mm</span></div>
+          </div>
         </div>
         <small id="kerf-help">Enter the full cut width for compensation in the exported file, or leave it at zero to apply kerf offset in LightBurn.</small>
-      </fieldset>
-      <div class="box-actions">
-        <button type="button" id="export" disabled>Download SVG</button>
-        <button type="button" id="export-dxf" disabled>Download DXF</button>
-        <button type="reset">Reset</button>
-      </div>
-      <p id="export-status" role="status"></p>
+      </section>
     </form>
-    <section class="panel box-preview" aria-labelledby="preview-heading">
-      <h2 id="preview-heading">Cut layout</h2>
-      <p id="summary" role="status"></p>
-      <div id="preview"></div>
-      <p class="muted">Panel names are shown in the preview. Downloads contain cut paths only.</p>
+    <section class="workspace" aria-labelledby="preview-heading">
+      <div class="workspace-head">
+        <div>
+          <h2 id="preview-heading">Cut layout preview</h2>
+          <p id="summary" role="status"></p>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="artwork-wrap" id="artwork-wrap" hidden>
+          <div class="measure horizontal" aria-hidden="true"><span id="layout-width"></span></div>
+          <div class="measure vertical" aria-hidden="true"><span id="layout-height"></span></div>
+          <div id="preview"></div>
+        </div>
+      </div>
+      <div class="statusbar">
+        <span id="panel-count"><span class="dot" aria-hidden="true"></span> <span id="panel-count-label"></span></span>
+        <span id="export-status" role="status"></span>
+      </div>
+      <div class="export-note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></svg>
+        <div><strong>Laser cutting export</strong><p>Panel names appear in the preview. Downloads contain cut paths only.</p></div>
+      </div>
     </section>
   </div>
-  <a class="text-link" href="/tools-for-teachers/">Back to Tools 4 Teachers</a>
+  <a class="text-link circle-back" href="/tools-for-teachers/">Back to Tools 4 Teachers</a>
 </main>
 <footer>
       <span>
