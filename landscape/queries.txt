@@ -1,0 +1,4 @@
+("Roanoke" OR "Blacksburg" OR "New River Valley") (startup OR funding OR commercialization)
+("Botetourt" OR "Montgomery County Virginia" OR "Pulaski County Virginia") (expansion OR jobs OR manufacturing)
+("Lynchburg" OR "Bedford Virginia" OR "Alleghany Highlands") (grant OR investment OR business expansion)
+("Roanoke" OR "Blacksburg" OR "Lynchburg") (applications OR pitch OR accelerator OR grant deadline)

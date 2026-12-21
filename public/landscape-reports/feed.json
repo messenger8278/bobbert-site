@@ -1,0 +1,80 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "Landscape Reports",
+  "home_page_url": "https://labs.bobbert.com/landscape-reports/",
+  "feed_url": "https://labs.bobbert.com/landscape-reports/feed.json",
+  "items": [
+    {
+      "id": "https://labs.bobbert.com/landscape-reports/2026-12-21/",
+      "url": "https://labs.bobbert.com/landscape-reports/2026-12-21/",
+      "title": "Hokie Pitch and a new RAMP Up cohort",
+      "summary": "Roanoke’s Hokie Pitch put biomedical commercialization ideas in front of judges with experience in research and venture capital. RAMP Up is recruiting its spring cohort, giving rural founders another route to commercialization support.",
+      "content_text": "Roanoke’s Hokie Pitch put biomedical commercialization ideas in front of judges with experience in research and venture capital. RAMP Up is recruiting its spring cohort, giving rural founders another route to commercialization support.",
+      "date_published": "2026-12-21T00:00:00Z",
+      "_landscape": {
+        "developments": [
+          {
+            "id": "hokie-pitch-2026",
+            "category": "Innovation",
+            "title": "Biomedical teams pitch in Roanoke",
+            "summary": "Virginia Tech graduate students presented biomedical commercialization ideas at the Health Science and Technology campus. A cancer drug proposal took top prize.",
+            "sources": [
+              {
+                "name": "Virginia Tech News",
+                "url": "https://news.vt.edu/articles/2026/12/research_fralinbiomed_hokiepitch2026.html"
+              }
+            ]
+          },
+          {
+            "id": "ramp-up-spring-2027",
+            "category": "Opportunities",
+            "title": "RAMP Up opens spring 2027 applications",
+            "summary": "RAMP, RISE, and the SOVA Innovation Hub are connecting rural innovators with mentors, resources, and commercialization support.",
+            "sources": [
+              {
+                "name": "RAMP",
+                "url": "https://www.ramprb.com/ramp-ups-inaugural-cohort-takes-the-stage-at-etc-2026-spring-2027-applications-now-open/"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://labs.bobbert.com/landscape-reports/2026-12-14/",
+      "url": "https://labs.bobbert.com/landscape-reports/2026-12-14/",
+      "title": "Proof-of-concept funding and the Galant Challenge",
+      "summary": "This week’s briefing highlights two routes to early commercialization: proof-of-concept funding for Virginia research teams and an investor showcase for eligible UVA-affiliated startups.",
+      "content_text": "This week’s briefing highlights two routes to early commercialization: proof-of-concept funding for Virginia research teams and an investor showcase for eligible UVA-affiliated startups.",
+      "date_published": "2026-12-14T00:00:00Z",
+      "_landscape": {
+        "developments": [
+          {
+            "id": "vipc-he-poc-cycle-2",
+            "category": "Capital",
+            "title": "VIPC opens higher-ed proof-of-concept cycle",
+            "summary": "Eligible Virginia institutions can apply for funding to validate technologies, test market demand, or develop prototypes. The cycle closes January 15, 2027.",
+            "sources": [
+              {
+                "name": "VIPC",
+                "url": "https://vipc.org/funding/universities/"
+              }
+            ]
+          },
+          {
+            "id": "uva-galant-2027",
+            "category": "Opportunities",
+            "title": "UVA’s Galant Challenge takes pitches",
+            "summary": "UVA’s program connects eligible startups seeking seed through Series A funding with alumni investors. Pitch submissions were due December 20 for the February 25 showcase.",
+            "sources": [
+              {
+                "name": "UVA McIntire",
+                "url": "https://www.commerce.virginia.edu/centers/galant/galant-challenge"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Proof-of-concept funding and the Galant Challenge",
+  "summary": "This week\u2019s briefing highlights two routes to early commercialization: proof-of-concept funding for Virginia research teams and an investor showcase for eligible UVA-affiliated startups.",
+  "lead": "This week\u2019s briefing highlights two routes to early commercialization: proof-of-concept funding for Virginia research teams and an investor showcase for eligible UVA-affiliated startups.",
+  "items": [
+    {
+      "id": "vipc-he-poc-cycle-2",
+      "category": "Capital",
+      "title": "VIPC opens higher-ed proof-of-concept cycle",
+      "summary": "Eligible Virginia institutions can apply for funding to validate technologies, test market demand, or develop prototypes. The cycle closes January 15, 2027.",
+      "sources": [
+        {
+          "name": "VIPC",
+          "url": "https://vipc.org/funding/universities/"
+        }
+      ]
+    },
+    {
+      "id": "uva-galant-2027",
+      "category": "Opportunities",
+      "title": "UVA\u2019s Galant Challenge takes pitches",
+      "summary": "UVA\u2019s program connects eligible startups seeking seed through Series A funding with alumni investors. Pitch submissions were due December 20 for the February 25 showcase.",
+      "sources": [
+        {
+          "name": "UVA McIntire",
+          "url": "https://www.commerce.virginia.edu/centers/galant/galant-challenge"
+        }
+      ]
+    }
+  ]
+}

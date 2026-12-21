@@ -1,0 +1,17 @@
+name: Check Landscape Reports
+on:
+  pull_request:
+    branches: [labs-site]
+    paths: ["landscape/**", "public/landscape-reports/**", ".github/workflows/landscape-check.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 landscape/build.py
+      - run: |
+          git diff --exit-code -- public/landscape-reports
+          test -z "$(git ls-files --others --exclude-standard -- public/landscape-reports)"
