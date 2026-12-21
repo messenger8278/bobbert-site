@@ -1,0 +1,26 @@
+name: Deploy labs.bobbert.com
+
+on:
+  push:
+    branches: [labs-site]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy to Cloudflare Workers
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
+      - name: Verify CWA URL
+        run: |
+          curl --fail --silent --show-error --retry 15 --retry-all-errors --retry-delay 5 \
+            https://labs.bobbert.com/cwa.html -o /tmp/cwa.html
+          cmp public/cwa.html /tmp/cwa.html
