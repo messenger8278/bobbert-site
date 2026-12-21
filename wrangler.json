@@ -4,7 +4,7 @@
   "workers_dev": false,
   "preview_urls": false,
   "routes": [
-    { "pattern": "labs.bobbert.com", "custom_domain": true }
+    { "pattern": "labs.bobbert.com/cwa.html", "zone_name": "bobbert.com" }
   ],
   "assets": {
     "directory": "./public",

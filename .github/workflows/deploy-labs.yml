@@ -18,9 +18,15 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4.176.1"
           command: deploy
-      - name: Verify CWA URL
+      - name: Check live endpoint
         run: |
-          curl --fail --silent --show-error --retry 15 --retry-all-errors --retry-delay 5 \
-            https://labs.bobbert.com/cwa.html -o /tmp/cwa.html
-          cmp public/cwa.html /tmp/cwa.html
+          status=$(curl --silent --show-error --retry 5 --max-time 15 \
+            --output /tmp/cwa.html --write-out '%{http_code}' \
+            https://labs.bobbert.com/cwa.html)
+          case "$status" in
+            200) cmp public/cwa.html /tmp/cwa.html ;;
+            302) echo "The live endpoint requires Cloudflare Access sign-in." ;;
+            *) echo "Unexpected HTTP status: $status"; exit 1 ;;
+          esac
