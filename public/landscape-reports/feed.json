@@ -7,33 +7,79 @@
     {
       "id": "https://labs.bobbert.com/landscape-reports/2026-12-21/",
       "url": "https://labs.bobbert.com/landscape-reports/2026-12-21/",
-      "title": "Hokie Pitch and a new RAMP Up cohort",
-      "summary": "Roanoke’s Hokie Pitch put biomedical commercialization ideas in front of judges with experience in research and venture capital. RAMP Up is recruiting its spring cohort, giving rural founders another route to commercialization support.",
-      "content_text": "Roanoke’s Hokie Pitch put biomedical commercialization ideas in front of judges with experience in research and venture capital. RAMP Up is recruiting its spring cohort, giving rural founders another route to commercialization support.",
+      "title": "Virginia Startup Briefing | December 21, 2026",
+      "summary": "Screen life-sciences teams for NIH funding, follow up with Hokie Pitch’s MiPeptoids team, and prepare for VIPC Launch Grant Cycle 8.",
+      "content_text": "Check which life-sciences teams are ready for the January 5 NIH deadline, and ask Fralin Biomedical Research Institute for introductions to the Hokie Pitch teams.\n\nThe Roanoke competition surfaced a new commercialization lead for RAMP.",
       "date_published": "2026-12-21T00:00:00Z",
       "_landscape": {
         "developments": [
           {
-            "id": "hokie-pitch-2026",
-            "category": "Innovation",
-            "title": "Biomedical teams pitch in Roanoke",
-            "summary": "Virginia Tech graduate students presented biomedical commercialization ideas at the Health Science and Technology campus. A cancer drug proposal took top prize.",
+            "id": "nih-sbir-sttr-jan-2027",
+            "date": "January 5",
+            "title": "NIH SBIR/STTR",
+            "summary": "The briefing identified January 5 as the next parent-solicitation receipt date. Eligible U.S. small businesses can apply for non-dilutive R&D funding. Confirm the active solicitation and phase-specific award limits before submitting.",
+            "action": "Ask Carilion and the Commercialization Academy which companies already have a draft and active registrations. Prioritize a review this week for teams positioned to submit.",
+            "category": "Opportunities",
             "sources": [
               {
-                "name": "Virginia Tech News",
+                "name": "NIH solicitations",
+                "url": "https://sbir.cancer.gov/small-business-funding/grants/omnibus-solicitation"
+              }
+            ]
+          },
+          {
+            "id": "hokie-pitch-2026",
+            "date": "Announced December 20",
+            "title": "Hokie Pitch surfaced a Roanoke commercialization lead",
+            "summary": "Virginia Tech reported that MiPeptoids, a five-person graduate student team, won $2,500 for its proposal to commercialize an experimental breast cancer therapeutic.",
+            "action": "Ask Fralin Biomedical Research Institute and Virginia Tech LAUNCH for an introduction. Use a short intake call to learn whether the team wants to pursue the project and identify one commercialization milestone the Academy could help it reach.",
+            "category": "Opportunities",
+            "sources": [
+              {
+                "name": "Virginia Tech announcement",
                 "url": "https://news.vt.edu/articles/2026/12/research_fralinbiomed_hokiepitch2026.html"
               }
             ]
           },
           {
-            "id": "ramp-up-spring-2027",
+            "id": "vipc-launch-cycle-8",
+            "date": "January opening expected",
+            "title": "VIPC Launch Grant, Cycle 8",
+            "summary": "VIPC lists $50,000 grants with a 1:1 match for Virginia startups that are pre-MVP, have no product revenue, and have raised no angel or venture capital. Exact cycle dates were pending as of this briefing.",
+            "action": "Have On RAMP screen two candidates now. Build a draft match budget for each and send eligibility questions to launch@virginiaipc.org ahead of the opening.",
             "category": "Opportunities",
-            "title": "RAMP Up opens spring 2027 applications",
-            "summary": "RAMP, RISE, and the SOVA Innovation Hub are connecting rural innovators with mentors, resources, and commercialization support.",
             "sources": [
               {
-                "name": "RAMP",
-                "url": "https://www.ramprb.com/ramp-ups-inaugural-cohort-takes-the-stage-at-etc-2026-spring-2027-applications-now-open/"
+                "name": "VIPC program terms",
+                "url": "https://virginiaipc.org/funding/virginia-venture-partners/"
+              }
+            ]
+          },
+          {
+            "id": "can-referral-pilot-2027",
+            "date": "",
+            "title": "Charlottesville Angel Network referral pilot",
+            "summary": "The briefing did not verify a newly disclosed regional angel deal this week. Charlottesville Angel Network reports that it typically invests $100,000–$300,000 in rounds below $5 million, from seed through Series A, and frequently works with co-investors.",
+            "action": "Common Wealth Angels could propose a January pilot with one founder-approved referral, one lead reviewer, and a scheduled feedback call.",
+            "category": "Angel partnership",
+            "sources": [
+              {
+                "name": "Charlottesville Angel Network investment criteria",
+                "url": "https://gust.com/organizations/charlottesville-angel-network"
+              }
+            ]
+          },
+          {
+            "id": "ramp-up-spring-2027",
+            "date": "",
+            "title": "Spring RAMP Up applications",
+            "summary": "RAMP Up is accepting Virginia rural-innovation teams through January 31. The eight-week cohort starts March 8 in South Boston, and qualifying graduates may receive up to $10,000 for approved commercialization activities.",
+            "action": "Ask RISE Collaborative to co-host a January applicant session for Region 2 advanced manufacturing, automation, and food-systems teams.",
+            "category": "Accelerator recruitment",
+            "sources": [
+              {
+                "name": "RAMP Up program and application",
+                "url": "https://sovarise.com/ramp-up/"
               }
             ]
           }
