@@ -58,6 +58,30 @@ def read_issues():
     return issues
 
 
+def source_links(item):
+    return " · ".join(
+        f'<a href="{escape(source["url"], quote=True)}">{escape(source["name"])}</a>'
+        for source in item["sources"]
+    )
+
+
+def opportunity_table(items):
+    rows = []
+    for item in items:
+        rows.append(
+            f'<tr><th scope="row">{escape(item["date"])}</th>'
+            f'<td><strong>{escape(item["title"])}</strong>{paragraphs(item["summary"])}'
+            f'<p class="sources">{source_links(item)}</p></td>'
+            f'<td>{paragraphs(item["action"])}</td></tr>'
+        )
+    return (
+        '<section><h2>Dates and opportunities</h2><div class="table-scroll">'
+        '<table><thead><tr><th scope="col">Date</th><th scope="col">Opportunity</th>'
+        '<th scope="col">What RBIA/RBTC can do</th></tr></thead><tbody>'
+        + "".join(rows) + '</tbody></table></div></section>'
+    )
+
+
 def build():
     issues = read_issues()
     OUTPUT.mkdir(parents=True, exist_ok=True)
@@ -74,17 +98,25 @@ def build():
                        f'<h3><a href="{url}">{escape(issue["title"])}</a></h3>'
                        f'<p>{escape(issue["summary"])}</p></li>')
         article = [f'<article><time datetime="{slug}">{day:%B %d, %Y}</time>',
-                   f'<h1>{escape(issue["title"])}</h1>', paragraphs(issue["lead"])]
+                   f'<h1>{escape(issue["title"])}</h1>']
+        if issue.get("best_move"):
+            article.append(f'<p class="best-move"><strong>Best move this week</strong><br>{escape(issue["best_move"])}</p>')
+        article.append(paragraphs(issue["lead"]))
+        opportunities = [item for item in issue["items"] if item.get("date")]
+        if opportunities:
+            article.append(opportunity_table(opportunities))
         sections = {}
         for item in issue["items"]:
+            if item.get("date"):
+                continue
             sections.setdefault(item["category"], []).append(item)
         for category, items in sections.items():
             article.append(f'<section><h2>{escape(category)}</h2>')
             for item in items:
                 article.append(f'<h3>{escape(item["title"])}</h3>{paragraphs(item["summary"])}')
-                links = [f'<a href="{escape(source["url"], quote=True)}">{escape(source["name"])}</a>'
-                         for source in item["sources"]]
-                article.append('<p class="sources">' + " · ".join(links) + "</p>")
+                if item.get("action"):
+                    article.append(paragraphs(item["action"]))
+                article.append('<p class="sources">' + source_links(item) + "</p>")
             article.append("</section>")
         article.append("</article>")
         destination = OUTPUT / slug
@@ -96,7 +128,7 @@ def build():
                            ("link", url), ("guid", url), ("pubDate", formatdate(timestamp, usegmt=True))):
             ET.SubElement(entry, key).text = value
         entries.append({"id": url, "url": url, "title": issue["title"],
-                        "summary": issue["summary"], "content_text": issue["lead"],
+                        "summary": issue["summary"], "content_text": "\n\n".join(filter(None, [issue.get("best_move"), issue["lead"]])),
                         "date_published": f"{slug}T00:00:00Z",
                         "_landscape": {"developments": issue["items"]}})
     for folder in OUTPUT.iterdir():

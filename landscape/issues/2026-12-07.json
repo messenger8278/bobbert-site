@@ -1,0 +1,100 @@
+{
+  "title": "Virginia Startup Briefing | December 7, 2026",
+  "summary": "Founder scouting at the Virginia Tech CRC showcase, new proof-of-concept funding, and upcoming startup deadlines.",
+  "lead": "Archived briefing for the week of December 7. Dates and program status reflect the briefing period except where an update is noted.",
+  "best_move": "Use Wednesday’s Virginia Tech Corporate Research Center showcase to find founders for RAMP and research teams for Virginia Tech’s new proof-of-concept grants of up to $50,000.",
+  "items": [
+    {
+      "id": "vtcrc-showcase-2026",
+      "date": "Dec. 9",
+      "title": "Virginia Tech CRC Annual Showcase, Blacksburg",
+      "summary": "Local founders present their companies and progress.",
+      "action": "Ask the ERC Innovations Team for the presenter list. Pick three teams to meet and offer a RAMP intake conversation or an introduction to a potential pilot customer.",
+      "category": "Opportunities",
+      "sources": [
+        {
+          "name": "Virginia Tech Corporate Research Center",
+          "url": "https://www.vtcrc.com/entrepreneur-resource-center/"
+        }
+      ]
+    },
+    {
+      "id": "uva-galant-2027",
+      "date": "Dec. 20, 11:59 p.m. ET",
+      "title": "UVA Galant Challenge",
+      "summary": "Eligible UVA-affiliated startups and teams introduced by a VC Collective member can pitch for seed through Series A funding. The showcase is Feb. 25. The original briefing listed Dec. 15. UVA’s program page lists Dec. 20.",
+      "action": "Have Common Wealth Angels screen its pipeline for eligible teams. Confirm the affiliation or secure a VC Collective introduction for a strong candidate.",
+      "category": "Opportunities",
+      "sources": [
+        {
+          "name": "UVA eligibility and pitch submission",
+          "url": "https://www.commerce.virginia.edu/centers/galant/galant-challenge"
+        }
+      ]
+    },
+    {
+      "id": "nia-start-up-challenge-2027",
+      "date": "Jan. 15, 11:59 p.m. ET",
+      "title": "NIH/NIA Start-Up Challenge",
+      "summary": "Early-stage healthy-aging technology challenge. Up to 21 finalists receive $24,000 and accelerator support. Seven winners receive an additional $70,000. The briefing flagged exclusions for prior finalists and principal investigators with active NIH SBIR/STTR awards.",
+      "action": "Ask Carilion and the Commercialization Academy to identify two eligible teams. Offer a clinician feedback session before they submit.",
+      "category": "Opportunities",
+      "sources": [
+        {
+          "name": "NIH application",
+          "url": "https://www.nih.gov/challenges/2027-nia-start-challenge-accelerator"
+        },
+        {
+          "name": "NIA eligibility rules",
+          "url": "https://www.nia.nih.gov/research/sbir/startup-challenge/eligibility-and-rules"
+        }
+      ]
+    },
+    {
+      "id": "vt-launch-poc-2027",
+      "date": "Jan. 22, 11:59 p.m.",
+      "title": "Virginia Tech LAUNCH Proof-of-Concept",
+      "summary": "Up to $50,000 plus commercialization mentorship and market validation. Research teams must have disclosed their technology to Virginia Tech Intellectual Properties.",
+      "action": "Propose a joint screening session with LAUNCH. Ask for two teams that need customer interviews or a pilot partner, then match each with a relevant RBTC member.",
+      "category": "Opportunities",
+      "sources": [
+        {
+          "name": "Virginia Tech announcement and application",
+          "url": "https://news.vt.edu/notices/2026/12/research-launch-proof-of-concept-2027.html"
+        }
+      ]
+    },
+    {
+      "id": "ramp-up-spring-2027",
+      "date": "Jan. 31",
+      "title": "Spring RAMP Up",
+      "summary": "Free eight-session cohort starting March 8 in South Boston. Rural-sector startups, businesses, and research teams can apply. Qualifying graduates may receive up to $10,000 for approved commercialization work.",
+      "action": "Coordinate referrals with RISE. Use the fall cohort’s Roanoke County and Covington participants to recruit teams across Region 2.",
+      "category": "Opportunities",
+      "sources": [
+        {
+          "name": "SOVA RISE announcement",
+          "url": "https://sovarise.com/blog/fall-2026-ramp-up-participants-to-showcase-at-emerging-tech-conference-spring-2027-application-open/"
+        },
+        {
+          "name": "RAMP Up application",
+          "url": "https://forms.rbia.tech/rampup2"
+        }
+      ]
+    },
+    {
+      "id": "vipc-he-poc-cycle-2",
+      "date": "",
+      "title": "VIPC Higher Education Proof-of-Concept",
+      "summary": "The original briefing flagged $75,000 and $150,000 tiers and an expected early-December solicitation. VIPC subsequently listed Jan. 15, 2027, as the cycle deadline.",
+      "action": "Ask Virginia Tech LAUNCH to flag projects that need a larger proof-of-concept award.",
+      "category": "State funding to watch",
+      "sources": [
+        {
+          "name": "VIPC university funding",
+          "url": "https://vipc.org/funding/universities/"
+        }
+      ]
+    }
+  ]
+}
