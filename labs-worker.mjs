@@ -1,0 +1,12 @@
+export default {
+  fetch(request, env) {
+    const url = new URL(request.url);
+
+    if (/^\/landscape-reports(?:\/\d{4}-\d{2}-\d{2})?\/?$/.test(url.pathname)) {
+      url.pathname = url.pathname.replace(/\/$/, "") + "/index.html";
+      return env.ASSETS.fetch(new Request(url, request));
+    }
+
+    return env.ASSETS.fetch(request);
+  },
+};
