@@ -4,7 +4,11 @@ document.addEventListener('load', event => {
   const canonical = event.target;
   if (canonical.id !== 'labs-theme-canonical') return;
   try {
-    if (canonical.sheet && canonical.sheet.cssRules.length > 0) {
+    const compatible = canonical.sheet && Array.from(canonical.sheet.cssRules).some(rule =>
+      rule.selectorText === ':root' &&
+      Number.parseInt(rule.style?.getPropertyValue('--rbia-brand-revision'), 10) >= 2
+    );
+    if (compatible) {
       document.getElementById('labs-theme-fallback')?.remove();
     }
   } catch {

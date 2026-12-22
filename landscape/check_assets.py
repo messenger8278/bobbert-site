@@ -29,6 +29,8 @@ for page in sorted(REPORTS.rglob("index.html")):
     source = page.read_text(encoding="utf-8")
     if any(marker in source for marker in ("<<<<<<< HEAD", "\n=======", ">>>>>>> ")):
         raise SystemExit(f"Unresolved conflict in {page}")
+    if 'class="brand-logo rbia-wordmark"' not in source or 'am2-logo.png' in source:
+        raise SystemExit(f"Incorrect RBIA wordmark: {page}")
     parsed = Assets()
     parsed.feed(source)
     if any(parsed.paths.count(path) != 1 for path in EXPECTED):
@@ -38,7 +40,7 @@ for page in sorted(REPORTS.rglob("index.html")):
     for asset in parsed.paths:
         if asset.startswith("/landscape-reports/") and not (PUBLIC / asset.lstrip("/")).is_file():
             raise SystemExit(f"Missing local asset {asset} in {page}")
-    for asset in ("/am2/theme.js", "/landscape-reports/rbia-logo.svg"):
+    for asset in ("/am2/theme.js", "/landscape-reports/rbia-mark.svg"):
         if parsed.paths.count(asset) != 1:
             raise SystemExit(f"Missing branding asset {asset} in {page}")
 print("Landscape report theme dependencies and local assets verified.")

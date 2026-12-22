@@ -2,6 +2,7 @@
    Keep project-specific layout in the application's own CSS. */
 :root {
   color-scheme: light;
+  --rbia-brand-revision:2;
   font: 15px system-ui,-apple-system,sans-serif;
   --bg:#f5f6f4;
   --surface:#fff;
@@ -112,4 +113,52 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
  .compact-header .header-links{width:100%;flex-basis:100%;justify-content:space-between;flex-wrap:wrap}
  #theme-toggle{font-size:12px;padding:8px 12px}
  .app-footer{padding:8px 16px;flex-wrap:wrap}
+}
+
+
+/* Editable RBIA wordmark. The SVG contains only the connected-node symbol.
+   All lettering is real HTML, positioned relative to the wordmark box. */
+.compact-header .brand-logo.rbia-wordmark {
+  --wordmark-size:16px;
+  position:relative;
+  display:block;
+  flex:none;
+  font-size:var(--wordmark-size);
+  width:10.25em;
+  height:4.12em;
+  color:var(--header-text);
+  font-family:Arial,Helvetica,sans-serif;
+  text-decoration:none;
+  white-space:nowrap;
+}
+.compact-header .rbia-wordmark:hover { text-decoration:none; }
+.compact-header .rbia-wordmark .rbia-mark {
+  position:absolute;
+  top:0;left:0;
+  width:38.4%;height:100%;
+  display:block;
+  object-fit:contain;
+}
+.rbia-wordmark .rbia-region,.rbia-wordmark .rbia-innovation,.rbia-wordmark .rbia-alliance {
+  position:absolute;
+  display:block;
+  line-height:1;
+}
+.rbia-wordmark .rbia-region {
+  left:13.9%;top:1%;
+  font-size:.78em;
+  font-weight:400;
+  letter-spacing:-.045em;
+  color:var(--header-text);
+}
+.rbia-wordmark .rbia-innovation,.rbia-wordmark .rbia-alliance {
+  color:var(--brand-blue);
+  font-size:1.74em;
+  font-weight:700;
+  letter-spacing:-.055em;
+}
+.rbia-wordmark .rbia-innovation { left:13.4%;top:25%; }
+.rbia-wordmark .rbia-alliance { left:34%;top:61%; }
+@media(max-width:760px) {
+  .compact-header .brand-logo.rbia-wordmark { --wordmark-size:13px; }
 }

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 113">
+  <title>RBIA connected-node mark</title>
+  <path d="M18 29 L7 64 L55 94 L96 75" fill="none" stroke="#8dc63f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="18" cy="29" r="12" fill="#d85e27"/>
+  <circle cx="7" cy="64" r="7" fill="#076c97"/>
+  <circle cx="55" cy="94" r="19" fill="#8dc63f"/>
+  <circle cx="96" cy="75" r="9" fill="#076c97"/>
+</svg>
