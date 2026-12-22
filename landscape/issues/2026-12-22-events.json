@@ -1,0 +1,136 @@
+{
+  "report_type": "events",
+  "title": "Regional Ecosystem Events",
+  "summary": "Events RBTC Staff are tracking and supporting.",
+  "lead": "Events RBTC Staff are tracking and supporting.",
+  "items": [],
+  "events": [
+    {
+      "id": "novi-ea86ffb9-6d57-4e5c-9b48-d541621c0525",
+      "title": "Equisira Innovation Challenge: Verifying Horse Health Records Across Borders",
+      "organizer": "RBTC / Novi calendar",
+      "location": "Hollins University · 7916 Williamson Road · Hollins Virginia 24019-4421",
+      "date": "2027-01-11",
+      "end_date": "2027-01-11",
+      "date_status": "Listed",
+      "time": "9:00 AM – 5:00 PM",
+      "support": "Listed on RBTC calendar; staff role not specified.",
+      "summary": "Team up to redesign how elite horses travel internationally.",
+      "source": "https://member.rbtc.tech/events/global-equine-innovation-challenge",
+      "source_kind": "novi"
+    },
+    {
+      "id": "novi-7cc10e2d-7b0c-4c77-aaef-15245f8f0c1f",
+      "title": "RBTC's AI Decoded",
+      "organizer": "RBTC / Novi calendar",
+      "location": "QCowork Coworking Space · 105 Roanoke Street East · Blacksburg Virginia 24060-3909",
+      "date": "2027-01-14",
+      "end_date": "2027-01-14",
+      "date_status": "Listed",
+      "time": "6:00 PM – 8:00 PM",
+      "support": "Listed on RBTC calendar; staff role not specified.",
+      "summary": "Discover how artificial intelligence is shaping the future at RBTC’s AI Decoded event. Connect with innovators, explore real-world AI applications, and gain insights from tech leaders across Southwest Virginia.",
+      "source": "https://member.rbtc.tech/events/rbtcs-ai-decoded-",
+      "source_kind": "novi"
+    },
+    {
+      "id": "novi-73ddeb1a-3b8c-47f2-b33d-e16e72924f42",
+      "title": "Beer & Biotech at RoVa Labs - January 2027",
+      "organizer": "RBTC / Novi calendar",
+      "location": "RoVa Labs · 1030 South Jefferson Street · Roanoke Virginia 24016-4418",
+      "date": "2027-01-20",
+      "end_date": "2027-01-20",
+      "date_status": "Listed",
+      "time": "4:30 PM – 6:30 PM",
+      "support": "Listed on RBTC calendar; staff role not specified.",
+      "summary": "Come hear from biotech experts while you enjoy a local brew at Beer & Biotech, an RBTC signature event hosted monthly at Freedom First Credit Union in Roanoke.",
+      "source": "https://member.rbtc.tech/events/beer-and-biotech-template-at-innovation-studio-copy",
+      "source_kind": "novi"
+    },
+    {
+      "id": "novi-116d1f3a-790f-420c-9182-f70fe05e3bac",
+      "title": "RAMP Up Info Session",
+      "organizer": "RBTC / Novi calendar",
+      "location": "Online event",
+      "date": "2027-01-25",
+      "end_date": "2027-01-25",
+      "date_status": "Listed",
+      "time": "4:00 PM – 5:00 PM",
+      "support": "Listed on RBTC calendar; staff role not specified.",
+      "summary": "Information Session about the Spring 2027 RAMP Up program for applicants",
+      "source": "https://member.rbtc.tech/events/ramp-up-info-session",
+      "source_kind": "novi"
+    },
+    {
+      "id": "novi-f5322693-b91a-430b-9166-4ed97ee65791",
+      "title": "RAMP Pitch & Polish",
+      "organizer": "RBTC / Novi calendar",
+      "location": "See event page for location",
+      "date": "2027-01-27",
+      "end_date": "2027-01-27",
+      "date_status": "Listed",
+      "time": "6:00 PM – 8:00 PM",
+      "support": "Listed on RBTC calendar; staff role not specified.",
+      "summary": "Pitch & Polish clinics provide a valuable opportunity for entrepreneurs to pitch their business ideas to a team of regional mentors who want to help them polish their presentation, provide feedback on their business model, and connect them with the resources they need to grow. These are private events with one company at a time pitching their business idea to a regional group of mentors with expertise ranging anywhere from banking, legal services, entrepreneurship, and more. Each participant receives a 25 minute time slot &ndash; the first 10-15 minutes to pitch and the remaining time for questions and feedback. Participants will have the opportunity to: Have a private pitch session with regional, industry-expert mentors Receive feedback on business idea Polish presentation Connect to resources in the region Spots will fill up, so register ASAP!",
+      "source": "https://member.rbtc.tech/events/ramp-pitch-and-polish-january27",
+      "source_kind": "novi"
+    },
+    {
+      "id": "vwcc-stem-day-2027",
+      "title": "VWCC STEM Day",
+      "organizer": "Virginia Western Community College",
+      "location": "VWCC, Roanoke",
+      "date": "2027-04-10",
+      "date_status": "Tentative",
+      "time": "Time TBD",
+      "support": "Booth proposed; planning support discussed.",
+      "summary": "STEM outreach for area children. The April 10 date is tentative; the organizer has not confirmed it in the channel.",
+      "source": "https://rbia-rbtc.slack.com/archives/C0BPU68CMEK/p1796414417688509"
+    },
+    {
+      "id": "gova-council-april-2027",
+      "title": "GO Virginia Council Meeting and Event",
+      "organizer": "GO Virginia",
+      "location": "RoVa Labs, Roanoke",
+      "date": "2027-04-14",
+      "date_status": "Reported",
+      "time": "1–3 pm council meeting; 3–3:30 pm tour; 3:30–5:30 pm event",
+      "support": "Hosting support requested.",
+      "summary": "Council meeting followed by a lab tour and an event. Public access is not yet confirmed.",
+      "source": "https://rbia-rbtc.slack.com/archives/C0BPU68CMEK/p1797022858055289"
+    }
+  ],
+  "slack_events": [
+    {
+      "id": "vwcc-stem-day-2027",
+      "title": "VWCC STEM Day",
+      "organizer": "Virginia Western Community College",
+      "location": "VWCC, Roanoke",
+      "date": "2027-04-10",
+      "date_status": "Tentative",
+      "time": "Time TBD",
+      "support": "Booth proposed; planning support discussed.",
+      "summary": "STEM outreach for area children. The April 10 date is tentative; the organizer has not confirmed it in the channel.",
+      "source": "https://rbia-rbtc.slack.com/archives/C0BPU68CMEK/p1796414417688509"
+    },
+    {
+      "id": "gova-council-april-2027",
+      "title": "GO Virginia Council Meeting and Event",
+      "organizer": "GO Virginia",
+      "location": "RoVa Labs, Roanoke",
+      "date": "2027-04-14",
+      "date_status": "Reported",
+      "time": "1–3 pm council meeting; 3–3:30 pm tour; 3:30–5:30 pm event",
+      "support": "Hosting support requested.",
+      "summary": "Council meeting followed by a lab tour and an event. Public access is not yet confirmed.",
+      "source": "https://rbia-rbtc.slack.com/archives/C0BPU68CMEK/p1797022858055289"
+    }
+  ],
+  "event_coverage": {
+    "novi": {
+      "status": "partial",
+      "count": 5,
+      "checked_at": "2026-12-22T18:30:56.839Z"
+    }
+  }
+}

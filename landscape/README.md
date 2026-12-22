@@ -136,3 +136,29 @@ month-over-month change (not seasonally adjusted), and year-over-year change;
 the latest locality table includes all 18 localities. For future editions
 check the official QCEW release calendar and explicitly set the last released
 quarter-end month; never use the calendar month as the observed period.
+
+### Regional Ecosystem Events
+
+The events report combines reviewed #partner_events Slack entries with active, visible,
+non-canceled upcoming listings from Novi. Its issue file contains the reviewed Slack
+inventory and the normalized combined event inventory. Matching is conservative: only
+a unique exact normalized title and start date in both sources is merged. Ambiguous
+matches remain separate for review. The source coverage section distinguishes an
+uncollected feed from a successful collection with zero upcoming events.
+
+Refresh an events issue locally with Node.js 20+ using the centralized
+https://signage.bobbert.com/api/rbtc-events feed. This is the existing production
+read-only feed (up to six events within 60 days). The reports show a six-week
+outlook as of the edition date; events further out remain in the source inventory.
+No change to the signage project or additional credential is required:
+
+```sh
+node landscape/collect_novi_events.mjs landscape/issues/2026-12-22-events.json
+python3 landscape/build.py
+python3 landscape/check_assets.py
+```
+
+The collector retains the existing file if a Novi request fails. A successful refresh
+replaces Novi entries but retains the separately reviewed Slack inventory
+(`slack_events`, once initialized). Update that inventory when preparing a new
+edition. No recurring collection schedule is installed by this change.
