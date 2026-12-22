@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 from formation_view import render_formations
 from employment_view import render_employment, validate_employment
+from executive_view import render_executive
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT.parent / "public" / "landscape-reports"
@@ -25,6 +26,7 @@ MEMBER_CLASSES = (
 REPORT_ELIGIBILITY = {
     "startup": MEMBER_CLASSES,
     "employment": MEMBER_CLASSES,
+    "executive": ("Ecosystem Partner", "Gold Partner", "Platinum Partner", "Titanium Partner"),
     "nofo": ("Tech Company", "Ecosystem Partner", "Gold Partner", "Platinum Partner", "Titanium Partner"),
     "formations": ("Investor", "Ecosystem Partner", "Gold Partner", "Platinum Partner", "Titanium Partner"),
 }
@@ -115,6 +117,9 @@ def read_issues():
             if issue["items"]:
                 raise ValueError("Employment postings belong in employment.postings")
             validate_employment(issue["employment"])
+        elif kind == "executive":
+            if issue["items"] or not issue["executive"]["sources"]:
+                raise ValueError("Executive issues require source rollups, not ordinary items")
         elif not issue["items"]:
             raise ValueError(f"Incomplete issue: {path.name}")
         for item in issue["items"]:
@@ -195,6 +200,8 @@ def build():
             article.append(render_formations(issue["formations"]))
         if kind == "employment":
             article.append(render_employment(issue["employment"]))
+        if kind == "executive":
+            article.append(render_executive(issue["executive"]))
         watchlist = [item for item in issue["items"] if is_nofo and item["category"].casefold() == "funding watchlist"]
         opportunities = [item for item in issue["items"] if item.get("date") and item not in watchlist]
         if opportunities:
@@ -232,7 +239,7 @@ def build():
         entries.append({"id": url, "url": url, "title": issue["title"],
                         "summary": issue["summary"], "content_text": "\n\n".join(filter(None, [issue.get("best_move"), issue["lead"]])),
                         "date_published": f"{iso_day}T00:00:00Z",
-                        "_landscape": {"developments": issue["items"], **({"employment": issue["employment"]} if kind == "employment" else {})}})
+                        "_landscape": {"developments": issue["items"], **({"employment": issue["employment"]} if kind == "employment" else {}), **({"executive": issue["executive"]} if kind == "executive" else {})}})
     for folder in OUTPUT.iterdir():
         if folder.is_dir() and folder.name not in {slug for _, slug, _ in issues}:
             raise ValueError(f"Remove the obsolete generated issue directory: {folder}")
@@ -241,18 +248,18 @@ def build():
     archive_empty = " hidden" if archive else ""
     archive_count = f"{len(archive)} archived briefing{'s' if len(archive) != 1 else ''}" if archive else ""
     listing = (
-        '<section aria-labelledby="latest-heading"><h2 id="latest-heading">Latest Executive Briefing</h2>'
+        '<section aria-labelledby="latest-heading"><h2 id="latest-heading">Latest Briefings</h2>'
         f'<ol id="latest-reports" class="archive">{"".join(latest)}</ol>'
         f'<p id="latest-empty" class="archive-message"{latest_empty}>No briefings published in the last 30 days.</p></section>'
         '<section id="archive" class="archive-section" aria-labelledby="archive-heading">'
-        '<h2 id="archive-heading">Archive</h2><p class="archive-intro">Find executive briefings older than 30 days.</p>'
+        '<h2 id="archive-heading">Archive</h2><p class="archive-intro">Find briefings older than 30 days.</p>'
         '<div class="archive-filters" role="group" aria-label="Filter archived briefings">'
         '<label for="archive-from">From<input type="date" id="archive-from"></label>'
         '<label for="archive-through">Through<input type="date" id="archive-through"></label>'
         '<label for="archive-type">Report type<select id="archive-type">'
         '<option value="">All report types</option><option value="nofo">NOFO Briefing</option>'
         '<option value="startup">Startup Briefing</option><option value="formations">Business Formation Briefing</option>'
-        '<option value="employment">Aggregated Regional Employment Opportunities</option><option value="other">Other reports</option></select></label>'
+        '<option value="executive">Executive Briefing</option><option value="employment">Aggregated Regional Employment Opportunities</option><option value="other">Other reports</option></select></label>'
         '<button type="button" id="archive-clear">Clear filters</button></div>'
         f'<p id="archive-status" class="archive-message" role="status">{archive_count}</p>'
         f'<p id="archive-empty" class="archive-message"{archive_empty}>No briefings older than 30 days yet.</p>'

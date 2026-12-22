@@ -59,3 +59,37 @@ in [jobs/README.md](jobs/README.md). Employment issues use the
 Source counts remain explicitly partial; the first issue is a baseline, not a
 trend or a count of verified vacancies. Publication uses the same build and
 Cloudflare deployment workflow as the other report types.
+
+## Monthly Executive Briefing
+
+Prepare one approved synthesis after each calendar month closes (ideally after
+the last overlapping formation report is available):
+
+```sh
+python3 landscape/executive_view.py 2026-12 2027-01-05
+# Review the generated issue, add editorial takeaways to executive.highlights,
+# and verify all claims against the linked source reports before publishing.
+python3 landscape/build.py
+python3 landscape/check_assets.py
+python3 -m unittest discover -s landscape -p test_executive.py
+```
+
+The first edition (December 22, 2026) is explicitly month-to-date. The
+preparation script creates a new issue with frozen statistics and source links;
+it refuses to overwrite an existing issue. Each formation calendar day is
+counted once using the most recently published overlapping report, including
+a subsequent-month report when available as of publication. The rollup reports
+covered days separately from elapsed days. Employment uses the latest published
+snapshot collected in the reporting month, never a sum of snapshots.
+Startup items are deduplicated by stable ID and retain their newest monthly
+mention. Funding uses the latest NOFO briefing published within the month;
+its current and watchlist counts describe the report, not live verified status.
+National funding pools are not summed with regional or individual award amounts.
+Missing reports are identified rather than represented as zero activity.
+
+The Executive Briefing inherits the standard theme, archive, RSS and JSON feed.
+Its initial eligibility is the intersection of all four component report
+types: Ecosystem Partners and Gold, Platinum and Titanium Partners. This
+informational label is not an authentication mechanism. Review eligibility
+before broadening distribution. Do not include private candidate information.
+Commit the approved issue and generated pages together as with other reports.

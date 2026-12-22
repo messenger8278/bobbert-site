@@ -172,6 +172,290 @@
       }
     },
     {
+      "id": "https://labs.bobbert.com/landscape-reports/2026-12-22-executive/",
+      "url": "https://labs.bobbert.com/landscape-reports/2026-12-22-executive/",
+      "title": "Executive Briefing",
+      "summary": "December 2026 month-to-date: 231 registrations over 14 covered days; 307 observed job postings in the latest snapshot; 11 distinct startup developments; 6 current funding opportunities.",
+      "content_text": "A synthesis of 7 approved Landscape Reports for December 2026 month-to-date. Figures reflect the coverage and publication dates of the underlying reports, not a complete economic census.",
+      "date_published": "2026-12-22T00:00:00Z",
+      "_landscape": {
+        "developments": [],
+        "executive": {
+          "month": "2026-12",
+          "through": "2026-12-22",
+          "as_of": "2026-12-22",
+          "partial_month": true,
+          "sources": [
+            {
+              "date": "2026-12-21",
+              "slug": "2026-12-21",
+              "title": "Virginia Startup Briefing",
+              "kind": "startup"
+            },
+            {
+              "date": "2026-12-14",
+              "slug": "2026-12-14",
+              "title": "Virginia Startup Briefing",
+              "kind": "startup"
+            },
+            {
+              "date": "2026-12-07",
+              "slug": "2026-12-07",
+              "title": "Virginia Startup Briefing",
+              "kind": "startup"
+            },
+            {
+              "date": "2026-12-15",
+              "slug": "2026-12-15",
+              "title": "Region 2 Business Formation Briefing",
+              "kind": "formations"
+            },
+            {
+              "date": "2026-12-08",
+              "slug": "2026-12-08",
+              "title": "Region 2 Business Formation Briefing",
+              "kind": "formations"
+            },
+            {
+              "date": "2026-12-22",
+              "slug": "2026-12-22",
+              "title": "Virginia NOFO Briefing",
+              "kind": "nofo"
+            },
+            {
+              "date": "2026-12-22",
+              "slug": "2026-12-22-employment",
+              "title": "Aggregated Regional Employment Opportunities",
+              "kind": "employment"
+            }
+          ],
+          "formations": {
+            "count": 231,
+            "days": 14,
+            "expected_days": 22,
+            "top_localities": [
+              [
+                "Roanoke City",
+                37
+              ],
+              [
+                "Bedford County",
+                30
+              ],
+              [
+                "Roanoke County",
+                29
+              ],
+              [
+                "Montgomery County",
+                25
+              ],
+              [
+                "Campbell County",
+                22
+              ]
+            ],
+            "periods": [
+              {
+                "slug": "2026-12-08",
+                "start": "2026-12-01",
+                "end": "2026-12-07",
+                "count": 120
+              },
+              {
+                "slug": "2026-12-15",
+                "start": "2026-12-08",
+                "end": "2026-12-14",
+                "count": 111
+              }
+            ]
+          },
+          "employment": {
+            "slug": "2026-12-22-employment",
+            "date": "2026-12-22",
+            "count": 307,
+            "collected": 5,
+            "registered": 15,
+            "employers": 201,
+            "top_localities": [
+              [
+                "Lynchburg",
+                171
+              ],
+              [
+                "Bedford",
+                36
+              ],
+              [
+                "Roanoke (city/county unresolved)",
+                32
+              ],
+              [
+                "Campbell",
+                29
+              ],
+              [
+                "Amherst",
+                20
+              ]
+            ],
+            "top_employers": [
+              [
+                "BWX Technologies",
+                9
+              ],
+              [
+                "Dollar General",
+                8
+              ],
+              [
+                "Westminster Canterbury Lynchburg, Inc.",
+                7
+              ],
+              [
+                "MedPro Healthcare Staffing",
+                7
+              ],
+              [
+                "Best Buy",
+                6
+              ]
+            ]
+          },
+          "startup": [
+            {
+              "title": "NIH SBIR/STTR",
+              "slug": "2026-12-21",
+              "timing": "January 5",
+              "summary": "The briefing identified January 5 as the next parent-solicitation receipt date. Eligible U.S. small businesses can apply for non-dilutive R&D funding. Confirm the active solicitation and phase-specific award limits before submitting."
+            },
+            {
+              "title": "Hokie Pitch surfaced a Roanoke commercialization lead",
+              "slug": "2026-12-21",
+              "timing": "Announced December 20",
+              "summary": "Virginia Tech reported that MiPeptoids, a five-person graduate student team, won $2,500 for its proposal to commercialize an experimental breast cancer therapeutic."
+            },
+            {
+              "title": "VIPC Launch Grant, Cycle 8",
+              "slug": "2026-12-21",
+              "timing": "January opening expected",
+              "summary": "VIPC lists $50,000 grants with a 1:1 match for Virginia startups that are pre-MVP, have no product revenue, and have raised no angel or venture capital. Exact cycle dates were pending as of this briefing."
+            },
+            {
+              "title": "Charlottesville Angel Network referral pilot",
+              "slug": "2026-12-21",
+              "timing": "",
+              "summary": "The briefing did not verify a newly disclosed regional angel deal this week. Charlottesville Angel Network reports that it typically invests $100,000–$300,000 in rounds below $5 million, from seed through Series A, and frequently works with co-investors."
+            },
+            {
+              "title": "Spring RAMP Up applications",
+              "slug": "2026-12-21",
+              "timing": "",
+              "summary": "RAMP Up is accepting Virginia rural-innovation teams through January 31. The eight-week cohort starts March 8 in South Boston, and qualifying graduates may receive up to $10,000 for approved commercialization activities."
+            },
+            {
+              "title": "UVA Galant Challenge",
+              "slug": "2026-12-14",
+              "timing": "Dec. 20, 11:59 p.m. ET",
+              "summary": "The investor showcase accepts seed through Series A teams with a qualifying UVA-affiliated founder or management team member, or an introduction from a VC Collective member. Pitches are reviewed on a rolling basis."
+            },
+            {
+              "title": "VIPC Higher Education Proof-of-Concept",
+              "slug": "2026-12-14",
+              "timing": "Jan. 15",
+              "summary": "Eligible Virginia colleges, universities, and nonprofit research institutes can apply for $75,000 or $150,000 for validation, prototyping, or market exploration. The 1:1 match can include eligible cash and in-kind contributions. Each principal investigator can submit one application per cycle."
+            },
+            {
+              "title": "Virginia Tech’s AI-WRAP packaging program",
+              "slug": "2026-12-14",
+              "timing": "",
+              "summary": "Virginia Tech announced a $650,000 USDA grant on December 8 for AI-WRAP, a sustainable food and agricultural packaging workforce program led by Pipiet Larasatie. The summer program begins in 2028. No startup application deadline was announced."
+            },
+            {
+              "title": "Virginia Tech CRC Annual Showcase, Blacksburg",
+              "slug": "2026-12-07",
+              "timing": "Dec. 9",
+              "summary": "Local founders present their companies and progress."
+            },
+            {
+              "title": "NIH/NIA Start-Up Challenge",
+              "slug": "2026-12-07",
+              "timing": "Jan. 15, 11:59 p.m. ET",
+              "summary": "Early-stage healthy-aging technology challenge. Up to 21 finalists receive $24,000 and accelerator support. Seven winners receive an additional $70,000. The briefing flagged exclusions for prior finalists and principal investigators with active NIH SBIR/STTR awards."
+            },
+            {
+              "title": "Virginia Tech LAUNCH Proof-of-Concept",
+              "slug": "2026-12-07",
+              "timing": "Jan. 22, 11:59 p.m.",
+              "summary": "Up to $50,000 plus commercialization mentorship and market validation. Research teams must have disclosed their technology to Virginia Tech Intellectual Properties."
+            }
+          ],
+          "funding": {
+            "slug": "2026-12-22",
+            "date": "2026-12-22",
+            "current": [
+              {
+                "title": "NSF Major Research Instrumentation (MRI)",
+                "timing": "January 29, 2027"
+              },
+              {
+                "title": "DOL Strengthening Community Colleges — Round 7",
+                "timing": "February 12, 2027"
+              },
+              {
+                "title": "EDA Build to Scale — FY2027",
+                "timing": "February 26, 2027"
+              },
+              {
+                "title": "GO Virginia Region 2 — new funding cycle",
+                "timing": "March 3, 2027"
+              },
+              {
+                "title": "NSF Translation to Practice (TTP)",
+                "timing": "May 18, 2027"
+              },
+              {
+                "title": "VIPC Regional Innovation Fund (RIF)",
+                "timing": "Rolling"
+              }
+            ],
+            "watch": [
+              {
+                "title": "NSF TechAccess: Super Intelligence Ready America",
+                "timing": "Forthcoming"
+              },
+              {
+                "title": "Virginia Appalachian Regional Commission",
+                "timing": "2027 — TBD"
+              },
+              {
+                "title": "USDA Rural Business Development Grants",
+                "timing": "2027 — TBD"
+              }
+            ]
+          },
+          "highlights": [
+            {
+              "text": "Commercialization: January NIH and VIPC deadlines, a Roanoke lead (MiPeptoids), and rural innovation recruitment for RAMP Up are actionable follow-up areas. No NIH application reviews or MiPeptoids intake are confirmed.",
+              "slug": "2026-12-21"
+            },
+            {
+              "text": "Funding: EDA Build to Scale ($145 million nationally), DOL Strengthening Community Colleges ($65 million nationally) and GO Virginia Region 2 ($1,050,724 regionally) are significant potential opportunities. These pools have different scopes and eligibility; they are not combined or treated as committed regional funding.",
+              "slug": "2026-12-22"
+            },
+            {
+              "text": "Formation activity: the second reported week declined 7.5% from the first (111 versus 120 registrations). Roanoke City led both weeks; the remaining December days have not yet been reported.",
+              "slug": "2026-12-15"
+            },
+            {
+              "text": "Employment: the December 22 snapshot is a starting baseline. Expand source coverage before interpreting posting changes as workforce trends.",
+              "slug": "2026-12-22-employment"
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "https://labs.bobbert.com/landscape-reports/2026-12-22-employment/",
       "url": "https://labs.bobbert.com/landscape-reports/2026-12-22-employment/",
       "title": "Aggregated Regional Employment Opportunities",
