@@ -3,13 +3,21 @@ import json
 from pathlib import Path
 from datetime import date
 from executive_view import summarize
-from build import report_type
+from build import report_type, eligibility_label, read_issues
+from executive_intelligence import differences
+from executive_view import render_executive
 
 
 class ExecutiveTests(unittest.TestCase):
     def test_december_baseline(self):
         d = json.loads(Path(__file__).with_name("issues").joinpath("2026-12-22-executive.json").read_text())["executive"]
-        self.assertEqual(len(d["sources"]), 7)
+        self.assertEqual(len(d["sources"]), 10)
+        self.assertEqual(len({r["kind"] for r in d["sources"]}), 7)
+        self.assertEqual(d["qcew"]["monthly"][-1]["jobs"], 331399)
+        self.assertEqual(d["qcew"]["monthly"][-1]["month"], "2026-06")
+        self.assertEqual(len(d["events"]["items"]), 5)
+        self.assertTrue(all(i["source"].startswith("https://member.rbtc.tech/") for i in d["events"]["items"]))
+        self.assertEqual(d["policy"]["issue_date"], "2026-12-18")
         self.assertEqual(d["formations"]["count"], 231)
         self.assertEqual(d["formations"]["days"], 14)
         self.assertEqual(d["formations"]["expected_days"], 22)
@@ -37,6 +45,38 @@ class ExecutiveTests(unittest.TestCase):
         self.assertFalse(final["partial_month"])
         self.assertIsNone(final["employment"])
         self.assertIsNone(final["funding"])
+
+    def test_latest_snapshot_carries_forward(self):
+        d = summarize("2027-01", date(2027, 1, 6), [r for r in read_issues() if r[0] <= date(2026,12,22)], report_type)["executive"]
+        self.assertIsNone(d["formations"])
+        self.assertIsNone(d["employment"])
+        self.assertEqual(d["qcew"]["monthly"][-1]["month"], "2026-06")
+        self.assertEqual(d["policy"]["issue_date"], "2026-12-18")
+        self.assertEqual(d["changes"]["previous"], "2026-12-22-executive")
+        self.assertTrue(any("Reporting month changed" in n for n in d["changes"]["notes"]))
+
+    def test_changes_use_stable_funding_ids_and_coverage(self):
+        old = {"month": "2026-12", "startup": [], "formations": {"count":120,"days":7},
+               "funding": {"current":[{"id":"a","title":"Open A","timing":"Jan 5"}], "watch":[]}}
+        new = {"month": "2026-12", "startup": [], "formations": {"count":231,"days":14},
+               "funding": {"current":[{"id":"a","title":"Renamed A","timing":"Jan 8"}], "watch":[]}}
+        notes = " ".join(differences(new, ("previous", old))["notes"])
+        self.assertIn("120 over 7 covered days", notes)
+        self.assertIn("Renamed A", notes)
+        self.assertNotIn("Funding tracker additions", notes)
+
+    def test_feed_and_dashboard_scope(self):
+        issue = json.loads(Path(__file__).with_name("issues").joinpath("2026-12-22-executive.json").read_text())
+        self.assertIn("Ecosystem Partners", eligibility_label(issue))
+        self.assertNotIn("Gold", eligibility_label(issue))
+        html = render_executive(issue["executive"])
+        for heading in ("Executive Summary", "Changes Since Last Briefing", "Regional Economic Dashboard", "Legislative &amp; Policy Intelligence", "Strategic Outlook &amp; Executive Actions"):
+            self.assertIn(heading, html)
+        self.assertNotIn("slack.com", html)
+        feed = json.loads(Path(__file__).parents[1].joinpath("public/landscape-reports/feed.json").read_text())
+        entry = next(i for i in feed["items"] if i["id"].endswith("2026-12-22-executive/"))
+        self.assertNotIn("executive", entry["_landscape"])
+        self.assertNotIn("airport", json.dumps(entry).lower())
 
     def test_no_sources(self):
         with self.assertRaises(ValueError):

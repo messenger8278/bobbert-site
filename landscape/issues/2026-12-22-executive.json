@@ -1,10 +1,11 @@
 {
   "report_type": "executive",
   "title": "Executive Briefing",
-  "summary": "December 2026 month-to-date: 231 registrations over 14 covered days; 307 observed job postings in the latest snapshot; 11 distinct startup developments; 6 current funding opportunities.",
-  "lead": "A synthesis of 7 approved Landscape Reports for December 2026 month-to-date. Figures reflect the coverage and publication dates of the underlying reports, not a complete economic census.",
+  "summary": "December 2026 month-to-date: 331,399 covered jobs (2026-06; +0.52% YoY); 231 registrations over 14 covered days; 307 observed job postings in the latest snapshot; 11 distinct startup developments; 6 current funding opportunities.",
+  "lead": "A synthesis of 10 approved Landscape Reports for December 2026 month-to-date. Figures reflect the coverage and publication dates of the underlying reports, not a complete economic census.",
   "items": [],
   "executive": {
+    "schema_version": 2,
     "month": "2026-12",
     "through": "2026-12-22",
     "as_of": "2026-12-22",
@@ -51,6 +52,24 @@
         "slug": "2026-12-22-employment",
         "title": "Aggregated Regional Employment Opportunities",
         "kind": "employment"
+      },
+      {
+        "date": "2026-12-22",
+        "slug": "2026-12-22-qcew",
+        "title": "Region 2 Employment Growth Briefing",
+        "kind": "qcew"
+      },
+      {
+        "date": "2026-12-18",
+        "slug": "2026-12-18-legislative",
+        "title": "Legislative Intelligence",
+        "kind": "legislative"
+      },
+      {
+        "date": "2026-12-22",
+        "slug": "2026-12-22-events",
+        "title": "Regional Ecosystem Events",
+        "kind": "events"
       }
     ],
     "formations": {
@@ -148,66 +167,77 @@
     },
     "startup": [
       {
+        "id": "nih-sbir-sttr-jan-2027",
         "title": "NIH SBIR/STTR",
         "slug": "2026-12-21",
         "timing": "January 5",
         "summary": "The briefing identified January 5 as the next parent-solicitation receipt date. Eligible U.S. small businesses can apply for non-dilutive R&D funding. Confirm the active solicitation and phase-specific award limits before submitting."
       },
       {
+        "id": "hokie-pitch-2026",
         "title": "Hokie Pitch surfaced a Roanoke commercialization lead",
         "slug": "2026-12-21",
         "timing": "Announced December 20",
         "summary": "Virginia Tech reported that MiPeptoids, a five-person graduate student team, won $2,500 for its proposal to commercialize an experimental breast cancer therapeutic."
       },
       {
+        "id": "vipc-launch-cycle-8",
         "title": "VIPC Launch Grant, Cycle 8",
         "slug": "2026-12-21",
         "timing": "January opening expected",
         "summary": "VIPC lists $50,000 grants with a 1:1 match for Virginia startups that are pre-MVP, have no product revenue, and have raised no angel or venture capital. Exact cycle dates were pending as of this briefing."
       },
       {
+        "id": "can-referral-pilot-2027",
         "title": "Charlottesville Angel Network referral pilot",
         "slug": "2026-12-21",
         "timing": "",
         "summary": "The briefing did not verify a newly disclosed regional angel deal this week. Charlottesville Angel Network reports that it typically invests $100,000–$300,000 in rounds below $5 million, from seed through Series A, and frequently works with co-investors."
       },
       {
+        "id": "ramp-up-spring-2027",
         "title": "Spring RAMP Up applications",
         "slug": "2026-12-21",
         "timing": "",
         "summary": "RAMP Up is accepting Virginia rural-innovation teams through January 31. The eight-week cohort starts March 8 in South Boston, and qualifying graduates may receive up to $10,000 for approved commercialization activities."
       },
       {
+        "id": "uva-galant-2027",
         "title": "UVA Galant Challenge",
         "slug": "2026-12-14",
         "timing": "Dec. 20, 11:59 p.m. ET",
         "summary": "The investor showcase accepts seed through Series A teams with a qualifying UVA-affiliated founder or management team member, or an introduction from a VC Collective member. Pitches are reviewed on a rolling basis."
       },
       {
+        "id": "vipc-he-poc-cycle-2",
         "title": "VIPC Higher Education Proof-of-Concept",
         "slug": "2026-12-14",
         "timing": "Jan. 15",
         "summary": "Eligible Virginia colleges, universities, and nonprofit research institutes can apply for $75,000 or $150,000 for validation, prototyping, or market exploration. The 1:1 match can include eligible cash and in-kind contributions. Each principal investigator can submit one application per cycle."
       },
       {
+        "id": "vt-ai-wrap-usda-2026",
         "title": "Virginia Tech’s AI-WRAP packaging program",
         "slug": "2026-12-14",
         "timing": "",
         "summary": "Virginia Tech announced a $650,000 USDA grant on December 8 for AI-WRAP, a sustainable food and agricultural packaging workforce program led by Pipiet Larasatie. The summer program begins in 2028. No startup application deadline was announced."
       },
       {
+        "id": "vtcrc-showcase-2026",
         "title": "Virginia Tech CRC Annual Showcase, Blacksburg",
         "slug": "2026-12-07",
         "timing": "Dec. 9",
         "summary": "Local founders present their companies and progress."
       },
       {
+        "id": "nia-start-up-challenge-2027",
         "title": "NIH/NIA Start-Up Challenge",
         "slug": "2026-12-07",
         "timing": "Jan. 15, 11:59 p.m. ET",
         "summary": "Early-stage healthy-aging technology challenge. Up to 21 finalists receive $24,000 and accelerator support. Seven winners receive an additional $70,000. The briefing flagged exclusions for prior finalists and principal investigators with active NIH SBIR/STTR awards."
       },
       {
+        "id": "vt-launch-poc-2027",
         "title": "Virginia Tech LAUNCH Proof-of-Concept",
         "slug": "2026-12-07",
         "timing": "Jan. 22, 11:59 p.m.",
@@ -219,62 +249,318 @@
       "date": "2026-12-22",
       "current": [
         {
+          "id": "nsf-mri-2027",
           "title": "NSF Major Research Instrumentation (MRI)",
-          "timing": "January 29, 2027"
+          "timing": "January 29, 2027",
+          "summary": "NSF 27-500 supports shared scientific research equipment acquisition and development. The submission window runs January 4–29, closing at 5 p.m. local time. Awards generally range from $100,000 to $4 million, with limited exceptions. Eligible universities, community colleges and qualifying research nonprofits may apply. No required match; acquisition projects can run up to three years and development projects up to five. NSF released additional applicant guidance December 15."
         },
         {
+          "id": "dol-scc7-2027",
           "title": "DOL Strengthening Community Colleges — Round 7",
-          "timing": "February 12, 2027"
+          "timing": "February 12, 2027",
+          "summary": "New December 14 funding announcement (FOA-ETA-27-12) supports community college capacity for short-term, industry-aligned Workforce Pell training. $65 million nationally, with $4 million–$10 million awards over four years and no required match. A community college must lead an eligible consortium. Virginia was not among the Round 6 award states. Applications close at 11:59 p.m. ET."
         },
         {
+          "id": "eda-b2s-2027",
           "title": "EDA Build to Scale — FY2027",
-          "timing": "February 26, 2027"
+          "timing": "February 26, 2027",
+          "summary": "EDA-B2S-2027 supports technology commercialization, accelerators, prototyping, first-customer adoption and access-to-capital ecosystems. Approximately $145 million is available nationally. Emerging Path awards reach $1 million over up to three years; Growth Path awards reach $7 million over up to four years. Eligible nonprofit and economic development organizations require state or local governmental support. A 1:1 cash or in-kind match is required. Applications close at 4:59 p.m. ET."
         },
         {
+          "id": "go-va-r2-march-2027",
           "title": "GO Virginia Region 2 — new funding cycle",
-          "timing": "March 3, 2027"
+          "timing": "March 3, 2027",
+          "summary": "Region 2 is accepting proposals supporting regional economic growth and industry development. $1,050,724 is available, with up to $72,000 for planning grants. A non-state match of $1 per $2 requested and meaningful participation from at least two local governments are required. Implementation grants must meet the local-government match requirement. The regional application deadline is 5 p.m."
         },
         {
+          "id": "nsf-ttp-may-2027",
           "title": "NSF Translation to Practice (TTP)",
-          "timing": "May 18, 2027"
+          "timing": "May 18, 2027",
+          "summary": "NSF 25-540 supports the translation of scientific research into commercial and societal applications. Translate Track awards reach $1.2 million over up to three years; Partner Track awards reach $2 million over up to four years. Research-led applications and qualifying commercialization partnerships are eligible. No required match. Deadline is 5 p.m. local time."
         },
         {
+          "id": "vipc-rif-2026-27",
           "title": "VIPC Regional Innovation Fund (RIF)",
-          "timing": "Rolling"
+          "timing": "Rolling",
+          "summary": "Virginia organizations serving science and technology entrepreneurs may apply on a rolling basis, subject to available funding. Track 1: up to $50,000; Track 2: $50,000–$500,000 annually. A 1:1 match not derived from state general funds is required."
         }
       ],
       "watch": [
         {
+          "id": "nsf-techaccess-si-ready-2027",
           "title": "NSF TechAccess: Super Intelligence Ready America",
-          "timing": "Forthcoming"
+          "timing": "Forthcoming",
+          "summary": "NSF announced December 10 that a revised coordination hub solicitation is forthcoming, including revised deadlines. The original program contemplated a statewide coordination hub receiving about $1 million annually for three years; final terms and dates are pending."
         },
         {
+          "id": "virginia-arc-fy2027",
           "title": "Virginia Appalachian Regional Commission",
-          "timing": "2027 — TBD"
+          "timing": "2027 — TBD",
+          "summary": "Supports economic diversification, workforce development and regional economic infrastructure in eligible Appalachian localities. FY2027 application dates have not been verified."
         },
         {
+          "id": "usda-rbdg-2027",
           "title": "USDA Rural Business Development Grants",
-          "timing": "2027 — TBD"
+          "timing": "2027 — TBD",
+          "summary": "Supports rural entrepreneurship, business development and economic diversification through eligible public bodies, tribes and nonprofits primarily serving rural areas. The FY2026 competition is closed; FY2027 dates are unconfirmed."
+        }
+      ]
+    },
+    "qcew": {
+      "slug": "2026-12-22-qcew",
+      "issue_date": "2026-12-22",
+      "status": "updated",
+      "checked": "2026-12-22",
+      "monthly": [
+        {
+          "month": "2026-01",
+          "jobs": 328046,
+          "prior_jobs": 324977
+        },
+        {
+          "month": "2026-02",
+          "jobs": 329117,
+          "prior_jobs": 327901
+        },
+        {
+          "month": "2026-03",
+          "jobs": 329768,
+          "prior_jobs": 329706
+        },
+        {
+          "month": "2026-04",
+          "jobs": 331741,
+          "prior_jobs": 333020
+        },
+        {
+          "month": "2026-05",
+          "jobs": 332908,
+          "prior_jobs": 332324
+        },
+        {
+          "month": "2026-06",
+          "jobs": 331399,
+          "prior_jobs": 329685
+        }
+      ],
+      "insights": [
+        "2025 net growth was concentrated in government: state +409, local +292, federal −11; private employment rose by 43. Independently rounded annual figures may differ from the all-ownership total.",
+        "Private education and health services added 4,276 jobs between 2022 and 2025; professional and business services lost 1,277. Both comparisons cover all 18 localities.",
+        "Among comparable disclosed subsets, construction added 635 jobs in eight localities and manufacturing lost 1,116 jobs in fourteen localities in 2025. Neither is a complete regional sector total."
+      ]
+    },
+    "policy": {
+      "slug": "2026-12-18-legislative",
+      "issue_date": "2026-12-18",
+      "headline": "Governor proposes budget amendments for 2027 session",
+      "summary": "The governor outlines proposed changes to the 2026–2028 budget, reflecting roughly $1.37 billion in additional projected biennial revenue while lowering the FY2028 forecast by $100 million. Both chambers will develop their own proposals in January.",
+      "note": "Historical reconstruction from a contemporaneous Two Capitols Consulting email. Claims reflect reporting available on the issue date; not independently verified. Regional implications are RBIA Labs draft analysis, not statements of organizational commitments.",
+      "items": [
+        {
+          "title": "Roanoke-Blacksburg Airport and advanced air mobility",
+          "summary": "The governor proposes $27.1 million in terminal improvements at Roanoke-Blacksburg Airport and $5 million statewide for advanced air mobility integration.",
+          "status": "Proposed; not enacted.",
+          "implication": "Direct regional relevance: follow the appropriations process and airport implementation plans."
+        },
+        {
+          "title": "Site readiness and redevelopment",
+          "summary": "The proposal adds $20 million to the Virginia Business Ready Sites Program, bringing proposed biennial General Fund support to $70 million, and allocates $10 million to a brownfield and coal mine renewable energy redevelopment grant fund.",
+          "status": "Proposed; not an open funding notice.",
+          "implication": "Identify regional site-readiness and redevelopment projects that may align with future eligibility."
+        },
+        {
+          "title": "State AI Office and Digital Service",
+          "summary": "The proposal includes $12 million for a new Artificial Intelligence Office and $15 million for the Virginia Digital Service.",
+          "status": "Proposed; not enacted.",
+          "implication": "Monitor governance, procurement and opportunities for Virginia technology partners."
+        },
+        {
+          "title": "Career pathways and credentials",
+          "summary": "The governor proposes $5.6 million for community college career and technical education, $2.5 million for FastForward, $2.7 million for a student pathways portal and $2.5 million for registered apprenticeships. Additional public college operating support is $19.1 million.",
+          "status": "Proposed; not enacted.",
+          "implication": "Align workforce partnerships around employer demand, credential completion and apprenticeship capacity."
+        },
+        {
+          "title": "Rural health and childcare support",
+          "summary": "Proposals include $32.9 million total for community health centers and rural clinics ($16.5 million General Fund), $106.9 million total for Medicaid nursing and personal care rate increases, and $50.3 million to raise childcare subsidy provider rates.",
+          "status": "Proposed; not enacted.",
+          "implication": "Watch healthcare capacity and childcare access as economic development and workforce participation factors."
+        }
+      ],
+      "dates": [
+        {
+          "date": "January 13, 2027",
+          "event": "Session convenes and bill prefiling deadline"
+        },
+        {
+          "date": "January 15, 2027",
+          "event": "Patron budget amendment deadline"
+        },
+        {
+          "date": "February 9, 2027",
+          "event": "Crossover"
+        },
+        {
+          "date": "February 27, 2027",
+          "event": "Scheduled adjournment"
+        }
+      ]
+    },
+    "events": {
+      "slug": "2026-12-22-events",
+      "issue_date": "2026-12-22",
+      "start": "2026-12-22",
+      "through": "2027-02-02",
+      "coverage": "partial",
+      "items": [
+        {
+          "id": "novi-ea86ffb9-6d57-4e5c-9b48-d541621c0525",
+          "title": "Equisira Innovation Challenge: Verifying Horse Health Records Across Borders",
+          "date": "2027-01-11",
+          "status": "Listed",
+          "summary": "Team up to redesign how elite horses travel internationally.",
+          "source": "https://member.rbtc.tech/events/global-equine-innovation-challenge"
+        },
+        {
+          "id": "novi-7cc10e2d-7b0c-4c77-aaef-15245f8f0c1f",
+          "title": "RBTC's AI Decoded",
+          "date": "2027-01-14",
+          "status": "Listed",
+          "summary": "Discover how artificial intelligence is shaping the future at RBTC’s AI Decoded event. Connect with innovators, explore real-world AI applications, and gain insights from tech leaders across Southwest Virginia.",
+          "source": "https://member.rbtc.tech/events/rbtcs-ai-decoded-"
+        },
+        {
+          "id": "novi-73ddeb1a-3b8c-47f2-b33d-e16e72924f42",
+          "title": "Beer & Biotech at RoVa Labs - January 2027",
+          "date": "2027-01-20",
+          "status": "Listed",
+          "summary": "Come hear from biotech experts while you enjoy a local brew at Beer & Biotech, an RBTC signature event hosted monthly at Freedom First Credit Union in Roanoke.",
+          "source": "https://member.rbtc.tech/events/beer-and-biotech-template-at-innovation-studio-copy"
+        },
+        {
+          "id": "novi-116d1f3a-790f-420c-9182-f70fe05e3bac",
+          "title": "RAMP Up Info Session",
+          "date": "2027-01-25",
+          "status": "Listed",
+          "summary": "Information Session about the Spring 2027 RAMP Up program for applicants",
+          "source": "https://member.rbtc.tech/events/ramp-up-info-session"
+        },
+        {
+          "id": "novi-f5322693-b91a-430b-9166-4ed97ee65791",
+          "title": "RAMP Pitch & Polish",
+          "date": "2027-01-27",
+          "status": "Listed",
+          "summary": "Pitch & Polish clinics provide a valuable opportunity for entrepreneurs to pitch their business ideas to a team of regional mentors who want to help them polish their presentation, provide feedback on their business model, and connect them with the resources they need to grow. These are private events with one company at a time pitching their business idea to a regional group of mentors with expertise ranging anywhere from banking, legal services, entrepreneurship, and more. Each participant receives a 25 minute time slot &ndash; the first 10-15 minutes to pitch and the remaining time for questions and feedback. Participants will have the opportunity to: Have a private pitch session with regional, industry-expert mentors Receive feedback on business idea Polish presentation Connect to resources in the region Spots will fill up, so register ASAP!",
+          "source": "https://member.rbtc.tech/events/ramp-pitch-and-polish-january27"
         }
       ]
     },
     "highlights": [
       {
-        "text": "Commercialization: January NIH and VIPC deadlines, a Roanoke lead (MiPeptoids), and rural innovation recruitment for RAMP Up are actionable follow-up areas. No NIH application reviews or MiPeptoids intake are confirmed.",
-        "slug": "2026-12-21"
+        "slug": "2026-12-22-qcew",
+        "text": "Regional covered employment reached 331,399 in June, 1,714 above the prior June (+0.52%). Annual growth has been modest: private employment rose by just 43 in 2025, while education and health services added 4,276 jobs between 2022 and 2025."
       },
       {
-        "text": "Funding: EDA Build to Scale ($145 million nationally), DOL Strengthening Community Colleges ($65 million nationally) and GO Virginia Region 2 ($1,050,724 regionally) are significant potential opportunities. These pools have different scopes and eligibility; they are not combined or treated as committed regional funding.",
+        "slug": "2026-12-15",
+        "text": "Business formation: 231 registrations across the first 14 days of December. The second reported week declined 7.5% (111 versus 120); Roanoke City led both weeks. Uncovered days are not zero."
+      },
+      {
+        "slug": "2026-12-22-employment",
+        "text": "Hiring demand: 307 observed advertisements from five of fifteen registered sources. This partial baseline is complementary to QCEW, not a direct measure of regional hiring."
+      },
+      {
+        "slug": "2026-12-21",
+        "text": "Commercialization: follow up on the MiPeptoids Roanoke lead, January NIH and VIPC deadlines, and RAMP Up recruitment. No intake or funding award is confirmed."
+      },
+      {
+        "slug": "2026-12-22",
+        "text": "Funding: EDA Build to Scale, DOL Strengthening Community Colleges and GO Virginia Region 2 warrant attention as potential strategic opportunities. No RBIA application or award is confirmed."
+      },
+      {
+        "slug": "2026-12-18-legislative",
+        "text": "Policy: the December 18 legislative source reports proposed investments in regional airport infrastructure, AI capacity, site readiness and workforce training. The January appropriations process is the next decision point; proposals are not enacted."
+      }
+    ],
+    "funding_focus": [
+      {
+        "title": "EDA Build to Scale — $145M national competition",
+        "text": "Emerging and growth paths may align with RAMP, RoVA Labs and access-to-capital capacity. Requires 1:1 match and government support. Consider readiness before the February 26 deadline.",
         "slug": "2026-12-22"
       },
       {
-        "text": "Formation activity: the second reported week declined 7.5% from the first (111 versus 120 registrations). Roanoke City led both weeks; the remaining December days have not yet been reported.",
-        "slug": "2026-12-15"
+        "title": "DOL Strengthening Community Colleges — $65M national competition",
+        "text": "College-led consortium opportunity; $4M–$10M awards. Consider employer-led skills needs and AM2 connections before February 12.",
+        "slug": "2026-12-22"
       },
       {
-        "text": "Employment: the December 22 snapshot is a starting baseline. Expand source coverage before interpreting posting changes as workforce trends.",
-        "slug": "2026-12-22-employment"
+        "title": "GO Virginia Region 2 — $1,050,724 regional pool",
+        "text": "Assess multi-locality industry-development proposals and match readiness ahead of March 3. Regional allocation is not an RBIA award.",
+        "slug": "2026-12-22"
       }
-    ]
+    ],
+    "event_focus": [
+      {
+        "id": "novi-ea86ffb9-6d57-4e5c-9b48-d541621c0525",
+        "text": "Potential applied technology and problem-discovery engagement; review the published challenge details."
+      },
+      {
+        "id": "novi-7cc10e2d-7b0c-4c77-aaef-15245f8f0c1f",
+        "text": "Opportunity to surface regional AI adoption needs and potential technology partners."
+      },
+      {
+        "id": "novi-73ddeb1a-3b8c-47f2-b33d-e16e72924f42",
+        "text": "Connect life-sciences founders and prospective commercialization partners."
+      },
+      {
+        "id": "novi-116d1f3a-790f-420c-9182-f70fe05e3bac",
+        "text": "Recruit eligible rural innovation founders and share the published applicant Q&A with referral partners."
+      }
+    ],
+    "actions": [
+      {
+        "area": "Workforce development",
+        "signals": "Modest covered employment growth, partial job-ad demand and a college-led workforce funding opportunity.",
+        "action": "Identify employers’ recurring skill needs and explore alignment with community-college proposals.",
+        "slugs": [
+          "2026-12-22-qcew",
+          "2026-12-22-employment",
+          "2026-12-22"
+        ]
+      },
+      {
+        "area": "Commercialization",
+        "signals": "MiPeptoids lead, university proof-of-concept funding and Build to Scale.",
+        "action": "Prioritize founder and research-team introductions; assess infrastructure match readiness across RAMP and RoVA Labs.",
+        "slugs": [
+          "2026-12-21",
+          "2026-12-14",
+          "2026-12-22"
+        ]
+      },
+      {
+        "area": "AI adoption",
+        "signals": "Proposed state AI Office and public AI Decoded event.",
+        "action": "Use ecosystem conversations to identify industry AI adoption gaps; monitor state policy and procurement as proposals develop.",
+        "slugs": [
+          "2026-12-18-legislative",
+          "2026-12-22-events"
+        ]
+      },
+      {
+        "area": "Regional infrastructure",
+        "signals": "Proposed airport, site-readiness and redevelopment allocations; GO Virginia regional funding cycle.",
+        "action": "Explore shared regional priorities with economic development partners before grant and legislative deadlines.",
+        "slugs": [
+          "2026-12-18-legislative",
+          "2026-12-22"
+        ]
+      }
+    ],
+    "changes": {
+      "previous": null,
+      "notes": [
+        "Expanded baseline: first executive edition combining all available report families. No earlier dated Executive Briefing is available for a week-to-week comparison."
+      ]
+    }
   }
 }

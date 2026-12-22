@@ -53,6 +53,8 @@ def report_type(issue):
 
 def eligibility_label(issue):
     classes = REPORT_ELIGIBILITY.get(report_type(issue))
+    if report_type(issue) == "executive" and issue.get("executive", {}).get("policy"):
+        classes = REPORT_ELIGIBILITY["legislative"]
     if classes is None:
         return ""
     if classes == MEMBER_CLASSES:
@@ -288,7 +290,7 @@ def build():
         entries.append({"id": url, "url": url, "title": issue["title"],
                         "summary": issue["summary"], "content_text": "\n\n".join(filter(None, [issue.get("best_move"), issue["lead"]])),
                         "date_published": f"{iso_day}T00:00:00Z",
-                        "_landscape": {"developments": issue["items"], **({"employment": issue["employment"]} if kind == "employment" else {}), **({"qcew": issue["qcew"]} if kind == "qcew" else {}), **({"executive": issue["executive"]} if kind == "executive" else {})}})
+                        "_landscape": {"developments": issue["items"], **({"employment": issue["employment"]} if kind == "employment" else {}), **({"qcew": issue["qcew"]} if kind == "qcew" else {}), **({"executive": issue["executive"]} if kind == "executive" and not issue["executive"].get("schema_version") == 2 else {})}})
     for folder in OUTPUT.iterdir():
         if folder.is_dir() and folder.name not in {slug for _, slug, _ in issues}:
             raise ValueError(f"Remove the obsolete generated issue directory: {folder}")

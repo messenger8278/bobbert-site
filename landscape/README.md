@@ -66,7 +66,7 @@ Refresh the month-to-date Executive Briefing weekly on Tuesdays, after the regul
 
 ```sh
 python3 landscape/executive_view.py 2026-12 2027-01-05
-# Review the generated issue, add editorial takeaways to executive.highlights,
+# Review the generated issue, add reviewed executive.highlights, funding_focus, event_focus and actions,
 # and verify all claims against the linked source reports before publishing.
 python3 landscape/build.py
 python3 landscape/check_assets.py
@@ -86,11 +86,33 @@ its current and watchlist counts describe the report, not live verified status.
 National funding pools are not summed with regional or individual award amounts.
 Missing reports are identified rather than represented as zero activity.
 
-The Executive Briefing inherits the standard theme, archive, RSS and JSON feed.
-Its initial eligibility is the intersection of all four component report
-types: Ecosystem Partners and Gold, Platinum and Titanium Partners. This
-informational label is not an authentication mechanism. Review eligibility
-before broadening distribution. Do not include private candidate information.
+The expanded executive issue combines all seven report types. It includes the
+executive summary, differences from the immediately preceding dated executive issue,
+regional economic dashboard, commercialization, funding and investment, policy,
+ecosystem engagement, strategic actions and source coverage. QCEW carries forward
+the latest available dated observation as of publication (not a weekly jobs count).
+Legislative Intelligence carries forward its latest dated report, including its
+proposal/status caveats. Events use the latest available inventory and the six
+weeks following executive publication; only public Novi calendar listings are
+eligible. Do not reproduce staff discussion or infer attendance.
+
+The generator stores statistical snapshots and compares the preceding frozen
+edition. Do not infer a formation growth rate from differing coverage, a hiring
+trend from changing job-board coverage, or an expired grant from a disappeared
+listing. Funding entries use stable IDs; a changed reporting month is labeled.
+Editorial takeaways, selected funding and event relevance and strategic actions
+must be reviewed against the source issues. Actions are suggestions, not
+organizational commitments; use source slugs for each claim. The first expanded
+edition replaces the same-day preliminary December 22 issue.
+
+The Executive Briefing inherits the standard theme and archive. When a policy
+snapshot is included, eligibility narrows to Ecosystem Partners (the published
+Legislative Intelligence class). This label is informational, not authentication.
+The expanded issue retains only its safe summary/link in the general RSS and
+JSON feeds; the detailed structured payload is intentionally omitted from the
+general feed. Do not include private candidate information, raw lobbyist email
+or Slack notes. Earlier non-policy executive editions retain their original
+eligibility and feed format.
 Commit the approved issue and generated pages together as with other reports.
 
 ## Region 2 Employment Growth Briefing

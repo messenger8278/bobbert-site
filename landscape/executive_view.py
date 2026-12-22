@@ -7,12 +7,16 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 import argparse
 import json
+from executive_intelligence import newest_signals, differences
 
 KINDS = {
     "startup": "Startup briefings",
     "formations": "Business formation briefings",
     "nofo": "NOFO briefings",
     "employment": "Employment briefings",
+    "qcew": "Covered employment",
+    "legislative": "Legislative intelligence",
+    "events": "Event tracking",
 }
 
 
@@ -31,7 +35,7 @@ def summarize(month, as_of, issues, classify):
             f = issue["formations"]
             if date.fromisoformat(f["start"]) > through or date.fromisoformat(f["end"]) < start:
                 continue
-        elif not start <= day <= through:
+        elif kind not in {"qcew", "legislative", "events"} and not start <= day <= through:
             continue
         if kind == "employment":
             collected = datetime.fromisoformat(issue["employment"]["collected_at"]).astimezone(ZoneInfo("America/New_York")).date()
@@ -41,6 +45,8 @@ def summarize(month, as_of, issues, classify):
 
     if not any(groups.values()):
         raise ValueError("No source reports for this month")
+    for kind in ("qcew", "legislative", "events"):
+        groups[kind] = groups[kind][:1]
     refs = [{"date": day.isoformat(), "slug": slug, "title": issue["title"].split(" | ", 1)[0], "kind": kind}
             for kind, group in groups.items() for day, slug, issue in group]
     # Each calendar day is taken from the latest published report covering it.
@@ -85,7 +91,7 @@ def summarize(month, as_of, issues, classify):
     startups = {}
     for _, slug, issue in groups["startup"]:
         for item in issue["items"]:
-            startups.setdefault(item["id"], {"title": item["title"], "slug": slug, "timing": item.get("date", ""),
+            startups.setdefault(item["id"], {"id": item["id"], "title": item["title"], "slug": slug, "timing": item.get("date", ""),
                                             "summary": item["summary"]})
     funding = None
     if groups["nofo"]:
@@ -94,13 +100,21 @@ def summarize(month, as_of, issues, classify):
         for item in {i["id"]: i for i in issue["items"]}.values():
             watch = item["category"].casefold() == "funding watchlist"
             funding["watch" if watch else "current"].append(
-                {"title": item["title"], "timing": item.get("timing" if watch else "date", "TBD")})
+                {"id": item["id"], "title": item["title"], "timing": item.get("timing" if watch else "date", "TBD"), "summary": item["summary"]})
 
-    data = {"month": month, "through": through.isoformat(), "as_of": as_of.isoformat(),
+    qcew, policy, events = newest_signals(groups, as_of)
+    data = {"schema_version": 2, "month": month, "through": through.isoformat(), "as_of": as_of.isoformat(),
             "partial_month": through < end, "sources": refs,
             "formations": formation, "employment": employment,
-            "startup": list(startups.values()), "funding": funding, "highlights": []}
+            "startup": list(startups.values()), "funding": funding, "qcew": qcew, "policy": policy, "events": events,
+            "highlights": [], "funding_focus": [], "event_focus": [], "actions": []}
+    previous = next(((slug, issue["executive"]) for day, slug, issue in sorted(issues, reverse=True)
+                     if day < as_of and classify(issue) == "executive"), None)
+    data["changes"] = differences(data, previous)
     stats = []
+    if qcew and qcew["monthly"]:
+        latest = qcew["monthly"][-1]
+        stats.append(f'{latest["jobs"]:,} covered jobs ({latest["month"]}; {(latest["jobs"]/latest["prior_jobs"]-1):+.2%} YoY)')
     if formation:
         stats.append(f'{formation["count"]:,} registrations over {formation["days"]} covered days')
     if employment:
@@ -129,6 +143,9 @@ def count_list(rows):
 
 
 def render_executive(data):
+    if data.get("schema_version") == 2:
+        from executive_dashboard import render_dashboard
+        return render_dashboard(data)
     month = date.fromisoformat(data["month"] + "-01").strftime("%B %Y")
     f, e, s, n = (data[k] for k in ("formations", "employment", "startup", "funding"))
     metrics = [(f'{f["count"]:,}' if f else "—", "Business registrations"),
