@@ -25,6 +25,11 @@ class Assets(HTMLParser):
             if url:
                 self.paths.append(urlsplit(url).path)
 
+if not (REPORTS / "digimountains.png").is_file() or not (REPORTS / "labs-banner.css").is_file():
+    raise SystemExit("Missing shared banner assets")
+if '@import url("labs-banner.css")' not in (REPORTS / "labs-theme-fallback.css").read_text(encoding="utf-8") or 'url("digimountains.png")' not in (REPORTS / "labs-banner.css").read_text(encoding="utf-8"):
+    raise SystemExit("Missing canonical banner reference")
+
 for page in sorted(REPORTS.rglob("index.html")):
     source = page.read_text(encoding="utf-8")
     if any(marker in source for marker in ("<<<<<<< HEAD", "\n=======", ">>>>>>> ")):

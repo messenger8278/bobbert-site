@@ -1,0 +1,7 @@
+/* Canonical RBIA Labs banner artwork, shared by all RBIA workspaces. */
+.compact-header, .ecosystem-header {
+  background-image: url("digimountains.png");
+  background-position: center bottom;
+  background-size: max(100%, 1000px) auto;
+  background-repeat: no-repeat;
+}

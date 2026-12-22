@@ -69,8 +69,8 @@ def page(title, content):
 <title>{escape(title)} | RBIA Labs</title>
 <link rel="icon" type="image/png" href="/am2/assets/favicon.png?v=9.4">
 <script src="/am2/theme.js?v=7.3"></script>
-<link rel="stylesheet" id="labs-theme-fallback" href="/landscape-reports/labs-theme-fallback.css?v=5">
-<script src="/landscape-reports/theme-fallback.js?v=5"></script>
+<link rel="stylesheet" id="labs-theme-fallback" href="/landscape-reports/labs-theme-fallback.css?v=6">
+<script src="/landscape-reports/theme-fallback.js?v=6"></script>
 <link rel="stylesheet" id="labs-theme-canonical" href="/shared/labs-theme.css">
 <link rel="stylesheet" href="/landscape-reports/reports.css?v=6">
 <link rel="alternate" type="application/rss+xml" title="{TITLE}" href="{BASE}rss.xml">
