@@ -1,9 +1,9 @@
 @import url("labs-banner.css");
-/* Canonical RBIA Labs theme. Shared by the launcher, AM² and Landscape Reports.
+/* Canonical RBIA Labs theme. Shared by the launcher, AM², Membership Explorer and Landscape Reports.
    Keep project-specific layout in the application's own CSS. */
 :root {
   color-scheme: light;
-  --rbia-brand-revision:6;
+  --rbia-brand-revision:7;
   font: 15px system-ui,-apple-system,sans-serif;
   --bg:#f5f6f4;
   --surface:#fff;
@@ -12,6 +12,7 @@
   --line:#dfe3de;
   --accent:var(--brand-blue);
   --lime:#8dc63f;
+  --card-hover-border:#89c64c;
   --brand-blue:#076c97;
   --brand-charcoal:#231f20;
   --brand-orange:#d85e27;
@@ -81,6 +82,19 @@ small,.hint{font-size:12px;font-weight:400;color:var(--muted)}
 .block{background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 2px 6px #231f2004;padding:21px;margin:18px 0}
 .block h3{color:var(--accent);margin:0 0 12px;font-size:18px}
 .block p,.block li{line-height:1.6}
+
+/* Signage-style card border on hover or keyboard focus. Keep status-coded rows intact. */
+@media screen {
+ .block:hover,.block:focus-within,
+ .record-cards>li:hover,.record-cards>li:focus-within,
+ .source-card:hover,.source-card:focus-within,
+ .health-panel:hover,.health-panel:focus-within,
+ .record-choice:not([data-recruitment-status]):not(.active):hover,
+ .record-choice:not([data-recruitment-status]):not(.active):focus-visible {
+  border-color:var(--card-hover-border);
+ }
+}
+
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 /* White header protects the full-color RBIA logo in either appearance. */
 .compact-header{display:flex;align-items:center;gap:22px;min-height:80px;padding:3px 24px;border-bottom:3px solid var(--lime);background-color:var(--header-bg);color:var(--header-text);flex:none}

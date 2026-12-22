@@ -6,7 +6,7 @@ document.addEventListener('load', event => {
   try {
     const compatible = canonical.sheet && Array.from(canonical.sheet.cssRules).some(rule =>
       rule.selectorText === ':root' &&
-      Number.parseInt(rule.style?.getPropertyValue('--rbia-brand-revision'), 10) >= 6
+      Number.parseInt(rule.style?.getPropertyValue('--rbia-brand-revision'), 10) >= 7
     );
     if (compatible) {
       document.getElementById('labs-theme-fallback')?.remove();
