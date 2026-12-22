@@ -58,7 +58,12 @@ def read_issues():
         if not all(issue[key].strip() for key in ("title", "summary", "lead")) or not issue["items"]:
             raise ValueError(f"Incomplete issue: {path.name}")
         for item in issue["items"]:
-            if not all(item[key].strip() for key in ("id", "category", "title", "summary", "organization_status", "member_play")) or not item["sources"]:
+            required = ("id", "category", "title", "summary")
+            if issue.get("report_type") == "formations":
+                required += ("organization_note",)
+            else:
+                required += ("organization_status", "member_play")
+            if not all(item[key].strip() for key in required) or not item["sources"]:
                 raise ValueError(f"Incomplete item in {path.name}")
             for source in item["sources"]:
                 link = urlsplit(source["url"])
@@ -135,10 +140,13 @@ def build():
             article.append(f'<section><h2>{escape(category)}</h2>')
             for item in items:
                 article.append(f'<div class="development"><h3>{escape(item["title"])}</h3>{paragraphs(item["summary"])}')
-                article.append(
-                    '<h4>What Is RBIA/RBTC Doing</h4>' + paragraphs(item["organization_status"])
-                    + '<h4>RBIA/RBTC Member Plays</h4>' + paragraphs(item["member_play"])
-                )
+                if issue.get("report_type") == "formations":
+                    article.append(paragraphs(item["organization_note"]))
+                else:
+                    article.append(
+                        '<h4>What Is RBIA/RBTC Doing</h4>' + paragraphs(item["organization_status"])
+                        + '<h4>RBIA/RBTC Member Plays</h4>' + paragraphs(item["member_play"])
+                    )
                 article.append('<p class="sources">' + source_links(item) + "</p></div>")
             article.append("</section>")
         article.append("</article>")

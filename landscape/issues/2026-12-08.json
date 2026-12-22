@@ -757,8 +757,7 @@
       "category": "Regional activity",
       "title": "Weekly formation activity",
       "summary": "Entity types: 113 LLC, 6 Corporation, 1 Business trust. These are legal registrations, not confirmed operating businesses, employment gains, or business closures.",
-      "organization_status": "Monitoring new regional business registrations through Membership Mapper. No specific outreach outcomes are reported here.",
-      "member_play": "Explore registrations by locality and identify potential customers, suppliers, and partners. Verify the business and its activity before outreach.",
+      "organization_note": "RBTC/RBIA actively monitors business formation and exits from the region. While we do not contact all new business we do look for those whose profile matches the benefits provided by a tech council.  For questions about any activity within our ecosystem, please reach out to our ecosystem navigator.",
       "sources": [
         {
           "name": "Virginia SCC business entity records",
