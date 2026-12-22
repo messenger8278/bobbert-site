@@ -11,6 +11,18 @@
 .landscape-main .intro{font-size:1.03rem;color:var(--hero-copy);margin:0 0 28px}
 .issue-date{display:block;font-size:1.05rem;font-weight:650;color:var(--accent);margin-bottom:9px}
 .archive{list-style:none;padding:0;margin:0}
+.archive-section{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);scroll-margin-top:20px}
+.archive-section h2{margin-bottom:6px}
+.landscape-main .archive-intro{color:var(--muted);margin-bottom:18px}
+.archive-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr) auto;gap:14px;align-items:end;margin-bottom:16px}
+.archive-filters label{display:flex;flex-direction:column;gap:5px;font-size:.84rem;font-weight:650;min-width:0}
+.archive-filters input,.archive-filters select{min-width:0;font-weight:400}
+.archive-filters button{min-height:42px;white-space:nowrap}
+.landscape-main .archive-message{color:var(--muted);font-size:.9rem;margin:0 0 12px}
+.archive-message:empty{display:none}
+.archive [hidden],.archive-message[hidden]{display:none}
+@media(max-width:760px){.archive-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.archive-section{margin-top:30px}}
+@media(max-width:420px){.archive-filters{grid-template-columns:1fr}}
 .report-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
 .report-heading>div:first-child{min-width:0}
 .report-eligibility{flex:0 1 auto;max-width:24rem;text-align:right;color:var(--muted);font-size:.86rem;line-height:1.45;padding-top:2px}

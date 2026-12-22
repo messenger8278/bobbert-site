@@ -39,6 +39,10 @@ The source snapshot must cover both the reporting week and the prior week. Backf
 
 The report generator maintains membership-class eligibility centrally in `REPORT_ELIGIBILITY`: startup briefings are available to all seven membership classes; NOFO briefings are available to Tech Companies, Ecosystem Partners, and Gold, Platinum, and Titanium Partners; business formation briefings are available to Investors, Ecosystem Partners, and Gold, Platinum, and Titanium Partners. Both the archive and the issue header show the same eligibility label. Define eligibility explicitly before labeling a new report type. These are informational labels for the MVP, not authentication or access-control enforcement.
 
+## Latest briefings and archive
+
+The archive landing page shows the most recent 30 days under Latest Executive Briefing and older reports in the Archive section at the bottom. Archive filters use an inclusive date range and report type. The static generator divides cards relative to the newest published issue for reproducible builds; its local browser script recalculates the rolling 30-day boundary from today's date and moves older cards to the archive without requiring a deployment. The original dated report URLs and feeds remain unchanged.
+
 ## Report appearance
 
 The canonical RBIA Labs stylesheet is `/shared/labs-theme.css`, owned and deployed by `membership-explorer/site/shared/labs-theme.css`. The shared Labs Worker also serves `/am2/theme.js` and the favicon; the script synchronizes the `am2-appearance` preference across projects. Reports use the shared RBIA dot-and-line SVG design with editable HTML wordmark text. The symbol is bundled locally so it also works when the Labs Worker is unavailable. Keep report-specific layout in `reports.css` and interactive formation styling in `formations.css`. All future reports inherit these declarations through `build.py`.

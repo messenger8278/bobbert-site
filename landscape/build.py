@@ -1,5 +1,5 @@
 """Render reviewed issues into the existing Cloudflare static asset directory."""
-from datetime import date
+from datetime import date, timedelta
 from email.utils import formatdate
 from html import escape
 import json
@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT.parent / "public" / "landscape-reports"
 BASE = "https://labs.bobbert.com/landscape-reports/"
 TITLE = "Landscape Reports"
-DESCRIPTION = "A weekly look at capital, talent, innovation, and opportunity across GO Virginia Region 2."
+DESCRIPTION = "Latest market and business intelligence for the Roanoke | Blacksburg region. This information is compiled for the exclusive use of RBTC Members and Partners. For support or consultation with any opportunity identified in these briefings please contact navigator@rbtc.tech."
 
 
 # Explicit report-level membership eligibility; never infer access for a new type.
@@ -72,7 +72,7 @@ def page(title, content):
 <link rel="stylesheet" id="labs-theme-fallback" href="/landscape-reports/labs-theme-fallback.css?v=5">
 <script src="/landscape-reports/theme-fallback.js?v=5"></script>
 <link rel="stylesheet" id="labs-theme-canonical" href="/shared/labs-theme.css">
-<link rel="stylesheet" href="/landscape-reports/reports.css?v=5">
+<link rel="stylesheet" href="/landscape-reports/reports.css?v=6">
 <link rel="alternate" type="application/rss+xml" title="{TITLE}" href="{BASE}rss.xml">
 </head>
 <body>
@@ -80,12 +80,12 @@ def page(title, content):
 <a class="brand-logo rbia-wordmark" href="/" aria-label="Roanoke Blacksburg Innovation Alliance — Labs home"><img class="rbia-mark" src="/landscape-reports/rbia-mark.svg" width="108" height="113" alt=""><span class="rbia-region">Roanoke Blacksburg</span><span class="rbia-innovation">innovation</span><span class="rbia-alliance">alliance</span></a>
 <div class="project-identity"><strong>RBIA Labs</strong><span>Landscape Reports</span></div>
 <div class="header-links">
-<nav class="report-nav" aria-label="Main navigation"><a href="/">Labs home</a><a href="{BASE}">Report archive</a></nav>
+<nav class="report-nav" aria-label="Main navigation"><a href="/">Labs home</a></nav>
 <button id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">☾ Dark mode</button>
 </div>
 </header>
 <main class="landscape-main">{content}</main>
-<footer class="app-footer"><span>Confidential: Authorized use only</span><span><a href="{BASE}rss.xml">RSS</a> · <a href="{BASE}feed.json">JSON feed</a></span></footer>
+<footer class="app-footer"><span>Confidential: Authorized use only</span><span><a href="{BASE}#archive">Archive</a> · <a href="{BASE}rss.xml">RSS</a> · <a href="{BASE}feed.json">JSON feed</a></span></footer>
 </body>
 </html>
 """
@@ -154,7 +154,11 @@ def build():
     for key, value in (("title", TITLE), ("link", BASE), ("description", DESCRIPTION)):
         ET.SubElement(channel, key).text = value
     entries = []
+    latest = []
     archive = []
+    # Deterministic build-time fallback. The browser updates this rolling cutoff
+    # against today's date without requiring a fresh deployment.
+    cutoff = issues[0][0] - timedelta(days=30) if issues else None
     for day, issue in issues:
         slug = day.isoformat()
         url = BASE + slug + "/"
@@ -162,9 +166,13 @@ def build():
         display_title = issue["title"].split(" | ", 1)[0] if is_nofo else issue["title"]
         date_class = ' class="issue-date"'
         eligibility = eligibility_label(issue)
-        archive.append(f'<li class="block"><div class="report-heading"><div><time datetime="{slug}">{day:%B %d, %Y}</time>'
-                       f'<h3><a href="{url}">{escape(display_title)}</a></h3></div>{eligibility}</div>'
-                       f'<p>{escape(issue["summary"])}</p></li>')
+        kind = report_type(issue)
+        if kind not in REPORT_ELIGIBILITY:
+            kind = "other"
+        destination_list = archive if cutoff and day < cutoff else latest
+        destination_list.append(f'<li class="block" data-type="{escape(kind, quote=True)}" data-date="{slug}"><div class="report-heading"><div><time datetime="{slug}">{day:%B %d, %Y}</time>'
+                                f'<h3><a href="{url}">{escape(display_title)}</a></h3></div>{eligibility}</div>'
+                                f'<p>{escape(issue["summary"])}</p></li>')
         article = [f'<article><div class="report-heading"><div><time{date_class} datetime="{slug}">{day:%B %d, %Y}</time>',
                    f'<h1>{escape(display_title)}</h1></div>{eligibility}</div>']
         if issue.get("best_move"):
@@ -213,8 +221,31 @@ def build():
     for folder in OUTPUT.iterdir():
         if folder.is_dir() and folder.name not in {day.isoformat() for day, _ in issues}:
             raise ValueError(f"Remove the obsolete generated issue directory: {folder}")
-    listing = '<ol class="archive">' + "".join(archive) + '</ol>' if archive else '<p>No issues have been published yet.</p>'
-    (OUTPUT / "index.html").write_text(page(TITLE, f'<h1>{TITLE}</h1><p class="intro">{DESCRIPTION}</p><h2>Issue archive</h2>{listing}'), encoding="utf-8")
+    intro = escape(DESCRIPTION).replace("navigator@rbtc.tech", '<a href="mailto:navigator@rbtc.tech">navigator@rbtc.tech</a>')
+    latest_empty = " hidden" if latest else ""
+    archive_empty = " hidden" if archive else ""
+    archive_count = f"{len(archive)} archived briefing{'s' if len(archive) != 1 else ''}" if archive else ""
+    listing = (
+        '<section aria-labelledby="latest-heading"><h2 id="latest-heading">Latest Executive Briefing</h2>'
+        f'<ol id="latest-reports" class="archive">{"".join(latest)}</ol>'
+        f'<p id="latest-empty" class="archive-message"{latest_empty}>No briefings published in the last 30 days.</p></section>'
+        '<section id="archive" class="archive-section" aria-labelledby="archive-heading">'
+        '<h2 id="archive-heading">Archive</h2><p class="archive-intro">Find executive briefings older than 30 days.</p>'
+        '<div class="archive-filters" role="group" aria-label="Filter archived briefings">'
+        '<label for="archive-from">From<input type="date" id="archive-from"></label>'
+        '<label for="archive-through">Through<input type="date" id="archive-through"></label>'
+        '<label for="archive-type">Report type<select id="archive-type">'
+        '<option value="">All report types</option><option value="nofo">NOFO Briefing</option>'
+        '<option value="startup">Startup Briefing</option><option value="formations">Business Formation Briefing</option>'
+        '<option value="other">Other reports</option></select></label>'
+        '<button type="button" id="archive-clear">Clear filters</button></div>'
+        f'<p id="archive-status" class="archive-message" role="status">{archive_count}</p>'
+        f'<p id="archive-empty" class="archive-message"{archive_empty}>No briefings older than 30 days yet.</p>'
+        f'<ol id="archived-reports" class="archive">{"".join(archive)}</ol>'
+        '<noscript><p class="archive-message">Enable JavaScript to filter briefings and update the rolling 30-day cutoff.</p></noscript>'
+        '</section><script src="/landscape-reports/archive-filter.js?v=2" defer></script>'
+    )
+    (OUTPUT / "index.html").write_text(page(TITLE, f'<h1>{TITLE}</h1><p class="intro">{intro}</p>{listing}'), encoding="utf-8")
     ET.ElementTree(rss).write(OUTPUT / "rss.xml", encoding="utf-8", xml_declaration=True)
     feed = {"version": "https://jsonfeed.org/version/1.1", "title": TITLE,
             "home_page_url": BASE, "feed_url": BASE + "feed.json", "items": entries}
