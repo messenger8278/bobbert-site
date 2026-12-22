@@ -6,12 +6,14 @@ from datetime import datetime, timezone
 from hashlib import sha256
 from html.parser import HTMLParser
 import json
+import os
+import ssl
 from pathlib import Path
 import re
 import time
 import unicodedata
 from urllib.parse import urljoin, urlsplit, urlunsplit
-from urllib.request import Request, build_opener, HTTPRedirectHandler
+from urllib.request import Request, build_opener, HTTPRedirectHandler, HTTPSHandler
 from urllib.error import HTTPError
 from urllib.robotparser import RobotFileParser
 
@@ -43,6 +45,10 @@ def norm(s):
 
 def employer_key(s):
     return re.sub(r"\s+(incorporated|inc|llc|corp|corporation|ltd)$", "", norm(s))
+
+def location_key(location):
+    # Normalize state spelling, not the town or county: distinct worksites stay distinct.
+    return re.sub(r"\bvirginia\b", "va", norm(location))
 
 def region(location):
     # Require explicit Virginia marker; employer address and remote-only do not count.
@@ -162,8 +168,24 @@ def detail(source, url, dom):
     if sid == "vtcrc":
         parts = re.split(r"\s+[–—]\s+", heading, maxsplit=1)
         if len(parts)==2: fields["title"],fields["employer"]=parts
-        m = re.search(r"(?:On-site|Onsite|Location|Hybrid):\s*([^:]{1,100}?\b(?:VA|Virginia)\b)",body,re.I)
-        if m: fields["location"]=m.group(1)
+        # VTCRC puts work location immediately after the job heading, before
+        # the job description. Do not infer location from the campus footer.
+        in_heading = False
+        candidates = set()
+        for node in dom.nodes():
+            if node.tag == "h1" and node.string() == heading:
+                in_heading = True
+                continue
+            if not in_heading or node.tag not in ("p", "h2", "h3", "h4"):
+                continue
+            line = node.string()
+            if line.startswith("This is a") or line.casefold() == "job description":
+                break
+            match = re.fullmatch(r"(?:(?:On-site|Onsite|Location|Hybrid)\s*[:;]\s*)?([A-Za-z .'-]+,\s*(?:VA|Virginia))", line, re.I)
+            if match:
+                candidates.add(match.group(1))
+        if len({location_key(x) for x in candidates}) == 1:
+            fields["location"] = sorted(candidates)[0]
     if sid == "rbtc":
         def by_class(pattern):
             return first(n for n in dom.nodes() if re.search(pattern,n.a.get("class",""),re.I))
@@ -211,7 +233,10 @@ class Fetch:
         self.delay=delay
         self.last={}
         self.robots={}
-        self.opener=build_opener(NoRedirect())
+        import certifi
+        # Portable default; an explicit trust bundle may be supplied by the runner.
+        cafile = os.environ.get("SSL_CERT_FILE") or certifi.where()
+        self.opener=build_opener(NoRedirect(), HTTPSHandler(context=ssl.create_default_context(cafile=cafile)))
     def raw(self,url):
         origin=urlsplit(url).netloc
         wait=self.delay-(time.monotonic()-self.last.get(origin,0))
@@ -237,8 +262,9 @@ class Fetch:
 
 def collect_source(source,fetch,max_pages,max_jobs):
     url=source["url"]; mode=source["mode"]
-    if mode in ("directory","feed"):
-        return [], mode=="directory" and "directory" or "feed_required", source["note"]
+    if mode in ("directory","feed","restricted"):
+        status = {"directory":"directory","feed":"feed_required","restricted":"permission_required"}[mode]
+        return [], status, source["note"]
     if mode=="downtown":
         jobs=downtown(source,url,fetch.get(url))
         return jobs,"partial" if jobs else "needs_review","Inline pairs; age/availability not checked; verify completeness."
@@ -277,7 +303,7 @@ def dedup(rows):
         # Only merge different sources by exact normalized title, employer and locality;
         # never merge unknown/ambiguous work locations across boards.
         source=job["sources"][0]["id"]
-        key=(norm(job["title"]),employer_key(job["employer"]),norm(job["location"]))
+        key=(norm(job["title"]),employer_key(job["employer"]),location_key(job["location"]))
         if not key[1] or not key[2] or job["locality"].startswith("Review"):
             key=(job["id"],)
         existing=seen.get(key)

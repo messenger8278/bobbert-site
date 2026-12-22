@@ -31,6 +31,22 @@ class Tests(unittest.TestCase):
         r=detail(SOURCES["vtcrc"],"https://www.vtcrc.com/jobs/engineer/",DOM(fixture).root)[0]
         self.assertEqual((r["title"],r["employer"],r["location"]),("Mechanical Engineer","Example Inc.","Blacksburg, VA"))
 
+    def test_vtcrc_location_variants(self):
+        for line in ("On-site; Blacksburg, VA", "Blacksburg, Virginia"):
+            fixture = f"<h1>Engineer – Example</h1><p>{line}</p><p>This is a Careers position</p><p>Newport News, VA</p>"
+            r = detail(SOURCES["vtcrc"], "https://www.vtcrc.com/jobs/test/", DOM(fixture).root)[0]
+            self.assertEqual(r["locality"], "Montgomery")
+        fixture = "<h1>Engineer – Example</h1><p>This is a Careers position</p><p>Blacksburg, VA</p>"
+        self.assertEqual(detail(SOURCES["vtcrc"], "https://www.vtcrc.com/jobs/test/", DOM(fixture).root)[0]["location"], "")
+
+    def test_restricted_sources_are_not_fetched(self):
+        class NoFetch:
+            def get(self, url): self.fail("Should not fetch restricted source")
+        for sid in ("roanoke-chamber", "roanoke-times"):
+            rows,status,message = collect_source(SOURCES[sid], NoFetch(), 5, 10)
+            self.assertEqual(status,"permission_required")
+            self.assertEqual(rows, [])
+
     def test_downtown(self):
         fixture="<main><h3>Cook</h3><p>Employer: Example Cafe</p><p>Position: Cook</p><h3>Assistant</h3><p>Employer: Shop</p><p>Position: Assistant</p></main>"
         rows=downtown(SOURCES["downtown-roanoke"],SOURCES["downtown-roanoke"]["url"],DOM(fixture).root)
@@ -40,7 +56,7 @@ class Tests(unittest.TestCase):
 
     def test_dedup_sources(self):
         a=record(SOURCES["rbtc"],"https://jobs.rbtc.tech/job/1/",title="Engineer",employer="Example Inc.",location="Blacksburg, VA")
-        b=record(SOURCES["vtcrc"],"https://www.vtcrc.com/jobs/engineer/",title="Engineer",employer="Example",location="Blacksburg, VA")
+        b=record(SOURCES["vtcrc"],"https://www.vtcrc.com/jobs/engineer/",title="Engineer",employer="Example",location="Blacksburg, Virginia")
         c=record(SOURCES["rbtc"],"https://jobs.rbtc.tech/job/2/",title="Engineer",employer="Example Inc.",location="Blacksburg, VA")
         rows=dedup([a,b,c])
         self.assertEqual(len(rows),2)
@@ -55,7 +71,7 @@ class Tests(unittest.TestCase):
         self.assertIn("no network",message)
 
     def test_report(self):
-        job=record(SOURCES["rbtc"],"https://jobs.rbtc.tech/job/1/",title="Engineer",employer="Example",location="Blacksburg, VA")
+        job=record(SOURCES["rbtc"],"https://jobs.rbtc.tech/job/1/",title="Engineer",employer="Example",location="Blacksburg, Virginia")
         coverage=[dict(name="Test source",url="https://example.com",status="feed_required",count=None,message="No access")]
         with tempfile.TemporaryDirectory() as d:
             path=Path(d)

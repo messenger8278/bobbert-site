@@ -3,10 +3,13 @@
 This is a private intake tool for the Landscape Reports project. It does not modify the website, existing reports, deployment or theme.
 
 ## Run
-Requires Python 3.10+ and ordinary access to public websites. No dependencies or API key.
+Requires Python 3.10+ and ordinary access to public websites. Install the pinned dependency into a virtual environment. No API key. TLS verification uses the certifi trust bundle unless the runner explicitly specifies SSL_CERT_FILE.
 
 ```sh
-python3 landscape/jobs/collect.py --out "$HOME/Documents/Region2Jobs/$(date +%F)"
+python3 -m venv /path/to/private-venv
+source /path/to/private-venv/bin/activate
+python -m pip install -r landscape/jobs/requirements.txt
+python landscape/jobs/collect.py --out "$HOME/Documents/Region2Jobs/$(date +%F)"
 ```
 
 Start with one provider:
@@ -24,7 +27,7 @@ Review each source's terms of use and permission to collect and reuse listing me
 All output is private until approved. Do not publish automatically or commit raw snapshots to the public repository. The report only stores metadata and source links, not complete job descriptions. A posting is not a verified vacancy.
 
 ## Source plan
-The registry tracks all twelve initial destinations. RBTC, Roanoke Regional Chamber, VTCRC and Roanoke Times have identifiable detail links; Downtown Roanoke uses inline listings. These five have prototype HTML adapters. Their markup and pagination must be verified during the first network-enabled run, and coverage remains partial even when results are extracted. Location and employer fields may be missing if source markup has no matching metadata.
+The registry tracks all twelve initial destinations. RBTC and VTCRC have working detail-link adapters; Downtown Roanoke uses inline listings. The first live run found a 403 at Roanoke Regional Chamber and a robots.txt restriction at Roanoke Times; automated collection from both is disabled pending authorized access. Their markup and pagination must be verified during the first network-enabled run, and coverage remains partial even when results are extracted. Location and employer fields may be missing if source markup has no matching metadata.
 
 Get2KnowNoke and Greater Roanoke Works use dynamic pages and should be connected via approved provider exports/API feeds. The remaining five destinations are directories, not five independent sets of vacancies. Do not count their recycled links or scrape Indeed/LinkedIn without authorized access.
 
@@ -49,4 +52,4 @@ Exact title/employer/location matches across distinct providers are consolidated
 ```sh
 python3 -m unittest discover -s landscape/jobs -v
 ```
-Tests use synthetic fixtures, not live listings. Live network access was unavailable during prototype development.
+Tests use synthetic fixtures. The original live run was performed on the user’s Mac; this revision addresses observed parsing and coverage issues but requires a fresh live verification.

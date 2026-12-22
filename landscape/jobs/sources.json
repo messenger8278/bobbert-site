@@ -1,14 +1,90 @@
 [
-  {"id":"rbtc","name":"RBTC / RBIA","url":"https://jobs.rbtc.tech/jobs","mode":"detail","pattern":"^/job/[0-9]+/","note":"SmartJobBoard; RBIA mirrors this board, not a second source."},
-  {"id":"get2knownoke","name":"Get2KnowNoke","url":"https://jobs.get2knownoke.com/jobs","mode":"feed","note":"Consider-powered dynamic listings; request an approved export/feed."},
-  {"id":"roanoke-chamber","name":"Roanoke Regional Chamber","url":"https://business.roanokechamber.org/jobs","mode":"detail","pattern":"^/jobs/details/","note":"GrowthZone member postings."},
-  {"id":"greater-roanoke-works","name":"Greater Roanoke Works","url":"https://www.greaterroanokeworks.com/job-seekers/job-board/","mode":"feed","note":"Dynamically populated job table; request underlying provider feed."},
-  {"id":"vtcrc","name":"Virginia Tech Corporate Research Center","url":"https://www.vtcrc.com/jobs/","mode":"detail","pattern":"^/jobs/[^/]+/?$","note":"Includes tenants outside Region 2; filter by explicit work location."},
-  {"id":"roanoke-times","name":"Roanoke Times","url":"https://jobs.roanoke.com/","mode":"detail","pattern":"^/company/[^/]+/job/","note":"Syndicated listings; follow permitted visible page links; check coverage."},
-  {"id":"downtown-roanoke","name":"Downtown Roanoke Inc.","url":"https://www.downtownroanoke.org/doing-business-downtown/work-downtown/job-listings","mode":"downtown","note":"Inline listings, many without dates or individual URLs."},
-  {"id":"onward-nrv","name":"Onward NRV","url":"https://newrivervalleyva.org/work/jobs/","mode":"directory","note":"Links chiefly to Indeed and LinkedIn; no distinct listing feed."},
-  {"id":"step-into-blacksburg","name":"Step Into Blacksburg","url":"https://stepintoblacksburg.org/work/job-seekers/recruitment-firms-job-boards/","mode":"directory","note":"Directory of boards and staffing resources."},
-  {"id":"montgomery-eda","name":"Montgomery County Economic Development","url":"https://yesmontgomeryva.org/living/job-seekers","mode":"directory","note":"Refers to RBTC, VTCRC, state and newspaper job boards."},
-  {"id":"floyd-eda","name":"Floyd County Economic Development","url":"https://yesfloydva.org/careers/","mode":"directory","note":"Job board button points to Indeed."},
-  {"id":"virginia-has-jobs","name":"Virginia Has Jobs – Roanoke/Lynchburg","url":"https://virginiahasjobs.com/roanoke-lynchburg-public/","mode":"directory","note":"Employer links, Indeed, LinkedIn and workforce resources."}
+  {
+    "id": "rbtc",
+    "name": "RBTC / RBIA",
+    "url": "https://jobs.rbtc.tech/jobs",
+    "mode": "detail",
+    "pattern": "^/job/[0-9]+/",
+    "note": "SmartJobBoard; RBIA mirrors this board, not a second source."
+  },
+  {
+    "id": "get2knownoke",
+    "name": "Get2KnowNoke",
+    "url": "https://jobs.get2knownoke.com/jobs",
+    "mode": "feed",
+    "note": "Consider-powered dynamic listings; request an approved export/feed."
+  },
+  {
+    "id": "roanoke-chamber",
+    "name": "Roanoke Regional Chamber",
+    "url": "https://business.roanokechamber.org/jobs",
+    "mode": "restricted",
+    "pattern": "^/jobs/details/",
+    "note": "Initial live run returned HTTP 403; request GrowthZone export or authorized feed before attempting further collection."
+  },
+  {
+    "id": "greater-roanoke-works",
+    "name": "Greater Roanoke Works",
+    "url": "https://www.greaterroanokeworks.com/job-seekers/job-board/",
+    "mode": "feed",
+    "note": "Dynamically populated job table; request underlying provider feed."
+  },
+  {
+    "id": "vtcrc",
+    "name": "Virginia Tech Corporate Research Center",
+    "url": "https://www.vtcrc.com/jobs/",
+    "mode": "detail",
+    "pattern": "^/jobs/[^/]+/?$",
+    "note": "Includes tenants outside Region 2; filter by explicit work location."
+  },
+  {
+    "id": "roanoke-times",
+    "name": "Roanoke Times",
+    "url": "https://jobs.roanoke.com/",
+    "mode": "restricted",
+    "pattern": "^/company/[^/]+/job/",
+    "note": "Initial live run found robots.txt disallowing collection; use only a licensed or authorized export/feed."
+  },
+  {
+    "id": "downtown-roanoke",
+    "name": "Downtown Roanoke Inc.",
+    "url": "https://www.downtownroanoke.org/doing-business-downtown/work-downtown/job-listings",
+    "mode": "downtown",
+    "note": "Inline listings, many without dates or individual URLs."
+  },
+  {
+    "id": "onward-nrv",
+    "name": "Onward NRV",
+    "url": "https://newrivervalleyva.org/work/jobs/",
+    "mode": "directory",
+    "note": "Links chiefly to Indeed and LinkedIn; no distinct listing feed."
+  },
+  {
+    "id": "step-into-blacksburg",
+    "name": "Step Into Blacksburg",
+    "url": "https://stepintoblacksburg.org/work/job-seekers/recruitment-firms-job-boards/",
+    "mode": "directory",
+    "note": "Directory of boards and staffing resources."
+  },
+  {
+    "id": "montgomery-eda",
+    "name": "Montgomery County Economic Development",
+    "url": "https://yesmontgomeryva.org/living/job-seekers",
+    "mode": "directory",
+    "note": "Refers to RBTC, VTCRC, state and newspaper job boards."
+  },
+  {
+    "id": "floyd-eda",
+    "name": "Floyd County Economic Development",
+    "url": "https://yesfloydva.org/careers/",
+    "mode": "directory",
+    "note": "Job board button points to Indeed."
+  },
+  {
+    "id": "virginia-has-jobs",
+    "name": "Virginia Has Jobs – Roanoke/Lynchburg",
+    "url": "https://virginiahasjobs.com/roanoke-lynchburg-public/",
+    "mode": "directory",
+    "note": "Employer links, Indeed, LinkedIn and workforce resources."
+  }
 ]
