@@ -1,7 +1,7 @@
 {
   "title": "Virginia Startup Briefing | December 21, 2026",
   "summary": "Screen life-sciences teams for NIH funding, follow up with Hokie Pitch’s MiPeptoids team, and prepare for VIPC Launch Grant Cycle 8.",
-  "best_move": "Check which life-sciences teams are ready for the January 5 NIH deadline, and ask Fralin Biomedical Research Institute for introductions to the Hokie Pitch teams.",
+  "best_move": "Life-sciences teams with a draft should verify the January NIH solicitation and registrations. Members with oncology commercialization experience can offer to mentor a Hokie Pitch team through RAMP.",
   "lead": "The Roanoke competition surfaced a new commercialization lead for RAMP.",
   "items": [
     {
@@ -9,70 +9,75 @@
       "date": "January 5",
       "title": "NIH SBIR/STTR",
       "summary": "The briefing identified January 5 as the next parent-solicitation receipt date. Eligible U.S. small businesses can apply for non-dilutive R&D funding. Confirm the active solicitation and phase-specific award limits before submitting.",
-      "action": "Ask Carilion and the Commercialization Academy which companies already have a draft and active registrations. Prioritize a review this week for teams positioned to submit.",
       "category": "Opportunities",
       "sources": [
         {
           "name": "NIH solicitations",
           "url": "https://sbir.cancer.gov/small-business-funding/grants/omnibus-solicitation"
         }
-      ]
+      ],
+      "organization_status": "Tracking the NIH funding window for regional life-sciences teams. No application reviews are confirmed.",
+      "member_play": "If you have a draft, verify the active solicitation, institute, and registrations. For STTR, contact your research partner to confirm the scope and budget before submission."
     },
     {
       "id": "hokie-pitch-2026",
       "date": "Announced December 20",
       "title": "Hokie Pitch surfaced a Roanoke commercialization lead",
       "summary": "Virginia Tech reported that MiPeptoids, a five-person graduate student team, won $2,500 for its proposal to commercialize an experimental breast cancer therapeutic.",
-      "action": "Ask Fralin Biomedical Research Institute and Virginia Tech LAUNCH for an introduction. Use a short intake call to learn whether the team wants to pursue the project and identify one commercialization milestone the Academy could help it reach.",
       "category": "Opportunities",
       "sources": [
         {
           "name": "Virginia Tech announcement",
           "url": "https://news.vt.edu/articles/2026/12/research_fralinbiomed_hokiepitch2026.html"
         }
-      ]
+      ],
+      "organization_status": "Tracking MiPeptoids as a potential commercialization lead for RAMP. No introduction or intake call is confirmed.",
+      "member_play": "Members with oncology product development, clinical translation, or licensing experience can offer a short mentor conversation through RAMP if the team wants one."
     },
     {
       "id": "vipc-launch-cycle-8",
       "date": "January opening expected",
       "title": "VIPC Launch Grant, Cycle 8",
       "summary": "VIPC lists $50,000 grants with a 1:1 match for Virginia startups that are pre-MVP, have no product revenue, and have raised no angel or venture capital. Exact cycle dates were pending as of this briefing.",
-      "action": "Have On RAMP screen two candidates now. Build a draft match budget for each and send eligibility questions to launch@virginiaipc.org ahead of the opening.",
       "category": "Opportunities",
       "sources": [
         {
           "name": "VIPC program terms",
           "url": "https://virginiaipc.org/funding/virginia-venture-partners/"
         }
-      ]
+      ],
+      "organization_status": "Tracking Cycle 8 for On RAMP candidates. Opening dates and company screenings are unconfirmed.",
+      "member_play": "Check the pre-MVP, revenue, and financing criteria. Draft a 1:1 match budget and send eligibility questions to launch@virginiaipc.org."
     },
     {
       "id": "can-referral-pilot-2027",
       "date": "",
       "title": "Charlottesville Angel Network referral pilot",
       "summary": "The briefing did not verify a newly disclosed regional angel deal this week. Charlottesville Angel Network reports that it typically invests $100,000–$300,000 in rounds below $5 million, from seed through Series A, and frequently works with co-investors.",
-      "action": "Common Wealth Angels could propose a January pilot with one founder-approved referral, one lead reviewer, and a scheduled feedback call.",
       "category": "Angel partnership",
       "sources": [
         {
           "name": "Charlottesville Angel Network investment criteria",
           "url": "https://gust.com/organizations/charlottesville-angel-network"
         }
-      ]
+      ],
+      "organization_status": "Observing, No Action. A referral pilot is a proposal and no commitment is confirmed.",
+      "member_play": "Investors interested in co-investment can share their sector and stage criteria with Common Wealth Angels. Get a founder’s approval before forwarding a referral."
     },
     {
       "id": "ramp-up-spring-2027",
       "date": "",
       "title": "Spring RAMP Up applications",
       "summary": "RAMP Up is accepting Virginia rural-innovation teams through January 31. The eight-week cohort starts March 8 in South Boston, and qualifying graduates may receive up to $10,000 for approved commercialization activities.",
-      "action": "Ask RISE Collaborative to co-host a January applicant session for Region 2 advanced manufacturing, automation, and food-systems teams.",
       "category": "Accelerator recruitment",
       "sources": [
         {
           "name": "RAMP Up program and application",
           "url": "https://sovarise.com/ramp-up/"
         }
-      ]
+      ],
+      "organization_status": "Recruiting rural-innovation teams for the spring RAMP Up cohort with RISE and the SOVA Innovation Hub.",
+      "member_play": "Apply if your company or research team has a rural innovation project. Members can refer an eligible founder in advanced manufacturing, automation, or food systems."
     }
   ]
 }

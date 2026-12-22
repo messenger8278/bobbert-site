@@ -48,7 +48,7 @@ def read_issues():
         if not all(issue[key].strip() for key in ("title", "summary", "lead")) or not issue["items"]:
             raise ValueError(f"Incomplete issue: {path.name}")
         for item in issue["items"]:
-            if not all(item[key].strip() for key in ("id", "category", "title", "summary")) or not item["sources"]:
+            if not all(item[key].strip() for key in ("id", "category", "title", "summary", "organization_status", "member_play")) or not item["sources"]:
                 raise ValueError(f"Incomplete item in {path.name}")
             for source in item["sources"]:
                 link = urlsplit(source["url"])
@@ -72,12 +72,14 @@ def opportunity_table(items):
             f'<tr><th scope="row">{escape(item["date"])}</th>'
             f'<td><strong>{escape(item["title"])}</strong>{paragraphs(item["summary"])}'
             f'<p class="sources">{source_links(item)}</p></td>'
-            f'<td>{paragraphs(item["action"])}</td></tr>'
+            f'<td>{paragraphs(item["organization_status"])}</td>'
+            f'<td>{paragraphs(item["member_play"])}</td></tr>'
         )
     return (
         '<section><h2>Dates and opportunities</h2><div class="table-scroll">'
-        '<table><thead><tr><th scope="col">Date</th><th scope="col">Opportunity</th>'
-        '<th scope="col">What RBIA/RBTC can do</th></tr></thead><tbody>'
+        '<table><thead><tr><th scope="col">Timing</th><th scope="col">Opportunity</th>'
+        '<th scope="col">What Is RBIA/RBTC Doing</th>'
+        '<th scope="col">RBIA/RBTC Member Plays</th></tr></thead><tbody>'
         + "".join(rows) + '</tbody></table></div></section>'
     )
 
@@ -114,8 +116,10 @@ def build():
             article.append(f'<section><h2>{escape(category)}</h2>')
             for item in items:
                 article.append(f'<h3>{escape(item["title"])}</h3>{paragraphs(item["summary"])}')
-                if item.get("action"):
-                    article.append(paragraphs(item["action"]))
+                article.append(
+                    '<h4>What Is RBIA/RBTC Doing</h4>' + paragraphs(item["organization_status"])
+                    + '<h4>RBIA/RBTC Member Plays</h4>' + paragraphs(item["member_play"])
+                )
                 article.append('<p class="sources">' + source_links(item) + "</p>")
             article.append("</section>")
         article.append("</article>")

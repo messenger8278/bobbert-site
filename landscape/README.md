@@ -18,6 +18,6 @@ For scheduled intake, run this same command in a private runner and deliver its 
 
 ## Weekly editorial format
 
-Lead with a `best_move` that names the opportunity and the next step for RBIA/RBTC. Add dated opportunities in deadline order using `date` and `action` on each item. Use the summary for award amounts, qualifying applicants, program location, and key exclusions where relevant. Link directly to the solicitation, application, or organizer.
+Lead with a `best_move` that names the most useful next step for a council member. Add timed opportunities using `date`. For each item, record `organization_status` in present tense and add a practical `member_play`. Report confirmed organizational work, use “Observing, No Action” when appropriate, and identify unconfirmed outreach as such. Use the summary for award amounts, qualifying applicants, program location, and key exclusions where relevant. Link directly to the solicitation, application, or organizer.
 
 Prioritize launches, NOFOs, grant and accelerator deadlines, pilot opportunities, and founder or research teams RBIA/RBTC can act on. Follow the deadline table with significant regional developments or funding to watch. Say what is still unconfirmed and what would trigger follow-up. Preserve historical dates and label subsequent corrections.

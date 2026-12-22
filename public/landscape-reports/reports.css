@@ -18,7 +18,9 @@ time { display: block; margin-bottom: .5rem; }
 
 .best-move { border-left: 3px solid #284780; padding: .75rem 1rem; background: #edf1f8; }
 .table-scroll { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; min-width: 38rem; }
+table { border-collapse: collapse; width: 100%; min-width: 52rem; }
 th, td { padding: .75rem; text-align: left; vertical-align: top; border-bottom: 1px solid #c9d1e0; }
 tbody th { min-width: 7rem; }
 td p { margin: .4rem 0; }
+
+main:has(.table-scroll) { max-width: 72rem; }
