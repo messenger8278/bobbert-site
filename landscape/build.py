@@ -24,13 +24,15 @@ def page(title, content):
 <title>{escape(title)} | RBIA Labs</title>
 <link rel="icon" type="image/png" href="/am2/assets/favicon.png?v=9.4">
 <script src="/am2/theme.js?v=7.3"></script>
-<link rel="stylesheet" href="/shared/labs-theme.css">
+<link rel="stylesheet" id="labs-theme-fallback" href="/landscape-reports/labs-theme-fallback.css?v=1">
+<script src="/landscape-reports/theme-fallback.js?v=1"></script>
+<link rel="stylesheet" id="labs-theme-canonical" href="/shared/labs-theme.css">
 <link rel="stylesheet" href="/landscape-reports/reports.css?v=4">
 <link rel="alternate" type="application/rss+xml" title="{TITLE}" href="{BASE}rss.xml">
 </head>
 <body>
 <header class="compact-header">
-<a class="brand-logo" href="/" aria-label="RBIA Labs home"><img src="/am2/assets/rbia-logo.png" width="281" height="113" alt="Roanoke Blacksburg Innovation Alliance"></a>
+<a class="brand-logo" href="/" aria-label="RBIA Labs home"><img src="/landscape-reports/rbia-logo.svg" width="281" height="113" alt="Roanoke Blacksburg Innovation Alliance"></a>
 <div class="project-identity"><strong>RBIA Labs</strong><span>Landscape Reports</span></div>
 <div class="header-links">
 <nav class="report-nav" aria-label="Main navigation"><a href="/">Labs home</a><a href="{BASE}">Report archive</a></nav>

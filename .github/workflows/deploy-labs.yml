@@ -13,6 +13,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Verify generated report pages and local theme fallback
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python3 landscape/build.py
+          python3 landscape/check_assets.py
+          git diff --exit-code -- public/landscape-reports
       - name: Deploy to Cloudflare Workers
         uses: cloudflare/wrangler-action@v3
         with:

@@ -1,0 +1,115 @@
+/* Canonical RBIA Labs theme. Shared by the launcher, AM² and Landscape Reports.
+   Keep project-specific layout in the application's own CSS. */
+:root {
+  color-scheme: light;
+  font: 15px system-ui,-apple-system,sans-serif;
+  --bg:#f5f6f4;
+  --surface:#fff;
+  --text:#29272a;
+  --ink:var(--brand-charcoal);
+  --line:#dfe3de;
+  --accent:var(--brand-blue);
+  --lime:#8dc63f;
+  --brand-blue:#076c97;
+  --brand-charcoal:#231f20;
+  --brand-orange:#d85e27;
+  --header-bg:#fff;
+  --header-rule:#dce1d7;
+  --header-text:var(--brand-charcoal);
+  --header-muted:#526246;
+  --header-link:#3c4145;
+  --button-bg:#fff;
+  --button-border:#c5cec2;
+  --button-text:#263226;
+  --label:#414841;
+  --placeholder:#616b60;
+  --muted:#616b60;
+  --body-copy:var(--text);
+  --hero-copy:#626961;
+  --lead:var(--ink);
+  --control-bg:#fff;
+  --control-border:#c5cec2;
+  --focus:var(--brand-blue);
+  --hover:#edf4e4;
+  --note:#f0f6e7;
+  --space-sm:12px;
+  --space-md:20px;
+  --space-lg:24px;
+  --space-xl:32px;
+}
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --bg:#191b1d;
+  --surface:#24272a;
+  --text:#eeeee8;
+  --ink:#f5f4ee;
+  --line:#414649;
+  --accent:#79c6e7;
+  --muted:#bac4b7;
+  --body-copy:var(--text);
+  --hero-copy:#bac4b7;
+  --lead:var(--ink);
+  --control-bg:#1c1f21;
+  --button-bg:#303638;
+  --button-border:#65705f;
+  --button-text:#eef2e7;
+  --label:#e0e5da;
+  --placeholder:#a3ada5;
+  --control-border:#59615d;
+  --focus:#b0dc70;
+  --hover:#3c4737;
+  --note:#354129;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+h1,h2,h3,h4{color:var(--ink);line-height:1.2}
+h1,h2{letter-spacing:-.7px}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:1px solid var(--button-border);border-radius:6px;background:var(--button-bg);color:var(--button-text);padding:8px 12px;font-weight:650}
+button:hover{background:var(--hover)}
+button:disabled{opacity:.55;cursor:wait}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--control-border);border-radius:5px;background:var(--control-bg);color:var(--text);accent-color:var(--lime)}
+input::placeholder,textarea::placeholder{color:var(--placeholder)}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+textarea{resize:vertical}
+label{color:var(--label)}
+small,.hint{font-size:12px;font-weight:400;color:var(--muted)}
+.block{background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 2px 6px #231f2004;padding:21px;margin:18px 0}
+.block h3{color:var(--accent);margin:0 0 12px;font-size:18px}
+.block p,.block li{line-height:1.6}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+/* White header protects the full-color RBIA logo in either appearance. */
+.compact-header{display:flex;align-items:center;gap:22px;min-height:80px;padding:3px 24px;border-bottom:3px solid var(--lime);background:var(--header-bg);color:var(--header-text);flex:none}
+.compact-header .brand-logo{display:block;flex:none}
+.compact-header .brand-logo img{display:block;width:138px;height:auto}
+.compact-header .project-logo img{width:auto;max-width:240px;height:70px;object-fit:contain}
+.compact-header .project-identity{flex:none;border-left:1px solid var(--header-rule);padding-left:22px}
+.compact-header .project-identity strong{display:block;font-size:22px;letter-spacing:-.6px;line-height:1.15;color:var(--header-text)}
+.compact-header .project-identity span{display:block;color:var(--header-muted);font-size:11px;letter-spacing:.4px;margin-top:5px}
+.compact-header .header-links{display:flex;align-items:center;justify-content:flex-end;gap:14px;flex:1;min-width:0}
+.compact-header a{font-size:13px;font-weight:650;color:var(--header-link);text-decoration:none;white-space:nowrap}
+.compact-header a:hover{color:var(--brand-blue);text-decoration:underline}
+#theme-toggle{font-size:13px;border-radius:22px;padding:10px 16px;background:#fff;color:#343a30;border-color:#c5cec2;white-space:nowrap}
+#theme-toggle:hover{background:#edf4e4}
+[data-theme=dark] #theme-toggle{background:#f2f5ec;color:#30372a;border-color:#b8c6aa}
+.app-footer{display:flex;justify-content:space-between;gap:16px;flex:none;padding:8px 24px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);background:var(--surface)}
+@media(max-width:1100px){
+ .compact-header{gap:14px;padding:3px 18px}
+ .compact-header .brand-logo img{width:116px}
+ .compact-header .project-logo img{width:auto}
+ .compact-header .project-identity{padding-left:14px}
+ .compact-header .project-identity strong{font-size:20px}
+ .compact-header .header-links{gap:9px;flex-wrap:wrap}
+}
+@media(max-width:760px){
+ .compact-header{flex-wrap:wrap;gap:12px;padding:10px 18px}
+ .compact-header .brand-logo img{width:105px}
+ .compact-header .project-logo img{width:auto;height:60px;max-width:min(206px,calc(100vw - 36px))}
+ .compact-header .project-identity{flex:1;padding-left:14px}
+ .compact-header .project-identity strong{font-size:20px}
+ .compact-header .header-links{width:100%;flex-basis:100%;justify-content:space-between;flex-wrap:wrap}
+ #theme-toggle{font-size:12px;padding:8px 12px}
+ .app-footer{padding:8px 16px;flex-wrap:wrap}
+}
