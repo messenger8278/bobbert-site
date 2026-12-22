@@ -22,15 +22,15 @@ def page(title, content):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)} | RBIA Labs</title>
-<link rel="icon" type="image/png" href="/landscape-reports/favicon.png">
-<script src="/landscape-reports/theme-init.js?v=3"></script>
-<link rel="stylesheet" href="/landscape-reports/site-theme.css?v=3">
-<link rel="stylesheet" href="/landscape-reports/reports.css?v=3">
+<link rel="icon" type="image/png" href="/am2/assets/favicon.png?v=9.4">
+<script src="/am2/theme.js?v=7.3"></script>
+<link rel="stylesheet" href="/shared/labs-theme.css">
+<link rel="stylesheet" href="/landscape-reports/reports.css?v=4">
 <link rel="alternate" type="application/rss+xml" title="{TITLE}" href="{BASE}rss.xml">
 </head>
 <body>
 <header class="compact-header">
-<a class="brand-logo" href="/" aria-label="RBIA Labs home"><img src="/landscape-reports/rbia-logo.png" width="281" height="113" alt="Roanoke Blacksburg Innovation Alliance"></a>
+<a class="brand-logo" href="/" aria-label="RBIA Labs home"><img src="/am2/assets/rbia-logo.png" width="281" height="113" alt="Roanoke Blacksburg Innovation Alliance"></a>
 <div class="project-identity"><strong>RBIA Labs</strong><span>Landscape Reports</span></div>
 <div class="header-links">
 <nav class="report-nav" aria-label="Main navigation"><a href="/">Labs home</a><a href="{BASE}">Report archive</a></nav>
@@ -91,7 +91,7 @@ def opportunity_table(items, heading="Dates and opportunities", timing_key="date
             f'<td>{paragraphs(item["member_play"])}</td></tr>'
         )
     return (
-        f'<section><h2>{escape(heading)}</h2><div class="table-scroll" role="region" aria-label="{escape(heading, quote=True)}" tabindex="0">'
+        f'<section class="block"><h2>{escape(heading)}</h2><div class="table-scroll" role="region" aria-label="{escape(heading, quote=True)}" tabindex="0">'
         '<table><colgroup><col class="timing"><col class="opportunity"><col class="organization"><col class="member"></colgroup><thead><tr><th scope="col">Timing</th><th scope="col">Opportunity</th>'
         '<th scope="col">What Is RBIA/RBTC Doing</th>'
         '<th scope="col">RBIA/RBTC Member Plays</th></tr></thead><tbody>'
@@ -114,7 +114,7 @@ def build():
         is_nofo = issue.get("report_type") == "nofo" or issue["title"].startswith("Virginia NOFO Briefing")
         display_title = issue["title"].split(" | ", 1)[0] if is_nofo else issue["title"]
         date_class = ' class="issue-date"'
-        archive.append(f'<li><time datetime="{slug}">{day:%B %d, %Y}</time>'
+        archive.append(f'<li class="block"><time datetime="{slug}">{day:%B %d, %Y}</time>'
                        f'<h3><a href="{url}">{escape(display_title)}</a></h3>'
                        f'<p>{escape(issue["summary"])}</p></li>')
         article = [f'<article><time{date_class} datetime="{slug}">{day:%B %d, %Y}</time>',
@@ -137,7 +137,7 @@ def build():
                 continue
             sections.setdefault(item["category"], []).append(item)
         for category, items in sections.items():
-            article.append(f'<section><h2>{escape(category)}</h2>')
+            article.append(f'<section class="block"><h2>{escape(category)}</h2>')
             for item in items:
                 article.append(f'<div class="development"><h3>{escape(item["title"])}</h3>{paragraphs(item["summary"])}')
                 if issue.get("report_type") == "formations":

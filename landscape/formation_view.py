@@ -29,7 +29,7 @@ def render_formations(data):
     change=(count-prior)/prior*100 if prior else None
     delta=f'{change:+.1f}%' if change is not None else '—'
     return f"""
-<section class="formation-report">
+<section class="block formation-report">
 <link rel="stylesheet" href="/landscape-reports/formations.css?v=3">
 <h2>Formation activity</h2>
 <p><strong>Reporting period:</strong> {escape(data["start"])} through {escape(data["end"])}. Backfilled from the {escape(data["snapshot"])} Mapper snapshot; not a contemporaneous count.</p>
