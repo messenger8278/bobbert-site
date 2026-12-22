@@ -35,6 +35,10 @@ python3 landscape/build.py
 
 The source snapshot must cover both the reporting week and the prior week. Backfills are labeled with the source snapshot date. Only verified localities, names, entity types and formation dates are published; no addresses, contacts, filing IDs, or internal recruitment flags. These are registrations, not business openings, and no closure counts are inferred. Review and commit generated issues and pages together. The locality map uses simplified boundaries from the existing Mapper/Crump dataset.
 
+## Membership eligibility
+
+The report generator maintains membership-class eligibility centrally in `REPORT_ELIGIBILITY`: startup briefings are available to all seven membership classes; NOFO briefings are available to Tech Companies, Ecosystem Partners, and Gold, Platinum, and Titanium Partners; business formation briefings are available to Investors, Ecosystem Partners, and Gold, Platinum, and Titanium Partners. Both the archive and the issue header show the same eligibility label. Define eligibility explicitly before labeling a new report type. These are informational labels for the MVP, not authentication or access-control enforcement.
+
 ## Report appearance
 
 The canonical RBIA Labs stylesheet is `/shared/labs-theme.css`, owned and deployed by `membership-explorer/site/shared/labs-theme.css`. The shared Labs Worker also serves `/am2/theme.js` and the favicon; the script synchronizes the `am2-appearance` preference across projects. Reports use the shared RBIA dot-and-line SVG design with editable HTML wordmark text. The symbol is bundled locally so it also works when the Labs Worker is unavailable. Keep report-specific layout in `reports.css` and interactive formation styling in `formations.css`. All future reports inherit these declarations through `build.py`.

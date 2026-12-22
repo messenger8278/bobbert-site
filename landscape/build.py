@@ -15,6 +15,51 @@ TITLE = "Landscape Reports"
 DESCRIPTION = "A weekly look at capital, talent, innovation, and opportunity across GO Virginia Region 2."
 
 
+# Explicit report-level membership eligibility; never infer access for a new type.
+MEMBER_CLASSES = (
+    "Individual Member", "Investor", "Tech Company", "Ecosystem Partner",
+    "Gold Partner", "Platinum Partner", "Titanium Partner",
+)
+REPORT_ELIGIBILITY = {
+    "startup": MEMBER_CLASSES,
+    "nofo": ("Tech Company", "Ecosystem Partner", "Gold Partner", "Platinum Partner", "Titanium Partner"),
+    "formations": ("Investor", "Ecosystem Partner", "Gold Partner", "Platinum Partner", "Titanium Partner"),
+}
+
+
+def report_type(issue):
+    explicit = issue.get("report_type")
+    if explicit:
+        return explicit
+    title = issue["title"]
+    if title.startswith("Virginia Startup Briefing"):
+        return "startup"
+    if title.startswith("Virginia NOFO Briefing"):
+        return "nofo"
+    if title.startswith("Region 2 Business Formation Briefing"):
+        return "formations"
+    return None
+
+
+def eligibility_label(issue):
+    classes = REPORT_ELIGIBILITY.get(report_type(issue))
+    if classes is None:
+        return ""
+    if classes == MEMBER_CLASSES:
+        lines = ("All membership classes",)
+    else:
+        plural = {"Investor": "Investors", "Tech Company": "Tech Companies", "Ecosystem Partner": "Ecosystem Partners"}
+        partner_tiers = ("Gold Partner", "Platinum Partner", "Titanium Partner")
+        if all(tier in classes for tier in partner_tiers):
+            first = " · ".join(plural.get(c, c) for c in classes if c not in partner_tiers)
+            lines = (first, "Gold, Platinum & Titanium Partners")
+        else:
+            lines = (" · ".join(plural.get(c, c) for c in classes),)
+    return '<div class="report-eligibility"><strong>Eligible members</strong>' + "".join(
+        f'<span>{escape(line)}</span>' for line in lines if line
+    ) + "</div>"
+
+
 def page(title, content):
     return f"""<!doctype html>
 <html lang="en">
@@ -27,7 +72,7 @@ def page(title, content):
 <link rel="stylesheet" id="labs-theme-fallback" href="/landscape-reports/labs-theme-fallback.css?v=5">
 <script src="/landscape-reports/theme-fallback.js?v=5"></script>
 <link rel="stylesheet" id="labs-theme-canonical" href="/shared/labs-theme.css">
-<link rel="stylesheet" href="/landscape-reports/reports.css?v=4">
+<link rel="stylesheet" href="/landscape-reports/reports.css?v=5">
 <link rel="alternate" type="application/rss+xml" title="{TITLE}" href="{BASE}rss.xml">
 </head>
 <body>
@@ -116,11 +161,12 @@ def build():
         is_nofo = issue.get("report_type") == "nofo" or issue["title"].startswith("Virginia NOFO Briefing")
         display_title = issue["title"].split(" | ", 1)[0] if is_nofo else issue["title"]
         date_class = ' class="issue-date"'
-        archive.append(f'<li class="block"><time datetime="{slug}">{day:%B %d, %Y}</time>'
-                       f'<h3><a href="{url}">{escape(display_title)}</a></h3>'
+        eligibility = eligibility_label(issue)
+        archive.append(f'<li class="block"><div class="report-heading"><div><time datetime="{slug}">{day:%B %d, %Y}</time>'
+                       f'<h3><a href="{url}">{escape(display_title)}</a></h3></div>{eligibility}</div>'
                        f'<p>{escape(issue["summary"])}</p></li>')
-        article = [f'<article><time{date_class} datetime="{slug}">{day:%B %d, %Y}</time>',
-                   f'<h1>{escape(display_title)}</h1>']
+        article = [f'<article><div class="report-heading"><div><time{date_class} datetime="{slug}">{day:%B %d, %Y}</time>',
+                   f'<h1>{escape(display_title)}</h1></div>{eligibility}</div>']
         if issue.get("best_move"):
             article.append(f'<p class="best-move"><strong>Best move this week</strong><br>{escape(issue["best_move"])}</p>')
         article.append(paragraphs(issue["lead"]))
