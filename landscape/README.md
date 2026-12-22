@@ -110,3 +110,29 @@ data are available, label the edition unchanged only after verification; if
 validation fails, retain the last validated observations and label the check
 unverified. Never equate an unchanged release with zero weekly hiring.
 Use the same membership eligibility as the employment opportunities briefing.
+
+### Monthly QCEW observations
+
+The monthly series is now the primary report, with annual data retained as
+context. Load official quarterly industry CSV slices on a network-enabled
+runner:
+
+```sh
+python3 landscape/qcew_monthly.py landscape/issues/2026-12-22-qcew.json --from-year 2025 --through 2026-06
+python3 landscape/build.py
+python3 landscape/check_assets.py
+```
+
+The initial report backfills Jan 2025–Jun 2026 (18 monthly observations) and
+uses exact BLS over-the-year change fields for comparison. When official
+downloads are blocked, download the six all-industry CSV slices from BLS and
+save to a private folder as YYYY-qN.csv, then use `--csv-dir /path/to/folder`.
+The importer refuses to update the issue if any locality is missing or
+suppressed, a quarter is malformed, or the current-year period does not
+reconcile to the published projection's source sums. Review any revision
+against the annual/outlook context before changing those figures. Do not infer
+monthly jobs from annual averages. Publish original observed monthly counts,
+month-over-month change (not seasonally adjusted), and year-over-year change;
+the latest locality table includes all 18 localities. For future editions
+check the official QCEW release calendar and explicitly set the last released
+quarter-end month; never use the calendar month as the observed period.

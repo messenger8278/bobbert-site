@@ -23,6 +23,67 @@ def validate_qcew(data):
               or any(type(p[k]) is not int or p[k] <= 0 for k in ("current_sum", "prior_sum"))):
         raise ValueError("Projection requires corresponding complete-quarter employment sums")
 
+    if "monthly" in data:
+        date.fromisoformat(data["monthly_checked"])
+        monthly = data["monthly"]
+        if not monthly or not data.get("monthly_sources"):
+            raise ValueError("Monthly series must have source links")
+        previous = None
+        for r in monthly:
+            month = date.fromisoformat(r["month"] + "-01")
+            ordinal = month.year * 12 + month.month
+            if previous is not None and ordinal != previous + 1:
+                raise ValueError("Monthly observations must be consecutive and unique")
+            previous = ordinal
+            locations = r["localities"]
+            expected = {"51005", "51009", "51011", "51019", "51023", "51031", "51045", "51063", "51067", "51071", "51121", "51155", "51161", "51580", "51680", "51750", "51770", "51775"}
+            if set(locations) != expected:
+                raise ValueError("Incomplete monthly locality coverage")
+            for k in ("jobs", "prior_jobs"):
+                if any(type(v[k]) is not int or v[k] <= 0 for v in locations.values()) or r[k] != sum(v[k] for v in locations.values()):
+                    raise ValueError("Invalid locality totals")
+        for source in data["monthly_sources"]:
+            if urlsplit(source["url"]).scheme != "https" or not source["name"].strip():
+                raise ValueError("Invalid monthly data source")
+
+
+def render_monthly(data):
+    monthly = data.get("monthly")
+    if not monthly:
+        return '<section class="block"><h2>Monthly employment</h2><p>Monthly observations have not yet been loaded. The annual baseline is shown below; no individual monthly counts have been estimated from annual or six-month totals.</p></section>'
+    from qcew_monthly import FIPS
+    def fmt_month(m):
+        return date.fromisoformat(m + "-01").strftime("%B %Y")
+    last = monthly[-1]
+    before = monthly[-2] if len(monthly) > 1 else None
+    yoy = last["jobs"] - last["prior_jobs"]
+    mom = last["jobs"] - before["jobs"] if before else None
+    headline = f'<strong>{last["jobs"]:,}</strong> covered jobs · {yoy:+,} ({yoy/last["prior_jobs"]:+.2%}) year over year'
+    if mom is not None:
+        headline += f' · {mom:+,} ({mom/before["jobs"]:+.2%}) month over month'
+    rows = []
+    for i, r in reversed(list(enumerate(monthly))):
+        delta = r["jobs"] - r["prior_jobs"]
+        mo = r["jobs"] - monthly[i-1]["jobs"] if i else None
+        mo_text = f"{mo:+,}" if mo is not None else "—"
+        rows.append(f'<tr><th scope="row">{fmt_month(r["month"])}</th><td>{r["jobs"]:,}</td><td>{mo_text}</td><td>{r["prior_jobs"]:,}</td><td>{delta:+,}</td><td>{delta/r["prior_jobs"]:+.2%}</td></tr>')
+    loc = []
+    for k, name in sorted(FIPS.items(), key=lambda item: item[1]):
+        r = last["localities"][k]
+        delta = r["jobs"] - r["prior_jobs"]
+        mo = r["jobs"] - before["localities"][k]["jobs"] if before else None
+        mo_text = f"{mo:+,}" if mo is not None else "—"
+        loc.append(f'<tr><th scope="row">{escape(name)}</th><td>{r["jobs"]:,}</td><td>{mo_text}</td><td>{delta:+,}</td><td>{delta/r["prior_jobs"]:+.2%}</td></tr>')
+    sources = " · ".join(f'<a href="{escape(s["url"], quote=True)}">{escape(s["name"])}</a>' for s in data["monthly_sources"])
+    return (f'<section class="block"><h2>{fmt_month(last["month"])} employment snapshot</h2><p>{headline}</p>'
+            f'<p>Latest observed month, checked {escape(data["monthly_checked"])}. These are workplace jobs, not gross hires. Month-over-month changes are not seasonally adjusted.</p></section>'
+            '<section class="block"><h2>Region 2 monthly employment</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Monthly employment">'
+            '<table><thead><tr><th scope="col">Observation month</th><th scope="col">Covered jobs</th><th scope="col">MoM jobs</th><th scope="col">Prior-year jobs</th><th scope="col">YoY jobs</th><th scope="col">YoY growth</th></tr></thead><tbody>'
+            + "".join(rows) + '</tbody></table></div><p>Prior-year counts are derived from exact disclosed BLS year-over-year change fields. They may differ from older published vintages due to revisions.</p></section>'
+            f'<section class="block"><h2>Locality employment: {fmt_month(last["month"])}</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Employment by locality">'
+            '<table><thead><tr><th scope="col">Locality</th><th scope="col">Covered jobs</th><th scope="col">MoM jobs</th><th scope="col">YoY jobs</th><th scope="col">YoY growth</th></tr></thead><tbody>'
+            + "".join(loc) + '</tbody></table></div><p class="sources">' + sources + '</p></section>')
+
 
 def render_qcew(data):
     validate_qcew(data)
@@ -49,7 +110,7 @@ def render_qcew(data):
                    '<p>This is an extrapolation, not an official BLS estimate or forecast. It does not adjust for later revisions or hiring changes.</p></section>')
     sources = " · ".join(f'<a href="{e(s["url"])}">{e(s["name"])}</a>' for s in data["sources"])
     insights = "".join(f'<li>{e(s)}</li>' for s in data.get("insights", []))
-    return (f'<section class="block"><h2>Updates from the previous report</h2><p>{e(data["change_note"])}</p>'
+    return (render_monthly(data) + f'<section class="block"><h2>Updates from the previous report</h2><p>{e(data["change_note"])}</p>'
             f'<p>Underlying analysis dated {e(data["analysis_date"])}. Available observations: {e(data["period"])}.</p></section>'
             '<section class="block"><h2>Annual covered employment</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Annual covered employment">'
             '<table><thead><tr><th scope="col">Year</th><th scope="col">Average jobs</th><th scope="col">Net change</th><th scope="col">Growth</th></tr></thead><tbody>'
