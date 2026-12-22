@@ -1,6 +1,6 @@
 # Region 2 Jobs Collector – Phase 1
 
-This is a private intake tool for the Landscape Reports project. It does not modify the website, existing reports, deployment or theme.
+This is a private intake tool for Landscape Reports. The approved Employment Landscape Briefing uses the collector’s whitelisted output; collection itself does not publish or modify the website.
 
 ## Run
 Requires Python 3.10+ and ordinary access to public websites. Install the pinned dependency into a virtual environment. No API key. TLS verification uses the certifi trust bundle unless the runner explicitly specifies SSL_CERT_FILE.
@@ -40,16 +40,47 @@ CSV headers: `title,employer,location,posted,expires,salary,job_type,url`. Title
 ## Geography and duplicates
 GO Virginia Region 2 covers 12 counties and five independent cities. The initial postal-name dictionary is intentionally conservative and not a geocoder: ambiguous places, remote-only postings and unrecognized towns stay in a review queue. Roanoke city/county are not distinguished without additional evidence. See Virginia DHCD's Regional Council Manual (April 2026), Region 2: https://www.dhcd.virginia.gov/sites/default/files/DocX/gova/regional-materials/gova-rc-manual-april2026.pdf
 
-Exact title/employer/location matches across distinct providers are consolidated with links to every contributing board; postings with differing employer names or work locations may remain duplicates. Same-source distinct posting IDs are retained. Cross-source matches are candidates for verification, not proof of the same requisition. Counts are posting counts, not position/headcount totals. No closures or hiring rates inferred.
+Exact title/employer/location matches across distinct providers are consolidated with links to every contributing board; postings with differing employer names or work locations may remain duplicates. Same-source distinct posting IDs are retained. Cross-source matches are candidates for verification, not proof of the same requisition. Counts are posting counts, not position/headcount totals. No closures or hiring rates inferred. Downtown Roanoke postings are assigned to the board’s Roanoke service area, not independently verified city/county worksites.
 
 ## Next steps
 1. Validate sample records, completeness, pagination and source terms on a network-enabled runner. Confirm feeds for dynamic boards.
 2. Expand geographic discovery to the Lynchburg/Central Virginia area, Alleghany Highlands and other Region 2 localities. Add employer sites if needed.
-3. Persist daily snapshots in a private data store; track new, seen again, and no longer observed postings (not confirmed closures) only after reliable comparable runs.
-4. Add a reviewed Talent / Employment Landscape report type to the existing generator and deploy separately after review.
+3. Run the daily snapshot wrapper on an approved persistent runner; compare reliable consecutive snapshots before inferring new or no-longer-observed postings.
+4. Prepare weekly issues for editorial review, and expand to monthly trend analysis only after coverage is sufficient.
 
 ## Tests
 ```sh
 python3 -m unittest discover -s landscape/jobs -v
 ```
 Tests use synthetic fixtures. The original live run was performed on the user’s Mac; this revision addresses observed parsing and coverage issues but requires a fresh live verification.
+
+## Daily history and reviewed publication
+
+Daily collection creates a new timestamped private folder for each run, including
+failed runs, under its Eastern-calendar collection date. It never overwrites a
+previous run or publishes automatically. Run this on the chosen persistent runner
+with the environment prepared above:
+
+```sh
+python landscape/jobs/daily.py --root "$HOME/Documents/Region2Jobs/history"
+```
+
+For scheduling, run that command with the absolute virtualenv Python and a
+persistent private output directory. The wrapper returns the collector exit code.
+A scheduler is not installed by this repository; select an always-on runner and
+configure its logging and alerting before going unattended.
+
+After editorial review of a snapshot and permission to reuse the listing metadata:
+
+```sh
+python3 landscape/jobs/prepare_issue.py /path/to/private/jobs.json 2026-12-22
+python3 landscape/build.py
+python3 landscape/check_assets.py
+```
+
+The importer exports only selected job metadata and source URLs, count/status
+information, and collection timestamp; no raw diagnostics, descriptions or
+private/internal notes. It refuses to overwrite an existing issue by default.
+Review the generated issue and page before committing. The public repository and
+JSON feed contain the approved metadata. Employment issues use the
+YYYY-MM-DD-employment slug, so the existing date-only issue URL remains intact.

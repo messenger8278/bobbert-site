@@ -6,7 +6,7 @@ This belongs on the `labs-site` branch of `messenger8278/bobbert-site`. The gene
 
 Keep unpublished candidates in a private Sheet or another private workspace. The repository is public. Source registry entries can be maintained in a private Sheet and exported to `sources.csv` when approved for publication.
 
-Create one `landscape/issues/YYYY-MM-DD.json` per approved issue. Use the original coverage date for backfills. Each issue has a `title`, `summary`, `lead`, and `items` array. Each item has an `id`, `category`, `title`, `summary`, and a `sources` array of objects with `name` and `url`. Reuse the same stable ID when mentioning the same development again.
+Create one `landscape/issues/YYYY-MM-DD.json` or `landscape/issues/YYYY-MM-DD-report-type.json` per approved issue. The latter supports several report types on the same date while preserving existing date-only URLs; its suffix must match the report type. Use the original coverage date for backfills. Each issue has a `title`, `summary`, `lead`, and `items` array. Each item has an `id`, `category`, `title`, `summary`, and a `sources` array of objects with `name` and `url`. Reuse the same stable ID when mentioning the same development again.
 
 Run `python3 landscape/build.py` and commit the issue and generated files together. The pull request check verifies that the archive, dated pages, RSS, and JSON are current. Merge into `labs-site` after review. Add a link at the Labs home page after inspecting its current project list.
 
@@ -50,3 +50,12 @@ The canonical RBIA Labs stylesheet is `/shared/labs-theme.css`, owned and deploy
 The reports Worker ships a byte-for-byte last-known-good copy of the canonical stylesheet in `labs-theme-fallback.css`. It loads that copy first, then loads the canonical CSS and removes the fallback when the canonical sheet successfully loads and declares a compatible brand revision (at least 7). If the canonical stylesheet is older or unreadable, remove it so it cannot override the fallback. This protects reports from a 404, access error, or a failed/out-of-order Labs Worker deployment. The canonical stylesheet is the only design source; do not manually edit the fallback. Banner artwork has its own single design source, `membership-explorer/site/shared/labs-banner.css`, imported by both Labs and Membership Explorer. Mirror that file and `digimountains.png` byte-for-byte alongside the report theme snapshot. The standalone CWA page does not use the Labs banner. Refresh the snapshot from `membership-explorer/site/shared/labs-theme.css` when making branding changes, bump its version in the generator, regenerate the pages, and commit it with the reports. Canonical changes normally propagate as soon as the Labs Worker deploys.
 
 Before deploying changes that depend on a new shared asset, verify the Labs Worker deployment succeeded and that the authenticated CSS URL loads. Deploy report content separately only after running the generator and reviewing all generated pages. Do not use the personal bobbert.com theme.
+
+## Employment Landscape Briefings
+
+Use the reviewed snapshot importer and the private daily history wrapper described
+in [jobs/README.md](jobs/README.md). Employment issues use the
+`YYYY-MM-DD-employment.json` filename and are eligible for all membership classes.
+Source counts remain explicitly partial; the first issue is a baseline, not a
+trend or a count of verified vacancies. Publication uses the same build and
+Cloudflare deployment workflow as the other report types.

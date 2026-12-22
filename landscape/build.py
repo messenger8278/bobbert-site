@@ -3,10 +3,12 @@ from datetime import date, timedelta
 from email.utils import formatdate
 from html import escape
 import json
+import re
 from pathlib import Path
 from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 from formation_view import render_formations
+from employment_view import render_employment, validate_employment
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT.parent / "public" / "landscape-reports"
@@ -22,6 +24,7 @@ MEMBER_CLASSES = (
 )
 REPORT_ELIGIBILITY = {
     "startup": MEMBER_CLASSES,
+    "employment": MEMBER_CLASSES,
     "nofo": ("Tech Company", "Ecosystem Partner", "Gold Partner", "Platinum Partner", "Titanium Partner"),
     "formations": ("Investor", "Ecosystem Partner", "Gold Partner", "Platinum Partner", "Titanium Partner"),
 }
@@ -98,11 +101,21 @@ def paragraphs(value):
 def read_issues():
     issues = []
     for path in sorted((ROOT / "issues").glob("*.json"), reverse=True):
-        issue_date = date.fromisoformat(path.stem)
-        if issue_date.isoformat() != path.stem:
-            raise ValueError(f"Use YYYY-MM-DD for {path.name}")
+        match = re.fullmatch(r"(\d{4}-\d{2}-\d{2})(?:-([a-z][a-z0-9-]*))?", path.stem)
+        if not match:
+            raise ValueError(f"Use YYYY-MM-DD or YYYY-MM-DD-report-type for {path.name}")
+        issue_date = date.fromisoformat(match.group(1))
         issue = json.loads(path.read_text())
-        if not all(issue[key].strip() for key in ("title", "summary", "lead")) or not issue["items"]:
+        kind = report_type(issue)
+        if match.group(2) and match.group(2) != kind:
+            raise ValueError(f"Report type suffix must match issue type: {path.name}")
+        if not all(issue[key].strip() for key in ("title", "summary", "lead")):
+            raise ValueError(f"Incomplete issue: {path.name}")
+        if kind == "employment":
+            if issue["items"]:
+                raise ValueError("Employment postings belong in employment.postings")
+            validate_employment(issue["employment"])
+        elif not issue["items"]:
             raise ValueError(f"Incomplete issue: {path.name}")
         for item in issue["items"]:
             required = ("id", "category", "title", "summary")
@@ -116,7 +129,7 @@ def read_issues():
                 link = urlsplit(source["url"])
                 if link.scheme not in ("https", "http") or not link.hostname or not source["name"].strip():
                     raise ValueError(f"Invalid source in {path.name}")
-        issues.append((issue_date, issue))
+        issues.append((issue_date, path.stem, issue))
     return issues
 
 
@@ -159,8 +172,8 @@ def build():
     # Deterministic build-time fallback. The browser updates this rolling cutoff
     # against today's date without requiring a fresh deployment.
     cutoff = issues[0][0] - timedelta(days=30) if issues else None
-    for day, issue in issues:
-        slug = day.isoformat()
+    for day, slug, issue in issues:
+        iso_day = day.isoformat()
         url = BASE + slug + "/"
         is_nofo = issue.get("report_type") == "nofo" or issue["title"].startswith("Virginia NOFO Briefing")
         display_title = issue["title"].split(" | ", 1)[0] if is_nofo else issue["title"]
@@ -170,16 +183,18 @@ def build():
         if kind not in REPORT_ELIGIBILITY:
             kind = "other"
         destination_list = archive if cutoff and day < cutoff else latest
-        destination_list.append(f'<li class="block" data-type="{escape(kind, quote=True)}" data-date="{slug}"><div class="report-heading"><div><time datetime="{slug}">{day:%B %d, %Y}</time>'
+        destination_list.append(f'<li class="block" data-type="{escape(kind, quote=True)}" data-date="{iso_day}"><div class="report-heading"><div><time datetime="{iso_day}">{day:%B %d, %Y}</time>'
                                 f'<h3><a href="{url}">{escape(display_title)}</a></h3></div>{eligibility}</div>'
                                 f'<p>{escape(issue["summary"])}</p></li>')
-        article = [f'<article><div class="report-heading"><div><time{date_class} datetime="{slug}">{day:%B %d, %Y}</time>',
+        article = [f'<article><div class="report-heading"><div><time{date_class} datetime="{iso_day}">{day:%B %d, %Y}</time>',
                    f'<h1>{escape(display_title)}</h1></div>{eligibility}</div>']
         if issue.get("best_move"):
             article.append(f'<p class="best-move"><strong>Best move this week</strong><br>{escape(issue["best_move"])}</p>')
         article.append(paragraphs(issue["lead"]))
         if issue.get("report_type") == "formations":
             article.append(render_formations(issue["formations"]))
+        if kind == "employment":
+            article.append(render_employment(issue["employment"]))
         watchlist = [item for item in issue["items"] if is_nofo and item["category"].casefold() == "funding watchlist"]
         opportunities = [item for item in issue["items"] if item.get("date") and item not in watchlist]
         if opportunities:
@@ -216,10 +231,10 @@ def build():
             ET.SubElement(entry, key).text = value
         entries.append({"id": url, "url": url, "title": issue["title"],
                         "summary": issue["summary"], "content_text": "\n\n".join(filter(None, [issue.get("best_move"), issue["lead"]])),
-                        "date_published": f"{slug}T00:00:00Z",
-                        "_landscape": {"developments": issue["items"]}})
+                        "date_published": f"{iso_day}T00:00:00Z",
+                        "_landscape": {"developments": issue["items"], **({"employment": issue["employment"]} if kind == "employment" else {})}})
     for folder in OUTPUT.iterdir():
-        if folder.is_dir() and folder.name not in {day.isoformat() for day, _ in issues}:
+        if folder.is_dir() and folder.name not in {slug for _, slug, _ in issues}:
             raise ValueError(f"Remove the obsolete generated issue directory: {folder}")
     intro = escape(DESCRIPTION).replace("navigator@rbtc.tech", '<a href="mailto:navigator@rbtc.tech">navigator@rbtc.tech</a>')
     latest_empty = " hidden" if latest else ""
@@ -237,7 +252,7 @@ def build():
         '<label for="archive-type">Report type<select id="archive-type">'
         '<option value="">All report types</option><option value="nofo">NOFO Briefing</option>'
         '<option value="startup">Startup Briefing</option><option value="formations">Business Formation Briefing</option>'
-        '<option value="other">Other reports</option></select></label>'
+        '<option value="employment">Employment Briefing</option><option value="other">Other reports</option></select></label>'
         '<button type="button" id="archive-clear">Clear filters</button></div>'
         f'<p id="archive-status" class="archive-message" role="status">{archive_count}</p>'
         f'<p id="archive-empty" class="archive-message"{archive_empty}>No briefings older than 30 days yet.</p>'

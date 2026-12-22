@@ -1,0 +1,635 @@
+{
+  "report_type": "employment",
+  "title": "Region 2 Employment Landscape Briefing",
+  "summary": "Preliminary baseline: 31 deduplicated Region 2 job postings across 3 collected sources, with source coverage and a searchable listing inventory.",
+  "lead": "This briefing tracks advertised employment opportunities across the GO Virginia Region 2 footprint. It is a preliminary view of observed postings, not a comprehensive vacancy count. Source coverage will expand as more regional job boards are connected.",
+  "items": [],
+  "employment": {
+    "collected_at": "2026-12-22T02:02:07.103521+00:00",
+    "coverage": [
+      {
+        "id": "rbtc",
+        "name": "RBTC / RBIA",
+        "url": "https://jobs.rbtc.tech/jobs",
+        "status": "partial",
+        "count": 3
+      },
+      {
+        "id": "get2knownoke",
+        "name": "Get2KnowNoke",
+        "url": "https://jobs.get2knownoke.com/jobs",
+        "status": "feed_required",
+        "count": null
+      },
+      {
+        "id": "roanoke-chamber",
+        "name": "Roanoke Regional Chamber",
+        "url": "https://business.roanokechamber.org/jobs",
+        "status": "permission_required",
+        "count": null
+      },
+      {
+        "id": "greater-roanoke-works",
+        "name": "Greater Roanoke Works",
+        "url": "https://www.greaterroanokeworks.com/job-seekers/job-board/",
+        "status": "feed_required",
+        "count": null
+      },
+      {
+        "id": "vtcrc",
+        "name": "Virginia Tech Corporate Research Center",
+        "url": "https://www.vtcrc.com/jobs/",
+        "status": "partial",
+        "count": 3
+      },
+      {
+        "id": "roanoke-times",
+        "name": "Roanoke Times",
+        "url": "https://jobs.roanoke.com/",
+        "status": "permission_required",
+        "count": null
+      },
+      {
+        "id": "downtown-roanoke",
+        "name": "Downtown Roanoke Inc.",
+        "url": "https://www.downtownroanoke.org/doing-business-downtown/work-downtown/job-listings",
+        "status": "partial",
+        "count": 28
+      },
+      {
+        "id": "onward-nrv",
+        "name": "Onward NRV",
+        "url": "https://newrivervalleyva.org/work/jobs/",
+        "status": "directory",
+        "count": null
+      },
+      {
+        "id": "step-into-blacksburg",
+        "name": "Step Into Blacksburg",
+        "url": "https://stepintoblacksburg.org/work/job-seekers/recruitment-firms-job-boards/",
+        "status": "directory",
+        "count": null
+      },
+      {
+        "id": "montgomery-eda",
+        "name": "Montgomery County Economic Development",
+        "url": "https://yesmontgomeryva.org/living/job-seekers",
+        "status": "directory",
+        "count": null
+      },
+      {
+        "id": "floyd-eda",
+        "name": "Floyd County Economic Development",
+        "url": "https://yesfloydva.org/careers/",
+        "status": "directory",
+        "count": null
+      },
+      {
+        "id": "virginia-has-jobs",
+        "name": "Virginia Has Jobs – Roanoke/Lynchburg",
+        "url": "https://virginiahasjobs.com/roanoke-lynchburg-public/",
+        "status": "directory",
+        "count": null
+      }
+    ],
+    "postings": [
+      {
+        "id": "d1cf389657cc7ac566f4",
+        "title": "ASSISTANT COMMONWEALTH’S ATTORNEY",
+        "employer": "Montgomery County, VA Economic Development",
+        "location": "Christiansburg, Virginia",
+        "locality": "Montgomery",
+        "posted": "2026-12-17T15:37:34-05:00",
+        "salary": "USD 76984–123172 YEAR",
+        "job_type": "FULL_TIME",
+        "sources": [
+          {
+            "id": "rbtc",
+            "name": "RBTC / RBIA",
+            "url": "https://jobs.rbtc.tech/job/845/assistant-commonwealth-s-attorney/"
+          }
+        ]
+      },
+      {
+        "id": "7617a888932a5137ac54",
+        "title": "Electronics Drafter",
+        "employer": "VPT Inc.",
+        "location": "Blacksburg, Virginia",
+        "locality": "Montgomery",
+        "posted": "2026-12-07T15:14:47-05:00",
+        "salary": "USD 25.00–30.00 HOUR",
+        "job_type": "FULL_TIME",
+        "sources": [
+          {
+            "id": "rbtc",
+            "name": "RBTC / RBIA",
+            "url": "https://jobs.rbtc.tech/job/856/electronics-drafter/"
+          },
+          {
+            "id": "vtcrc",
+            "name": "Virginia Tech Corporate Research Center",
+            "url": "https://www.vtcrc.com/jobs/electronics-drafter-vpt-inc/"
+          }
+        ]
+      },
+      {
+        "id": "e7acb38a945324c4335f",
+        "title": "Mechanical/Process Engineer",
+        "employer": "VPT Inc.",
+        "location": "Blacksburg, Virginia",
+        "locality": "Montgomery",
+        "posted": "2026-12-07T15:25:18-05:00",
+        "salary": "USD 60000–120000 YEAR",
+        "job_type": "FULL_TIME",
+        "sources": [
+          {
+            "id": "rbtc",
+            "name": "RBTC / RBIA",
+            "url": "https://jobs.rbtc.tech/job/857/mechanical-process-engineer/"
+          },
+          {
+            "id": "vtcrc",
+            "name": "Virginia Tech Corporate Research Center",
+            "url": "https://www.vtcrc.com/jobs/mechanical-process-engineer-vpt-inc/"
+          }
+        ]
+      },
+      {
+        "id": "62f7078151283df9861e",
+        "title": "Critical IT Facility Engineer",
+        "employer": "Virginia Tech",
+        "location": "Blacksburg, VA",
+        "locality": "Montgomery",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "vtcrc",
+            "name": "Virginia Tech Corporate Research Center",
+            "url": "https://www.vtcrc.com/jobs/critical-it-facility-engineer-virginia-tech/"
+          }
+        ]
+      },
+      {
+        "id": "5504bdea7f6cb6389660",
+        "title": "Customer Service / Retail Sales Associate - Part-time",
+        "employer": "Milan Tobacconists, Inc",
+        "location": "Roanoke, VA",
+        "locality": "Roanoke (city/county unresolved)",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "downtown-roanoke",
+            "name": "Downtown Roanoke Inc.",
+            "url": "https://www.downtownroanoke.org/doing-business-downtown/work-downtown/job-listings"
+          }
+        ]
+      },
+      {
+        "id": "51bbc8d019bc9efebca8",
+        "title": "Linecook",
+        "employer": "Starr Hill",
+        "location": "Roanoke, VA",
+        "locality": "Roanoke (city/county unresolved)",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "downtown-roanoke",
+            "name": "Downtown Roanoke Inc.",
+            "url": "https://www.downtownroanoke.org/doing-business-downtown/work-downtown/job-listings"
+          }
+        ]
+      },
+      {
+        "id": "5a54c80b22a38b53d9ca",
+        "title": "Assistant Store Manager",
+        "employer": "Walkabout Outfitter.com",
+        "location": "Roanoke, VA",
+        "locality": "Roanoke (city/county unresolved)",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "downtown-roanoke",
+            "name": "Downtown Roanoke Inc.",
+            "url": "https://www.downtownroanoke.org/doing-business-downtown/work-downtown/job-listings"
+          }
+        ]
+      },
+      {
+        "id": "646ef49339f3da5e0bbc",
+        "title": "Shipping/Office Manager",
+        "employer": "CSpring CPAP Innovations",
+        "location": "Roanoke, VA",
+        "locality": "Roanoke (city/county unresolved)",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "downtown-roanoke",
+            "name": "Downtown Roanoke Inc.",
+            "url": "https://www.downtownroanoke.org/doing-business-downtown/work-downtown/job-listings"
+          }
+        ]
+      },
+      {
+        "id": "8f66cf9e9fe2aef8879c",
+        "title": "Dishwasher",
+        "employer": "Bread Craft",
+        "location": "Roanoke, VA",
+        "locality": "Roanoke (city/county unresolved)",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "downtown-roanoke",
+            "name": "Downtown Roanoke Inc.",
+            "url": "https://www.downtownroanoke.org/doing-business-downtown/work-downtown/job-listings"
+          }
+        ]
+      },
+      {
+        "id": "4b9c4a1fa201f0906bde",
+        "title": "Cook",
+        "employer": "Three Notch'd Brewing Company",
+        "location": "Roanoke, VA",
+        "locality": "Roanoke (city/county unresolved)",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "downtown-roanoke",
+            "name": "Downtown Roanoke Inc.",
+            "url": "https://www.downtownroanoke.org/doing-business-downtown/work-downtown/job-listings"
+          }
+        ]
+      },
+      {
+        "id": "6fb01cc3d476132906ab",
+        "title": "Part-Time Sales Associate",
+        "employer": "Walkabout Outfitter",
+        "location": "Roanoke, VA",
+        "locality": "Roanoke (city/county unresolved)",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "downtown-roanoke",
+            "name": "Downtown Roanoke Inc.",
+            "url": "https://www.downtownroanoke.org/doing-business-downtown/work-downtown/job-listings"
+          }
+        ]
+      },
+      {
+        "id": "93dbd74d69663e8e401a",
+        "title": "Historic Site Host/Guide",
+        "employer": "Historical Society of Western Virginia",
+        "location": "Roanoke, VA",
+        "locality": "Roanoke (city/county unresolved)",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "downtown-roanoke",
+            "name": "Downtown Roanoke Inc.",
+            "url": "https://www.downtownroanoke.org/doing-business-downtown/work-downtown/job-listings"
+          }
+        ]
+      },
+      {
+        "id": "27e5d28ba8fefb951959",
+        "title": "VP Private & Business Banking",
+        "employer": "Freedom First Credit Union",
+        "location": "Roanoke, VA",
+        "locality": "Roanoke (city/county unresolved)",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "downtown-roanoke",
+            "name": "Downtown Roanoke Inc.",
+            "url": "https://www.downtownroanoke.org/doing-business-downtown/work-downtown/job-listings"
+          }
+        ]
+      },
+      {
+        "id": "a90c81399802fe426dfb",
+        "title": "Teller II - West End",
+        "employer": "Freedom First Credit Union",
+        "location": "Roanoke, VA",
+        "locality": "Roanoke (city/county unresolved)",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "downtown-roanoke",
+            "name": "Downtown Roanoke Inc.",
+            "url": "https://www.downtownroanoke.org/doing-business-downtown/work-downtown/job-listings"
+          }
+        ]
+      },
+      {
+        "id": "b3f8e2754e0fd2e7c66b",
+        "title": "Marketing Specialist III",
+        "employer": "Freedom First Credit Union",
+        "location": "Roanoke, VA",
+        "locality": "Roanoke (city/county unresolved)",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "downtown-roanoke",
+            "name": "Downtown Roanoke Inc.",
+            "url": "https://www.downtownroanoke.org/doing-business-downtown/work-downtown/job-listings"
+          }
+        ]
+      },
+      {
+        "id": "33967ca443dcfb4d62fc",
+        "title": "Branch Manager - Towers",
+        "employer": "Freedom First Credit Union",
+        "location": "Roanoke, VA",
+        "locality": "Roanoke (city/county unresolved)",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "downtown-roanoke",
+            "name": "Downtown Roanoke Inc.",
+            "url": "https://www.downtownroanoke.org/doing-business-downtown/work-downtown/job-listings"
+          }
+        ]
+      },
+      {
+        "id": "73f7d2c33d20a74c2f79",
+        "title": "Branch Manager - Bonsack",
+        "employer": "Freedom First Credit Union",
+        "location": "Roanoke, VA",
+        "locality": "Roanoke (city/county unresolved)",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "downtown-roanoke",
+            "name": "Downtown Roanoke Inc.",
+            "url": "https://www.downtownroanoke.org/doing-business-downtown/work-downtown/job-listings"
+          }
+        ]
+      },
+      {
+        "id": "173973507bfbaf6758e1",
+        "title": "Bartender",
+        "employer": "Liberty Trust",
+        "location": "Roanoke, VA",
+        "locality": "Roanoke (city/county unresolved)",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "downtown-roanoke",
+            "name": "Downtown Roanoke Inc.",
+            "url": "https://www.downtownroanoke.org/doing-business-downtown/work-downtown/job-listings"
+          }
+        ]
+      },
+      {
+        "id": "9d8ef6c3534bb9d97246",
+        "title": "Server",
+        "employer": "The Liberty Trust",
+        "location": "Roanoke, VA",
+        "locality": "Roanoke (city/county unresolved)",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "downtown-roanoke",
+            "name": "Downtown Roanoke Inc.",
+            "url": "https://www.downtownroanoke.org/doing-business-downtown/work-downtown/job-listings"
+          }
+        ]
+      },
+      {
+        "id": "eb1b648ae6e0411566cc",
+        "title": "Restaurant Manager",
+        "employer": "The Liberty Trust",
+        "location": "Roanoke, VA",
+        "locality": "Roanoke (city/county unresolved)",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "downtown-roanoke",
+            "name": "Downtown Roanoke Inc.",
+            "url": "https://www.downtownroanoke.org/doing-business-downtown/work-downtown/job-listings"
+          }
+        ]
+      },
+      {
+        "id": "02cf53bb67ec842b534b",
+        "title": "Assistant Taproom Manager",
+        "employer": "Parkway Brewing Company- Downtown",
+        "location": "Roanoke, VA",
+        "locality": "Roanoke (city/county unresolved)",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "downtown-roanoke",
+            "name": "Downtown Roanoke Inc.",
+            "url": "https://www.downtownroanoke.org/doing-business-downtown/work-downtown/job-listings"
+          }
+        ]
+      },
+      {
+        "id": "2e612dc47419bb7d1aef",
+        "title": "Bar Staff",
+        "employer": "Parkway Brewing Company- Downtown",
+        "location": "Roanoke, VA",
+        "locality": "Roanoke (city/county unresolved)",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "downtown-roanoke",
+            "name": "Downtown Roanoke Inc.",
+            "url": "https://www.downtownroanoke.org/doing-business-downtown/work-downtown/job-listings"
+          }
+        ]
+      },
+      {
+        "id": "2bb66ce4d51f21552cf1",
+        "title": "Kitchen Staff",
+        "employer": "Parkway Brewing Company- Downtown",
+        "location": "Roanoke, VA",
+        "locality": "Roanoke (city/county unresolved)",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "downtown-roanoke",
+            "name": "Downtown Roanoke Inc.",
+            "url": "https://www.downtownroanoke.org/doing-business-downtown/work-downtown/job-listings"
+          }
+        ]
+      },
+      {
+        "id": "3439eb02ee70b7a8f755",
+        "title": "Servers and Cook",
+        "employer": "Six and Sky",
+        "location": "Roanoke, VA",
+        "locality": "Roanoke (city/county unresolved)",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "downtown-roanoke",
+            "name": "Downtown Roanoke Inc.",
+            "url": "https://www.downtownroanoke.org/doing-business-downtown/work-downtown/job-listings"
+          }
+        ]
+      },
+      {
+        "id": "3b7ab5b34d4a6c14d074",
+        "title": "Assistant Store Manager",
+        "employer": "Orvis Roanoke",
+        "location": "Roanoke, VA",
+        "locality": "Roanoke (city/county unresolved)",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "downtown-roanoke",
+            "name": "Downtown Roanoke Inc.",
+            "url": "https://www.downtownroanoke.org/doing-business-downtown/work-downtown/job-listings"
+          }
+        ]
+      },
+      {
+        "id": "2c3a0a235b6b0f8236cc",
+        "title": "Bartender/Server",
+        "employer": "Table 50",
+        "location": "Roanoke, VA",
+        "locality": "Roanoke (city/county unresolved)",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "downtown-roanoke",
+            "name": "Downtown Roanoke Inc.",
+            "url": "https://www.downtownroanoke.org/doing-business-downtown/work-downtown/job-listings"
+          }
+        ]
+      },
+      {
+        "id": "2c7f93cac71232c1ccac",
+        "title": "Program Coordinator",
+        "employer": "Community Youth Program",
+        "location": "Roanoke, VA",
+        "locality": "Roanoke (city/county unresolved)",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "downtown-roanoke",
+            "name": "Downtown Roanoke Inc.",
+            "url": "https://www.downtownroanoke.org/doing-business-downtown/work-downtown/job-listings"
+          }
+        ]
+      },
+      {
+        "id": "059abcc3e1b76bb5ef76",
+        "title": "Seasonal Part-Time Sales Associate",
+        "employer": "The French Farmhouse",
+        "location": "Roanoke, VA",
+        "locality": "Roanoke (city/county unresolved)",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "downtown-roanoke",
+            "name": "Downtown Roanoke Inc.",
+            "url": "https://www.downtownroanoke.org/doing-business-downtown/work-downtown/job-listings"
+          }
+        ]
+      },
+      {
+        "id": "9e766e7f9642b82a7ecd",
+        "title": "Director of Philanthropy",
+        "employer": "Opera Roanoke",
+        "location": "Roanoke, VA",
+        "locality": "Roanoke (city/county unresolved)",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "downtown-roanoke",
+            "name": "Downtown Roanoke Inc.",
+            "url": "https://www.downtownroanoke.org/doing-business-downtown/work-downtown/job-listings"
+          }
+        ]
+      },
+      {
+        "id": "47de8642a2a5dfa33e7d",
+        "title": "Smoothie Bar Barista",
+        "employer": "Fruits & Roots",
+        "location": "Roanoke, VA",
+        "locality": "Roanoke (city/county unresolved)",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "downtown-roanoke",
+            "name": "Downtown Roanoke Inc.",
+            "url": "https://www.downtownroanoke.org/doing-business-downtown/work-downtown/job-listings"
+          }
+        ]
+      },
+      {
+        "id": "d1aceda858f277df8c5b",
+        "title": "Barista OR front desk cashier",
+        "employer": "Cello coffee house",
+        "location": "Roanoke, VA",
+        "locality": "Roanoke (city/county unresolved)",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "downtown-roanoke",
+            "name": "Downtown Roanoke Inc.",
+            "url": "https://www.downtownroanoke.org/doing-business-downtown/work-downtown/job-listings"
+          }
+        ]
+      }
+    ]
+  }
+}
