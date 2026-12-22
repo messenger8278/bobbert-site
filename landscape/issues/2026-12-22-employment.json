@@ -1,11 +1,11 @@
 {
   "report_type": "employment",
   "title": "Aggregated Regional Employment Opportunities",
-  "summary": "An aggregated report of job opportunities posted on regional job boards. Preliminary baseline: 31 deduplicated Region 2 job postings across 3 collected sources, with source coverage and a searchable listing inventory.",
+  "summary": "An aggregated report of job opportunities posted on regional job boards. Preliminary baseline: 307 deduplicated Region 2 job postings across 5 collected sources, with source coverage and a searchable listing inventory.",
   "lead": "This briefing tracks advertised employment opportunities across the GO Virginia Region 2 footprint. It is a preliminary view of observed postings, not a comprehensive vacancy count. Source coverage will expand as more regional job boards are connected.",
   "items": [],
   "employment": {
-    "collected_at": "2026-12-22T02:02:07.103521+00:00",
+    "collected_at": "2026-12-22T15:29:13.513881+00:00",
     "coverage": [
       {
         "id": "rbtc",
@@ -89,6 +89,27 @@
         "name": "Virginia Has Jobs – Roanoke/Lynchburg",
         "url": "https://virginiahasjobs.com/roanoke-lynchburg-public/",
         "status": "directory",
+        "count": null
+      },
+      {
+        "id": "lynchburg-eda",
+        "name": "Opportunity Lynchburg",
+        "url": "https://www.opportunitylynchburg.com/jobs-results/",
+        "status": "partial",
+        "count": 250
+      },
+      {
+        "id": "say-yes-lyh",
+        "name": "Say Yes to LYH Region",
+        "url": "https://sayyestolyhregion.org/find-a-job/",
+        "status": "partial",
+        "count": 60
+      },
+      {
+        "id": "lynchburg-alliance",
+        "name": "Lynchburg Regional Business Alliance",
+        "url": "https://business.lynchburgregion.org/jobs/",
+        "status": "needs_review",
         "count": null
       }
     ],
@@ -629,7 +650,4720 @@
             "url": "https://www.downtownroanoke.org/doing-business-downtown/work-downtown/job-listings"
           }
         ]
+      },
+      {
+        "id": "2906719787db615a0538",
+        "title": "Plumbing Fabricator/Assembler I",
+        "employer": "Moore's Electrical & Mechanical",
+        "location": "Altavista, VA",
+        "locality": "Campbell",
+        "posted": "2026-12-16",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2338723f101c0001e5b318/plumbing-fabricator-assembler-i?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "7ba213de9d487f0ee850",
+        "title": "Merchandising",
+        "employer": "PHG Retail Services",
+        "location": "Appomattox, VA",
+        "locality": "Appomattox",
+        "posted": "2026-12-16",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22d8c7d0ece900019d51f5/merchandising?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "1e0d767dd23036314f30",
+        "title": "Plumbing Fabricator/Assembler II",
+        "employer": "Moore's Electrical & Mechanical",
+        "location": "Altavista, VA",
+        "locality": "Campbell",
+        "posted": "2026-12-16",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2338733f101c0001e5b321/plumbing-fabricator-assembler-ii?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "960d2194bbc54852d326",
+        "title": "Store Clerk",
+        "employer": "Go-Mart 0121",
+        "location": "Bedford, VA",
+        "locality": "Bedford",
+        "posted": "2026-12-16",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b230bd896374d0001308710/store-clerk?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "6461ad1b3f3420bfe669",
+        "title": "Pipe Fabricator/Welder II",
+        "employer": "Moore's Electrical & Mechanical",
+        "location": "Altavista, VA",
+        "locality": "Campbell",
+        "posted": "2026-12-16",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b23387296374d0001309662/pipe-fabricator-welder-ii?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "a1bee7469712d4f5f23a",
+        "title": "Pipe Fabricator/Welder I",
+        "employer": "Moore's Electrical & Mechanical",
+        "location": "Altavista, VA",
+        "locality": "Campbell",
+        "posted": "2026-12-16",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2338733f101c0001e5b31c/pipe-fabricator-welder-i?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "c9cb32f6dfee55de55c4",
+        "title": "Forklift Operator",
+        "employer": "Manpower Group",
+        "location": "Altavista, VA",
+        "locality": "Campbell",
+        "posted": "2026-12-16",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22d260d0ece900019d469e/forklift-operator?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "ce1c09cffbd838b58a0b",
+        "title": "Manufacturing Operator - 2nd Shift - Altavista VA Plant",
+        "employer": "Abbott Laboratories",
+        "location": "Altavista, VA",
+        "locality": "Campbell",
+        "posted": "2026-12-16",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22e66696374d00013051c1/manufacturing-operator-2nd-shift-altavista-va-plant?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "9a130e9c61fa5d4ee54b",
+        "title": "Manufacturing Operator - 2nd Shift - Altavista VA Plant",
+        "employer": "Abbott Laboratories",
+        "location": "Altavista, VA",
+        "locality": "Campbell",
+        "posted": "2026-12-16",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22d84bd0ece900019d4f8d/manufacturing-operator-2nd-shift-altavista-va-plant?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "5ee41a73146d06c2cc6f",
+        "title": "Manufacturing Operator - 2nd Shift - Altavista VA Plant",
+        "employer": "Abbott Laboratories",
+        "location": "Altavista, VA",
+        "locality": "Campbell",
+        "posted": "2026-12-16",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22d84bd0ece900019d4f8a/manufacturing-operator-2nd-shift-altavista-va-plant?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "3d6bcd6d9b9cbe678510",
+        "title": "Senior Associate, Order Management",
+        "employer": "L3Harris",
+        "location": "Forest, VA",
+        "locality": "Bedford",
+        "posted": "2026-12-16",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22d3163c749d0001d2091c/senior-associate-order-management?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "87aed6bc9ba38cb94960",
+        "title": "Career Services Navigator",
+        "employer": "Central VA Community College",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-16",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b233a5896374d00013098dd/career-services-navigator?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "0e18523079c137a6d8b4",
+        "title": "Fabrication Apprentice",
+        "employer": "Moore's Electrical & Mechanical",
+        "location": "Altavista, VA",
+        "locality": "Campbell",
+        "posted": "2026-12-16",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2338733f101c0001e5b320/fabrication-apprentice?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "b56457188fed23b1fa72",
+        "title": "Manufacturing Operator - 2nd Shift - Altavista VA Plant",
+        "employer": "Abbott Laboratories",
+        "location": "Altavista, VA",
+        "locality": "Campbell",
+        "posted": "2026-12-16",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22e6653f101c0001e56c3a/manufacturing-operator-2nd-shift-altavista-va-plant?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "f0c52cddccbd24f5c749",
+        "title": "Delivery Specialist",
+        "employer": "O'Reilly Auto Parts",
+        "location": "Brookneal, VA",
+        "locality": "Campbell",
+        "posted": "2026-12-16",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22be9ed0ece900019d2be2/delivery-specialist?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "a63aa22aed69eb5f216e",
+        "title": "Environmental Health & Safety (EHS) Intern",
+        "employer": "BWX Technologies, Inc.",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-16",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22fa1a96374d0001307849/environmental-health-safety-ehs-intern?lic=1466&uid=33093"
+          },
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=21ef300507ec782b"
+          }
+        ]
+      },
+      {
+        "id": "71079fe5945a443459be",
+        "title": "Banking Certified STeamLead Trainee (External Only)",
+        "employer": "GPM Investments, LLC",
+        "location": "Moneta, VA",
+        "locality": "Bedford",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c40b4a1e030001e192c3/banking-certified-steamlead-trainee-external-only?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "6f5d7cf9a13335b9235e",
+        "title": "Track Maintenance",
+        "employer": "Boyd Gaming",
+        "location": "Vinton, VA",
+        "locality": "Roanoke (city/county unresolved)",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c3c34a1e030001e066b2/track-maintenance?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "6377da523de338f2e2cd",
+        "title": "Litigation Paralegal (remote flex)",
+        "employer": "Jacoby & Meyers",
+        "location": "Bedford, VA",
+        "locality": "Bedford",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c4754a1e030001e2b46d/litigation-paralegal-remote-flex?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "19dc0de2cd53431491a2",
+        "title": "Long-Term Substitute - Instructional Assistant",
+        "employer": "T C MILLER ACADEMY",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b210470083603000193c558/long-term-substitute-instructional-assistant?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "5d6ab217f1c49a4ac5fd",
+        "title": "Store Associate",
+        "employer": "CVS",
+        "location": "Madison Heights, VA",
+        "locality": "Amherst",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2164055bd3be00014a7c4f/store-associate?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "5f30d7d313739e816236",
+        "title": "Certified Flagger",
+        "employer": "PeopleReady",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b222bc3d8dac80001470345/certified-flagger?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "7c192322bacfdfd5afc9",
+        "title": "Travel Physical Therapist - $1,542 per week",
+        "employer": "PRIDE Health",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c41b4a1e030001e1b616/travel-physical-therapist-1-542-per-week?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "e0424893880e2a5d71d9",
+        "title": "Server - Lynchburg Chili's",
+        "employer": "Chili's",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b21c3a9fa7efb0001f7b213/server-lynchburg-chili-s?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "27a52efc8478769ecf86",
+        "title": "RN - Behavioral Health",
+        "employer": "Allied Resources Medical Staffing",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b21984bfa7efb0001f77caf/rn-behavioral-health?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "c792573d89b3007e2aa2",
+        "title": "PT Frozen Food Dairy Associate",
+        "employer": "Food Lion",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c3e64a1e030001e10bce/pt-frozen-food-dairy-associate?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "cd21f5e00e04bf5d691e",
+        "title": "General Cleaner",
+        "employer": "The Budd Group",
+        "location": "Amherst, VA",
+        "locality": "Amherst",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b227bc0d8dac80001471382/general-cleaner?lic=1466&uid=33093"
+          },
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=5f3f31d3324c42f1"
+          }
+        ]
+      },
+      {
+        "id": "dfd87c4dc15eba184a26",
+        "title": "Retail Sales Associate",
+        "employer": "Best Buy",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b228a231e7bdb00014eca56/retail-sales-associate?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "6fe33d7b6a56cadfa973",
+        "title": "Mechanical Engineer",
+        "employer": "Naval Nuclear Laboratory",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c4ad4a1e030001e365a0/mechanical-engineer?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "48b7e6b0eed6f4fdc518",
+        "title": "Retail Services Experience Supervisor",
+        "employer": "Best Buy",
+        "location": "Forest, VA",
+        "locality": "Bedford",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c3c04a1e030001e05a48/retail-services-experience-supervisor?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "17cbf9a504efefffe5d9",
+        "title": "Locum Tenens Nurse Practitioner - Oncology - $85-110 per hour",
+        "employer": "Weatherby Healthcare",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c4754a1e030001e2b473/locum-tenens-nurse-practitioner-oncology-85-110-per-hour?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "aeab685947f8527cb396",
+        "title": "Physical Therapist (PRN)",
+        "employer": "Westminster Canterbury Lynchburg, Inc.",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c3ec4a1e030001e125d9/physical-therapist-prn?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "a8c9e4b1e8d0a1956d7a",
+        "title": "Sr Associate, Finance",
+        "employer": "L3Harris",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b218316083603000197bd0b/sr-associate-finance?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "03c440b8ffb1f7777181",
+        "title": "Project Coordinator: Residential Roofing",
+        "employer": "Cenvar Roofing & Solar",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c4a04a1e030001e32344/project-coordinator-residential-roofing?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "622114b0bd11408a7ecc",
+        "title": "Service Technician",
+        "employer": "Unipol Banca Spa",
+        "location": "Rustburg, VA",
+        "locality": "Campbell",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c3d24a1e030001e0b13f/service-technician?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "e79409982e804f5752e1",
+        "title": "School Nutrition Associate (4 Hours)",
+        "employer": "HERITAGE HIGH SCHOOL",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b210470083603000193c553/school-nutrition-associate-4-hours?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "0d028926619c2a2f63e3",
+        "title": "Locum Tenens Physician Assistant - Oncology - $85-110 per hour",
+        "employer": "Weatherby Healthcare",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c3f94a1e030001e15017/locum-tenens-physician-assistant-oncology-85-110-per-hour?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "90ec1acede52b25bd38e",
+        "title": "Customer Service Associate",
+        "employer": "Walgreens",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22896c1e7bdb00014ec8be/customer-service-associate?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "68292d4a0b915b70569f",
+        "title": "Industrial Maintenance Supervisor",
+        "employer": "Flowers Foods & Subsidiaries",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c3bd4a1e030001e04e9b/industrial-maintenance-supervisor?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "a69d0989c59fbc6ee0a8",
+        "title": "Benefit Programs Specialist",
+        "employer": "City of Lynchburg, VA",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c4b44a1e030001e38c47/benefit-programs-specialist?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "e34b8d956a14f5ba173c",
+        "title": "Scale Operator",
+        "employer": "Gerdau",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b21901e083603000197d5be/scale-operator?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "5d712f428743f56d00d0",
+        "title": "Physical Therapist- Homecare",
+        "employer": "Carilion Clinic",
+        "location": "Hardy, VA",
+        "locality": "Franklin",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2151945bd3be00014a66b9/physical-therapist-homecare?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "084bfcee437893e66549",
+        "title": "Geek Squad Agent (Retail Store)",
+        "employer": "Best Buy",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b228a233360c3000167f442/geek-squad-agent-retail-store?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "911dfd774806d21d721b",
+        "title": "Packaging Machine Operator - Foods",
+        "employer": "PepsiCo",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c3d54a1e030001e0bb6e/packaging-machine-operator-foods?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "be9a69032b7010ff7c74",
+        "title": "Supervisor, Retail Sales",
+        "employer": "Goodwill Industries Works, LLC",
+        "location": "Moneta, VA",
+        "locality": "Bedford",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22d889d0ece900019d50ed/supervisor-retail-sales?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "aa3a6de7236934b5e42d",
+        "title": "Member Specialist",
+        "employer": "Manpower Group",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b218313083603000197bb9d/member-specialist?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "5b923c9b7cd172f11768",
+        "title": "Assistant Service Manager",
+        "employer": "Texas Roadhouse",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22b4e43c749d0001d1e2fa/assistant-service-manager?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "7e7138eb8f87b465cdb3",
+        "title": "Travel Skilled Nursing Facility (SNF) Physical Therapist - $2,050 per week",
+        "employer": "SkyBridge Healthcare",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c48d4a1e030001e2dac8/travel-skilled-nursing-facility-snf-physical-therapist-2-050-per-week?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "c1bf7d4d8d281c3c9726",
+        "title": "Heavy Haul Truck Driver",
+        "employer": "Warker LLC",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c4f34a1e030001e4cf95/heavy-haul-truck-driver?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "a2231e11485ea4a369bf",
+        "title": "Travel Skilled Nursing Facility (SNF) Physical Therapist - $2,500 per week",
+        "employer": "SkyBridge Healthcare",
+        "location": "Altavista, VA",
+        "locality": "Campbell",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c4304a1e030001e1e8e4/travel-skilled-nursing-facility-snf-physical-therapist-2-500-per-week?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "d1b2d08e711c71cbdce3",
+        "title": "Technical Process Operator (Zipper)",
+        "employer": "The Clorox Company",
+        "location": "Amherst, VA",
+        "locality": "Amherst",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22d537d0ece900019d4a1d/technical-process-operator-zipper?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "b9f4d2930e1be62a75ba",
+        "title": "CDL Driver",
+        "employer": "Warker LLC",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c4494a1e030001e2444b/cdl-driver?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "1371f6bd7de0d11527b4",
+        "title": "Loader / Unloader",
+        "employer": "PeopleReady",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b222bc3fa7efb0001f7d63b/loader-unloader?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "b2630f61454ec41ec89f",
+        "title": "Geek Squad Agent (Retail Store)",
+        "employer": "Best Buy",
+        "location": "Forest, VA",
+        "locality": "Bedford",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c4ad4a1e030001e365a4/geek-squad-agent-retail-store?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "3be8ba4feca21e5abf39",
+        "title": "23198 - Operator Maintenance",
+        "employer": "Virginia Department of Transportation",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c45c4a1e030001e2753d/23198-operator-maintenance?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "04d18d0612d1aab812ff",
+        "title": "Travel CT Technologist - $2,047 per week",
+        "employer": "Health Carousel",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c3db4a1e030001e0dc97/travel-ct-technologist-2-047-per-week?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "6655527cdc37d7d6bed7",
+        "title": "Project Technician",
+        "employer": "Westminster Canterbury Lynchburg, Inc.",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c4704a1e030001e2a3ce/project-technician?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "1606346f4cfb0bfcc373",
+        "title": "PT Customer Service Leader",
+        "employer": "Food Lion",
+        "location": "Amherst, VA",
+        "locality": "Amherst",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c4b44a1e030001e389de/pt-customer-service-leader?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "fb77b452bb518824b6d8",
+        "title": "School Nutrition Associate (6 Hours)",
+        "employer": "SANDUSKY MIDDLE SCHOOL",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2104705bd3be00014a306d/school-nutrition-associate-6-hours?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "fffc7d86ea81ed934148",
+        "title": "Sanitation Tech",
+        "employer": "ABM",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b21de25fa7efb0001f7c2a9/sanitation-tech?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "4a4f4b6633d54dee710b",
+        "title": "Assistant Coach - JV Baseball",
+        "employer": "E C GLASS HIGH SCHOOL",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b210470083603000193c555/assistant-coach-jv-baseball?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "6714e1157ab99960e59b",
+        "title": "Sales Specialist Pro",
+        "employer": "Lowes",
+        "location": "Madison Heights, VA",
+        "locality": "Amherst",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22bf913c749d0001d1ef7c/sales-specialist-pro?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "170f7c35fca9027a447d",
+        "title": "Geek Squad Advanced Repair Technician",
+        "employer": "Best Buy",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b228a233360c3000167f44b/geek-squad-advanced-repair-technician?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "a191939af779850e811e",
+        "title": "Instructional Assistant - Special Education",
+        "employer": "SANDUSKY MIDDLE SCHOOL",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2104705bd3be00014a3069/instructional-assistant-special-education?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "22fe6a85e44a3ba35658",
+        "title": "Commercial Sales Manager",
+        "employer": "AutoZone",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c4684a1e030001e285fc/commercial-sales-manager?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "4e14f1a2578d1f7267f0",
+        "title": "HVAC Mechanic",
+        "employer": "Westminster Canterbury Lynchburg, Inc.",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c4f94a1e030001e4e2f5/hvac-mechanic?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "5401f228059b9f29f79b",
+        "title": "Executive Director",
+        "employer": "The Smith Mountain Lake Center, Inc.",
+        "location": "Hardy, VA",
+        "locality": "Franklin",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c4734a1e030001e2b0f0/executive-director?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "f920e80f3137de2b7894",
+        "title": "Patient Services Coordinator",
+        "employer": "CORA Physical Therapy",
+        "location": "Hardy, VA",
+        "locality": "Franklin",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c45c4a1e030001e27548/patient-services-coordinator?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "77778b110c772e71dbe6",
+        "title": "Substance Use Counselor",
+        "employer": "Lynchburg Comprehensive Treatment Center",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b211c525bd3be00014a35ab/substance-use-counselor?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "efc0d2aab0779cc63763",
+        "title": "Universal Branch Representative I",
+        "employer": "Virginia Credit Union",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c49f4a1e030001e31ae5/universal-branch-representative-i?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "855bf6e8a6b235e2f082",
+        "title": "Litigation Paralegal (Temp- Remote)",
+        "employer": "Jacoby & Meyers",
+        "location": "Altavista, VA",
+        "locality": "Campbell",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c3eb4a1e030001e122f2/litigation-paralegal-temp-remote?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "d1899186ac5fed7ac2bc",
+        "title": "Med Surg Travel Nurse",
+        "employer": "Centra Lynchburg General Hospital",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b21b358d8dac8000146d18b/med-surg-travel-nurse?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "9088b7f0ebea6a112601",
+        "title": "Retail Merchandiser",
+        "employer": "Retail Odyssey",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22d5373c749d0001d20b99/retail-merchandiser?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "9987b537840a7deebfb6",
+        "title": "Retail Warehouse Associate",
+        "employer": "Best Buy",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b228a231e7bdb00014eca6d/retail-warehouse-associate?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "38e1f98e4d3571d8b71f",
+        "title": "Biomed Service Specialist- Field Technician",
+        "employer": "DaVita",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c4b54a1e030001e38c98/biomed-service-specialist-field-technician?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "118027e2e329d7abfa3c",
+        "title": "Travel Physical Therapist - $2,035 per week",
+        "employer": "Anders Group",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c3c94a1e030001e083c5/travel-physical-therapist-2-035-per-week?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "d6643685de43202fc61f",
+        "title": "Line Cook - Lynchburg Chili's",
+        "employer": "Chili's",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b21c3a9fa7efb0001f7b226/line-cook-lynchburg-chili-s?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "fbd30c9430cf02cec7f1",
+        "title": "RN - Behavioral Health",
+        "employer": "Allied Resources Medical Staffing",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b21980ffa7efb0001f77c6b/rn-behavioral-health?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "66970c1be2ffb5208060",
+        "title": "Shift Lead",
+        "employer": "Walgreens",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2288b61e7bdb00014ec781/shift-lead?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "a2538f3e48ed5814f3d4",
+        "title": "Store Associate",
+        "employer": "CVS",
+        "location": "Madison Heights, VA",
+        "locality": "Amherst",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c1b43c749d0001d1f268/store-associate?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "862994beb3d440c71137",
+        "title": "Early Intervention Elementary Teacher (Immediate Opening)",
+        "employer": "Concord Elementary School",
+        "location": "Concord, VA",
+        "locality": "Campbell",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b225b1ed8dac80001470b27/early-intervention-elementary-teacher-immediate-opening?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "29bf414b80b573f96f5f",
+        "title": "LPN/RN -Care Partner - Health Services - Nights",
+        "employer": "Westminster Canterbury Lynchburg, Inc.",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-15",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c43a4a1e030001e20b40/lpn-rn-care-partner-health-services-nights?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "10e0681c34d64736d276",
+        "title": "CDL A Team Owner Operator (24174)",
+        "employer": "Clark Transfer",
+        "location": "Bedford, VA",
+        "locality": "Bedford",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c4eb4a1e030001e4a78e/cdl-a-team-owner-operator-24174?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "0b18d2bef4c52b7d95ee",
+        "title": "Long Term Substitute Special Education Assistant-Highly Structured",
+        "employer": "Leesville Road Elementary School",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b21059d5bd3be00014a30a5/long-term-substitute-special-education-assistant-highly-structured?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "4a787f5051f0cca7309d",
+        "title": "Dietary Cook",
+        "employer": "Saber Healthcare Group",
+        "location": "Moneta, VA",
+        "locality": "Bedford",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c3b64a1e030001e037da/dietary-cook?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "c8bed174ab9e42170094",
+        "title": "RN - PCU",
+        "employer": "Cynet Health",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b203b2670e8ba0001b6e051/rn-pcu?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "8535c973510a7b271fa4",
+        "title": "Summer Sales Internship - Make $7,000 - $20,000+ (Training Provided)",
+        "employer": "Lotus Sales",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b1fe1fe70e8ba0001b6b3d6/summer-sales-internship-make-7-000-20-000-training-provided?lic=1466&uid=33093"
+          },
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=99599c9d4ccc60a3"
+          }
+        ]
+      },
+      {
+        "id": "86b9a7cfaf2562715090",
+        "title": "ICU/CCU Registered Nurse",
+        "employer": "MedPro Healthcare Staffing",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6af8b8e681290e00016a2e85/icu-ccu-registered-nurse?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "90d897f608cbf769319f",
+        "title": "Account Manager-Group Benefits",
+        "employer": "The Standard",
+        "location": "Altavista, VA",
+        "locality": "Campbell",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c3f14a1e030001e1446b/account-manager-group-benefits?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "e61badd76f3f8f5437bb",
+        "title": "Veterinary Office Receptionist",
+        "employer": "Rustburg Veterinary Clinic",
+        "location": "Rustburg, VA",
+        "locality": "Campbell",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c4d84a1e030001e4417c/veterinary-office-receptionist?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "287411f3bd791811a276",
+        "title": "Rehab Tech",
+        "employer": "Fairmont Crossing Health & Rehab Center",
+        "location": "Amherst, VA",
+        "locality": "Amherst",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2172812eb3050001c5942c/rehab-tech?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "204b8e80fa331658ffef",
+        "title": "Full Time - Sales Specialist - Millwork - Day",
+        "employer": "Lowe's Hagerstown MD",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c4784a1e030001e2c1e2/full-time-sales-specialist-millwork-day?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "3d12589296a8693f14ed",
+        "title": "Med-Surg Registered Nurse",
+        "employer": "MedPro Healthcare Staffing",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b00a2f29aa8540001de5c3d/med-surg-registered-nurse?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "fd17ad5b400db0b4e394",
+        "title": "Travel RN - Med/Surg",
+        "employer": "American Traveler Staffing Professionals",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b21884d083603000197c8ac/travel-rn-med-surg?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "b7d361aed9da67cbfba8",
+        "title": "Med-Surg Registered Nurse",
+        "employer": "MedPro Healthcare Staffing",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b00a2f19aa8540001de5c37/med-surg-registered-nurse?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "dea10e4c3a39c2556609",
+        "title": "Caregiver | Company Hiring",
+        "employer": "SRI Management",
+        "location": "Bedford, VA",
+        "locality": "Bedford",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2172572eb3050001c4ba22/caregiver-company-hiring?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "8b1a5032ab39a7eb91ae",
+        "title": "Cashier/Sales Associate - Store 511",
+        "employer": "Apple Market",
+        "location": "Moneta, VA",
+        "locality": "Bedford",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b207ecf083603000193a612/cashier-sales-associate-store-511?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "4437d1b98fe0432a0294",
+        "title": "Lynchburg Contact Center Support Services Rep I/II",
+        "employer": "Apple Federal Credit Union",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2172ad2eb3050001c6737f/lynchburg-contact-center-support-services-rep-i-ii?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "9e0adbcd7420d072a090",
+        "title": "Valet Attendant-1",
+        "employer": "Boyd Gaming",
+        "location": "Vinton, VA",
+        "locality": "Roanoke (city/county unresolved)",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c5034a1e030001e4f471/valet-attendant-1?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "7b298339d4f6bfb26ac6",
+        "title": "Foster Care Advocate",
+        "employer": "Impact Living Services",
+        "location": "Forest, VA",
+        "locality": "Bedford",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b21726f2eb3050001c534ee/foster-care-advocate?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "59fa835c20f714af2bf3",
+        "title": "PCU/Step-down Nurse",
+        "employer": "MedPro Healthcare Staffing",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6af8b8e681290e00016a2e84/pcu-step-down-nurse?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "054e82e89180fc0768cd",
+        "title": "CDL A Truck Driver",
+        "employer": "Coastal Elite Pro",
+        "location": "Rustburg, VA",
+        "locality": "Campbell",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2172332eb3050001c4062c/cdl-a-truck-driver?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "27df2c9c1289aab69624",
+        "title": "Patient Coordinator",
+        "employer": "Ivy Rehab",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2158ea5bd3be00014a6e6f/patient-coordinator?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "7efc19b5323cd1180636",
+        "title": "Summer Associate (Summer 2027)",
+        "employer": "Guy F. Atkinson Construction",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b202421f4bc3600018f0a8a/summer-associate-summer-2027?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "b2b54a18e6a07309d3f1",
+        "title": "Senior Software Tester",
+        "employer": "Syms Strategic Group, LLC (SSG)",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c4d44a1e030001e4281c/senior-software-tester?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "92713fa26a9acb06f0a4",
+        "title": "EHS Specialist",
+        "employer": "BGF Industries, Inc",
+        "location": "Altavista, VA",
+        "locality": "Campbell",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c5144a1e030001e52f36/ehs-specialist?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "31d6a846c96a4db6a072",
+        "title": "STREET MAINT TECH I",
+        "employer": "City of Lynchburg, VA",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c4304a1e030001e1e704/street-maint-tech-i?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "250d76a42f38f46167aa",
+        "title": "Outdoor Rec Programming Coordinator (Trips)",
+        "employer": "Liberty University",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2025fbf4bc3600018ff328/outdoor-rec-programming-coordinator-trips?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "0547510d3ead036dbdb3",
+        "title": "Certified Nursing Assistant",
+        "employer": "Live Well Homecare",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2172a32eb3050001c63e57/certified-nursing-assistant?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "1e16c3c27a12583f591b",
+        "title": "Finance Intern",
+        "employer": "Bedford County Public Schools",
+        "location": "Bedford, VA",
+        "locality": "Bedford",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b210690083603000193c5d1/finance-intern?lic=1466&uid=33093"
+          },
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=4a1baa17b48ea625"
+          }
+        ]
+      },
+      {
+        "id": "e7c588637b35ed14b5e8",
+        "title": "Mechanical Engineer",
+        "employer": "Signode",
+        "location": "Forest, VA",
+        "locality": "Bedford",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2172312eb3050001c3fcec/mechanical-engineer?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "d32307e8b811e44c16eb",
+        "title": "Med-Surg Registered Nurse",
+        "employer": "MedPro Healthcare Staffing",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6af8b8e6998abc0001ee4e7e/med-surg-registered-nurse?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "1063066f3eb326338b6a",
+        "title": "Heavy Haul Driver",
+        "employer": "Coastal Elite Pro",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2172992eb3050001c60782/heavy-haul-driver?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "49128f959a1bcb606cbc",
+        "title": "Banking Certified STeamLead Trainee (External Only)",
+        "employer": "Apple Market",
+        "location": "Moneta, VA",
+        "locality": "Bedford",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b207ecf083603000193a5f0/banking-certified-steamlead-trainee-external-only?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "d299921d58c073007ba8",
+        "title": "Director of Operations",
+        "employer": "Optum",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c4214a1e030001e1d030/director-of-operations?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "ddcb47ea7fe35c6add9b",
+        "title": "CDL A Truck Driver",
+        "employer": "Coastal Elite Pro",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b21727a2eb3050001c56d53/cdl-a-truck-driver?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "648653377a7fe20ff3a5",
+        "title": "Mechanical Engineer",
+        "employer": "U.S. Pipe",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2172702eb3050001c538ec/mechanical-engineer?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "758278f79240d30807d6",
+        "title": "Warehouse Associate I - 2nd shift - 3 day weekend!",
+        "employer": "Virginia Eagle Distributing Co.",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c4014a1e030001e176f1/warehouse-associate-i-2nd-shift-3-day-weekend?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "a8aaa1aad80ebc2c3b30",
+        "title": "Account Manager",
+        "employer": "City Wide Facility Solutions",
+        "location": "Blue Ridge, VA",
+        "locality": "Botetourt",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b218759083603000197c3ca/account-manager?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "a84ea18a015520da9c4a",
+        "title": "Salesperson",
+        "employer": "Advance Auto Parts",
+        "location": "Bedford, VA",
+        "locality": "Bedford",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b20171570e8ba0001b6c7fd/salesperson?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "6cebef813373f39349fb",
+        "title": "Care Partner Certified Nurse Aide (CNA)",
+        "employer": "Westminster Canterbury Lynchburg, Inc.",
+        "location": "Bedford, VA",
+        "locality": "Bedford",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b21723d2eb3050001c435cf/care-partner-certified-nurse-aide-cna?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "a212c3539e0dc8a887a1",
+        "title": "Travel ER Nurse Job in Lynchburg, VA | Days (4×12)",
+        "employer": "Anders Group",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b0730a8de7cc800013b46de/travel-er-nurse-job-in-lynchburg-va-days-4-12?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "1fb8a292644d4c7c1eac",
+        "title": "Travel IMC RN - Make $2,829 to $3,031/week (Job #3596788)",
+        "employer": "Aya Healthcare",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b213c04083603000193e2de/travel-imc-rn-make-2-829-to-3-031-week-job-3596788?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "8be469676930f35ddd8c",
+        "title": "Director of Education - Career College",
+        "employer": "OMNA Institute",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2172912eb3050001c5e1ce/director-of-education-career-college?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "40ae1ff7c5fcf93de078",
+        "title": "Med-Surg Registered Nurse",
+        "employer": "MedPro Healthcare Staffing",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6af8b8e6998abc0001ee4e7c/med-surg-registered-nurse?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "6d1035995a1af5c378c1",
+        "title": "Food Service Supervisor",
+        "employer": "Eckerd Connects",
+        "location": "Monroe, VA",
+        "locality": "Amherst",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b214feb083603000193f96b/food-service-supervisor?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "1debfc9fe96d21eeab23",
+        "title": "General Cleaner Part-Time",
+        "employer": "The Budd Group",
+        "location": "Appomattox, VA",
+        "locality": "Appomattox",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b21276f083603000193d007/general-cleaner-part-time?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "a3d7976b2998fec81677",
+        "title": "Travel Med Surg RN - $2,919 per week",
+        "employer": "American Traveler Staffing Professionals",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b21723d2eb3050001c43682/travel-med-surg-rn-2-919-per-week?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "e2c69d125923ab5ca4c6",
+        "title": "Machine Operator II - C Shift starting at $23.00/hour",
+        "employer": "Graham Packaging Company",
+        "location": "Altavista, VA",
+        "locality": "Campbell",
+        "posted": "2026-12-14",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b207ffe083603000193a752/machine-operator-ii-c-shift-starting-at-23-00-hour?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "662b1309879acbcfbb63",
+        "title": "SALES ASSOCIATE in APPOMATTOX VA S02583",
+        "employer": "Dollar General",
+        "location": "Appomattox, VA",
+        "locality": "Appomattox",
+        "posted": "2026-12-13",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b20243bf4bc3600018f1c73/sales-associate-in-appomattox-va-s02583?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "5d3ee08e3173bf0d07c3",
+        "title": "Physical Therapist - Travel Contract",
+        "employer": "Jackson Therapy Partners",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-13",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2020a3f4bc3600018d6f5f/physical-therapist-travel-contract?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "b214e5f51a5b5e94743d",
+        "title": "Licensed Practical Nurse",
+        "employer": "Heritage Hall Healthcare & Rehab Centers",
+        "location": "Brookneal, VA",
+        "locality": "Campbell",
+        "posted": "2026-12-13",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b217bd40836030001958b6c/licensed-practical-nurse?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "652211bd141163affc8c",
+        "title": "SALES ASSOCIATE in BROOKNEAL VA S03384",
+        "employer": "Dollar General",
+        "location": "Brookneal, VA",
+        "locality": "Campbell",
+        "posted": "2026-12-13",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b20243bf4bc3600018f1744/sales-associate-in-brookneal-va-s03384?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "83c8677d404f2115f304",
+        "title": "Caregiver/PCA/CNA",
+        "employer": "Spring Oak Senior Living",
+        "location": "Bedford, VA",
+        "locality": "Bedford",
+        "posted": "2026-12-13",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b217fa6083603000196dba1/caregiver-pca-cna?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "3d37299317247fc3b885",
+        "title": "STORE MANAGER - MONROE, VA STORE #21719",
+        "employer": "Dollar General",
+        "location": "Monroe, VA",
+        "locality": "Amherst",
+        "posted": "2026-12-13",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2024fef4bc3600018f8ad0/store-manager-monroe-va-store-21719?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "d443631045e271732102",
+        "title": "Customer Service and Sales Representative",
+        "employer": "Shentel",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-13",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b217cfb5bd3be00014c5f04/customer-service-and-sales-representative?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "a3eae8811cda1cfaccab",
+        "title": "Home Health Licensed Practical Nurse - LPN",
+        "employer": "Interim HealthCare of Lynchburg, VA",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-13",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b1e681489f8a300013385f3/home-health-licensed-practical-nurse-lpn?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "d1626df62b8a9b483a72",
+        "title": "Cashier",
+        "employer": "Meriwether Godsey, Inc.",
+        "location": "Amherst, VA",
+        "locality": "Amherst",
+        "posted": "2026-12-13",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2179b408360300019473e0/cashier?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "21b3bc951afb46d461d0",
+        "title": "STORE MANAGER - 21 and older only - VINTON VA",
+        "employer": "Dollar General",
+        "location": "Vinton, VA",
+        "locality": "Roanoke (city/county unresolved)",
+        "posted": "2026-12-13",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b20243af4bc3600018f15d4/store-manager-21-and-older-only-vinton-va?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "9431d5bd728b07576ae5",
+        "title": "Administrative Assistant",
+        "employer": "Henderson Electrical Heating & Air LLC",
+        "location": "Appomattox, VA",
+        "locality": "Appomattox",
+        "posted": "2026-12-13",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b21802b5bd3be00014d9607/administrative-assistant?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "2cc42e7a66cd2e4ae0cf",
+        "title": "Home Health Registered Nurse - RN",
+        "employer": "Interim HealthCare of Lynchburg, VA",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-13",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b1e685189f8a30001338600/home-health-registered-nurse-rn?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "1167d6052cdd067090c8",
+        "title": "Barista",
+        "employer": "Meriwether Godsey, Inc.",
+        "location": "Amherst, VA",
+        "locality": "Amherst",
+        "posted": "2026-12-13",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b217f87083603000196cbe8/barista?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "8c2c4b4c173023388842",
+        "title": "Shift Leader",
+        "employer": "Biscuitville",
+        "location": "Madison Heights, VA",
+        "locality": "Amherst",
+        "posted": "2026-12-13",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b217a2e083603000194d2e6/shift-leader?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "e1bb5ccf72ef9a319c87",
+        "title": "Emergency Room Registered Nurse",
+        "employer": "MedPro Healthcare Staffing",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-13",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6aeb900d8c509b0001937a24/emergency-room-registered-nurse?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "cfaa5875510a21b80c41",
+        "title": "Revenue Cycle Patient Representative-LGH Limbo Dayshift",
+        "employer": "Centra Health",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-13",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2024ccf4bc3600018f6fe0/revenue-cycle-patient-representative-lgh-limbo-dayshift?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "1d38d67cbc093af92c20",
+        "title": "Shift Leader",
+        "employer": "Biscuitville",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-13",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2180bd5bd3be00014de574/shift-leader?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "b92a387a0e543d62e6cd",
+        "title": "Scheduling Specialist-Pearson Cancer Center-PRN/limbo- Hours will vary",
+        "employer": "Centra Health",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-13",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b202645f4bc360001901160/scheduling-specialist-pearson-cancer-center-prn-limbo-hours-will-vary?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "c613b34233255f5b49ac",
+        "title": "Food Service/Cafeteria Worker",
+        "employer": "Meriwether Godsey, Inc.",
+        "location": "Amherst, VA",
+        "locality": "Amherst",
+        "posted": "2026-12-13",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b21806208360300019749be/food-service-cafeteria-worker?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "dff9fa575220916b1c52",
+        "title": "Home Health Speech Language Pathologist - SLP",
+        "employer": "Interim HealthCare of Lynchburg, VA",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-13",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b1e67d889f8a300013385e0/home-health-speech-language-pathologist-slp?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "38c4b78d8f4c1410489e",
+        "title": "Electrical & Instrumentation Technician - Manufacturing",
+        "employer": "SAINT-GOBAIN",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-13",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b218022083603000197232f/electrical-instrumentation-technician-manufacturing?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "6ccab229aee9ad5a8136",
+        "title": "Team Member",
+        "employer": "Arby's",
+        "location": "Madison Heights, VA",
+        "locality": "Amherst",
+        "posted": "2026-12-13",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2020acf4bc3600018d97b9/team-member?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "9ba7da4cbe14f0e6f408",
+        "title": "Laborer Telecom Underground",
+        "employer": "Dycom",
+        "location": "Appomattox, VA",
+        "locality": "Appomattox",
+        "posted": "2026-12-13",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2020a6f4bc3600018d7e61/laborer-telecom-underground?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "a1fe0be8f2f0a8f2538c",
+        "title": "Travel Physical Therapist - $1,733 per week",
+        "employer": "Coast Medical Service",
+        "location": "Forest, VA",
+        "locality": "Bedford",
+        "posted": "2026-12-13",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2025c8f4bc3600018fe09b/travel-physical-therapist-1-733-per-week?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "b7a91f539bf3fb0b36db",
+        "title": "Medical Coder",
+        "employer": "Women's Health of Central Virginia",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-13",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b21800f5bd3be00014d8342/medical-coder?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "c417c11d5e9fb537a64a",
+        "title": "Pharmacy Sales Associate",
+        "employer": "Walmart",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-13",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c44d4a1e030001e24fbd/pharmacy-sales-associate?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "80378e368628354bd76c",
+        "title": "(USA) Member Specialist",
+        "employer": "Sam's Club",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-13",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b217cac083603000195d7fa/usa-member-specialist?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "847b9ad6859d9d1780bb",
+        "title": "Kitchen Stock Clerk",
+        "employer": "Westminster Canterbury Lynchburg, Inc.",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-13",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2020e3f4bc3600018e93ec/kitchen-stock-clerk?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "dd1e47db703485e9e388",
+        "title": "STORE MANAGER CANDIDATE - 21 and older only - LYNCHBURG VA",
+        "employer": "Dollar General",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-13",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b20243af4bc3600018f12df/store-manager-candidate-21-and-older-only-lynchburg-va?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "9b7763bd39b9cc617ba8",
+        "title": "Specialist Care Transitions-FT/ Lynchburg",
+        "employer": "Centra Health",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-13",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b202755f4bc360001907c32/specialist-care-transitions-ft-lynchburg?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "3911cfa33b52023e466c",
+        "title": "Activity Assistant",
+        "employer": "Wyndhurst Health and Rehabilitation",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-13",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b20263cf4bc360001900ccd/activity-assistant?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "5c77aba1af461793ccaf",
+        "title": "FT Replenishment Manager (H)",
+        "employer": "Food Lion",
+        "location": "Madison Heights, VA",
+        "locality": "Amherst",
+        "posted": "2026-12-13",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b20250bf4bc3600018f91c5/ft-replenishment-manager-h?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "e120a76508334ce25cf0",
+        "title": "SALES ASSOCIATE in MADISON HEIGHTS VA S02720",
+        "employer": "Dollar General",
+        "location": "Madison Heights, VA",
+        "locality": "Amherst",
+        "posted": "2026-12-13",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b20243cf4bc3600018f1f79/sales-associate-in-madison-heights-va-s02720?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "2ae9ad26b01eac776ffb",
+        "title": "SALES ASSOCIATE in VINTON VA S24091",
+        "employer": "Dollar General",
+        "location": "Vinton, VA",
+        "locality": "Roanoke (city/county unresolved)",
+        "posted": "2026-12-13",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b20243af4bc3600018f1265/sales-associate-in-vinton-va-s24091?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "a682d78ea5ce71680686",
+        "title": "Patient Care Coordinator",
+        "employer": "Rehab Associates of Central Virginia",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-13",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b21722a2eb3050001c3dc2a/patient-care-coordinator?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "b0327e29d5bdf961c24e",
+        "title": "Guest Services Agent",
+        "employer": "RUNK & PRATT HEALTH CARE ENT INC",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-13",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b217a53083603000194ec74/guest-services-agent?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "eabbf640f73d6fac04f0",
+        "title": "CDL A Truck Driver - 100% no-touch freight",
+        "employer": "K&B Transportation",
+        "location": "Monroe, VA",
+        "locality": "Amherst",
+        "posted": "2026-12-13",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2027baf4bc36000190967f/cdl-a-truck-driver-100-no-touch-freight?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "ef88b7acfd5d9760894c",
+        "title": "2nd Shift LPN/RN Supervisor",
+        "employer": "Bentley Commons at Lynchburg",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-12",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b217bda0836030001958d5c/2nd-shift-lpn-rn-supervisor?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "187b869cbb21c324db38",
+        "title": "Assistant Varsity Volleyball Coach",
+        "employer": "Bedford County Public Schools",
+        "location": "Bedford, VA",
+        "locality": "Bedford",
+        "posted": "2026-12-12",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2179e55bd3be00014b0a31/assistant-varsity-volleyball-coach?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "2d3a0cbee2f09f795277",
+        "title": "Hybrid Outpatient Clinician/ LMFT / LPC : Or Resident on LPC/LMFT Track; LCSW (licensed only)",
+        "employer": "Center for Care and Resiliency PLLC",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-12",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2179a80836030001946818/hybrid-outpatient-clinician-lmft-lpc-or-resident-on-lpc-lmft-track-lcsw-licensed-only?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "a4c66d9319f62456f2df",
+        "title": "Lead VMware Infrastructure Engineer",
+        "employer": "MKS2 Technologies",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-12",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2180515bd3be00014da7d7/lead-vmware-infrastructure-engineer?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "9364b7ea4e8604695945",
+        "title": "Security Guard",
+        "employer": "Dunbar Security Solutions",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-12",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b217cd9083603000195e74d/security-guard?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "54a386cfae41d9429f29",
+        "title": "Hotel General Manager",
+        "employer": "Super 8Wyndham",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-12",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b217ea85bd3be00014ce01c/hotel-general-manager?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "4acf8134464154df564a",
+        "title": "Forklift Driver",
+        "employer": "Collaborative LLC",
+        "location": "Altavista, VA",
+        "locality": "Campbell",
+        "posted": "2026-12-12",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b217d445bd3be00014c7994/forklift-driver?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "eb4aa1cbcc7b16dc9faf",
+        "title": "Retail Buyer",
+        "employer": "Uptown Cheapskate",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-12",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b21804d0836030001973868/retail-buyer?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "317aa2d3f7215636b99e",
+        "title": "Welder I - 2nd shift",
+        "employer": "Maysteel Industries LLC",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-12",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b217fcc083603000196f554/welder-i-2nd-shift?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "63dd107feadf30fee79b",
+        "title": "Shift Leader",
+        "employer": "Biscuitville",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-12",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b217a67083603000194ffa7/shift-leader?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "edd63bac1629e3dcc5d3",
+        "title": "RN - IMC",
+        "employer": "GetMed Staffing, Inc.",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-12",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b1d9b0eefb2d500017d79c0/rn-imc?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "954972bbf62df1b993c5",
+        "title": "Local Contract CT Technologist - $55 per hour",
+        "employer": "Stability HealthCare",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-12",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b1ecf82c0823200014a6ae5/local-contract-ct-technologist-55-per-hour?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "708ab631894454114e74",
+        "title": "Construction & Exhibitions Project Manager (Mandarin-Speaking)",
+        "employer": "Telnyx",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-12",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2179a25bd3be00014ad1de/construction-exhibitions-project-manager-mandarin-speaking?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "f2143e3281e0573b7af0",
+        "title": "FT Center Store Lead",
+        "employer": "Food Lion",
+        "location": "Brookneal, VA",
+        "locality": "Campbell",
+        "posted": "2026-12-12",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b1ecfb0c0823200014b745a/ft-center-store-lead?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "d68fa7020f6f74fcc417",
+        "title": "Utility Person (Part Time)",
+        "employer": "Greater Lynchburg Transit Company",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-12",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2179a05bd3be00014ad044/utility-person-part-time?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "adc562bea2f2e73bb401",
+        "title": "Service Manager",
+        "employer": "Pinnacle Trailer Sales, Inc.",
+        "location": "Rustburg, VA",
+        "locality": "Campbell",
+        "posted": "2026-12-12",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b217cb9083603000195dc35/service-manager?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "d067a7149b49658596a1",
+        "title": "Seamstress",
+        "employer": "Better Menswear",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-12",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b217a17083603000194c243/seamstress?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "7ee55743982ad7db9568",
+        "title": "Financial Services Representative - Waterlick",
+        "employer": "Carter Bank",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-12",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b1ecf8cc0823200014aa2fe/financial-services-representative-waterlick?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "2ac52b59013ed2ee4b65",
+        "title": "Class A CDL Driver",
+        "employer": "Schewel Furniture Company Inc",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-12",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b217d720836030001961c8e/class-a-cdl-driver?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "d6e264ede3849bfc493a",
+        "title": "Health Unit Coordinator I-LGH ED/Limbo",
+        "employer": "Centra Health",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-12",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b217a56083603000194f036/health-unit-coordinator-i-lgh-ed-limbo?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "c9107b731b05e46780b6",
+        "title": "Material Handler/Forklift Operator",
+        "employer": "SBI, Inc.",
+        "location": "Madison Heights, VA",
+        "locality": "Amherst",
+        "posted": "2026-12-12",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b217fbf5bd3be00014d5551/material-handler-forklift-operator?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "9d2990b1861816859e7d",
+        "title": "SALES ASSOCIATE in LYNCHBURG VA S02647",
+        "employer": "Dollar General",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-12",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b20243bf4bc3600018f1871/sales-associate-in-lynchburg-va-s02647?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "0fdca41b2bbbbe5b0864",
+        "title": "RN - IMC",
+        "employer": "GetMed Staffing, Inc.",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-12",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b1d9bc389f8a300013335ea/rn-imc?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "5591b9fcb3b261d2d7c6",
+        "title": "Respiratory Therapist - Per Diem",
+        "employer": "Elevate Respiratory Therapy Group LLC",
+        "location": "Bedford, VA",
+        "locality": "Bedford",
+        "posted": "2026-12-12",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b217fd4083603000196f811/respiratory-therapist-per-diem?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "7bcc8d0aab2f7ea4c6fe",
+        "title": "Patient Experience Supervisor",
+        "employer": "Atlantic Vision Partners",
+        "location": "Forest, VA",
+        "locality": "Bedford",
+        "posted": "2026-12-11",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b1ecf87c0823200014a8612/patient-experience-supervisor?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "dc2e730ed95b31fa5786",
+        "title": "Communications Coordinator",
+        "employer": "City of Lynchburg, VA",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-11",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c3d64a1e030001e0c187/communications-coordinator?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "f6636f88e0037a09274e",
+        "title": "HVAC Sheet Metal Estimator- Lynchburg, VA",
+        "employer": "Southern Air",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-11",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b217a505bd3be00014b53f5/hvac-sheet-metal-estimator-lynchburg-va?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "d9fcecf92e1a53b4bcf1",
+        "title": "Assistant Store Manager II",
+        "employer": "Goodwill Industries Works, LLC",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-11",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2180670836030001974daa/assistant-store-manager-ii?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "ee2d9aec8cfa454c7151",
+        "title": "Customer Care Representative",
+        "employer": "Fortress Foundation Solutions",
+        "location": "Forest, VA",
+        "locality": "Bedford",
+        "posted": "2026-12-11",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b217a505bd3be00014b546d/customer-care-representative?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "943888d50f384481064e",
+        "title": "Certified Nursing Assistant",
+        "employer": "Oculus Health",
+        "location": "Vinton, VA",
+        "locality": "Roanoke (city/county unresolved)",
+        "posted": "2026-12-11",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b217df35bd3be00014ca894/certified-nursing-assistant?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "508246f7f477717b75b6",
+        "title": "Universal Banker (Part Time 20 Hrs.) - Appomattox",
+        "employer": "Truist",
+        "location": "Appomattox, VA",
+        "locality": "Appomattox",
+        "posted": "2026-12-11",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b1c2635e23a060001586603/universal-banker-part-time-20-hrs-appomattox?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "9e2f6f10f804cd0f327e",
+        "title": "CORRECTIONAL OFFICER",
+        "employer": "Blue Ridge Regional Jail Authority",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-11",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2179ac5bd3be00014ad91c/correctional-officer?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "c66fbe189cfcd468de6a",
+        "title": "Welding Engineer (ENG 2)",
+        "employer": "BWX Technologies, Inc.",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-11",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b1dba4a89f8a3000133543e/welding-engineer-eng-2?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "d6224e9348d0d128c380",
+        "title": "Unit Manger RN",
+        "employer": "Lynchburg Health & Rehabilitation Center",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-11",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b217a585bd3be00014b5c9b/unit-manger-rn?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "41a578e5abbc74379b7a",
+        "title": "Disaster Response & Recovery Officer-Region 3 #00263",
+        "employer": "Dept of Emergency Management",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-11",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2180bc083603000197798a/disaster-response-recovery-officer-region-3-00263?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "c5c291b013468b54779b",
+        "title": "Travel RN - Telemetry - Intermediate Care",
+        "employer": "American Traveler Staffing Professionals",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-11",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b1d68980d0e760001d344e2/travel-rn-telemetry-intermediate-care?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "dec04ab2004189fc1507",
+        "title": "Veterinary Client Service Representative",
+        "employer": "TPL INTERNATIONAL SRL",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-11",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b1d7e02c154a100014683f2/veterinary-client-service-representative?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "bd8fde5a9657d2280aae",
+        "title": "CNA",
+        "employer": "Heritage Hall Healthcare & Rehab Centers",
+        "location": "Brookneal, VA",
+        "locality": "Campbell",
+        "posted": "2026-12-11",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b217ccc5bd3be00014c4e51/cna?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "5b3600a6444ce7ccd1ec",
+        "title": "Registered Medication Aide & Certified Nurse Aide (7P-7A)",
+        "employer": "Westminster Canterbury Lynchburg, Inc.",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-11",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b22c4a04a1e030001e323e9/registered-medication-aide-certified-nurse-aide-7p-7a?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "6c18203ea0979f72fa89",
+        "title": "Financial Services Representative - Westlake",
+        "employer": "Carter Bank",
+        "location": "Moneta, VA",
+        "locality": "Bedford",
+        "posted": "2026-12-11",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b1d7e12c154a1000146e14a/financial-services-representative-westlake?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "e2c555be990f833687db",
+        "title": "Credit Specialist",
+        "employer": "Delta Star, Inc.",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-11",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b217bc608360300019586ec/credit-specialist?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "fa056e2b25fcf728c3e1",
+        "title": "Full Time - Sales Associate - Outside Lawn & Garden - Opening",
+        "employer": "Lowes",
+        "location": "Bedford, VA",
+        "locality": "Bedford",
+        "posted": "2026-12-11",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b1c22d6ad00c10001ab9366/full-time-sales-associate-outside-lawn-garden-opening?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "16762e42726ec1832bca",
+        "title": "Part Time Banquet Server",
+        "employer": "OTH Hotels Resorts",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-11",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b1d7e7ac154a100014919ff/part-time-banquet-server?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "4a38b9de99daff8a3946",
+        "title": "Residential Technician",
+        "employer": "Horizon Behavioral Health",
+        "location": "Bedford, VA",
+        "locality": "Bedford",
+        "posted": "2026-12-11",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2180805bd3be00014dc329/residential-technician?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "0b82901830a9d11a9df4",
+        "title": "Family Services Specialist I (Child Welfare)",
+        "employer": "Virginia Department of Social Services",
+        "location": "Bedford, VA",
+        "locality": "Bedford",
+        "posted": "2026-12-11",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2179e50836030001949e92/family-services-specialist-i-child-welfare?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "cf24fc4787b5491c3cc6",
+        "title": "Expansion Agent",
+        "employer": "The Atlantic District",
+        "location": "Forest, VA",
+        "locality": "Bedford",
+        "posted": "2026-12-11",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b1ecf38c08232000148fb1b/expansion-agent?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "93142368d47b160c204c",
+        "title": "Dispatcher or Dispatcher Trainee",
+        "employer": "Department of State Police",
+        "location": "Appomattox, VA",
+        "locality": "Appomattox",
+        "posted": "2026-12-11",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b21795e5bd3be00014aa0c5/dispatcher-or-dispatcher-trainee?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "87d92a30f352acea6723",
+        "title": "Kennel Assistant",
+        "employer": "TPL INTERNATIONAL SRL",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-11",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b1d7dfbc154a10001465f8b/kennel-assistant?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "f5746ff1bdcb0420081b",
+        "title": "Full Time - Sales Specialist - Millwork - Day",
+        "employer": "Lowes",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-11",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b1d6fe90d0e760001d34c2f/full-time-sales-specialist-millwork-day?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "f8c8e13003f5ce9b5363",
+        "title": "Route Sales Representative",
+        "employer": "Personnel Outsource Solutions",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-11",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b2179835bd3be00014abc72/route-sales-representative?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "e0e51130a68234d1c344",
+        "title": "Veterinary Receptionist",
+        "employer": "TPL INTERNATIONAL SRL",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-11",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b1d7e54c154a10001483e8a/veterinary-receptionist?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "978dd3fcde9225155dc1",
+        "title": "Teacher - Elementary",
+        "employer": "Franklin County Schools",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-11",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b1d7db1c154a1000144c658/teacher-elementary?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "2e9e461c9550a43a40f0",
+        "title": "Janitorial Cleaner",
+        "employer": "ABM",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-11",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b1cbd155afa300001197cdf/janitorial-cleaner?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "5b3ffbb253b318b49e19",
+        "title": "MFG OPERATIONS RESOURCE LEADER",
+        "employer": "Kroger",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-11",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b1d7dfbc154a10001465d1f/mfg-operations-resource-leader?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "a5c7cdf7de3c1f684dd4",
+        "title": "Eyewear Customer Service/Sales Advisor",
+        "employer": "MyEyeDr.",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-11",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b1d7e48c154a1000147f6c3/eyewear-customer-service-sales-advisor?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "7552c5c2a0fd222476d8",
+        "title": "Plant Protection Inspector #00756",
+        "employer": "Virginia Department of Agriculture",
+        "location": "Bedford, VA",
+        "locality": "Bedford",
+        "posted": "2026-12-11",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b217e8f5bd3be00014cd832/plant-protection-inspector-00756?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "da152bfe7bd8d3ac679d",
+        "title": "TRIO Financial Aid Advisor",
+        "employer": "Central VA Community College",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "2026-12-11",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "lynchburg-eda",
+            "name": "Opportunity Lynchburg",
+            "url": "https://jobseq.eqsuite.com/JobPost/View/6b1ca4b70d0e760001d2f5d0/trio-financial-aid-advisor?lic=1466&uid=33093"
+          }
+        ]
+      },
+      {
+        "id": "1f88effa573e0ca83338",
+        "title": "Electrical Engineer – Power Distribution",
+        "employer": "BWX Technologies",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=b5487fbe8bece70b"
+          }
+        ]
+      },
+      {
+        "id": "aca0ecf30482267e18a4",
+        "title": "Development Assistant",
+        "employer": "National D-Day Memorial Foundation",
+        "location": "Bedford, VA",
+        "locality": "Bedford",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=0b261190ab592cfe"
+          }
+        ]
+      },
+      {
+        "id": "ef8f2f0f73f9cdfc261b",
+        "title": "Patient Coordinator",
+        "employer": "Aspen Dental",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=547149889ff22b78"
+          }
+        ]
+      },
+      {
+        "id": "9fe87ca0fec8cdcdffd6",
+        "title": "Supervisory Dentist",
+        "employer": "US Indian Health Service",
+        "location": "Madison Heights, VA",
+        "locality": "Amherst",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=fb022b3c19ce021d"
+          }
+        ]
+      },
+      {
+        "id": "877cddfc2eeac5545564",
+        "title": "Manufacturing Operator – Processing – 3rd Shift Altavista",
+        "employer": "Abbott",
+        "location": "Altavista, VA",
+        "locality": "Campbell",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=b279b181104e5405"
+          }
+        ]
+      },
+      {
+        "id": "ed6767fcf3c76402ab30",
+        "title": "Finance Supervisor – Altavista, VA Plant",
+        "employer": "Abbott",
+        "location": "Altavista, VA",
+        "locality": "Campbell",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=01c204f55f27e7e1"
+          }
+        ]
+      },
+      {
+        "id": "d42760b13ab31bcacd55",
+        "title": "Production Control Coordinator",
+        "employer": "BELVAC PRODUCTION MACHINERY, INC.",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=37847c5ec1ecb7ab"
+          }
+        ]
+      },
+      {
+        "id": "500d7fec204f744c5540",
+        "title": "Server",
+        "employer": "Vito's Pizza",
+        "location": "Amherst, VA",
+        "locality": "Amherst",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=2d473d88194eb082"
+          }
+        ]
+      },
+      {
+        "id": "381fc8df5c89bf14cd24",
+        "title": "Administrator",
+        "employer": "Everstory Partners",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=7ca92b232a002b49"
+          }
+        ]
+      },
+      {
+        "id": "1ec5629754c380a944aa",
+        "title": "Financial Services Specialist",
+        "employer": "First National Bank",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=eadd9ed580b84433"
+          }
+        ]
+      },
+      {
+        "id": "a8c1e0a3f18e45055139",
+        "title": "Part-Time commercial Cleaner",
+        "employer": "Versant Holdings, LLC",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=4a0f852804573eac"
+          }
+        ]
+      },
+      {
+        "id": "f6e44dab3a0b73b4e94b",
+        "title": "Crew Leader Maintenance",
+        "employer": "Virginia Department of Transportation",
+        "location": "Bedford, VA",
+        "locality": "Bedford",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=dc3cbf54e8f7670e"
+          }
+        ]
+      },
+      {
+        "id": "ad088bf7aa4fc5df84d0",
+        "title": "Branch Coordinator – Floorcovering Installations (Warehouse Support)",
+        "employer": "Sherwin-Williams",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=b8f243bea29a2025"
+          }
+        ]
+      },
+      {
+        "id": "f09035f1856dd52902af",
+        "title": "Warehouse Associate",
+        "employer": "The Wholesale Cabinet Company",
+        "location": "Goode, VA",
+        "locality": "Bedford",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=3d6211bf716cfba9"
+          }
+        ]
+      },
+      {
+        "id": "6a7427121fb5abfef048",
+        "title": "Dump Truck Driver",
+        "employer": "Class A cdl drivers",
+        "location": "Appomattox, VA",
+        "locality": "Appomattox",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=5609a842a296c980"
+          }
+        ]
+      },
+      {
+        "id": "298239635762747a2693",
+        "title": "Construction Inspector Trainee",
+        "employer": "Whitman, Requardt & Associates, LLP",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=69fa2bceca4168f1"
+          }
+        ]
+      },
+      {
+        "id": "5a8da9e9c677260ea9b0",
+        "title": "General Cleaner",
+        "employer": "The Budd Group",
+        "location": "Appomattox, VA",
+        "locality": "Appomattox",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=a17d253614444d1f"
+          }
+        ]
+      },
+      {
+        "id": "746a6e20fc71b32ef6c6",
+        "title": "Service Porter – Hyundai of Lynchburg",
+        "employer": "Carter Myers Automotive",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=2766284b87b1191f"
+          }
+        ]
+      },
+      {
+        "id": "613da65668396234db70",
+        "title": "Project Manager",
+        "employer": "Martin Ridge Homes",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=83824c77ff20670b"
+          }
+        ]
+      },
+      {
+        "id": "d08b4450190ba2e699f5",
+        "title": "Traffic Control Flagger II",
+        "employer": "RoadSafe Traffic Systems",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=86f4192fef39463c"
+          }
+        ]
+      },
+      {
+        "id": "311d745fd0df3f074c1b",
+        "title": "Controls Engineering Intern",
+        "employer": "Sentry Equipment Erectors Inc",
+        "location": "Forest, VA",
+        "locality": "Bedford",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=12d9f920f2dcf8c5"
+          }
+        ]
+      },
+      {
+        "id": "45b233701bb35cfc7ddf",
+        "title": "Events Intern",
+        "employer": "World Help",
+        "location": "Forest, VA",
+        "locality": "Bedford",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=000f638551d42dab"
+          }
+        ]
+      },
+      {
+        "id": "71cf2f936850c25cceda",
+        "title": "Structural Design Intern",
+        "employer": "BWX Technologies",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=5e51a338b2c3f1f4"
+          }
+        ]
+      },
+      {
+        "id": "bccc8a7d794efe8b8c5e",
+        "title": "Computational Multiphysics Research Engineering Intern",
+        "employer": "BWX Technologies",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=464938dd99d4c4e5"
+          }
+        ]
+      },
+      {
+        "id": "b4a9759dfdc1c851011a",
+        "title": "Accounting Intern -Lynchburg, VA",
+        "employer": "Southern Air",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=91a22b3566e9a279"
+          }
+        ]
+      },
+      {
+        "id": "5d2dfe1b1cd12b5e16ba",
+        "title": "2027 Summer Sales Intern – Housing Provided + Paid",
+        "employer": "Lotus Sales",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=0c18961a7dab0a2c"
+          }
+        ]
+      },
+      {
+        "id": "58bb58cd3b42def492fd",
+        "title": "Business Analyst",
+        "employer": "Delta Star, Inc.",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=a7187b1bc5762d72"
+          }
+        ]
+      },
+      {
+        "id": "9293048b6f486c787449",
+        "title": "Network Administrator",
+        "employer": "Horizon Behavioral Heal",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=d98c356c507b8a36"
+          }
+        ]
+      },
+      {
+        "id": "07839a09794b18b299bf",
+        "title": "IT Helpdesk Campus Support – IT Support Specialist I",
+        "employer": "Liberty University",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=ea4408c208e128de"
+          }
+        ]
+      },
+      {
+        "id": "aa47fa6391a4a70fdad2",
+        "title": "SmarTeam Application Administrator",
+        "employer": "Framatome North America",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=fdae91e42e23ca34"
+          }
+        ]
+      },
+      {
+        "id": "0a2f8a4edb96da22e667",
+        "title": "Director of Program Management",
+        "employer": "CloudFit Software",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=c635306c78c0f89d"
+          }
+        ]
+      },
+      {
+        "id": "3d12659caa4438c9a818",
+        "title": "Career Peer- Career Services Student Worker",
+        "employer": "Liberty University",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=a3c5cd0b69e01366"
+          }
+        ]
+      },
+      {
+        "id": "2144ffc0e927d9acf9f0",
+        "title": "Desktop Support Analyst – Lynchburg VA",
+        "employer": "J.Crew",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=82921b049d3638a2"
+          }
+        ]
+      },
+      {
+        "id": "06953edb573f505d2237",
+        "title": "Statistician",
+        "employer": "BWX Technologies",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=bd4f7eb08310c9e3"
+          }
+        ]
+      },
+      {
+        "id": "c7abd8b75104b93d1972",
+        "title": "Medication Aide",
+        "employer": "Mainspring Recovery",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=0bf36b62188ef15d"
+          }
+        ]
+      },
+      {
+        "id": "f8ecd738a13de0e163ba",
+        "title": "Mobile Crisis Coordinator / VA REACH",
+        "employer": "Easterseals PORT Health",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=042dbfa9bb1ee433"
+          }
+        ]
+      },
+      {
+        "id": "f74c462f94a973e587bd",
+        "title": "Radiologic Technologist (X-Ray Tech)",
+        "employer": "Busy Physicians Office",
+        "location": "Altavista, VA",
+        "locality": "Campbell",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=ef1314d2312c9dfe"
+          }
+        ]
+      },
+      {
+        "id": "a77b9e4a31155733c0d4",
+        "title": "Home Health Personal Care Aid – PCA",
+        "employer": "Interim HealthCare",
+        "location": "Thaxton, VA",
+        "locality": "Bedford",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=6940444ba10ff28c"
+          }
+        ]
+      },
+      {
+        "id": "3f9f0512492230d235c9",
+        "title": "Travel RN – Telemetry",
+        "employer": "American Traveler",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=470b00ccdd7ec883"
+          }
+        ]
+      },
+      {
+        "id": "9753969e98dbbb186839",
+        "title": "Registered Nurse (RN) Needed!! Mon- Fri 10am-4:30pm (Appomattox, VA)",
+        "employer": "BrightStar Care of Central/SW VA",
+        "location": "Appomattox, VA",
+        "locality": "Appomattox",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=02c5f2f2813afd1b"
+          }
+        ]
+      },
+      {
+        "id": "8ea8507c4bceb9c84701",
+        "title": "Licensed Practical Nurse (LPN): Mon-Fri 10am-4:30pm (Appomattox, VA)",
+        "employer": "BrightStar Care of Central/SW VA",
+        "location": "Appomattox, VA",
+        "locality": "Appomattox",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=4592a63a67d0abb8"
+          }
+        ]
+      },
+      {
+        "id": "296fde62d2738ed84e2d",
+        "title": "Floor Nurse (LPN)",
+        "employer": "Mainspring Recovery",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=25d72fd4d9b84e28"
+          }
+        ]
+      },
+      {
+        "id": "9dd2fdc4ba0f70ab7c9a",
+        "title": "Registered Nurse",
+        "employer": "DaVita",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=233065a6aeb602a8"
+          }
+        ]
+      },
+      {
+        "id": "afd58b4588d9288e1e39",
+        "title": "General Dentist",
+        "employer": "Parker Dental PC",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=08476cd3d37e0bca"
+          }
+        ]
+      },
+      {
+        "id": "a9cabd1e8df8b1ec8e17",
+        "title": "Psychiatric Mental Health Nurse Practitioner (PMHNP)",
+        "employer": "Empower Counseling",
+        "location": "Forest, VA",
+        "locality": "Bedford",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=f0c1e2f3647cc0df"
+          }
+        ]
+      },
+      {
+        "id": "ab1cb524466f1ba197bd",
+        "title": "Physician Assistant",
+        "employer": "Tate Springs Health & Rehabilitation",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=2a9851bbe0f3a02b"
+          }
+        ]
+      },
+      {
+        "id": "5b5cfec70abdf88ce9d2",
+        "title": "Human Resources Generalist, Lynchburg, VA",
+        "employer": "BWX Technologies",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=3e7c8be27dbb5cfb"
+          }
+        ]
+      },
+      {
+        "id": "1d851a43f1bf0459e240",
+        "title": "Research and Test Reactor Quality Control Engineer",
+        "employer": "BWX Technologies",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=7a1b27b2044b66cb"
+          }
+        ]
+      },
+      {
+        "id": "e55e63d5d29523db62a8",
+        "title": "Manager, Project Accounting, Southern Sites",
+        "employer": "BWX Technologies",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=3a1fcdd7f05aba2c"
+          }
+        ]
+      },
+      {
+        "id": "57a6ad65607860e531fc",
+        "title": "Manager, Contract Development",
+        "employer": "Framatome North America",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=293edaa4278cd069"
+          }
+        ]
+      },
+      {
+        "id": "38607c9191178e1b1232",
+        "title": "Quality Assurance Professional 3",
+        "employer": "BWX Technologies",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=37e5fea45b83ce62"
+          }
+        ]
+      },
+      {
+        "id": "4dd11dd0b6def38954d5",
+        "title": "LTC Health Physics Supervisor",
+        "employer": "BWX Technologies",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=382253d6a237d8d0"
+          }
+        ]
+      },
+      {
+        "id": "16890a964e9fc86be574",
+        "title": "Proposal Manager (Part-Time)",
+        "employer": "Framatome North America",
+        "location": "Lynchburg, VA",
+        "locality": "Lynchburg",
+        "posted": "",
+        "salary": "",
+        "job_type": "",
+        "sources": [
+          {
+            "id": "say-yes-lyh",
+            "name": "Say Yes to LYH Region",
+            "url": "https://www.indeed.com/viewjob?jk=a197ef1a8384dc0b"
+          }
+        ]
       }
-    ]
+    ],
+    "withheld_location_review": 30
   }
 }
