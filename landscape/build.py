@@ -22,20 +22,23 @@ def page(title, content):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)} | RBIA Labs</title>
-<script src="/landscape-reports/theme-init.js"></script>
-<link rel="stylesheet" href="/landscape-reports/site-theme.css?v=1">
-<link rel="stylesheet" href="/landscape-reports/reports.css?v=2">
-<script defer src="/landscape-reports/theme-toggle.js"></script>
+<link rel="icon" type="image/png" href="/landscape-reports/favicon.png">
+<script src="/landscape-reports/theme-init.js?v=3"></script>
+<link rel="stylesheet" href="/landscape-reports/site-theme.css?v=3">
+<link rel="stylesheet" href="/landscape-reports/reports.css?v=3">
 <link rel="alternate" type="application/rss+xml" title="{TITLE}" href="{BASE}rss.xml">
 </head>
 <body>
-<header class="site-header">
-<a class="brand" href="/">RBIA / RBTC Labs<span class="brand-dot">.</span></a>
-<nav class="report-nav" aria-label="Main navigation"><a href="{BASE}">Landscape Reports</a></nav>
-<button class="theme-toggle" type="button" hidden>Dark mode</button>
+<header class="compact-header">
+<a class="brand-logo" href="/" aria-label="RBIA Labs home"><img src="/landscape-reports/rbia-logo.png" width="281" height="113" alt="Roanoke Blacksburg Innovation Alliance"></a>
+<div class="project-identity"><strong>RBIA Labs</strong><span>Landscape Reports</span></div>
+<div class="header-links">
+<nav class="report-nav" aria-label="Main navigation"><a href="/">Labs home</a><a href="{BASE}">Report archive</a></nav>
+<button id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">☾ Dark mode</button>
+</div>
 </header>
 <main class="landscape-main">{content}</main>
-<footer class="report-footer"><span>RBIA / RBTC Labs</span><span><a href="{BASE}rss.xml">RSS</a> · <a href="{BASE}feed.json">JSON feed</a></span></footer>
+<footer class="app-footer"><span>Confidential: Authorized use only</span><span><a href="{BASE}rss.xml">RSS</a> · <a href="{BASE}feed.json">JSON feed</a></span></footer>
 </body>
 </html>
 """
