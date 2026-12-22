@@ -1,14 +1,14 @@
 {
   "report_type": "qcew",
   "title": "Region 2 Employment Growth Briefing",
-  "summary": "Baseline: 2025 covered employment grew by 728 jobs (+0.22%); first-half 2026 growth was approximately 0.27% year over year.",
-  "lead": "A weekly review of regional employment growth using the same BLS Quarterly Census of Employment and Wages data as the original Region 2 jobs landscape. This tracks filled jobs rather than advertised opportunities; the publication cadence is weekly, but the source cadence is quarterly.",
+  "summary": "June 2026: 331,399 covered jobs; +1,714 (+0.52%) year over year.",
+  "lead": "Observed monthly covered employment across all 18 Region 2 localities, from BLS QCEW. Month-to-month changes are not seasonally adjusted; year-over-year comparisons help account for recurring seasonal patterns.",
   "items": [],
   "qcew": {
     "analysis_date": "2026-12-16",
-    "status": "baseline",
+    "status": "updated",
     "period": "2022–2025 annual averages and January–June 2026",
-    "change_note": "Initial edition, carried forward from the December 16 analysis. The underlying data have not been independently re-collected for this edition; no weekly job change is inferred.",
+    "change_note": "Monthly series added using the official quarterly files; the annual analysis and outlook are retained as historical context.",
     "annual": [
       {
         "year": 2022,
@@ -54,6 +54,1457 @@
       {
         "name": "BLS QCEW definitions and limitations",
         "url": "https://www.bls.gov/cew/questions-and-answers.htm"
+      }
+    ],
+    "monthly": [
+      {
+        "month": "2025-01",
+        "jobs": 324977,
+        "prior_jobs": 324246,
+        "localities": {
+          "51005": {
+            "jobs": 3155,
+            "prior_jobs": 3333
+          },
+          "51009": {
+            "jobs": 7754,
+            "prior_jobs": 8071
+          },
+          "51011": {
+            "jobs": 3574,
+            "prior_jobs": 3559
+          },
+          "51019": {
+            "jobs": 18096,
+            "prior_jobs": 18111
+          },
+          "51023": {
+            "jobs": 12092,
+            "prior_jobs": 11381
+          },
+          "51031": {
+            "jobs": 18308,
+            "prior_jobs": 18139
+          },
+          "51045": {
+            "jobs": 783,
+            "prior_jobs": 755
+          },
+          "51063": {
+            "jobs": 3668,
+            "prior_jobs": 3552
+          },
+          "51067": {
+            "jobs": 15373,
+            "prior_jobs": 15274
+          },
+          "51071": {
+            "jobs": 5035,
+            "prior_jobs": 6904
+          },
+          "51121": {
+            "jobs": 42736,
+            "prior_jobs": 41846
+          },
+          "51155": {
+            "jobs": 14487,
+            "prior_jobs": 14788
+          },
+          "51161": {
+            "jobs": 36651,
+            "prior_jobs": 37019
+          },
+          "51580": {
+            "jobs": 3695,
+            "prior_jobs": 3743
+          },
+          "51680": {
+            "jobs": 47332,
+            "prior_jobs": 47532
+          },
+          "51750": {
+            "jobs": 5911,
+            "prior_jobs": 5547
+          },
+          "51770": {
+            "jobs": 65994,
+            "prior_jobs": 64462
+          },
+          "51775": {
+            "jobs": 20333,
+            "prior_jobs": 20230
+          }
+        }
+      },
+      {
+        "month": "2025-02",
+        "jobs": 327901,
+        "prior_jobs": 328544,
+        "localities": {
+          "51005": {
+            "jobs": 3180,
+            "prior_jobs": 3325
+          },
+          "51009": {
+            "jobs": 7794,
+            "prior_jobs": 8121
+          },
+          "51011": {
+            "jobs": 3561,
+            "prior_jobs": 3571
+          },
+          "51019": {
+            "jobs": 18243,
+            "prior_jobs": 18092
+          },
+          "51023": {
+            "jobs": 12002,
+            "prior_jobs": 11629
+          },
+          "51031": {
+            "jobs": 18206,
+            "prior_jobs": 18284
+          },
+          "51045": {
+            "jobs": 789,
+            "prior_jobs": 746
+          },
+          "51063": {
+            "jobs": 3696,
+            "prior_jobs": 3613
+          },
+          "51067": {
+            "jobs": 15353,
+            "prior_jobs": 15352
+          },
+          "51071": {
+            "jobs": 5064,
+            "prior_jobs": 6593
+          },
+          "51121": {
+            "jobs": 43963,
+            "prior_jobs": 43474
+          },
+          "51155": {
+            "jobs": 14403,
+            "prior_jobs": 14880
+          },
+          "51161": {
+            "jobs": 37012,
+            "prior_jobs": 37320
+          },
+          "51580": {
+            "jobs": 3683,
+            "prior_jobs": 3731
+          },
+          "51680": {
+            "jobs": 47856,
+            "prior_jobs": 48213
+          },
+          "51750": {
+            "jobs": 6558,
+            "prior_jobs": 6531
+          },
+          "51770": {
+            "jobs": 66160,
+            "prior_jobs": 64807
+          },
+          "51775": {
+            "jobs": 20378,
+            "prior_jobs": 20262
+          }
+        }
+      },
+      {
+        "month": "2025-03",
+        "jobs": 329706,
+        "prior_jobs": 330485,
+        "localities": {
+          "51005": {
+            "jobs": 3220,
+            "prior_jobs": 3342
+          },
+          "51009": {
+            "jobs": 7850,
+            "prior_jobs": 8220
+          },
+          "51011": {
+            "jobs": 3566,
+            "prior_jobs": 3639
+          },
+          "51019": {
+            "jobs": 18416,
+            "prior_jobs": 18323
+          },
+          "51023": {
+            "jobs": 12147,
+            "prior_jobs": 11704
+          },
+          "51031": {
+            "jobs": 18492,
+            "prior_jobs": 18473
+          },
+          "51045": {
+            "jobs": 793,
+            "prior_jobs": 759
+          },
+          "51063": {
+            "jobs": 3795,
+            "prior_jobs": 3679
+          },
+          "51067": {
+            "jobs": 15712,
+            "prior_jobs": 15591
+          },
+          "51071": {
+            "jobs": 5150,
+            "prior_jobs": 6132
+          },
+          "51121": {
+            "jobs": 43868,
+            "prior_jobs": 43649
+          },
+          "51155": {
+            "jobs": 14128,
+            "prior_jobs": 14913
+          },
+          "51161": {
+            "jobs": 37280,
+            "prior_jobs": 37527
+          },
+          "51580": {
+            "jobs": 3696,
+            "prior_jobs": 3733
+          },
+          "51680": {
+            "jobs": 47923,
+            "prior_jobs": 48475
+          },
+          "51750": {
+            "jobs": 6520,
+            "prior_jobs": 6514
+          },
+          "51770": {
+            "jobs": 66720,
+            "prior_jobs": 65473
+          },
+          "51775": {
+            "jobs": 20430,
+            "prior_jobs": 20339
+          }
+        }
+      },
+      {
+        "month": "2025-04",
+        "jobs": 333020,
+        "prior_jobs": 331020,
+        "localities": {
+          "51005": {
+            "jobs": 3248,
+            "prior_jobs": 3308
+          },
+          "51009": {
+            "jobs": 7945,
+            "prior_jobs": 8233
+          },
+          "51011": {
+            "jobs": 3635,
+            "prior_jobs": 3605
+          },
+          "51019": {
+            "jobs": 18719,
+            "prior_jobs": 18482
+          },
+          "51023": {
+            "jobs": 12236,
+            "prior_jobs": 11668
+          },
+          "51031": {
+            "jobs": 18641,
+            "prior_jobs": 18590
+          },
+          "51045": {
+            "jobs": 745,
+            "prior_jobs": 760
+          },
+          "51063": {
+            "jobs": 3863,
+            "prior_jobs": 3734
+          },
+          "51067": {
+            "jobs": 15831,
+            "prior_jobs": 15798
+          },
+          "51071": {
+            "jobs": 5224,
+            "prior_jobs": 6025
+          },
+          "51121": {
+            "jobs": 44594,
+            "prior_jobs": 43910
+          },
+          "51155": {
+            "jobs": 14828,
+            "prior_jobs": 14902
+          },
+          "51161": {
+            "jobs": 37663,
+            "prior_jobs": 37556
+          },
+          "51580": {
+            "jobs": 3698,
+            "prior_jobs": 3758
+          },
+          "51680": {
+            "jobs": 48454,
+            "prior_jobs": 48235
+          },
+          "51750": {
+            "jobs": 6625,
+            "prior_jobs": 6508
+          },
+          "51770": {
+            "jobs": 66357,
+            "prior_jobs": 65430
+          },
+          "51775": {
+            "jobs": 20714,
+            "prior_jobs": 20518
+          }
+        }
+      },
+      {
+        "month": "2025-05",
+        "jobs": 332324,
+        "prior_jobs": 329701,
+        "localities": {
+          "51005": {
+            "jobs": 3239,
+            "prior_jobs": 3299
+          },
+          "51009": {
+            "jobs": 7947,
+            "prior_jobs": 8216
+          },
+          "51011": {
+            "jobs": 3691,
+            "prior_jobs": 3599
+          },
+          "51019": {
+            "jobs": 19044,
+            "prior_jobs": 18909
+          },
+          "51023": {
+            "jobs": 12366,
+            "prior_jobs": 11760
+          },
+          "51031": {
+            "jobs": 18759,
+            "prior_jobs": 18581
+          },
+          "51045": {
+            "jobs": 779,
+            "prior_jobs": 773
+          },
+          "51063": {
+            "jobs": 3908,
+            "prior_jobs": 3796
+          },
+          "51067": {
+            "jobs": 16091,
+            "prior_jobs": 15933
+          },
+          "51071": {
+            "jobs": 5294,
+            "prior_jobs": 6086
+          },
+          "51121": {
+            "jobs": 44054,
+            "prior_jobs": 43272
+          },
+          "51155": {
+            "jobs": 14736,
+            "prior_jobs": 15049
+          },
+          "51161": {
+            "jobs": 37787,
+            "prior_jobs": 37670
+          },
+          "51580": {
+            "jobs": 3683,
+            "prior_jobs": 3732
+          },
+          "51680": {
+            "jobs": 47502,
+            "prior_jobs": 47410
+          },
+          "51750": {
+            "jobs": 6024,
+            "prior_jobs": 5502
+          },
+          "51770": {
+            "jobs": 66694,
+            "prior_jobs": 65604
+          },
+          "51775": {
+            "jobs": 20726,
+            "prior_jobs": 20510
+          }
+        }
+      },
+      {
+        "month": "2025-06",
+        "jobs": 329685,
+        "prior_jobs": 328836,
+        "localities": {
+          "51005": {
+            "jobs": 3295,
+            "prior_jobs": 3309
+          },
+          "51009": {
+            "jobs": 7964,
+            "prior_jobs": 8309
+          },
+          "51011": {
+            "jobs": 3666,
+            "prior_jobs": 3603
+          },
+          "51019": {
+            "jobs": 19025,
+            "prior_jobs": 18950
+          },
+          "51023": {
+            "jobs": 12403,
+            "prior_jobs": 11879
+          },
+          "51031": {
+            "jobs": 18998,
+            "prior_jobs": 18678
+          },
+          "51045": {
+            "jobs": 775,
+            "prior_jobs": 784
+          },
+          "51063": {
+            "jobs": 3908,
+            "prior_jobs": 3863
+          },
+          "51067": {
+            "jobs": 16348,
+            "prior_jobs": 15916
+          },
+          "51071": {
+            "jobs": 5343,
+            "prior_jobs": 6075
+          },
+          "51121": {
+            "jobs": 43257,
+            "prior_jobs": 42742
+          },
+          "51155": {
+            "jobs": 12748,
+            "prior_jobs": 15130
+          },
+          "51161": {
+            "jobs": 38055,
+            "prior_jobs": 37220
+          },
+          "51580": {
+            "jobs": 3682,
+            "prior_jobs": 3758
+          },
+          "51680": {
+            "jobs": 47069,
+            "prior_jobs": 46736
+          },
+          "51750": {
+            "jobs": 5373,
+            "prior_jobs": 5321
+          },
+          "51770": {
+            "jobs": 66948,
+            "prior_jobs": 65971
+          },
+          "51775": {
+            "jobs": 20828,
+            "prior_jobs": 20592
+          }
+        }
+      },
+      {
+        "month": "2025-07",
+        "jobs": 326117,
+        "prior_jobs": 325438,
+        "localities": {
+          "51005": {
+            "jobs": 3188,
+            "prior_jobs": 3214
+          },
+          "51009": {
+            "jobs": 7738,
+            "prior_jobs": 8021
+          },
+          "51011": {
+            "jobs": 3665,
+            "prior_jobs": 3542
+          },
+          "51019": {
+            "jobs": 18964,
+            "prior_jobs": 18768
+          },
+          "51023": {
+            "jobs": 12425,
+            "prior_jobs": 11708
+          },
+          "51031": {
+            "jobs": 18683,
+            "prior_jobs": 18508
+          },
+          "51045": {
+            "jobs": 798,
+            "prior_jobs": 784
+          },
+          "51063": {
+            "jobs": 3871,
+            "prior_jobs": 3820
+          },
+          "51067": {
+            "jobs": 15509,
+            "prior_jobs": 15430
+          },
+          "51071": {
+            "jobs": 5265,
+            "prior_jobs": 5822
+          },
+          "51121": {
+            "jobs": 43047,
+            "prior_jobs": 42380
+          },
+          "51155": {
+            "jobs": 14355,
+            "prior_jobs": 15083
+          },
+          "51161": {
+            "jobs": 37471,
+            "prior_jobs": 37453
+          },
+          "51580": {
+            "jobs": 3634,
+            "prior_jobs": 3712
+          },
+          "51680": {
+            "jobs": 46701,
+            "prior_jobs": 46480
+          },
+          "51750": {
+            "jobs": 5189,
+            "prior_jobs": 5204
+          },
+          "51770": {
+            "jobs": 65009,
+            "prior_jobs": 64856
+          },
+          "51775": {
+            "jobs": 20605,
+            "prior_jobs": 20653
+          }
+        }
+      },
+      {
+        "month": "2025-08",
+        "jobs": 326314,
+        "prior_jobs": 325781,
+        "localities": {
+          "51005": {
+            "jobs": 3237,
+            "prior_jobs": 3220
+          },
+          "51009": {
+            "jobs": 7678,
+            "prior_jobs": 8051
+          },
+          "51011": {
+            "jobs": 3726,
+            "prior_jobs": 3597
+          },
+          "51019": {
+            "jobs": 19117,
+            "prior_jobs": 18895
+          },
+          "51023": {
+            "jobs": 12492,
+            "prior_jobs": 11754
+          },
+          "51031": {
+            "jobs": 18856,
+            "prior_jobs": 18532
+          },
+          "51045": {
+            "jobs": 739,
+            "prior_jobs": 780
+          },
+          "51063": {
+            "jobs": 3848,
+            "prior_jobs": 3831
+          },
+          "51067": {
+            "jobs": 15864,
+            "prior_jobs": 15786
+          },
+          "51071": {
+            "jobs": 5265,
+            "prior_jobs": 5774
+          },
+          "51121": {
+            "jobs": 43070,
+            "prior_jobs": 41969
+          },
+          "51155": {
+            "jobs": 12473,
+            "prior_jobs": 14616
+          },
+          "51161": {
+            "jobs": 37516,
+            "prior_jobs": 37324
+          },
+          "51580": {
+            "jobs": 3682,
+            "prior_jobs": 3716
+          },
+          "51680": {
+            "jobs": 47475,
+            "prior_jobs": 47182
+          },
+          "51750": {
+            "jobs": 5529,
+            "prior_jobs": 5375
+          },
+          "51770": {
+            "jobs": 65135,
+            "prior_jobs": 64742
+          },
+          "51775": {
+            "jobs": 20612,
+            "prior_jobs": 20637
+          }
+        }
+      },
+      {
+        "month": "2025-09",
+        "jobs": 329763,
+        "prior_jobs": 329703,
+        "localities": {
+          "51005": {
+            "jobs": 3320,
+            "prior_jobs": 3270
+          },
+          "51009": {
+            "jobs": 7772,
+            "prior_jobs": 8097
+          },
+          "51011": {
+            "jobs": 3707,
+            "prior_jobs": 3606
+          },
+          "51019": {
+            "jobs": 18934,
+            "prior_jobs": 18585
+          },
+          "51023": {
+            "jobs": 12425,
+            "prior_jobs": 11772
+          },
+          "51031": {
+            "jobs": 18783,
+            "prior_jobs": 18400
+          },
+          "51045": {
+            "jobs": 738,
+            "prior_jobs": 753
+          },
+          "51063": {
+            "jobs": 3848,
+            "prior_jobs": 3806
+          },
+          "51067": {
+            "jobs": 15856,
+            "prior_jobs": 15767
+          },
+          "51071": {
+            "jobs": 5264,
+            "prior_jobs": 5436
+          },
+          "51121": {
+            "jobs": 44541,
+            "prior_jobs": 43765
+          },
+          "51155": {
+            "jobs": 12300,
+            "prior_jobs": 15045
+          },
+          "51161": {
+            "jobs": 37421,
+            "prior_jobs": 37518
+          },
+          "51580": {
+            "jobs": 3673,
+            "prior_jobs": 3704
+          },
+          "51680": {
+            "jobs": 47885,
+            "prior_jobs": 47586
+          },
+          "51750": {
+            "jobs": 6443,
+            "prior_jobs": 6153
+          },
+          "51770": {
+            "jobs": 66283,
+            "prior_jobs": 65902
+          },
+          "51775": {
+            "jobs": 20570,
+            "prior_jobs": 20538
+          }
+        }
+      },
+      {
+        "month": "2025-10",
+        "jobs": 331531,
+        "prior_jobs": 330781,
+        "localities": {
+          "51005": {
+            "jobs": 3340,
+            "prior_jobs": 3365
+          },
+          "51009": {
+            "jobs": 7843,
+            "prior_jobs": 8174
+          },
+          "51011": {
+            "jobs": 3721,
+            "prior_jobs": 3663
+          },
+          "51019": {
+            "jobs": 19016,
+            "prior_jobs": 18648
+          },
+          "51023": {
+            "jobs": 12479,
+            "prior_jobs": 11797
+          },
+          "51031": {
+            "jobs": 18979,
+            "prior_jobs": 18553
+          },
+          "51045": {
+            "jobs": 742,
+            "prior_jobs": 736
+          },
+          "51063": {
+            "jobs": 3879,
+            "prior_jobs": 3828
+          },
+          "51067": {
+            "jobs": 15902,
+            "prior_jobs": 15784
+          },
+          "51071": {
+            "jobs": 5353,
+            "prior_jobs": 5464
+          },
+          "51121": {
+            "jobs": 44567,
+            "prior_jobs": 43850
+          },
+          "51155": {
+            "jobs": 12494,
+            "prior_jobs": 14510
+          },
+          "51161": {
+            "jobs": 37436,
+            "prior_jobs": 37445
+          },
+          "51580": {
+            "jobs": 3690,
+            "prior_jobs": 3728
+          },
+          "51680": {
+            "jobs": 48308,
+            "prior_jobs": 47976
+          },
+          "51750": {
+            "jobs": 6671,
+            "prior_jobs": 6455
+          },
+          "51770": {
+            "jobs": 66487,
+            "prior_jobs": 66249
+          },
+          "51775": {
+            "jobs": 20624,
+            "prior_jobs": 20556
+          }
+        }
+      },
+      {
+        "month": "2025-11",
+        "jobs": 333416,
+        "prior_jobs": 331904,
+        "localities": {
+          "51005": {
+            "jobs": 3270,
+            "prior_jobs": 3265
+          },
+          "51009": {
+            "jobs": 7934,
+            "prior_jobs": 8315
+          },
+          "51011": {
+            "jobs": 3725,
+            "prior_jobs": 3647
+          },
+          "51019": {
+            "jobs": 18955,
+            "prior_jobs": 18753
+          },
+          "51023": {
+            "jobs": 12524,
+            "prior_jobs": 11904
+          },
+          "51031": {
+            "jobs": 18961,
+            "prior_jobs": 18522
+          },
+          "51045": {
+            "jobs": 746,
+            "prior_jobs": 759
+          },
+          "51063": {
+            "jobs": 3862,
+            "prior_jobs": 3799
+          },
+          "51067": {
+            "jobs": 16066,
+            "prior_jobs": 15657
+          },
+          "51071": {
+            "jobs": 5345,
+            "prior_jobs": 5263
+          },
+          "51121": {
+            "jobs": 43763,
+            "prior_jobs": 43162
+          },
+          "51155": {
+            "jobs": 14119,
+            "prior_jobs": 15012
+          },
+          "51161": {
+            "jobs": 37453,
+            "prior_jobs": 37650
+          },
+          "51580": {
+            "jobs": 3669,
+            "prior_jobs": 3731
+          },
+          "51680": {
+            "jobs": 48511,
+            "prior_jobs": 48393
+          },
+          "51750": {
+            "jobs": 6759,
+            "prior_jobs": 6482
+          },
+          "51770": {
+            "jobs": 67123,
+            "prior_jobs": 67178
+          },
+          "51775": {
+            "jobs": 20631,
+            "prior_jobs": 20412
+          }
+        }
+      },
+      {
+        "month": "2025-12",
+        "jobs": 333111,
+        "prior_jobs": 332676,
+        "localities": {
+          "51005": {
+            "jobs": 3191,
+            "prior_jobs": 3269
+          },
+          "51009": {
+            "jobs": 7796,
+            "prior_jobs": 8185
+          },
+          "51011": {
+            "jobs": 3686,
+            "prior_jobs": 3597
+          },
+          "51019": {
+            "jobs": 18884,
+            "prior_jobs": 18706
+          },
+          "51023": {
+            "jobs": 12542,
+            "prior_jobs": 11791
+          },
+          "51031": {
+            "jobs": 18956,
+            "prior_jobs": 18498
+          },
+          "51045": {
+            "jobs": 745,
+            "prior_jobs": 734
+          },
+          "51063": {
+            "jobs": 3824,
+            "prior_jobs": 3826
+          },
+          "51067": {
+            "jobs": 15812,
+            "prior_jobs": 15699
+          },
+          "51071": {
+            "jobs": 5337,
+            "prior_jobs": 5126
+          },
+          "51121": {
+            "jobs": 45026,
+            "prior_jobs": 44409
+          },
+          "51155": {
+            "jobs": 13960,
+            "prior_jobs": 15102
+          },
+          "51161": {
+            "jobs": 37467,
+            "prior_jobs": 37634
+          },
+          "51580": {
+            "jobs": 3668,
+            "prior_jobs": 3695
+          },
+          "51680": {
+            "jobs": 47647,
+            "prior_jobs": 48052
+          },
+          "51750": {
+            "jobs": 6673,
+            "prior_jobs": 6363
+          },
+          "51770": {
+            "jobs": 67269,
+            "prior_jobs": 67469
+          },
+          "51775": {
+            "jobs": 20628,
+            "prior_jobs": 20521
+          }
+        }
+      },
+      {
+        "month": "2026-01",
+        "jobs": 328046,
+        "prior_jobs": 324977,
+        "localities": {
+          "51005": {
+            "jobs": 3140,
+            "prior_jobs": 3155
+          },
+          "51009": {
+            "jobs": 7750,
+            "prior_jobs": 7754
+          },
+          "51011": {
+            "jobs": 3680,
+            "prior_jobs": 3574
+          },
+          "51019": {
+            "jobs": 18534,
+            "prior_jobs": 18096
+          },
+          "51023": {
+            "jobs": 11532,
+            "prior_jobs": 12092
+          },
+          "51031": {
+            "jobs": 18882,
+            "prior_jobs": 18308
+          },
+          "51045": {
+            "jobs": 705,
+            "prior_jobs": 783
+          },
+          "51063": {
+            "jobs": 3822,
+            "prior_jobs": 3668
+          },
+          "51067": {
+            "jobs": 15814,
+            "prior_jobs": 15373
+          },
+          "51071": {
+            "jobs": 5215,
+            "prior_jobs": 5035
+          },
+          "51121": {
+            "jobs": 43635,
+            "prior_jobs": 42736
+          },
+          "51155": {
+            "jobs": 13803,
+            "prior_jobs": 14487
+          },
+          "51161": {
+            "jobs": 36923,
+            "prior_jobs": 36651
+          },
+          "51580": {
+            "jobs": 3629,
+            "prior_jobs": 3695
+          },
+          "51680": {
+            "jobs": 47350,
+            "prior_jobs": 47332
+          },
+          "51750": {
+            "jobs": 6642,
+            "prior_jobs": 5911
+          },
+          "51770": {
+            "jobs": 66523,
+            "prior_jobs": 65994
+          },
+          "51775": {
+            "jobs": 20467,
+            "prior_jobs": 20333
+          }
+        }
+      },
+      {
+        "month": "2026-02",
+        "jobs": 329117,
+        "prior_jobs": 327901,
+        "localities": {
+          "51005": {
+            "jobs": 3133,
+            "prior_jobs": 3180
+          },
+          "51009": {
+            "jobs": 7755,
+            "prior_jobs": 7794
+          },
+          "51011": {
+            "jobs": 3662,
+            "prior_jobs": 3561
+          },
+          "51019": {
+            "jobs": 18448,
+            "prior_jobs": 18243
+          },
+          "51023": {
+            "jobs": 11480,
+            "prior_jobs": 12002
+          },
+          "51031": {
+            "jobs": 18768,
+            "prior_jobs": 18206
+          },
+          "51045": {
+            "jobs": 704,
+            "prior_jobs": 789
+          },
+          "51063": {
+            "jobs": 3812,
+            "prior_jobs": 3696
+          },
+          "51067": {
+            "jobs": 15797,
+            "prior_jobs": 15353
+          },
+          "51071": {
+            "jobs": 5145,
+            "prior_jobs": 5064
+          },
+          "51121": {
+            "jobs": 44744,
+            "prior_jobs": 43963
+          },
+          "51155": {
+            "jobs": 13692,
+            "prior_jobs": 14403
+          },
+          "51161": {
+            "jobs": 37044,
+            "prior_jobs": 37012
+          },
+          "51580": {
+            "jobs": 3622,
+            "prior_jobs": 3683
+          },
+          "51680": {
+            "jobs": 47449,
+            "prior_jobs": 47856
+          },
+          "51750": {
+            "jobs": 6679,
+            "prior_jobs": 6558
+          },
+          "51770": {
+            "jobs": 66664,
+            "prior_jobs": 66160
+          },
+          "51775": {
+            "jobs": 20519,
+            "prior_jobs": 20378
+          }
+        }
+      },
+      {
+        "month": "2026-03",
+        "jobs": 329768,
+        "prior_jobs": 329706,
+        "localities": {
+          "51005": {
+            "jobs": 3157,
+            "prior_jobs": 3220
+          },
+          "51009": {
+            "jobs": 7817,
+            "prior_jobs": 7850
+          },
+          "51011": {
+            "jobs": 3663,
+            "prior_jobs": 3566
+          },
+          "51019": {
+            "jobs": 18776,
+            "prior_jobs": 18416
+          },
+          "51023": {
+            "jobs": 11552,
+            "prior_jobs": 12147
+          },
+          "51031": {
+            "jobs": 18893,
+            "prior_jobs": 18492
+          },
+          "51045": {
+            "jobs": 710,
+            "prior_jobs": 793
+          },
+          "51063": {
+            "jobs": 3904,
+            "prior_jobs": 3795
+          },
+          "51067": {
+            "jobs": 16034,
+            "prior_jobs": 15712
+          },
+          "51071": {
+            "jobs": 5130,
+            "prior_jobs": 5150
+          },
+          "51121": {
+            "jobs": 44739,
+            "prior_jobs": 43868
+          },
+          "51155": {
+            "jobs": 12843,
+            "prior_jobs": 14128
+          },
+          "51161": {
+            "jobs": 37198,
+            "prior_jobs": 37280
+          },
+          "51580": {
+            "jobs": 3646,
+            "prior_jobs": 3696
+          },
+          "51680": {
+            "jobs": 47544,
+            "prior_jobs": 47923
+          },
+          "51750": {
+            "jobs": 6601,
+            "prior_jobs": 6520
+          },
+          "51770": {
+            "jobs": 66933,
+            "prior_jobs": 66720
+          },
+          "51775": {
+            "jobs": 20628,
+            "prior_jobs": 20430
+          }
+        }
+      },
+      {
+        "month": "2026-04",
+        "jobs": 331741,
+        "prior_jobs": 333020,
+        "localities": {
+          "51005": {
+            "jobs": 3171,
+            "prior_jobs": 3248
+          },
+          "51009": {
+            "jobs": 7907,
+            "prior_jobs": 7945
+          },
+          "51011": {
+            "jobs": 3682,
+            "prior_jobs": 3635
+          },
+          "51019": {
+            "jobs": 18958,
+            "prior_jobs": 18719
+          },
+          "51023": {
+            "jobs": 11638,
+            "prior_jobs": 12236
+          },
+          "51031": {
+            "jobs": 19052,
+            "prior_jobs": 18641
+          },
+          "51045": {
+            "jobs": 723,
+            "prior_jobs": 745
+          },
+          "51063": {
+            "jobs": 3973,
+            "prior_jobs": 3863
+          },
+          "51067": {
+            "jobs": 16295,
+            "prior_jobs": 15831
+          },
+          "51071": {
+            "jobs": 5201,
+            "prior_jobs": 5224
+          },
+          "51121": {
+            "jobs": 45393,
+            "prior_jobs": 44594
+          },
+          "51155": {
+            "jobs": 12265,
+            "prior_jobs": 14828
+          },
+          "51161": {
+            "jobs": 37505,
+            "prior_jobs": 37663
+          },
+          "51580": {
+            "jobs": 3582,
+            "prior_jobs": 3698
+          },
+          "51680": {
+            "jobs": 47777,
+            "prior_jobs": 48454
+          },
+          "51750": {
+            "jobs": 6559,
+            "prior_jobs": 6625
+          },
+          "51770": {
+            "jobs": 67631,
+            "prior_jobs": 66357
+          },
+          "51775": {
+            "jobs": 20429,
+            "prior_jobs": 20714
+          }
+        }
+      },
+      {
+        "month": "2026-05",
+        "jobs": 332908,
+        "prior_jobs": 332324,
+        "localities": {
+          "51005": {
+            "jobs": 3142,
+            "prior_jobs": 3239
+          },
+          "51009": {
+            "jobs": 7850,
+            "prior_jobs": 7947
+          },
+          "51011": {
+            "jobs": 3697,
+            "prior_jobs": 3691
+          },
+          "51019": {
+            "jobs": 19349,
+            "prior_jobs": 19044
+          },
+          "51023": {
+            "jobs": 11822,
+            "prior_jobs": 12366
+          },
+          "51031": {
+            "jobs": 19219,
+            "prior_jobs": 18759
+          },
+          "51045": {
+            "jobs": 780,
+            "prior_jobs": 779
+          },
+          "51063": {
+            "jobs": 4048,
+            "prior_jobs": 3908
+          },
+          "51067": {
+            "jobs": 16434,
+            "prior_jobs": 16091
+          },
+          "51071": {
+            "jobs": 5245,
+            "prior_jobs": 5294
+          },
+          "51121": {
+            "jobs": 44978,
+            "prior_jobs": 44054
+          },
+          "51155": {
+            "jobs": 13881,
+            "prior_jobs": 14736
+          },
+          "51161": {
+            "jobs": 37910,
+            "prior_jobs": 37787
+          },
+          "51580": {
+            "jobs": 3603,
+            "prior_jobs": 3683
+          },
+          "51680": {
+            "jobs": 47225,
+            "prior_jobs": 47502
+          },
+          "51750": {
+            "jobs": 5418,
+            "prior_jobs": 6024
+          },
+          "51770": {
+            "jobs": 67921,
+            "prior_jobs": 66694
+          },
+          "51775": {
+            "jobs": 20386,
+            "prior_jobs": 20726
+          }
+        }
+      },
+      {
+        "month": "2026-06",
+        "jobs": 331399,
+        "prior_jobs": 329685,
+        "localities": {
+          "51005": {
+            "jobs": 3187,
+            "prior_jobs": 3295
+          },
+          "51009": {
+            "jobs": 7847,
+            "prior_jobs": 7964
+          },
+          "51011": {
+            "jobs": 3739,
+            "prior_jobs": 3666
+          },
+          "51019": {
+            "jobs": 19306,
+            "prior_jobs": 19025
+          },
+          "51023": {
+            "jobs": 11844,
+            "prior_jobs": 12403
+          },
+          "51031": {
+            "jobs": 19406,
+            "prior_jobs": 18998
+          },
+          "51045": {
+            "jobs": 761,
+            "prior_jobs": 775
+          },
+          "51063": {
+            "jobs": 4064,
+            "prior_jobs": 3908
+          },
+          "51067": {
+            "jobs": 16603,
+            "prior_jobs": 16348
+          },
+          "51071": {
+            "jobs": 5400,
+            "prior_jobs": 5343
+          },
+          "51121": {
+            "jobs": 44602,
+            "prior_jobs": 43257
+          },
+          "51155": {
+            "jobs": 13972,
+            "prior_jobs": 12748
+          },
+          "51161": {
+            "jobs": 37308,
+            "prior_jobs": 38055
+          },
+          "51580": {
+            "jobs": 3593,
+            "prior_jobs": 3682
+          },
+          "51680": {
+            "jobs": 46531,
+            "prior_jobs": 47069
+          },
+          "51750": {
+            "jobs": 5417,
+            "prior_jobs": 5373
+          },
+          "51770": {
+            "jobs": 67416,
+            "prior_jobs": 66948
+          },
+          "51775": {
+            "jobs": 20403,
+            "prior_jobs": 20828
+          }
+        }
+      }
+    ],
+    "monthly_checked": "2026-12-22",
+    "monthly_sources": [
+      {
+        "name": "BLS 2025 Q1 all-industry CSV",
+        "url": "https://data.bls.gov/cew/data/api/2025/1/industry/10.csv"
+      },
+      {
+        "name": "BLS 2025 Q2 all-industry CSV",
+        "url": "https://data.bls.gov/cew/data/api/2025/2/industry/10.csv"
+      },
+      {
+        "name": "BLS 2025 Q3 all-industry CSV",
+        "url": "https://data.bls.gov/cew/data/api/2025/3/industry/10.csv"
+      },
+      {
+        "name": "BLS 2025 Q4 all-industry CSV",
+        "url": "https://data.bls.gov/cew/data/api/2025/4/industry/10.csv"
+      },
+      {
+        "name": "BLS 2026 Q1 all-industry CSV",
+        "url": "https://data.bls.gov/cew/data/api/2026/1/industry/10.csv"
+      },
+      {
+        "name": "BLS 2026 Q2 all-industry CSV",
+        "url": "https://data.bls.gov/cew/data/api/2026/2/industry/10.csv"
       }
     ]
   }
