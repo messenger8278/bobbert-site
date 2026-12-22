@@ -10,6 +10,7 @@ import xml.etree.ElementTree as ET
 from formation_view import render_formations
 from employment_view import render_employment, validate_employment
 from executive_view import render_executive
+from qcew_view import render_qcew, validate_qcew
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT.parent / "public" / "landscape-reports"
@@ -26,6 +27,7 @@ MEMBER_CLASSES = (
 REPORT_ELIGIBILITY = {
     "startup": MEMBER_CLASSES,
     "employment": MEMBER_CLASSES,
+    "qcew": MEMBER_CLASSES,
     "executive": ("Ecosystem Partner", "Gold Partner", "Platinum Partner", "Titanium Partner"),
     "nofo": ("Tech Company", "Ecosystem Partner", "Gold Partner", "Platinum Partner", "Titanium Partner"),
     "formations": ("Investor", "Ecosystem Partner", "Gold Partner", "Platinum Partner", "Titanium Partner"),
@@ -117,6 +119,10 @@ def read_issues():
             if issue["items"]:
                 raise ValueError("Employment postings belong in employment.postings")
             validate_employment(issue["employment"])
+        elif kind == "qcew":
+            if issue["items"]:
+                raise ValueError("QCEW data belong in qcew")
+            validate_qcew(issue["qcew"])
         elif kind == "executive":
             if issue["items"] or not issue["executive"]["sources"]:
                 raise ValueError("Executive issues require source rollups, not ordinary items")
@@ -204,6 +210,8 @@ def build():
             article.append(render_formations(issue["formations"]))
         if kind == "employment":
             article.append(render_employment(issue["employment"]))
+        if kind == "qcew":
+            article.append(render_qcew(issue["qcew"]))
         if kind == "executive":
             article.append(render_executive(issue["executive"]))
         watchlist = [item for item in issue["items"] if is_nofo and item["category"].casefold() == "funding watchlist"]
@@ -243,7 +251,7 @@ def build():
         entries.append({"id": url, "url": url, "title": issue["title"],
                         "summary": issue["summary"], "content_text": "\n\n".join(filter(None, [issue.get("best_move"), issue["lead"]])),
                         "date_published": f"{iso_day}T00:00:00Z",
-                        "_landscape": {"developments": issue["items"], **({"employment": issue["employment"]} if kind == "employment" else {}), **({"executive": issue["executive"]} if kind == "executive" else {})}})
+                        "_landscape": {"developments": issue["items"], **({"employment": issue["employment"]} if kind == "employment" else {}), **({"qcew": issue["qcew"]} if kind == "qcew" else {}), **({"executive": issue["executive"]} if kind == "executive" else {})}})
     for folder in OUTPUT.iterdir():
         if folder.is_dir() and folder.name not in {slug for _, slug, _ in issues}:
             raise ValueError(f"Remove the obsolete generated issue directory: {folder}")
@@ -267,7 +275,7 @@ def build():
         '<label for="archive-type">Report type<select id="archive-type">'
         '<option value="">All report types</option><option value="nofo">NOFO Briefing</option>'
         '<option value="startup">Startup Briefing</option><option value="formations">Business Formation Briefing</option>'
-        '<option value="executive">Executive Briefing</option><option value="employment">Aggregated Regional Employment Opportunities</option><option value="other">Other reports</option></select></label>'
+        '<option value="executive">Executive Briefing</option><option value="employment">Aggregated Regional Employment Opportunities</option><option value="qcew">Region 2 Employment Growth Briefing</option><option value="other">Other reports</option></select></label>'
         '<button type="button" id="archive-clear">Clear filters</button></div>'
         f'<p id="archive-status" class="archive-message" role="status">{archive_count}</p>'
         f'<p id="archive-empty" class="archive-message"{archive_empty}>No archived briefings yet.</p>'

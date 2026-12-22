@@ -92,3 +92,21 @@ types: Ecosystem Partners and Gold, Platinum and Titanium Partners. This
 informational label is not an authentication mechanism. Review eligibility
 before broadening distribution. Do not include private candidate information.
 Commit the approved issue and generated pages together as with other reports.
+
+## Region 2 Employment Growth Briefing
+
+This weekly QCEW briefing is distinct from Aggregated Regional Employment
+Opportunities. It measures covered jobs at establishments, not vacancies.
+The baseline is the December 16, 2026 analysis at
+https://bobbert.com/labs/rbtc-jobs_landscape.html; it does not claim a fresh
+data check. Publish reviewed dated `YYYY-MM-DD-qcew.json` editions. Refresh
+against official BLS files weekly; check all 18 Region 2 localities, own_code=0,
+industry_code=10 and size_code=0. Keep four consecutive annual levels and a
+separate projection using matching complete quarters, if available. Validate
+ownership and industry changes across identical disclosed geography; label
+partial coverage and never infer suppressed values. Maintain an explicit source
+status, last analysis date, observed periods, and difference note. If no new
+data are available, label the edition unchanged only after verification; if
+validation fails, retain the last validated observations and label the check
+unverified. Never equate an unchanged release with zero weekly hiring.
+Use the same membership eligibility as the employment opportunities briefing.

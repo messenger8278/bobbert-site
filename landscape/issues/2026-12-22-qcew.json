@@ -1,0 +1,60 @@
+{
+  "report_type": "qcew",
+  "title": "Region 2 Employment Growth Briefing",
+  "summary": "Baseline: 2025 covered employment grew by 728 jobs (+0.22%); first-half 2026 growth was approximately 0.27% year over year.",
+  "lead": "A weekly review of regional employment growth using the same BLS Quarterly Census of Employment and Wages data as the original Region 2 jobs landscape. This tracks filled jobs rather than advertised opportunities; the publication cadence is weekly, but the source cadence is quarterly.",
+  "items": [],
+  "qcew": {
+    "analysis_date": "2026-12-16",
+    "status": "baseline",
+    "period": "2022–2025 annual averages and January–June 2026",
+    "change_note": "Initial edition, carried forward from the December 16 analysis. The underlying data have not been independently re-collected for this edition; no weekly job change is inferred.",
+    "annual": [
+      {
+        "year": 2022,
+        "jobs": 323682
+      },
+      {
+        "year": 2023,
+        "jobs": 327931
+      },
+      {
+        "year": 2024,
+        "jobs": 329093
+      },
+      {
+        "year": 2025,
+        "jobs": 329821
+      }
+    ],
+    "projection": {
+      "year": 2026,
+      "months": 6,
+      "current_sum": 1982979,
+      "prior_sum": 1977613
+    },
+    "insights": [
+      "2025 net growth was concentrated in government: state +409, local +292, federal −11; private employment rose by 43. Independently rounded annual figures may differ from the all-ownership total.",
+      "Private education and health services added 4,276 jobs between 2022 and 2025; professional and business services lost 1,277. Both comparisons cover all 18 localities.",
+      "Among comparable disclosed subsets, construction added 635 jobs in eight localities and manufacturing lost 1,116 jobs in fourteen localities in 2025. Neither is a complete regional sector total."
+    ],
+    "sources": [
+      {
+        "name": "Original Region 2 jobs landscape and detailed methodology",
+        "url": "https://bobbert.com/labs/rbtc-jobs_landscape.html"
+      },
+      {
+        "name": "BLS QCEW data files",
+        "url": "https://www.bls.gov/cew/downloadable-data-files.htm"
+      },
+      {
+        "name": "BLS release calendar",
+        "url": "https://www.bls.gov/cew/release-calendar.htm"
+      },
+      {
+        "name": "BLS QCEW definitions and limitations",
+        "url": "https://www.bls.gov/cew/questions-and-answers.htm"
+      }
+    ]
+  }
+}
