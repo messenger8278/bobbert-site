@@ -30,6 +30,14 @@ class EmploymentTests(unittest.TestCase):
         data["jobs"]=[]
         with self.assertRaises(ValueError): issue_from_snapshot(data)
 
+    def test_unknown_location_withheld(self):
+        data=fixture()
+        job=dict(data["jobs"][0],id="different",locality="Review – location unverified")
+        data["jobs"].append(job)
+        issue=issue_from_snapshot(data)
+        self.assertEqual(len(issue["employment"]["postings"]),1)
+        self.assertEqual(issue["employment"]["withheld_location_review"],1)
+
     def test_bad_source_rejected(self):
         data=fixture()
         data["jobs"][0]["sources"][0]["url"]="javascript:alert(1)"

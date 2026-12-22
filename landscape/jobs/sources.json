@@ -86,5 +86,34 @@
     "url": "https://virginiahasjobs.com/roanoke-lynchburg-public/",
     "mode": "directory",
     "note": "Employer links, Indeed, LinkedIn and workforce resources."
+  },
+  {
+    "id": "lynchburg-eda",
+    "name": "Opportunity Lynchburg",
+    "url": "https://www.opportunitylynchburg.com/jobs-results/",
+    "mode": "job_table",
+    "note": "Public job results table; third-party links are not fetched; verify permission to reuse provider metadata."
+  },
+  {
+    "id": "say-yes-lyh",
+    "name": "Say Yes to LYH Region",
+    "url": "https://sayyestolyhregion.org/find-a-job/",
+    "mode": "lyh_categories",
+    "pages": [
+      "https://sayyestolyhregion.org/find-a-job/manufacturing/",
+      "https://sayyestolyhregion.org/find-a-job/construction-trades/",
+      "https://sayyestolyhregion.org/find-a-job/apprenticeships-internships/",
+      "https://sayyestolyhregion.org/find-a-job/information-technology/",
+      "https://sayyestolyhregion.org/find-a-job/healthcare/",
+      "https://sayyestolyhregion.org/find-a-job/nuclear-technology/"
+    ],
+    "note": "Public regional category listings, syndicated to Indeed. Collect first pages only; do not fetch Indeed."
+  },
+  {
+    "id": "lynchburg-alliance",
+    "name": "Lynchburg Regional Business Alliance",
+    "url": "https://business.lynchburgregion.org/jobs/",
+    "mode": "chamber_cards",
+    "note": "Direct member job postings; worksite may require verification."
   }
 ]

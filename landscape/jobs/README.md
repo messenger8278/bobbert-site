@@ -84,3 +84,14 @@ private/internal notes. It refuses to overwrite an existing issue by default.
 Review the generated issue and page before committing. The public repository and
 JSON feed contain the approved metadata. Employment issues use the
 YYYY-MM-DD-employment slug, so the existing date-only issue URL remains intact.
+
+## Regional expansion
+
+Opportunity Lynchburg, Say Yes to LYH Region and the Lynchburg Regional Business
+Alliance are prototype adapters. The first reads linked entries from the public
+job-results table; the second reads the first page of each regional category
+and retains its advertised destination link; the third reads visible member
+job cards. They do not fetch the third-party JobsEQ or Indeed destination pages.
+Respect publisher and provider access/redistribution terms; prefer an authorized
+feed. Unresolved or non-Region 2 work locations remain in the private snapshot
+and are withheld from the published issue.

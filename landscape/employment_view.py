@@ -94,7 +94,7 @@ def render_employment(data):
 <div><strong>{len(employers)}</strong><span>Distinct reported employer names</span></div>
 <div><strong>{raw}</strong><span>Raw postings before deduplication</span></div>
 </div>
-<p class="sources">{len(jobs)-len(local)} postings need geographic review. Downtown Roanoke entries are attributed to the board's Roanoke service area; exact worksite and listing age are not verified. No week-over-week change is calculated for this first snapshot.</p>
+<p class="sources">{data.get("withheld_location_review", len(jobs)-len(local))} postings need geographic review and are not included in the regional total. Downtown Roanoke entries are attributed to the board's Roanoke service area; exact worksite and listing age are not verified. No week-over-week change is calculated for this first snapshot.</p>
 <div class="employment-summary">
 <div><h3>Observed postings by area</h3><div class="employment-mini-table"><table><thead><tr><th scope="col">Area</th><th scope="col">Postings</th></tr></thead><tbody>{locality_rows}</tbody></table></div></div>
 <div><h3>Employers with the most postings</h3><div class="employment-mini-table"><table><thead><tr><th scope="col">Employer</th><th scope="col">Postings</th></tr></thead><tbody>{employer_rows}</tbody></table></div></div>

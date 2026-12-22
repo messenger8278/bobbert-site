@@ -16,11 +16,15 @@ def issue_from_snapshot(snapshot):
     # Whitelist fields; no full descriptions, private diagnostics or internal notes.
     coverage=[{k:s[k] for k in ("id","name","url","status","count")} for s in snapshot["coverage"]]
     postings=[]
+    withheld=0
     for job in snapshot["jobs"]:
+        if not job.get("locality") or job["locality"].startswith("Review"):
+            withheld+=1
+            continue
         fields={k:job.get(k,"") for k in ("id","title","employer","location","locality","posted","salary","job_type")}
         fields["sources"]=[{k:s[k] for k in ("id","name","url")} for s in job["sources"]]
         postings.append(fields)
-    data={"collected_at":snapshot["collected_at"],"coverage":coverage,"postings":postings}
+    data={"collected_at":snapshot["collected_at"],"coverage":coverage,"postings":postings,"withheld_location_review":withheld}
     validate_employment(data)
     count=sum(not j["locality"].startswith("Review") for j in postings)
     boards=sum(s["status"] in ("partial","imported") for s in coverage)

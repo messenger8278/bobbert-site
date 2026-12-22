@@ -225,6 +225,92 @@ def downtown(source, url, dom):
             out.append(record(source,url,title=pos.group(1),employer=employer.group(1),location="Roanoke, VA"))
     return [x for x in out if x]
 
+
+def regional_city(location):
+    """Extract an explicit postal city/state from a location field; keep unknowns private."""
+    # Only candidates from the existing Region 2 alias list, not the whole description.
+    found = set()
+    for aliases in PLACES.values():
+        for name in aliases:
+            if re.search(r"(?<![\w-])"+re.escape(name)+r"\s*,?\s*(?:VA|Virginia)\b", location, re.I):
+                found.add(name)
+    if len(found) == 1 and not re.search(r"\b(?:NC|WV|MD|TN|PA|KY|DC|CA|FL|TX|NY)\b", location):
+        return next(iter(found))+", VA"
+    return ""
+
+def public_link(base, href):
+    url=urljoin(base,href or "")
+    parts=urlsplit(url)
+    return url if parts.scheme=="https" and parts.hostname and not parts.username and not parts.password else ""
+
+def job_table(source, url, dom):
+    """Read public link-backed job table metadata; never fetch third-party URLs."""
+    rows=[]
+    for table in dom.nodes("table"):
+        for tr in table.nodes("tr"):
+            cells=[n for n in tr.children if isinstance(n,Node) and n.tag=="td"]
+            if len(cells)!=4: continue
+            title,employer,place,posted=(n.string() for n in cells)
+            if not title or not employer or not re.fullmatch(r"\d{4}-\d{2}-\d{2}",posted): continue
+            anchor=next((a for a in cells[0].nodes("a") if a.a.get("href")),None)
+            if not anchor: continue
+            link=public_link(url,anchor.a.get("href"))
+            if not link or urlsplit(link).hostname!="jobseq.eqsuite.com": continue
+            rows.append(record(source,link,title=title,employer=employer,location=regional_city(place),posted=posted))
+    return rows
+
+def lyh_cards(source,url,dom):
+    """Parse the regional board's published headings and links, never Indeed pages."""
+    rows=[]; title=""; employer=""; location=""
+    for n in dom.nodes():
+        if n.tag=="h2":
+            title=n.string(); employer=location=""
+        elif n.tag=="h3" and title:
+            parts=n.string().rsplit(" - ",1)
+            if len(parts)==2:
+                employer,place=parts
+                location=regional_city(place)
+        elif n.tag=="a" and title and employer and n.string().strip().casefold()=="learn more":
+            link=public_link(url,n.a.get("href"))
+            host=urlsplit(link).hostname or ""
+            if host=="indeed.com" or host.endswith(".indeed.com"):
+                rows.append(record(source,link,title=title,employer=employer,location=location))
+            title=employer=location=""
+    return rows
+
+def chamber_cards(source,url,dom):
+    """Read GrowthZone job cards; exact location only if stated in the card."""
+    rows=[]
+    for h in dom.nodes():
+        if h.tag not in ("h2","h3","h4","h5"): continue
+        a=next((a for a in h.nodes("a") if re.search(r"/jobs/(?:info|details)/",a.a.get("href",""),re.I)),None)
+        if not a: continue
+        link=public_link(url,a.a.get("href"))
+        if not link or urlsplit(link).netloc!=urlsplit(url).netloc: continue
+        title=a.string()
+        if not title: continue
+        # Walk only to the nearest card containing one distinct posting link and date.
+        node=h.parent; card=None
+        while node and node.tag not in ("body","html"):
+            links={public_link(url,a.a.get("href")) for a in node.nodes("a") if re.search(r"/jobs/(?:info|details)/",a.a.get("href",""),re.I)}
+            if len(links)>1: break
+            if re.search(r"Posted\s+\d{1,2}/\d{1,2}/\d{4}",node.string()):
+                card=node
+                # Grow slightly to find employer member link if present.
+                if any("/list/member/" in a.a.get("href","").lower() for a in node.nodes("a")): break
+            node=node.parent
+        if not card: continue
+        employer=first(a for a in card.nodes("a") if "/list/member/" in a.a.get("href","").lower())
+        if not employer:
+            employer=next((i.a.get("alt","") for i in card.nodes("img") if i.a.get("alt","")), "")
+        # No employer guessed from the regional board name.
+        if not employer: continue
+        m=re.search(r"Posted\s+(\d{1,2}/\d{1,2}/\d{4})",card.string())
+        try: posted=datetime.strptime(m.group(1),"%m/%d/%Y").date().isoformat() if m else ""
+        except ValueError: posted=""
+        rows.append(record(source,link,title=title,employer=employer,location=regional_city(card.string()),posted=posted))
+    return rows
+
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,*a,**kw): return None
 
@@ -268,6 +354,18 @@ def collect_source(source,fetch,max_pages,max_jobs):
     if mode=="downtown":
         jobs=downtown(source,url,fetch.get(url))
         return jobs,"partial" if jobs else "needs_review","Inline pairs; age/availability not checked; verify completeness."
+    if mode in ("job_table","lyh_categories","chamber_cards"):
+        parser={"job_table":job_table,"lyh_categories":lyh_cards,"chamber_cards":chamber_cards}[mode]
+        pages=source.get("pages",[url])[:max_pages]
+        jobs=[]; errors=[]
+        for page in pages:
+            try: jobs.extend(parser(source,page,fetch.get(page)))
+            except Exception as e: errors.append(str(e))
+            if len(jobs)>=max_jobs: break
+        jobs=jobs[:max_jobs]
+        msg=f"Public listing metadata only; {len(pages)} candidate index pages; {len(errors)} errors; partial coverage."
+        if errors: msg+=" First error: "+errors[0]
+        return jobs,"partial" if jobs else "needs_review",msg
     queue=[url]; seen=set(); links=set(); page_errors=[]
     host=urlsplit(url).netloc
     pattern=re.compile(source["pattern"],re.I)
@@ -298,8 +396,11 @@ def collect_source(source,fetch,max_pages,max_jobs):
     return jobs,status,message
 
 def dedup(rows):
-    seen={}; result=[]
+    seen={}; seen_ids=set(); result=[]
     for job in rows:
+        if job["id"] in seen_ids:
+            continue
+        seen_ids.add(job["id"])
         # Only merge different sources by exact normalized title, employer and locality;
         # never merge unknown/ambiguous work locations across boards.
         source=job["sources"][0]["id"]

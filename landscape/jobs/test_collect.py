@@ -3,14 +3,27 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from collect import DOM, schemas, detail, downtown, dedup, record, region, write_report, collect_source
+from collect import DOM, schemas, detail, downtown, dedup, record, region, write_report, collect_source, job_table, lyh_cards, chamber_cards
 
 SOURCES={s["id"]:s for s in json.loads(Path(__file__).with_name("sources.json").read_text())}
 
 class Tests(unittest.TestCase):
     def test_sources(self):
-        self.assertEqual(len(SOURCES),12)
+        self.assertEqual(len(SOURCES),15)
         self.assertEqual(sum(s["mode"]=="directory" for s in SOURCES.values()),5)
+
+    def test_new_adapters(self):
+        html = """<table><tr><th>Job Title</th><th>Company</th><th>Location</th><th>Date</th></tr><tr><td><a href="https://jobseq.eqsuite.com/job/123">Engineer</a></td><td>Example</td><td>123 Main Street, Lynchburg, VA 24501</td><td>2026-12-16</td></tr></table>"""
+        rows=job_table(SOURCES["lynchburg-eda"],SOURCES["lynchburg-eda"]["url"],DOM(html).root)
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]["locality"],"Lynchburg")
+        cards='<h2>Engineer</h2><h3>Example - Bedford, VA 24523</h3><p>Details</p><a href="https://www.indeed.com/viewjob?jk=123">Learn More</a>'
+        rows=lyh_cards(SOURCES["say-yes-lyh"],SOURCES["say-yes-lyh"]["url"],DOM(cards).root)
+        self.assertEqual(rows[0]["locality"],"Bedford")
+        chamber='<div><p>Posted 12/17/2026</p><h5><a href="/jobs/info/engineer-1">Engineer</a></h5><p>Work location: Lynchburg, VA</p><a href="/list/member/example-3">Example</a></div>'
+        rows=chamber_cards(SOURCES["lynchburg-alliance"],SOURCES["lynchburg-alliance"]["url"],DOM(chamber).root)
+        self.assertEqual(rows[0]["locality"],"Lynchburg")
+        self.assertEqual(rows[0]["employer"],"Example")
 
     def test_region(self):
         self.assertEqual(region("Blacksburg, VA"),"Montgomery")
