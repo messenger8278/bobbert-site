@@ -87,7 +87,8 @@ def render_employment(data):
 <link rel="stylesheet" href="/landscape-reports/employment.css?v=1">
 <section class="block employment-section">
 <h2>Employment snapshot</h2>
-<p><strong>Collected:</strong> {esc(as_of)}. Preliminary baseline; coverage is limited to the boards successfully collected. Counts are observed advertisements after deduplication, not verified open vacancies, hires or total regional employment.</p>
+<p><strong>Collected:</strong> {esc(as_of)} · <a href="#sources-tracker"><strong>Sources Tracker</strong></a>.</p>
+<p>Preliminary baseline; coverage is limited to the boards successfully collected. Counts are observed advertisements after deduplication, not verified open vacancies, hires or total regional employment.</p>
 <div class="employment-metrics">
 <div><strong>{len(local)}</strong><span>Region 2 postings</span></div>
 <div><strong>{len(collected)} / {len(coverage)}</strong><span>Sources collected / registered</span></div>
@@ -113,10 +114,10 @@ def render_employment(data):
 <tbody id="employment-postings">{''.join(rows)}</tbody></table></div>
 <p class="sources">— indicates information not extracted from the listing, not an absence of salary or a posting date. Duplicate listings may remain. Locality and employer counts reflect collected records only.</p>
 </section>
-<section class="block employment-section">
-<h2>Source coverage</h2>
+<section class="block employment-section" id="sources-tracker">
+<h2>Sources Tracker</h2>
 <p>Counts below are raw advertisements from each source and can overlap. Uncollected sources are not counted as zero. Referral directories link to other destinations rather than contributing distinct listings.</p>
-<div class="table-scroll" role="region" aria-label="Source coverage" tabindex="0"><table>
+<div class="table-scroll" role="region" aria-label="Sources Tracker" tabindex="0"><table>
 <thead><tr><th scope="col">Source</th><th scope="col">Collection status</th><th scope="col">Raw postings</th></tr></thead><tbody>{source_rows}</tbody></table></div>
 </section>
 <script src="/landscape-reports/employment.js?v=1" defer></script>
