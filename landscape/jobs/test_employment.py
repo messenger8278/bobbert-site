@@ -14,6 +14,8 @@ class EmploymentTests(unittest.TestCase):
     def test_public_whitelist_and_baseline(self):
         issue=issue_from_snapshot(fixture())
         self.assertEqual(issue["report_type"],"employment")
+        self.assertEqual(issue["title"],"Aggregated Regional Employment Opportunities")
+        self.assertTrue(issue["summary"].startswith("An aggregated report of job opportunities posted on regional job boards."))
         self.assertNotIn("private_note",issue["employment"]["postings"][0])
         self.assertNotIn("message",issue["employment"]["coverage"][0])
         html=render_employment(issue["employment"])

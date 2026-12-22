@@ -28,8 +28,8 @@ def issue_from_snapshot(snapshot):
         raise ValueError("No collected postings; do not publish a failed collection")
     return {
         "report_type":"employment",
-        "title":"Region 2 Employment Landscape Briefing",
-        "summary":f"Preliminary baseline: {count} deduplicated Region 2 job postings across {boards} collected sources, with source coverage and a searchable listing inventory.",
+        "title":"Aggregated Regional Employment Opportunities",
+        "summary":f"An aggregated report of job opportunities posted on regional job boards. Preliminary baseline: {count} deduplicated Region 2 job postings across {boards} collected sources, with source coverage and a searchable listing inventory.",
         "lead":"This briefing tracks advertised employment opportunities across the GO Virginia Region 2 footprint. It is a preliminary view of observed postings, not a comprehensive vacancy count. Source coverage will expand as more regional job boards are connected.",
         "items":[],
         "employment":data,

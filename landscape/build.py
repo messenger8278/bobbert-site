@@ -252,7 +252,7 @@ def build():
         '<label for="archive-type">Report type<select id="archive-type">'
         '<option value="">All report types</option><option value="nofo">NOFO Briefing</option>'
         '<option value="startup">Startup Briefing</option><option value="formations">Business Formation Briefing</option>'
-        '<option value="employment">Employment Briefing</option><option value="other">Other reports</option></select></label>'
+        '<option value="employment">Aggregated Regional Employment Opportunities</option><option value="other">Other reports</option></select></label>'
         '<button type="button" id="archive-clear">Clear filters</button></div>'
         f'<p id="archive-status" class="archive-message" role="status">{archive_count}</p>'
         f'<p id="archive-empty" class="archive-message"{archive_empty}>No briefings older than 30 days yet.</p>'
