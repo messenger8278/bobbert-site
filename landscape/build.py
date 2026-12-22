@@ -187,6 +187,7 @@ def build():
     entries = []
     latest = []
     executive = []
+    events = []
     executive_types = {"executive", "legislative"}
     current_executive_types = set()
     archive = []
@@ -206,6 +207,8 @@ def build():
         if kind in executive_types:
             destination_list = archive if kind in current_executive_types else executive
             current_executive_types.add(kind)
+        elif kind == "events":
+            destination_list = archive if events else events
         else:
             destination_list = archive if cutoff and day < cutoff else latest
         card_summary = "Restricted legislative briefing — ecosystem partners only." if kind == "legislative" else issue["summary"]
@@ -294,15 +297,19 @@ def build():
     archive_empty = " hidden" if archive else ""
     archive_count = f"{len(archive)} archived briefing{'s' if len(archive) != 1 else ''} available. Enter a search or select a filter to view results." if archive else ""
     executive_empty = " hidden" if executive else ""
+    events_empty = " hidden" if events else ""
     listing = (
         '<section aria-labelledby="executive-heading" class="executive-section"><h2 id="executive-heading">Latest Executive Briefings</h2>'
         f'<ol id="executive-reports" class="archive">{"".join(executive)}</ol>'
         f'<p id="executive-empty" class="archive-message"{executive_empty}>No executive briefings published yet.</p></section>'
+        '<section aria-labelledby="events-heading" class="executive-section"><h2 id="events-heading">Event Tracking</h2>'
+        f'<ol id="event-reports" class="archive">{"".join(events)}</ol>'
+        f'<p id="events-empty" class="archive-message"{events_empty}>No event tracking reports published yet.</p></section>'
         '<section aria-labelledby="latest-heading"><h2 id="latest-heading">Latest Briefings</h2>'
         f'<ol id="latest-reports" class="archive">{"".join(latest)}</ol>'
         f'<p id="latest-empty" class="archive-message"{latest_empty}>No briefings published in the last 30 days.</p></section>'
         '<section id="archive" class="archive-section" aria-labelledby="archive-heading">'
-        '<h2 id="archive-heading">Archive</h2><p class="archive-intro">Search previous executive-level reports and other briefings older than 30 days.</p>'
+        '<h2 id="archive-heading">Archive</h2><p class="archive-intro">Search previous executive and event tracking reports, and other briefings older than 30 days.</p>'
         '<div class="archive-filters" role="group" aria-label="Search archived briefings">'
         '<label for="archive-query" class="archive-query">Search<input type="search" id="archive-query" placeholder="Search titles, summaries or dates"></label>'
         '<label for="archive-from">From<input type="date" id="archive-from"></label>'
@@ -316,7 +323,7 @@ def build():
         f'<p id="archive-empty" class="archive-message"{archive_empty}>No archived briefings yet.</p>'
         f'<ol id="archived-reports" class="archive" hidden>{"".join(archive)}</ol>'
         '<noscript><p class="archive-message">Enable JavaScript to search archived briefings.</p></noscript>'
-        '</section><script src="/landscape-reports/archive-filter.js?v=4" defer></script>'
+        '</section><script src="/landscape-reports/archive-filter.js?v=5" defer></script>'
     )
     (OUTPUT / "index.html").write_text(page(TITLE, f'<h1>{TITLE}</h1><p class="intro">{intro}</p>{listing}'), encoding="utf-8")
     ET.ElementTree(rss).write(OUTPUT / "rss.xml", encoding="utf-8", xml_declaration=True)

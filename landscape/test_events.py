@@ -11,6 +11,10 @@ class EventsTests(TestCase):
         html = (root / slug / "index.html").read_text()
         index = (root / "index.html").read_text()
         self.assertIn('data-type="events"', index)
+        self.assertLess(index.index('id="executive-heading"'), index.index('id="events-heading"'))
+        self.assertLess(index.index('id="events-heading"'), index.index('id="latest-heading"'))
+        event_section = index.split('id="event-reports"', 1)[1].split("</ol>", 1)[0]
+        self.assertIn('data-type="events"', event_section)
         self.assertIn(issue["summary"], index)
         self.assertIn("Upcoming events", html)
         self.assertIn("Six-week outlook", html)

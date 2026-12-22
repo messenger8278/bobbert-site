@@ -7,7 +7,7 @@ const source = readFileSync(new URL('../public/landscape-reports/archive-filter.
 
 test('archive starts hidden, keeps latest of both executive-level types, and reveals only searched matches', () => {
   const fields = new Map();
-  for (const id of ['latest-reports','archived-reports','executive-reports','archive-query','archive-from','archive-through','archive-type','archive-clear','latest-empty','executive-empty','archive-empty','archive-status']) {
+  for (const id of ['latest-reports','archived-reports','executive-reports','event-reports','archive-query','archive-from','archive-through','archive-type','archive-clear','latest-empty','executive-empty','events-empty','archive-empty','archive-status']) {
     fields.set(id, { children: [], value: '', listeners: {}, addEventListener(event, handler) { this.listeners[event] = handler; },
       append(card) {
         for (const field of fields.values()) field.children = field.children.filter(c => c !== card);
@@ -24,20 +24,26 @@ test('archive starts hidden, keeps latest of both executive-level types, and rev
   const currentLegislative = card('legislative',4,'Legislative Intelligence');
   const superseded = card('executive',7,'Executive Briefing');
   const previousLegislative = card('legislative',12,'Legislative Intelligence');
+  const currentEvent = card('events',1,'Regional Ecosystem Events');
+  const previousEvent = card('events',3,'Regional Ecosystem Events');
   const recent = card('startup',7,'Virginia Startup Briefing');
   const old = card('startup',40,'Virginia Startup Briefing funding');
   const archive=fields.get('archived-reports'), executive=fields.get('executive-reports'), latest=fields.get('latest-reports');
+  const events=fields.get('event-reports');
   executive.children=[current];
-  latest.children=[currentLegislative,previousLegislative,recent];
+  events.children=[previousEvent];
+  latest.children=[currentLegislative,previousLegislative,recent,currentEvent];
   archive.children=[superseded,old];
   vm.runInNewContext(source,{document:{getElementById:id=>fields.get(id)},Date});
   assert.deepEqual(executive.children,[current,currentLegislative]);
   assert.deepEqual(latest.children,[recent]);
-  assert.deepEqual(archive.children,[superseded,previousLegislative,old]);
-  assert.equal(fields.get('archive-through').max,day(7));
+  assert.deepEqual(events.children,[currentEvent]);
+  assert.equal(currentEvent.hidden,false);
+  assert.deepEqual(archive.children,[previousEvent,superseded,previousLegislative,old]);
+  assert.equal(fields.get('archive-through').max,day(3));
   assert.equal(archive.hidden,true);
   assert.ok(archive.children.every(c=>c.hidden));
-  assert.match(fields.get('archive-status').textContent,/3 archived briefings available/);
+  assert.match(fields.get('archive-status').textContent,/4 archived briefings available/);
   fields.get('archive-type').value='legislative';
   fields.get('archive-type').listeners.change();
   assert.equal(archive.hidden,false);
@@ -45,10 +51,16 @@ test('archive starts hidden, keeps latest of both executive-level types, and rev
   assert.equal(superseded.hidden,true);
   assert.equal(old.hidden,true);
   assert.equal(currentLegislative.hidden,false);
-  assert.match(fields.get('archive-status').textContent,/Showing 1 of 3/);
+  assert.match(fields.get('archive-status').textContent,/Showing 1 of 4/);
   fields.get('archive-clear').listeners.click();
   assert.equal(archive.hidden,true);
   assert.ok(archive.children.every(c=>c.hidden));
+  fields.get('archive-type').value='events';
+  fields.get('archive-type').listeners.change();
+  assert.equal(previousEvent.hidden,false);
+  assert.equal(currentEvent.hidden,false);
+  assert.equal(superseded.hidden,true);
+  fields.get('archive-clear').listeners.click();
   fields.get('archive-query').value='startup funding';
   fields.get('archive-query').listeners.input();
   assert.equal(old.hidden,false);
