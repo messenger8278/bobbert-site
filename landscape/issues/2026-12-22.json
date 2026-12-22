@@ -1,0 +1,118 @@
+{
+  "title": "Virginia NOFO Briefing | December 22, 2026",
+  "summary": "Funding opportunities in technology commercialization, workforce development, shared research infrastructure and regional economic development.",
+  "best_move": "Members with commercialization infrastructure, employer training needs or potential matching resources can identify partnership opportunities under EDA Build to Scale, the new DOL community college funding announcement and GO Virginia Region 2.",
+  "lead": "EDA’s $145 million Build to Scale competition represents a significant opportunity to expand regional technology commercialization capabilities. New workforce funding and the next GO Virginia Region 2 application cycle also create opportunities for regional industry, education and economic development partners. Funding details were reviewed December 21, 2026.",
+  "items": [
+    {
+      "id": "nsf-mri-2027",
+      "date": "January 29, 2027",
+      "title": "NSF Major Research Instrumentation (MRI)",
+      "summary": "NSF 27-500 supports shared scientific research equipment acquisition and development. The submission window runs January 4–29, closing at 5 p.m. local time. Awards generally range from $100,000 to $4 million, with limited exceptions. Eligible universities, community colleges and qualifying research nonprofits may apply. No required match; acquisition projects can run up to three years and development projects up to five. NSF released additional applicant guidance December 15.",
+      "category": "Opportunities",
+      "sources": [
+        {"name": "NSF solicitation", "url": "https://www.nsf.gov/funding/opportunities/mri-major-research-instrumentation-program/nsf27-500/solicitation"},
+        {"name": "NSF program updates", "url": "https://www.nsf.gov/funding/opportunities/mri-major-research-instrumentation-program"}
+      ],
+      "organization_status": "Observing. Potential alignment with RoVA Labs and institutional research infrastructure; no proposal or partner outreach is confirmed.",
+      "member_play": "Research institutions can identify equipment gaps and shared-use opportunities. Technology companies can communicate unmet testing and research needs to institutional partners."
+    },
+    {
+      "id": "dol-scc7-2027",
+      "date": "February 12, 2027",
+      "title": "DOL Strengthening Community Colleges — Round 7",
+      "summary": "New December 14 funding announcement (FOA-ETA-27-12) supports community college capacity for short-term, industry-aligned Workforce Pell training. $65 million nationally, with $4 million–$10 million awards over four years and no required match. A community college must lead an eligible consortium. Virginia was not among the Round 6 award states. Applications close at 11:59 p.m. ET.",
+      "category": "Opportunities",
+      "sources": [
+        {"name": "DOL funding announcement", "url": "https://www.dol.gov/agencies/eta/grants/apply/find-opportunities"},
+        {"name": "Round 7 NOFO", "url": "https://apply07.grants.gov/grantsws/rest/opportunity/att/download/355880"},
+        {"name": "Round 6 awards", "url": "https://www.dol.gov/sites/dolgov/files/ETA/SCC/SCC6%20Overview%20and%20Grant%20Summaries.pdf"}
+      ],
+      "organization_status": "Observing. RBTC’s existing industry engagement and AM2 relationships may support a college-led proposal; participation in a consortium is not confirmed.",
+      "member_play": "Employers can communicate workforce gaps, emerging skill requirements and opportunities for industry-supported training. Education partners can explore participation in a statewide consortium."
+    },
+    {
+      "id": "eda-b2s-2027",
+      "date": "February 26, 2027",
+      "title": "EDA Build to Scale — FY2027",
+      "summary": "EDA-B2S-2027 supports technology commercialization, accelerators, prototyping, first-customer adoption and access-to-capital ecosystems. Approximately $145 million is available nationally. Emerging Path awards reach $1 million over up to three years; Growth Path awards reach $7 million over up to four years. Eligible nonprofit and economic development organizations require state or local governmental support. A 1:1 cash or in-kind match is required. Applications close at 4:59 p.m. ET.",
+      "category": "Opportunities",
+      "sources": [
+        {"name": "EDA program and NOFO", "url": "https://www.eda.gov/funding/programs/build-to-scale"},
+        {"name": "Grants.gov listing", "url": "https://simpler.grants.gov/opportunity/a4cfaa8f-89c1-4f3d-a218-7679759702d8"}
+      ],
+      "organization_status": "Potential alignment with existing RAMP, RoVA Labs, Commonwealth Angels and regional commercialization initiatives. A Build to Scale application or matching commitments are not confirmed.",
+      "member_play": "Industry and institutional partners can identify commercialization barriers, potential pilot projects, shared resources and opportunities to contribute matching support."
+    },
+    {
+      "id": "go-va-r2-march-2027",
+      "date": "March 3, 2027",
+      "title": "GO Virginia Region 2 — new funding cycle",
+      "summary": "Region 2 is accepting proposals supporting regional economic growth and industry development. $1,050,724 is available, with up to $72,000 for planning grants. A non-state match of $1 per $2 requested and meaningful participation from at least two local governments are required. Implementation grants must meet the local-government match requirement. The regional application deadline is 5 p.m.",
+      "category": "Opportunities",
+      "sources": [
+        {"name": "Region 2 announcement", "url": "https://cece.vt.edu/GOVAR2.html"},
+        {"name": "Application requirements", "url": "https://cece.vt.edu/GOVAR2/apply.html"}
+      ],
+      "organization_status": "Observing. Existing RBIA/RBTC programming aligns with several regional target industries; a new proposal or pre-application meeting is not confirmed.",
+      "member_play": "Local governments, employers and economic development partners can identify shared industry challenges that could benefit from a collaborative regional project. Contact Region 2 program staff at jemma@vt.edu."
+    },
+    {
+      "id": "nsf-ttp-may-2027",
+      "date": "May 18, 2027",
+      "title": "NSF Translation to Practice (TTP)",
+      "summary": "NSF 25-540 supports the translation of scientific research into commercial and societal applications. Translate Track awards reach $1.2 million over up to three years; Partner Track awards reach $2 million over up to four years. Research-led applications and qualifying commercialization partnerships are eligible. No required match. Deadline is 5 p.m. local time.",
+      "category": "Opportunities",
+      "sources": [
+        {"name": "NSF program and solicitation", "url": "https://www.nsf.gov/funding/opportunities/nsf-ttp-national-science-foundation-translation-practice"}
+      ],
+      "organization_status": "RAMP and existing commercialization programming support research translation. No TTP-specific proposal or partnership is confirmed.",
+      "member_play": "Researchers can identify technologies ready for translation. Industry members can explore partnerships to validate, deploy or commercialize emerging technologies."
+    },
+    {
+      "id": "vipc-rif-2026-27",
+      "date": "Rolling",
+      "title": "VIPC Regional Innovation Fund (RIF)",
+      "summary": "Virginia organizations serving science and technology entrepreneurs may apply on a rolling basis, subject to available funding. Track 1: up to $50,000; Track 2: $50,000–$500,000 annually. A 1:1 match not derived from state general funds is required.",
+      "category": "Opportunities",
+      "sources": [
+        {"name": "VIPC RIF program guidelines", "url": "https://vipc.org/funding/ecosystems/"}
+      ],
+      "organization_status": "Potential alignment with regional entrepreneurship, accelerator programming and access-to-capital initiatives. A new RIF submission or award is not confirmed.",
+      "member_play": "Entrepreneurship support organizations and institutional partners can identify complementary programs, shared resources and opportunities for collaboration. Contact RIF@VirginiaIPC.org to verify funding availability."
+    },
+    {
+      "id": "nsf-techaccess-si-ready-2027",
+      "title": "NSF TechAccess: Super Intelligence Ready America",
+      "summary": "NSF announced December 10 that a revised coordination hub solicitation is forthcoming, including revised deadlines. The original program contemplated a statewide coordination hub receiving about $1 million annually for three years; final terms and dates are pending.",
+      "category": "Funding watchlist",
+      "sources": [
+        {"name": "NSF program notice", "url": "https://www.nsf.gov/funding/initiatives/ai-ready"}
+      ],
+      "organization_status": "Observing. A revised solicitation and Virginia’s statewide coordination structure remain unconfirmed.",
+      "member_play": "Technology companies, employers and education partners can identify AI adoption challenges and workforce development needs."
+    },
+    {
+      "id": "virginia-arc-fy2027",
+      "title": "Virginia Appalachian Regional Commission",
+      "summary": "Supports economic diversification, workforce development and regional economic infrastructure in eligible Appalachian localities. FY2027 application dates have not been verified.",
+      "category": "Funding watchlist",
+      "sources": [
+        {"name": "Virginia ARC program", "url": "https://www.dhcd.virginia.gov/vaarc"}
+      ],
+      "organization_status": "Observing, No Action.",
+      "member_play": "Appalachian localities and economic development organizations can identify collaborative projects supporting rural economic growth and contact their regional planning district commission."
+    },
+    {
+      "id": "usda-rbdg-2027",
+      "title": "USDA Rural Business Development Grants",
+      "summary": "Supports rural entrepreneurship, business development and economic diversification through eligible public bodies, tribes and nonprofits primarily serving rural areas. The FY2026 competition is closed; FY2027 dates are unconfirmed.",
+      "category": "Funding watchlist",
+      "sources": [
+        {"name": "USDA Virginia program", "url": "https://www.rd.usda.gov/programs-services/business-programs/rural-business-development-grants-3"}
+      ],
+      "organization_status": "Observing. Potential alignment with Ag RAMP and rural entrepreneurship initiatives; no new application is confirmed.",
+      "member_play": "Agricultural businesses, rural communities and nonprofit organizations can identify business development, technical assistance and shared infrastructure opportunities."
+    }
+  ]
+}
