@@ -5,9 +5,9 @@ import vm from 'node:vm';
 
 const source = readFileSync(new URL('../public/landscape-reports/archive-filter.js', import.meta.url), 'utf8');
 
-test('archived executive editions are immediately filterable, including within 30 days', () => {
+test('archive starts hidden, keeps latest of both executive-level types, and reveals only searched matches', () => {
   const fields = new Map();
-  for (const id of ['latest-reports', 'archived-reports', 'executive-reports', 'archive-from', 'archive-through', 'archive-type', 'archive-clear', 'latest-empty', 'executive-empty', 'archive-empty', 'archive-status']) {
+  for (const id of ['latest-reports','archived-reports','executive-reports','archive-query','archive-from','archive-through','archive-type','archive-clear','latest-empty','executive-empty','archive-empty','archive-status']) {
     fields.set(id, { children: [], value: '', listeners: {}, addEventListener(event, handler) { this.listeners[event] = handler; },
       append(card) {
         for (const field of fields.values()) field.children = field.children.filter(c => c !== card);
@@ -19,26 +19,51 @@ test('archived executive editions are immediately filterable, including within 3
     const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - offset);
     return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-');
   };
-  const current = { dataset: { type: 'executive', date: day(0) } };
-  const superseded = { dataset: { type: 'executive', date: day(7) } };
-  const recent = { dataset: { type: 'startup', date: day(7) } };
-  const old = { dataset: { type: 'startup', date: day(40) } };
-  fields.get('executive-reports').children = [current];
-  fields.get('latest-reports').children = [recent];
-  fields.get('archived-reports').children = [superseded, old];
-  vm.runInNewContext(source, { document: { getElementById: id => fields.get(id) }, Date });
-  assert.deepEqual(fields.get('executive-reports').children, [current]);
-  assert.deepEqual(fields.get('latest-reports').children, [recent]);
-  assert.deepEqual(fields.get('archived-reports').children, [superseded, old]);
-  assert.equal(fields.get('archive-through').max, day(7));
-  fields.get('archive-type').value = 'executive';
+  const card = (type, days, textContent) => ({dataset:{type,date:day(days)},textContent});
+  const current = card('executive',0,'Executive Briefing');
+  const currentLegislative = card('legislative',4,'Legislative Intelligence');
+  const superseded = card('executive',7,'Executive Briefing');
+  const previousLegislative = card('legislative',12,'Legislative Intelligence');
+  const recent = card('startup',7,'Virginia Startup Briefing');
+  const old = card('startup',40,'Virginia Startup Briefing funding');
+  const archive=fields.get('archived-reports'), executive=fields.get('executive-reports'), latest=fields.get('latest-reports');
+  executive.children=[current];
+  latest.children=[currentLegislative,previousLegislative,recent];
+  archive.children=[superseded,old];
+  vm.runInNewContext(source,{document:{getElementById:id=>fields.get(id)},Date});
+  assert.deepEqual(executive.children,[current,currentLegislative]);
+  assert.deepEqual(latest.children,[recent]);
+  assert.deepEqual(archive.children,[superseded,previousLegislative,old]);
+  assert.equal(fields.get('archive-through').max,day(7));
+  assert.equal(archive.hidden,true);
+  assert.ok(archive.children.every(c=>c.hidden));
+  assert.match(fields.get('archive-status').textContent,/3 archived briefings available/);
+  fields.get('archive-type').value='legislative';
   fields.get('archive-type').listeners.change();
-  assert.equal(superseded.hidden, false);
-  assert.equal(old.hidden, true);
-  assert.equal(current.hidden, false);
-  fields.get('archive-from').value = day(7);
-  fields.get('archive-through').value = day(7);
+  assert.equal(archive.hidden,false);
+  assert.equal(previousLegislative.hidden,false);
+  assert.equal(superseded.hidden,true);
+  assert.equal(old.hidden,true);
+  assert.equal(currentLegislative.hidden,false);
+  assert.match(fields.get('archive-status').textContent,/Showing 1 of 3/);
+  fields.get('archive-clear').listeners.click();
+  assert.equal(archive.hidden,true);
+  assert.ok(archive.children.every(c=>c.hidden));
+  fields.get('archive-query').value='startup funding';
+  fields.get('archive-query').listeners.input();
+  assert.equal(old.hidden,false);
+  assert.equal(previousLegislative.hidden,true);
+  fields.get('archive-query').value='does not exist';
+  fields.get('archive-query').listeners.input();
+  assert.equal(archive.hidden,true);
+  assert.match(fields.get('archive-status').textContent,/No archived briefings match/);
+  fields.get('archive-clear').listeners.click();
+  fields.get('archive-from').value=day(7);
+  fields.get('archive-through').value=day(7);
   fields.get('archive-through').listeners.change();
-  assert.equal(superseded.hidden, false);
-  assert.match(fields.get('archive-status').textContent, /Showing 1 of 2/);
+  assert.equal(superseded.hidden,false);
+  assert.equal(previousLegislative.hidden,true);
+  assert.equal(archive.hidden,false);
+  fields.get('archive-clear').listeners.click();
+  assert.equal(archive.hidden,true);
 });

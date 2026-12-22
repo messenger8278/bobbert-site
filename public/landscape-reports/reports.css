@@ -21,7 +21,8 @@
 .archive-filters button{min-height:42px;white-space:nowrap}
 .landscape-main .archive-message{color:var(--muted);font-size:.9rem;margin:0 0 12px}
 .archive-message:empty{display:none}
-.archive [hidden],.archive-message[hidden]{display:none}
+.archive[hidden],.archive [hidden],.archive-message[hidden]{display:none}
+.archive-filters .archive-query{grid-column:1 / -1}
 @media(max-width:760px){.archive-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.archive-section{margin-top:30px}}
 @media(max-width:420px){.archive-filters{grid-template-columns:1fr}}
 .report-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}

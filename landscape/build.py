@@ -25,6 +25,7 @@ MEMBER_CLASSES = (
     "Gold Partner", "Platinum Partner", "Titanium Partner",
 )
 REPORT_ELIGIBILITY = {
+    "legislative": ("Ecosystem Partner",),
     "startup": MEMBER_CLASSES,
     "employment": MEMBER_CLASSES,
     "qcew": MEMBER_CLASSES,
@@ -79,7 +80,7 @@ def page(title, content):
 <link rel="stylesheet" id="labs-theme-fallback" href="/landscape-reports/labs-theme-fallback.css?v=7">
 <script src="/landscape-reports/theme-fallback.js?v=7"></script>
 <link rel="stylesheet" id="labs-theme-canonical" href="/shared/labs-theme.css">
-<link rel="stylesheet" href="/landscape-reports/reports.css?v=7">
+<link rel="stylesheet" href="/landscape-reports/reports.css?v=8">
 <link rel="alternate" type="application/rss+xml" title="{TITLE}" href="{BASE}rss.xml">
 </head>
 <body>
@@ -180,6 +181,8 @@ def build():
     entries = []
     latest = []
     executive = []
+    executive_types = {"executive", "legislative"}
+    current_executive_types = set()
     archive = []
     # Deterministic build-time fallback. The browser updates this rolling cutoff
     # against today's date without requiring a fresh deployment.
@@ -194,17 +197,23 @@ def build():
         kind = report_type(issue)
         if kind not in REPORT_ELIGIBILITY:
             kind = "other"
-        if kind == "executive":
-            destination_list = executive if not executive else archive
+        if kind in executive_types:
+            destination_list = archive if kind in current_executive_types else executive
+            current_executive_types.add(kind)
         else:
             destination_list = archive if cutoff and day < cutoff else latest
-        destination_list.append(f'<li class="block" data-type="{escape(kind, quote=True)}" data-date="{iso_day}"><div class="report-heading"><div><time datetime="{iso_day}">{day:%B %d, %Y}</time>'
+        card_summary = "Restricted legislative briefing — ecosystem partners only." if kind == "legislative" else issue["summary"]
+        card_hidden = " hidden" if destination_list is archive else ""
+        destination_list.append(f'<li class="block"{card_hidden} data-type="{escape(kind, quote=True)}" data-date="{iso_day}"><div class="report-heading"><div><time datetime="{iso_day}">{day:%B %d, %Y}</time>'
                                 f'<h3><a href="{url}">{escape(display_title)}</a></h3></div>{eligibility}</div>'
-                                f'<p>{escape(issue["summary"])}</p></li>')
+                                f'<p>{escape(card_summary)}</p></li>')
         article = [f'<article><div class="report-heading"><div><time{date_class} datetime="{iso_day}">{day:%B %d, %Y}</time>',
                    f'<h1>{escape(display_title)}</h1></div>{eligibility}</div>']
         if issue.get("best_move"):
             article.append(f'<p class="best-move"><strong>Best move this week</strong><br>{escape(issue["best_move"])}</p>')
+        if kind == "legislative":
+            article.append(f'<h2>{escape(issue["headline"])}</h2>')
+            article.append(f'<p class="sources">Compiled {escape(issue["compiled_on"])} from the original dated source. Historical snapshot; not a current policy update.</p>')
         article.append(paragraphs(issue["lead"]))
         if issue.get("report_type") == "formations":
             article.append(render_formations(issue["formations"]))
@@ -232,17 +241,34 @@ def build():
                 article.append(f'<div class="development"><h3>{escape(item["title"])}</h3>{paragraphs(item["summary"])}')
                 if issue.get("report_type") == "formations":
                     article.append(paragraphs(item["organization_note"]))
+                elif kind == "legislative":
+                    article.append('<h4>Status as of this edition</h4>' + paragraphs(item["organization_status"])
+                        + '<h4>Regional implications</h4>' + paragraphs(item["member_play"]))
                 else:
                     article.append(
                         '<h4>What Is RBIA/RBTC Doing</h4>' + paragraphs(item["organization_status"])
                         + '<h4>RBIA/RBTC Member Plays</h4>' + paragraphs(item["member_play"])
                     )
-                article.append('<p class="sources">' + source_links(item) + "</p></div>")
+                if kind != "legislative":
+                    article.append('<p class="sources">' + source_links(item) + "</p>")
+                article.append("</div>")
             article.append("</section>")
+        if kind == "legislative":
+            if issue.get("changes"):
+                article.append('<section class="block"><h2>Changes since the previous captured edition</h2>' + paragraphs(issue["changes"]) + '</section>')
+            if issue["dates"]:
+                article.append('<section class="block"><h2>Key dates</h2><ul>')
+                for event in issue["dates"]:
+                    article.append(f'<li><strong>{escape(event["date"])}</strong> — {escape(event["event"])}</li>')
+                article.append('</ul></section>')
+            article.append('<section class="block"><h2>About this briefing</h2><p>This historical reconstruction reflects information available on the issue date. Policy status and figures have not been independently verified. Regional implications are analysis, not statements of organizational commitments.</p></section>')
         article.append("</article>")
         destination = OUTPUT / slug
         destination.mkdir(exist_ok=True)
         (destination / "index.html").write_text(page(display_title, "".join(article)), encoding="utf-8")
+        # Never put restricted analysis into the general-purpose feeds.
+        if kind == "legislative":
+            continue
         entry = ET.SubElement(channel, "item")
         timestamp = (day - date(1970, 1, 1)).days * 86400
         for key, value in (("title", issue["title"]), ("description", issue["summary"]),
@@ -258,30 +284,31 @@ def build():
     intro = escape(DESCRIPTION).replace("navigator@rbtc.tech", '<a href="mailto:navigator@rbtc.tech">navigator@rbtc.tech</a>')
     latest_empty = " hidden" if latest else ""
     archive_empty = " hidden" if archive else ""
-    archive_count = f"{len(archive)} archived briefing{'s' if len(archive) != 1 else ''}" if archive else ""
+    archive_count = f"{len(archive)} archived briefing{'s' if len(archive) != 1 else ''} available. Enter a search or select a filter to view results." if archive else ""
     executive_empty = " hidden" if executive else ""
     listing = (
-        '<section aria-labelledby="executive-heading" class="executive-section"><h2 id="executive-heading">Latest Executive Briefing</h2>'
+        '<section aria-labelledby="executive-heading" class="executive-section"><h2 id="executive-heading">Latest Executive Briefings</h2>'
         f'<ol id="executive-reports" class="archive">{"".join(executive)}</ol>'
-        f'<p id="executive-empty" class="archive-message"{executive_empty}>No executive briefing published yet.</p></section>'
+        f'<p id="executive-empty" class="archive-message"{executive_empty}>No executive briefings published yet.</p></section>'
         '<section aria-labelledby="latest-heading"><h2 id="latest-heading">Latest Briefings</h2>'
         f'<ol id="latest-reports" class="archive">{"".join(latest)}</ol>'
         f'<p id="latest-empty" class="archive-message"{latest_empty}>No briefings published in the last 30 days.</p></section>'
         '<section id="archive" class="archive-section" aria-labelledby="archive-heading">'
-        '<h2 id="archive-heading">Archive</h2><p class="archive-intro">Find previous Executive Briefings and other briefings older than 30 days.</p>'
-        '<div class="archive-filters" role="group" aria-label="Filter archived briefings">'
+        '<h2 id="archive-heading">Archive</h2><p class="archive-intro">Search previous executive-level reports and other briefings older than 30 days.</p>'
+        '<div class="archive-filters" role="group" aria-label="Search archived briefings">'
+        '<label for="archive-query" class="archive-query">Search<input type="search" id="archive-query" placeholder="Search titles, summaries or dates"></label>'
         '<label for="archive-from">From<input type="date" id="archive-from"></label>'
         '<label for="archive-through">Through<input type="date" id="archive-through"></label>'
         '<label for="archive-type">Report type<select id="archive-type">'
         '<option value="">All report types</option><option value="nofo">NOFO Briefing</option>'
         '<option value="startup">Startup Briefing</option><option value="formations">Business Formation Briefing</option>'
-        '<option value="executive">Executive Briefing</option><option value="employment">Aggregated Regional Employment Opportunities</option><option value="qcew">Region 2 Employment Growth Briefing</option><option value="other">Other reports</option></select></label>'
+        '<option value="legislative">Legislative Intelligence</option><option value="executive">Executive Briefing</option><option value="employment">Aggregated Regional Employment Opportunities</option><option value="qcew">Region 2 Employment Growth Briefing</option><option value="other">Other reports</option></select></label>'
         '<button type="button" id="archive-clear">Clear filters</button></div>'
         f'<p id="archive-status" class="archive-message" role="status">{archive_count}</p>'
         f'<p id="archive-empty" class="archive-message"{archive_empty}>No archived briefings yet.</p>'
-        f'<ol id="archived-reports" class="archive">{"".join(archive)}</ol>'
-        '<noscript><p class="archive-message">Enable JavaScript to filter briefings and update the rolling 30-day cutoff.</p></noscript>'
-        '</section><script src="/landscape-reports/archive-filter.js?v=3" defer></script>'
+        f'<ol id="archived-reports" class="archive" hidden>{"".join(archive)}</ol>'
+        '<noscript><p class="archive-message">Enable JavaScript to search archived briefings.</p></noscript>'
+        '</section><script src="/landscape-reports/archive-filter.js?v=4" defer></script>'
     )
     (OUTPUT / "index.html").write_text(page(TITLE, f'<h1>{TITLE}</h1><p class="intro">{intro}</p>{listing}'), encoding="utf-8")
     ET.ElementTree(rss).write(OUTPUT / "rss.xml", encoding="utf-8", xml_declaration=True)

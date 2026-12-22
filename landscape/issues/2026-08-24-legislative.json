@@ -1,0 +1,84 @@
+{
+  "report_type": "legislative",
+  "title": "Legislative Intelligence",
+  "headline": "State fiscal outlook and primary results",
+  "summary": "Strong FY2026 revenue receipts coexist with a weakening employment outlook. The governor urges caution as the 2027 budget cycle begins, following the August 4 primary elections.",
+  "lead": "Strong FY2026 revenue receipts coexist with a weakening employment outlook. The governor urges caution as the 2027 budget cycle begins, following the August 4 primary elections.",
+  "source_date": "2026-08-24",
+  "compiled_on": "2026-12-22",
+  "source_publisher": "Two Capitols Consulting",
+  "source_note": "Historical reconstruction from a contemporaneous Two Capitols Consulting email. Claims reflect reporting available on the issue date; not independently verified. Regional implications are RBIA Labs draft analysis, not statements of organizational commitments.",
+  "dates": [
+    {
+      "date": "November 3, 2026",
+      "event": "General election"
+    },
+    {
+      "date": "December 17, 2026",
+      "event": "Governor's budget proposal expected"
+    },
+    {
+      "date": "January 13, 2027",
+      "event": "General Assembly convenes"
+    }
+  ],
+  "items": [
+    {
+      "id": "legislative-1",
+      "category": "Economic outlook",
+      "title": "Revenue exceeds expectations",
+      "summary": "General Fund revenue increases $2.1 billion (6.7%) in FY2026, exceeding the forecast by $938.8 million. The finance secretary indicates that the current-year forecast requires about 4.1% revenue growth.",
+      "organization_status": "FY2026 results reported; FY2027 forecast remains forward-looking.",
+      "member_play": "Distinguish revenue outperformance from sustainable regional growth when planning programs.",
+      "sources": [
+        {
+          "name": "Two Capitols Consulting email, 2026-08-24 (publisher website)",
+          "url": "https://www.2capconsulting.com/"
+        }
+      ]
+    },
+    {
+      "id": "legislative-2",
+      "category": "Employment and workforce",
+      "title": "Job losses and flat outlook",
+      "summary": "The governor cites approximately 43,600 Virginia job losses during FY2026, concentrated in federal employment and professional/business services. Employment is expected to remain broadly flat over the next two years.",
+      "organization_status": "Statewide estimate and forecast, not Region 2-specific.",
+      "member_play": "Workforce navigation, employer diversification and demand tracking become especially relevant.",
+      "sources": [
+        {
+          "name": "Two Capitols Consulting email, 2026-08-24 (publisher website)",
+          "url": "https://www.2capconsulting.com/"
+        }
+      ]
+    },
+    {
+      "id": "legislative-3",
+      "category": "Budget and energy",
+      "title": "Federal exposure and data center revenue",
+      "summary": "The budget contains more than $500 million in reserves and contingencies to address potential federal funding reductions; the data center energy tax is projected to generate up to $600 million annually.",
+      "organization_status": "Budget provisions and revenue projections.",
+      "member_play": "Monitor healthcare exposure and the actual revenue trajectory; forecast receipts are not available grant dollars.",
+      "sources": [
+        {
+          "name": "Two Capitols Consulting email, 2026-08-24 (publisher website)",
+          "url": "https://www.2capconsulting.com/"
+        }
+      ]
+    },
+    {
+      "id": "legislative-4",
+      "category": "Federal representation",
+      "title": "General election pairings set",
+      "summary": "The Senate contest is between incumbent Mark Warner and Bert Mizusawa. In the 9th District, Joy Powers advances to face Morgan Griffith; in the 5th, Tom Perriello faces John McGuire.",
+      "organization_status": "Primary results; general election pending.",
+      "member_play": "Track outcomes in districts serving or adjoining the ecosystem and the resulting federal delegation.",
+      "sources": [
+        {
+          "name": "Two Capitols Consulting email, 2026-08-24 (publisher website)",
+          "url": "https://www.2capconsulting.com/"
+        }
+      ]
+    }
+  ],
+  "changes": "The enacted budget is now assessed against observed FY2026 receipts and weaker statewide employment. The primary elections establish the November general-election pairings."
+}

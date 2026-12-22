@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import worker from '../labs-worker.mjs';
 
 const publicDir = new URL('../public/', import.meta.url);
@@ -33,4 +33,18 @@ test('supports future same-day report slugs without rewriting static files', asy
     assert.equal((await routed(path)).pathname, path);
   }
   assert.equal((await routed('/landscape-reports/2026-12-22-employment/?q=1')).search, '?q=1');
+});
+
+test('every Legislative Intelligence issue resolves within the existing Labs access boundary', async () => {
+  const slugs = readdirSync(new URL('landscape-reports/', publicDir))
+    .filter(slug => /^\d{4}-\d{2}-\d{2}-legislative$/.test(slug));
+  assert.ok(slugs.length >= 7);
+  for (const slug of slugs) {
+    const base = '/landscape-reports/' + slug;
+    const asset = base + '/index.html';
+    for (const variant of [base, base + '/', asset]) {
+      assert.equal((await routed(variant)).pathname, asset, variant);
+      assert.ok(existsSync(new URL(asset.slice(1), publicDir)), asset);
+    }
+  }
 });

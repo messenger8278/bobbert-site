@@ -1,0 +1,84 @@
+{
+  "report_type": "legislative",
+  "title": "Legislative Intelligence",
+  "headline": "Money committees examine the 2027 fiscal outlook",
+  "summary": "House and Senate appropriations retreats identify a common challenge: comparatively strong tax revenue alongside workforce weakness, rising spending obligations and federal policy exposure.",
+  "lead": "House and Senate appropriations retreats identify a common challenge: comparatively strong tax revenue alongside workforce weakness, rising spending obligations and federal policy exposure.",
+  "source_date": "2026-11-23",
+  "compiled_on": "2026-12-22",
+  "source_publisher": "Two Capitols Consulting",
+  "source_note": "Historical reconstruction from a contemporaneous Two Capitols Consulting email. Claims reflect reporting available on the issue date; not independently verified. Regional implications are RBIA Labs draft analysis, not statements of organizational commitments.",
+  "dates": [
+    {
+      "date": "December 17, 2026",
+      "event": "Governor's proposed budget expected"
+    },
+    {
+      "date": "January 13, 2027",
+      "event": "General Assembly convenes"
+    },
+    {
+      "date": "February 27, 2027",
+      "event": "Scheduled adjournment"
+    }
+  ],
+  "items": [
+    {
+      "id": "legislative-1",
+      "category": "Fiscal outlook",
+      "title": "Revenue growth meets expenditure pressure",
+      "summary": "House staff report FY2026 revenue around $939 million above forecast and FY2027 collections up 7.7% through October. The committees discuss Medicaid, education, compensation and uncertainty in federal funding.",
+      "organization_status": "Committee discussion; no new appropriation announced.",
+      "member_play": "Do not interpret above-forecast collections as discretionary funding. Track December proposals for specific allocations.",
+      "sources": [
+        {
+          "name": "Two Capitols Consulting email, 2026-11-23 (publisher website)",
+          "url": "https://www.2capconsulting.com/"
+        }
+      ]
+    },
+    {
+      "id": "legislative-2",
+      "category": "Employment and innovation",
+      "title": "Workforce diversification and AI",
+      "summary": "Presenters flag slowing wage growth, roughly 21,000 federal jobs lost, and the effects of AI on hiring and skills. Senate discussions include career navigation, apprenticeships and retraining.",
+      "organization_status": "Policy discussion ahead of budget negotiations.",
+      "member_play": "Workforce and technology stakeholders can align program planning with demonstrated employer demand and skill transitions.",
+      "sources": [
+        {
+          "name": "Two Capitols Consulting email, 2026-11-23 (publisher website)",
+          "url": "https://www.2capconsulting.com/"
+        }
+      ]
+    },
+    {
+      "id": "legislative-3",
+      "category": "Healthcare and higher education",
+      "title": "Rising mandatory costs and institutional pressures",
+      "summary": "Committees examine Medicaid spending and changes in federal requirements, rural provider exposure, declining K–12 enrollment, higher education affordability and workforce alignment.",
+      "organization_status": "Forecast and policy review.",
+      "member_play": "Watch proposed budget language for rural healthcare and workforce education; no funding opportunity is open solely because of these discussions.",
+      "sources": [
+        {
+          "name": "Two Capitols Consulting email, 2026-11-23 (publisher website)",
+          "url": "https://www.2capconsulting.com/"
+        }
+      ]
+    },
+    {
+      "id": "legislative-4",
+      "category": "Energy and fiscal risks",
+      "title": "Long-term revenue resilience",
+      "summary": "Presentations address data center electricity tax collections, federal spending dependence, reserves and AI-driven economic change. House staff review changes in RGGI proceeds allocation.",
+      "organization_status": "Committee review; future budget decisions pending.",
+      "member_play": "Monitor energy infrastructure and tax revenue assumptions as indicators for long-term regional investment.",
+      "sources": [
+        {
+          "name": "Two Capitols Consulting email, 2026-11-23 (publisher website)",
+          "url": "https://www.2capconsulting.com/"
+        }
+      ]
+    }
+  ],
+  "changes": "The money committees move into pre-session fiscal review. FY2027 receipts through October are ahead of the prior year, but mandatory expenditure and employment concerns remain."
+}

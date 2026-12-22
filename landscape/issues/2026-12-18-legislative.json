@@ -1,0 +1,102 @@
+{
+  "report_type": "legislative",
+  "title": "Legislative Intelligence",
+  "headline": "Governor proposes budget amendments for 2027 session",
+  "summary": "The governor outlines proposed changes to the 2026–2028 budget, reflecting roughly $1.37 billion in additional projected biennial revenue while lowering the FY2028 forecast by $100 million. Both chambers will develop their own proposals in January.",
+  "lead": "The governor outlines proposed changes to the 2026–2028 budget, reflecting roughly $1.37 billion in additional projected biennial revenue while lowering the FY2028 forecast by $100 million. Both chambers will develop their own proposals in January.",
+  "source_date": "2026-12-18",
+  "compiled_on": "2026-12-22",
+  "source_publisher": "Two Capitols Consulting",
+  "source_note": "Historical reconstruction from a contemporaneous Two Capitols Consulting email. Claims reflect reporting available on the issue date; not independently verified. Regional implications are RBIA Labs draft analysis, not statements of organizational commitments.",
+  "dates": [
+    {
+      "date": "January 13, 2027",
+      "event": "Session convenes and bill prefiling deadline"
+    },
+    {
+      "date": "January 15, 2027",
+      "event": "Patron budget amendment deadline"
+    },
+    {
+      "date": "February 9, 2027",
+      "event": "Crossover"
+    },
+    {
+      "date": "February 27, 2027",
+      "event": "Scheduled adjournment"
+    }
+  ],
+  "items": [
+    {
+      "id": "legislative-1",
+      "category": "Regional infrastructure",
+      "title": "Roanoke-Blacksburg Airport and advanced air mobility",
+      "summary": "The governor proposes $27.1 million in terminal improvements at Roanoke-Blacksburg Airport and $5 million statewide for advanced air mobility integration.",
+      "organization_status": "Proposed; not enacted.",
+      "member_play": "Direct regional relevance: follow the appropriations process and airport implementation plans.",
+      "sources": [
+        {
+          "name": "Two Capitols Consulting email, 2026-12-18 (publisher website)",
+          "url": "https://www.2capconsulting.com/"
+        }
+      ]
+    },
+    {
+      "id": "legislative-2",
+      "category": "Economic development",
+      "title": "Site readiness and redevelopment",
+      "summary": "The proposal adds $20 million to the Virginia Business Ready Sites Program, bringing proposed biennial General Fund support to $70 million, and allocates $10 million to a brownfield and coal mine renewable energy redevelopment grant fund.",
+      "organization_status": "Proposed; not an open funding notice.",
+      "member_play": "Identify regional site-readiness and redevelopment projects that may align with future eligibility.",
+      "sources": [
+        {
+          "name": "Two Capitols Consulting email, 2026-12-18 (publisher website)",
+          "url": "https://www.2capconsulting.com/"
+        }
+      ]
+    },
+    {
+      "id": "legislative-3",
+      "category": "Technology",
+      "title": "State AI Office and Digital Service",
+      "summary": "The proposal includes $12 million for a new Artificial Intelligence Office and $15 million for the Virginia Digital Service.",
+      "organization_status": "Proposed; not enacted.",
+      "member_play": "Monitor governance, procurement and opportunities for Virginia technology partners.",
+      "sources": [
+        {
+          "name": "Two Capitols Consulting email, 2026-12-18 (publisher website)",
+          "url": "https://www.2capconsulting.com/"
+        }
+      ]
+    },
+    {
+      "id": "legislative-4",
+      "category": "Workforce and higher education",
+      "title": "Career pathways and credentials",
+      "summary": "The governor proposes $5.6 million for community college career and technical education, $2.5 million for FastForward, $2.7 million for a student pathways portal and $2.5 million for registered apprenticeships. Additional public college operating support is $19.1 million.",
+      "organization_status": "Proposed; not enacted.",
+      "member_play": "Align workforce partnerships around employer demand, credential completion and apprenticeship capacity.",
+      "sources": [
+        {
+          "name": "Two Capitols Consulting email, 2026-12-18 (publisher website)",
+          "url": "https://www.2capconsulting.com/"
+        }
+      ]
+    },
+    {
+      "id": "legislative-5",
+      "category": "Healthcare and workforce participation",
+      "title": "Rural health and childcare support",
+      "summary": "Proposals include $32.9 million total for community health centers and rural clinics ($16.5 million General Fund), $106.9 million total for Medicaid nursing and personal care rate increases, and $50.3 million to raise childcare subsidy provider rates.",
+      "organization_status": "Proposed; not enacted.",
+      "member_play": "Watch healthcare capacity and childcare access as economic development and workforce participation factors.",
+      "sources": [
+        {
+          "name": "Two Capitols Consulting email, 2026-12-18 (publisher website)",
+          "url": "https://www.2capconsulting.com/"
+        }
+      ]
+    }
+  ],
+  "changes": "The governor advances from the pre-session fiscal review to specific spending proposals. Airport improvements, site readiness, government AI capacity and workforce training emerge as concrete proposed investments."
+}
