@@ -22,14 +22,20 @@ def page(title, content):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)} | RBIA Labs</title>
-<link rel="stylesheet" href="/landscape-reports/reports.css">
+<script src="/landscape-reports/theme-init.js"></script>
+<link rel="stylesheet" href="/landscape-reports/site-theme.css?v=1">
+<link rel="stylesheet" href="/landscape-reports/reports.css?v=2">
+<script defer src="/landscape-reports/theme-toggle.js"></script>
 <link rel="alternate" type="application/rss+xml" title="{TITLE}" href="{BASE}rss.xml">
 </head>
 <body>
-<header><nav aria-label="Main"><a href="/">RBIA / RBTC Labs</a>
-<a href="{BASE}">Landscape Reports</a></nav></header>
-<main>{content}</main>
-<footer><a href="{BASE}rss.xml">RSS</a> · <a href="{BASE}feed.json">JSON feed</a></footer>
+<header class="site-header">
+<a class="brand" href="/">RBIA / RBTC Labs<span class="brand-dot">.</span></a>
+<nav class="report-nav" aria-label="Main navigation"><a href="{BASE}">Landscape Reports</a></nav>
+<button class="theme-toggle" type="button" hidden>Dark mode</button>
+</header>
+<main class="landscape-main">{content}</main>
+<footer class="report-footer"><span>RBIA / RBTC Labs</span><span><a href="{BASE}rss.xml">RSS</a> · <a href="{BASE}feed.json">JSON feed</a></span></footer>
 </body>
 </html>
 """
@@ -77,8 +83,8 @@ def opportunity_table(items, heading="Dates and opportunities", timing_key="date
             f'<td>{paragraphs(item["member_play"])}</td></tr>'
         )
     return (
-        f'<section><h2>{escape(heading)}</h2><div class="table-scroll">'
-        '<table><thead><tr><th scope="col">Timing</th><th scope="col">Opportunity</th>'
+        f'<section><h2>{escape(heading)}</h2><div class="table-scroll" role="region" aria-label="{escape(heading, quote=True)}" tabindex="0">'
+        '<table><colgroup><col class="timing"><col class="opportunity"><col class="organization"><col class="member"></colgroup><thead><tr><th scope="col">Timing</th><th scope="col">Opportunity</th>'
         '<th scope="col">What Is RBIA/RBTC Doing</th>'
         '<th scope="col">RBIA/RBTC Member Plays</th></tr></thead><tbody>'
         + "".join(rows) + '</tbody></table></div></section>'
@@ -99,7 +105,7 @@ def build():
         url = BASE + slug + "/"
         is_nofo = issue.get("report_type") == "nofo" or issue["title"].startswith("Virginia NOFO Briefing")
         display_title = issue["title"].split(" | ", 1)[0] if is_nofo else issue["title"]
-        date_class = ' class="issue-date"' if is_nofo else ""
+        date_class = ' class="issue-date"'
         archive.append(f'<li><time datetime="{slug}">{day:%B %d, %Y}</time>'
                        f'<h3><a href="{url}">{escape(display_title)}</a></h3>'
                        f'<p>{escape(issue["summary"])}</p></li>')
@@ -125,12 +131,12 @@ def build():
         for category, items in sections.items():
             article.append(f'<section><h2>{escape(category)}</h2>')
             for item in items:
-                article.append(f'<h3>{escape(item["title"])}</h3>{paragraphs(item["summary"])}')
+                article.append(f'<div class="development"><h3>{escape(item["title"])}</h3>{paragraphs(item["summary"])}')
                 article.append(
                     '<h4>What Is RBIA/RBTC Doing</h4>' + paragraphs(item["organization_status"])
                     + '<h4>RBIA/RBTC Member Plays</h4>' + paragraphs(item["member_play"])
                 )
-                article.append('<p class="sources">' + source_links(item) + "</p>")
+                article.append('<p class="sources">' + source_links(item) + "</p></div>")
             article.append("</section>")
         article.append("</article>")
         destination = OUTPUT / slug

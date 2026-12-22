@@ -34,3 +34,7 @@ python3 landscape/build.py
 ```
 
 The source snapshot must cover both the reporting week and the prior week. Backfills are labeled with the source snapshot date. Only verified localities, names, entity types and formation dates are published; no addresses, contacts, filing IDs, or internal recruitment flags. These are registrations, not business openings, and no closure counts are inferred. Review and commit generated issues and pages together. The locality map uses simplified boundaries from the existing Mapper/Crump dataset.
+
+## Report appearance
+
+The archive and all dated reports use the theme from the main Bobbert site. Because the Labs worker deploys separately, `public/landscape-reports/site-theme.css` and `theme-init.js` are snapshots of the main branch's shared assets; refresh them from `main` when the site theme changes. Keep report-specific layout in `reports.css` and the toggle in `theme-toggle.js`. The toggle uses the shared `bobbert-theme` local-storage preference on the Labs origin, with the system appearance as its default. New issues automatically inherit the theme through `build.py`.

@@ -30,7 +30,7 @@ def render_formations(data):
     delta=f'{change:+.1f}%' if change is not None else '—'
     return f"""
 <section class="formation-report">
-<link rel="stylesheet" href="/landscape-reports/formations.css">
+<link rel="stylesheet" href="/landscape-reports/formations.css?v=2">
 <h2>Formation activity</h2>
 <p><strong>Reporting period:</strong> {escape(data["start"])} through {escape(data["end"])}. Backfilled from the {escape(data["snapshot"])} Mapper snapshot; not a contemporaneous count.</p>
 <div class="formation-metrics"><div><strong>{count}</strong><span>New registrations</span></div><div><strong>{prior}</strong><span>Previous week</span></div><div><strong>{delta}</strong><span>Week over week</span></div></div>
@@ -44,7 +44,7 @@ def render_formations(data):
 <label>Business name<input id="formation-search" type="search" placeholder="Search registrations"></label>
 <button id="formation-reset" type="button">Reset filters</button></div>
 <p id="formation-results" role="status" aria-live="polite">{count} registrations</p>
-<div class="table-scroll formation-table"><table><thead><tr><th>Business name</th><th>Locality</th><th>Entity type</th><th>Registration date</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
+<div class="table-scroll formation-table" role="region" aria-label="Business registrations" tabindex="0"><table><thead><tr><th>Business name</th><th>Locality</th><th>Entity type</th><th>Registration date</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
 <p class="sources">Map boundaries: Virginia locality boundaries from the existing Crump/Mapper dataset. Registrations are assigned by verified principal-office locality; unverified records are excluded. Public filing names only; no street addresses, contacts or internal recruitment data.</p>
 <script src="/landscape-reports/formations.js" defer></script>
 </section>"""

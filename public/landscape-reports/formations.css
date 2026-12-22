@@ -14,3 +14,44 @@
 .formation-table {max-height:32rem;overflow:auto}.formation-table table {min-width:36rem}.formation-table th {font-weight:650}
 .formation-table tr[hidden] {display:none}
 @media(max-width:540px){.formation-metrics {gap:.4rem}.formation-metrics>div{padding:.5rem}}
+
+/* Match the Labs theme, including interactive controls and map intensity. */
+.formation-report {
+  --map-zero: #d9ddd8;
+  --map-low: #ffddcd;
+  --map-mid: #ffb28d;
+  --map-high: #f47c43;
+  --map-max: #b94b20;
+  --map-outline: #555e56;
+}
+:root[data-theme="dark"] .formation-report {
+  --map-zero: #353c36;
+  --map-low: #75432f;
+  --map-mid: #ab5735;
+  --map-high: #e48754;
+  --map-max: #ffc198;
+  --map-outline: #cbd3cc;
+}
+.formation-report h2:not(:first-child) { margin-top: var(--space-lg); }
+.formation-metrics>div { border-color: var(--line); }
+.formation-metrics span { color: var(--muted); }
+.formation-map { border-color: var(--line); }
+.formation-area { stroke: var(--map-outline); }
+.formation-area:hover,.formation-area:focus,.formation-area[aria-pressed=true] {
+  stroke: var(--text); stroke-width: 3;
+}
+.formation-map .level-0 { fill: var(--map-zero); background: var(--map-zero); }
+.formation-map .level-1 { fill: var(--map-low); background: var(--map-low); }
+.formation-map .level-2 { fill: var(--map-mid); background: var(--map-mid); }
+.formation-map .level-3 { fill: var(--map-high); background: var(--map-high); }
+.formation-map .level-4 { fill: var(--map-max); background: var(--map-max); }
+.formation-legend { color: var(--muted); }
+.formation-legend i { border-color: var(--map-outline); }
+.formation-filters input,.formation-filters select,.formation-filters button {
+  color: var(--text); background: var(--bg); border-color: var(--line); min-height: 44px;
+}
+.formation-filters button { cursor: pointer; }
+.formation-filters button:hover { border-color: var(--accent); }
+.formation-filters :is(input,select,button):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.formation-table table { min-width: 36rem; }
+@media print { .formation-filters { display: none; } .formation-table { max-height: none; overflow: visible; } .formation-table table { min-width: 0; } }
