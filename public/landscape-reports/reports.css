@@ -15,6 +15,7 @@ a { color: #284780; text-underline-offset: .18em; }
 .archive li, article section { border-top: 1px solid #c9d1e0; padding: 1.25rem 0; }
 time, .sources, footer { font-size: .9rem; }
 time { display: block; margin-bottom: .5rem; }
+article > time.issue-date { font-size: clamp(1.15rem, 2.5vw, 1.45rem); font-weight: 650; letter-spacing: .015em; margin-bottom: .65rem; color: #284780; }
 
 .best-move { border-left: 3px solid #284780; padding: .75rem 1rem; background: #edf1f8; }
 .table-scroll { overflow-x: auto; }

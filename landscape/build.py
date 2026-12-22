@@ -65,18 +65,18 @@ def source_links(item):
     )
 
 
-def opportunity_table(items):
+def opportunity_table(items, heading="Dates and opportunities", timing_key="date"):
     rows = []
     for item in items:
         rows.append(
-            f'<tr><th scope="row">{escape(item["date"])}</th>'
+            f'<tr><th scope="row">{escape(item.get(timing_key, "TBD"))}</th>'
             f'<td><strong>{escape(item["title"])}</strong>{paragraphs(item["summary"])}'
             f'<p class="sources">{source_links(item)}</p></td>'
             f'<td>{paragraphs(item["organization_status"])}</td>'
             f'<td>{paragraphs(item["member_play"])}</td></tr>'
         )
     return (
-        '<section><h2>Dates and opportunities</h2><div class="table-scroll">'
+        f'<section><h2>{escape(heading)}</h2><div class="table-scroll">'
         '<table><thead><tr><th scope="col">Timing</th><th scope="col">Opportunity</th>'
         '<th scope="col">What Is RBIA/RBTC Doing</th>'
         '<th scope="col">RBIA/RBTC Member Plays</th></tr></thead><tbody>'
@@ -96,20 +96,27 @@ def build():
     for day, issue in issues:
         slug = day.isoformat()
         url = BASE + slug + "/"
+        is_nofo = issue.get("report_type") == "nofo" or issue["title"].startswith("Virginia NOFO Briefing")
+        display_title = issue["title"].split(" | ", 1)[0] if is_nofo else issue["title"]
+        date_class = ' class="issue-date"' if is_nofo else ""
         archive.append(f'<li><time datetime="{slug}">{day:%B %d, %Y}</time>'
-                       f'<h3><a href="{url}">{escape(issue["title"])}</a></h3>'
+                       f'<h3><a href="{url}">{escape(display_title)}</a></h3>'
                        f'<p>{escape(issue["summary"])}</p></li>')
-        article = [f'<article><time datetime="{slug}">{day:%B %d, %Y}</time>',
-                   f'<h1>{escape(issue["title"])}</h1>']
+        article = [f'<article><time{date_class} datetime="{slug}">{day:%B %d, %Y}</time>',
+                   f'<h1>{escape(display_title)}</h1>']
         if issue.get("best_move"):
             article.append(f'<p class="best-move"><strong>Best move this week</strong><br>{escape(issue["best_move"])}</p>')
         article.append(paragraphs(issue["lead"]))
-        opportunities = [item for item in issue["items"] if item.get("date")]
+        watchlist = [item for item in issue["items"] if is_nofo and item["category"].casefold() == "funding watchlist"]
+        opportunities = [item for item in issue["items"] if item.get("date") and item not in watchlist]
         if opportunities:
-            article.append(opportunity_table(opportunities))
+            heading = "Funding Tracker: Current Opportunities" if is_nofo else "Dates and opportunities"
+            article.append(opportunity_table(opportunities, heading))
+        if watchlist:
+            article.append(opportunity_table(watchlist, "Funding Watchlist: Opportunities We're Tracking", "timing"))
         sections = {}
         for item in issue["items"]:
-            if item.get("date"):
+            if item.get("date") or item in watchlist:
                 continue
             sections.setdefault(item["category"], []).append(item)
         for category, items in sections.items():
@@ -125,7 +132,7 @@ def build():
         article.append("</article>")
         destination = OUTPUT / slug
         destination.mkdir(exist_ok=True)
-        (destination / "index.html").write_text(page(issue["title"], "".join(article)), encoding="utf-8")
+        (destination / "index.html").write_text(page(display_title, "".join(article)), encoding="utf-8")
         entry = ET.SubElement(channel, "item")
         timestamp = (day - date(1970, 1, 1)).days * 86400
         for key, value in (("title", issue["title"]), ("description", issue["summary"]),

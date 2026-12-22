@@ -135,7 +135,8 @@
               }
             ],
             "organization_status": "Observing. A revised solicitation and Virginia’s statewide coordination structure remain unconfirmed.",
-            "member_play": "Technology companies, employers and education partners can identify AI adoption challenges and workforce development needs."
+            "member_play": "Technology companies, employers and education partners can identify AI adoption challenges and workforce development needs.",
+            "timing": "Forthcoming"
           },
           {
             "id": "virginia-arc-fy2027",
@@ -149,7 +150,8 @@
               }
             ],
             "organization_status": "Observing, No Action.",
-            "member_play": "Appalachian localities and economic development organizations can identify collaborative projects supporting rural economic growth and contact their regional planning district commission."
+            "member_play": "Appalachian localities and economic development organizations can identify collaborative projects supporting rural economic growth and contact their regional planning district commission.",
+            "timing": "2027 — TBD"
           },
           {
             "id": "usda-rbdg-2027",
@@ -163,7 +165,8 @@
               }
             ],
             "organization_status": "Observing. Potential alignment with Ag RAMP and rural entrepreneurship initiatives; no new application is confirmed.",
-            "member_play": "Agricultural businesses, rural communities and nonprofit organizations can identify business development, technical assistance and shared infrastructure opportunities."
+            "member_play": "Agricultural businesses, rural communities and nonprofit organizations can identify business development, technical assistance and shared infrastructure opportunities.",
+            "timing": "2027 — TBD"
           }
         ]
       }
