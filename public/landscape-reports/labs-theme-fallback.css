@@ -2,7 +2,7 @@
    Keep project-specific layout in the application's own CSS. */
 :root {
   color-scheme: light;
-  --rbia-brand-revision:2;
+  --rbia-brand-revision:3;
   font: 15px system-ui,-apple-system,sans-serif;
   --bg:#f5f6f4;
   --surface:#fff;
@@ -120,12 +120,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
    All lettering is real HTML, positioned relative to the wordmark box. */
 .compact-header .brand-logo.rbia-wordmark {
   --wordmark-size:16px;
+  --wordmark-text-shift:20px;
+  --wordmark-region-drop:10px;
+  --wordmark-region-growth:4px;
+  --wordmark-region-top:calc(var(--wordmark-size) * .0412 + var(--wordmark-region-drop));
+  --wordmark-region-font:calc(var(--wordmark-size) * .78 + var(--wordmark-region-growth));
+  --wordmark-line-height:calc(var(--wordmark-size) * 1.74);
+  --wordmark-innovation-top:calc(var(--wordmark-region-top) + var(--wordmark-region-font) + 1px);
+  --wordmark-alliance-top:calc(var(--wordmark-innovation-top) + var(--wordmark-line-height));
   position:relative;
   display:block;
   flex:none;
   font-size:var(--wordmark-size);
-  width:10.25em;
-  height:4.12em;
+  width:calc(10.25em + var(--wordmark-text-shift) + 12px);
+  height:calc(var(--wordmark-alliance-top) + var(--wordmark-line-height));
   color:var(--header-text);
   font-family:Arial,Helvetica,sans-serif;
   text-decoration:none;
@@ -135,7 +143,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .compact-header .rbia-wordmark .rbia-mark {
   position:absolute;
   top:0;left:0;
-  width:38.4%;height:100%;
+  width:3.936em;height:4.12em;
   display:block;
   object-fit:contain;
 }
@@ -145,8 +153,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   line-height:1;
 }
 .rbia-wordmark .rbia-region {
-  left:13.9%;top:1%;
-  font-size:.78em;
+  left:calc(var(--wordmark-size) * 1.42475 + var(--wordmark-text-shift));
+  top:var(--wordmark-region-top);
+  font-size:var(--wordmark-region-font);
   font-weight:400;
   letter-spacing:-.045em;
   color:var(--header-text);
@@ -157,8 +166,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   font-weight:700;
   letter-spacing:-.055em;
 }
-.rbia-wordmark .rbia-innovation { left:13.4%;top:25%; }
-.rbia-wordmark .rbia-alliance { left:34%;top:61%; }
+.rbia-wordmark .rbia-innovation { left:calc(var(--wordmark-size) * 1.3735 + var(--wordmark-text-shift));top:var(--wordmark-innovation-top); }
+.rbia-wordmark .rbia-alliance { left:calc(var(--wordmark-size) * 3.485 + var(--wordmark-text-shift));top:var(--wordmark-alliance-top); }
 @media(max-width:760px) {
   .compact-header .brand-logo.rbia-wordmark { --wordmark-size:13px; }
 }

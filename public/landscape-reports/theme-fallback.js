@@ -6,12 +6,16 @@ document.addEventListener('load', event => {
   try {
     const compatible = canonical.sheet && Array.from(canonical.sheet.cssRules).some(rule =>
       rule.selectorText === ':root' &&
-      Number.parseInt(rule.style?.getPropertyValue('--rbia-brand-revision'), 10) >= 2
+      Number.parseInt(rule.style?.getPropertyValue('--rbia-brand-revision'), 10) >= 3
     );
     if (compatible) {
       document.getElementById('labs-theme-fallback')?.remove();
+    } else {
+      // An older stylesheet would otherwise override the newer fallback.
+      canonical.remove();
     }
   } catch {
-    // A blocked stylesheet is not a reason to remove the known-good copy.
+    // An unreadable stylesheet must not override the known-good copy.
+    canonical.remove();
   }
 }, true);
