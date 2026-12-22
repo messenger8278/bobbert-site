@@ -259,6 +259,36 @@
       }
     },
     {
+      "id": "https://labs.bobbert.com/landscape-reports/2026-12-15/",
+      "url": "https://labs.bobbert.com/landscape-reports/2026-12-15/",
+      "title": "Region 2 Business Formation Briefing",
+      "summary": "111 verified Region 2 registrations for December 8–14, 2026; -7.5% versus 120 registrations the preceding week. Roanoke City led with 17 registrations.",
+      "content_text": "111 verified Region 2 registrations for December 8–14, 2026; -7.5% versus 120 registrations the preceding week. Roanoke City led with 17 registrations.",
+      "date_published": "2026-12-15T00:00:00Z",
+      "_landscape": {
+        "developments": [
+          {
+            "id": "region-2-weekly-formation-2026-12-15",
+            "category": "Regional activity",
+            "title": "Weekly formation activity",
+            "summary": "Entity types: 103 LLC, 7 Corporation, 1 General partnership. These are legal registrations, not confirmed operating businesses, employment gains, or business closures.",
+            "organization_status": "Monitoring new regional business registrations through Membership Mapper. No specific outreach outcomes are reported here.",
+            "member_play": "Explore registrations by locality and identify potential customers, suppliers, and partners. Verify the business and its activity before outreach.",
+            "sources": [
+              {
+                "name": "Virginia SCC business entity records",
+                "url": "https://cis.scc.virginia.gov/"
+              },
+              {
+                "name": "Membership Mapper (sign-in required)",
+                "url": "https://membership.bobbert.com/?layer=formations"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "https://labs.bobbert.com/landscape-reports/2026-12-14/",
       "url": "https://labs.bobbert.com/landscape-reports/2026-12-14/",
       "title": "Virginia Startup Briefing | December 14, 2026",
@@ -326,6 +356,36 @@
             ],
             "organization_status": "Observing, No Action. No RAMP Up scoping call is confirmed.",
             "member_play": "Food producers and packaging startups can identify a shelf-life, cold-chain, or materials-testing problem and share it with RAMP Up as a potential collaboration topic."
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://labs.bobbert.com/landscape-reports/2026-12-08/",
+      "url": "https://labs.bobbert.com/landscape-reports/2026-12-08/",
+      "title": "Region 2 Business Formation Briefing",
+      "summary": "120 verified Region 2 registrations for December 1–7, 2026; +42.9% versus 84 registrations the preceding week. Roanoke City led with 20 registrations.",
+      "content_text": "120 verified Region 2 registrations for December 1–7, 2026; +42.9% versus 84 registrations the preceding week. Roanoke City led with 20 registrations.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "_landscape": {
+        "developments": [
+          {
+            "id": "region-2-weekly-formation-2026-12-08",
+            "category": "Regional activity",
+            "title": "Weekly formation activity",
+            "summary": "Entity types: 113 LLC, 6 Corporation, 1 Business trust. These are legal registrations, not confirmed operating businesses, employment gains, or business closures.",
+            "organization_status": "Monitoring new regional business registrations through Membership Mapper. No specific outreach outcomes are reported here.",
+            "member_play": "Explore registrations by locality and identify potential customers, suppliers, and partners. Verify the business and its activity before outreach.",
+            "sources": [
+              {
+                "name": "Virginia SCC business entity records",
+                "url": "https://cis.scc.virginia.gov/"
+              },
+              {
+                "name": "Membership Mapper (sign-in required)",
+                "url": "https://membership.bobbert.com/?layer=formations"
+              }
+            ]
           }
         ]
       }

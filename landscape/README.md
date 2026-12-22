@@ -23,3 +23,14 @@ Lead with a `best_move` that names the most useful next step for a council membe
 Prioritize launches, NOFOs, grant and accelerator deadlines, pilot opportunities, and founder or research teams RBIA/RBTC can act on. Follow the deadline table with significant regional developments or funding to watch. Say what is still unconfirmed and what would trigger follow-up. Preserve historical dates and label subsequent corrections.
 
 For Virginia NOFO Briefings, set `report_type` to `nofo`. Current funding opportunities use the `date` field. For anticipated or unreleased solicitations, use the category `Funding watchlist` and a `timing` field (for example, `Forthcoming` or `2027 — TBD`). Both sections render as matching four-column tables.
+
+## Business Formation Briefings
+
+Generate an issue for a publication date using the latest confirmed Mapper snapshot and the seven calendar days ending the day before the issue date:
+
+```sh
+python3 landscape/backfill_formations.py /path/to/mapper-formations.json 2026-12-08 2026-12-15
+python3 landscape/build.py
+```
+
+The source snapshot must cover both the reporting week and the prior week. Backfills are labeled with the source snapshot date. Only verified localities, names, entity types and formation dates are published; no addresses, contacts, filing IDs, or internal recruitment flags. These are registrations, not business openings, and no closure counts are inferred. Review and commit generated issues and pages together. The locality map uses simplified boundaries from the existing Mapper/Crump dataset.

@@ -1,0 +1,774 @@
+{
+  "title": "Region 2 Business Formation Briefing",
+  "report_type": "formations",
+  "summary": "120 verified Region 2 registrations for December 1–7, 2026; +42.9% versus 84 registrations the preceding week. Roanoke City led with 20 registrations.",
+  "lead": "120 verified Region 2 registrations for December 1–7, 2026; +42.9% versus 84 registrations the preceding week. Roanoke City led with 20 registrations.",
+  "formations": {
+    "start": "2026-12-01",
+    "end": "2026-12-07",
+    "snapshot": "2026-12-21",
+    "previous_count": 84,
+    "localities": {
+      "51045": "Craig County",
+      "51071": "Giles County",
+      "51005": "Alleghany County",
+      "51009": "Amherst County",
+      "51019": "Bedford County",
+      "51023": "Botetourt County",
+      "51031": "Campbell County",
+      "51063": "Floyd County",
+      "51067": "Franklin County",
+      "51121": "Montgomery County",
+      "51161": "Roanoke County",
+      "51155": "Pulaski County",
+      "51580": "Covington City",
+      "51680": "Lynchburg City",
+      "51750": "Radford City",
+      "51770": "Roanoke City",
+      "51775": "Salem City",
+      "51011": "Appomattox County"
+    },
+    "records": [
+      {
+        "name": "2772 Electric Road LLC",
+        "date": "2026-12-01",
+        "type": "LLC",
+        "locality": "51161"
+      },
+      {
+        "name": "3 Dog Pepper Company LLC",
+        "date": "2026-12-03",
+        "type": "LLC",
+        "locality": "51009"
+      },
+      {
+        "name": "3 R Green Wholesale Liquidations LLC",
+        "date": "2026-12-03",
+        "type": "LLC",
+        "locality": "51031"
+      },
+      {
+        "name": "521 Salem LLC",
+        "date": "2026-12-02",
+        "type": "LLC",
+        "locality": "51770"
+      },
+      {
+        "name": "540 Plumbing LLC",
+        "date": "2026-12-02",
+        "type": "LLC",
+        "locality": "51071"
+      },
+      {
+        "name": "AAM380 LLC",
+        "date": "2026-12-02",
+        "type": "LLC",
+        "locality": "51750"
+      },
+      {
+        "name": "ACMEX GROUP LLC",
+        "date": "2026-12-04",
+        "type": "LLC",
+        "locality": "51031"
+      },
+      {
+        "name": "AlejandraSoluna Publishing LLC",
+        "date": "2026-12-04",
+        "type": "LLC",
+        "locality": "51770"
+      },
+      {
+        "name": "ALEX ERNANDES MESSENGER OF FAITH AWARD FUND",
+        "date": "2026-12-04",
+        "type": "Corporation",
+        "locality": "51067"
+      },
+      {
+        "name": "Allied Security Systems LLC",
+        "date": "2026-12-01",
+        "type": "LLC",
+        "locality": "51009"
+      },
+      {
+        "name": "Autumn Hills Retrievers LLC",
+        "date": "2026-12-07",
+        "type": "LLC",
+        "locality": "51775"
+      },
+      {
+        "name": "B Riley Studios, LLC",
+        "date": "2026-12-04",
+        "type": "LLC",
+        "locality": "51019"
+      },
+      {
+        "name": "Bach Abstract, LLC",
+        "date": "2026-12-04",
+        "type": "LLC",
+        "locality": "51680"
+      },
+      {
+        "name": "Bailey Spencer Doors LLC",
+        "date": "2026-12-01",
+        "type": "LLC",
+        "locality": "51680"
+      },
+      {
+        "name": "Baird & Bramble LLC",
+        "date": "2026-12-07",
+        "type": "LLC",
+        "locality": "51019"
+      },
+      {
+        "name": "BAKERY AND DELI LOS TRES HERMANOS 2, INC.",
+        "date": "2026-12-07",
+        "type": "Corporation",
+        "locality": "51680"
+      },
+      {
+        "name": "BBC Rentals, LLC",
+        "date": "2026-12-02",
+        "type": "LLC",
+        "locality": "51680"
+      },
+      {
+        "name": "Bedford Window Cleaning, Inc.",
+        "date": "2026-12-07",
+        "type": "Corporation",
+        "locality": "51031"
+      },
+      {
+        "name": "Bell & Co. Auctions, LLC",
+        "date": "2026-12-07",
+        "type": "LLC",
+        "locality": "51121"
+      },
+      {
+        "name": "Better Now LLC",
+        "date": "2026-12-01",
+        "type": "LLC",
+        "locality": "51045"
+      },
+      {
+        "name": "Beyond Broken Barriers LLC",
+        "date": "2026-12-01",
+        "type": "LLC",
+        "locality": "51023"
+      },
+      {
+        "name": "Blackwater River Holdings LLC",
+        "date": "2026-12-03",
+        "type": "LLC",
+        "locality": "51770"
+      },
+      {
+        "name": "Blue Power Grid, LLC",
+        "date": "2026-12-07",
+        "type": "LLC",
+        "locality": "51019"
+      },
+      {
+        "name": "Blue Ridge Botanicals Virginia LLC",
+        "date": "2026-12-02",
+        "type": "LLC",
+        "locality": "51023"
+      },
+      {
+        "name": "Blue Ridge Home Watch LLC",
+        "date": "2026-12-04",
+        "type": "LLC",
+        "locality": "51067"
+      },
+      {
+        "name": "Blue Ridge Valley Property, LLC",
+        "date": "2026-12-07",
+        "type": "LLC",
+        "locality": "51161"
+      },
+      {
+        "name": "BOSTON AVE HOLDINGS LLC",
+        "date": "2026-12-03",
+        "type": "LLC",
+        "locality": "51680"
+      },
+      {
+        "name": "Botetourt Management Company, LLC",
+        "date": "2026-12-04",
+        "type": "LLC",
+        "locality": "51023"
+      },
+      {
+        "name": "Bramble & Oak LLC",
+        "date": "2026-12-02",
+        "type": "LLC",
+        "locality": "51161"
+      },
+      {
+        "name": "By His Blood Ministry",
+        "date": "2026-12-07",
+        "type": "Corporation",
+        "locality": "51019"
+      },
+      {
+        "name": "Chandler Stanley Racing, LLC",
+        "date": "2026-12-02",
+        "type": "LLC",
+        "locality": "51067"
+      },
+      {
+        "name": "Charles Besser CPA, LLC",
+        "date": "2026-12-02",
+        "type": "LLC",
+        "locality": "51770"
+      },
+      {
+        "name": "CHZ Construction, LLC",
+        "date": "2026-12-07",
+        "type": "LLC",
+        "locality": "51031"
+      },
+      {
+        "name": "Cookie's Leotards and Athletic Wear LLC",
+        "date": "2026-12-04",
+        "type": "LLC",
+        "locality": "51770"
+      },
+      {
+        "name": "Cortadi LLC",
+        "date": "2026-12-05",
+        "type": "LLC",
+        "locality": "51121"
+      },
+      {
+        "name": "Craftsman Chimney Co., LLC",
+        "date": "2026-12-05",
+        "type": "LLC",
+        "locality": "51019"
+      },
+      {
+        "name": "Creek Cottage Investments, LLC",
+        "date": "2026-12-03",
+        "type": "LLC",
+        "locality": "51680"
+      },
+      {
+        "name": "CW home sf trans LLC",
+        "date": "2026-12-07",
+        "type": "LLC",
+        "locality": "51155"
+      },
+      {
+        "name": "DARS Mobile Nail Salon LLC",
+        "date": "2026-12-07",
+        "type": "LLC",
+        "locality": "51770"
+      },
+      {
+        "name": "E.V. CLEANING SOLUTIONS LLC",
+        "date": "2026-12-02",
+        "type": "LLC",
+        "locality": "51161"
+      },
+      {
+        "name": "Ephphatha Village Holdings, LLC",
+        "date": "2026-12-02",
+        "type": "LLC",
+        "locality": "51121"
+      },
+      {
+        "name": "Fair Trade Heating and Cooling, LLC",
+        "date": "2026-12-02",
+        "type": "LLC",
+        "locality": "51067"
+      },
+      {
+        "name": "Flat Creek Title Services, LLC",
+        "date": "2026-12-01",
+        "type": "LLC",
+        "locality": "51031"
+      },
+      {
+        "name": "Forever Firstiee LLC",
+        "date": "2026-12-01",
+        "type": "LLC",
+        "locality": "51019"
+      },
+      {
+        "name": "Four Seasons Golf LLC",
+        "date": "2026-12-02",
+        "type": "LLC",
+        "locality": "51775"
+      },
+      {
+        "name": "Fur-Fection Grooming Company LLC",
+        "date": "2026-12-03",
+        "type": "LLC",
+        "locality": "51067"
+      },
+      {
+        "name": "Gibney Tech Services LLC",
+        "date": "2026-12-01",
+        "type": "LLC",
+        "locality": "51770"
+      },
+      {
+        "name": "GOBBLER GLORY LIMITED LIABILITY COMPANY",
+        "date": "2026-12-01",
+        "type": "LLC",
+        "locality": "51121"
+      },
+      {
+        "name": "Gunner House LLC",
+        "date": "2026-12-02",
+        "type": "LLC",
+        "locality": "51023"
+      },
+      {
+        "name": "Hack Properties, LLC",
+        "date": "2026-12-04",
+        "type": "LLC",
+        "locality": "51770"
+      },
+      {
+        "name": "Hamson Building & Construction LLC",
+        "date": "2026-12-02",
+        "type": "LLC",
+        "locality": "51121"
+      },
+      {
+        "name": "Hill City Furnishing LLC",
+        "date": "2026-12-01",
+        "type": "LLC",
+        "locality": "51031"
+      },
+      {
+        "name": "Hope and Faith, LLC",
+        "date": "2026-12-02",
+        "type": "LLC",
+        "locality": "51019"
+      },
+      {
+        "name": "Hygge Hollow, LLC",
+        "date": "2026-12-04",
+        "type": "LLC",
+        "locality": "51155"
+      },
+      {
+        "name": "Jackandmaddiesdesign.com LLC",
+        "date": "2026-12-05",
+        "type": "LLC",
+        "locality": "51680"
+      },
+      {
+        "name": "Jeff Young Solutions LLC",
+        "date": "2026-12-03",
+        "type": "LLC",
+        "locality": "51121"
+      },
+      {
+        "name": "Johnny Rips LLC",
+        "date": "2026-12-04",
+        "type": "LLC",
+        "locality": "51770"
+      },
+      {
+        "name": "JSimmons Family LLC",
+        "date": "2026-12-04",
+        "type": "LLC",
+        "locality": "51121"
+      },
+      {
+        "name": "K L K HOMES, INC.",
+        "date": "2026-12-01",
+        "type": "Corporation",
+        "locality": "51023"
+      },
+      {
+        "name": "Kings Paper Publishing llc",
+        "date": "2026-12-04",
+        "type": "LLC",
+        "locality": "51770"
+      },
+      {
+        "name": "Knollwood VCOM LLC",
+        "date": "2026-12-03",
+        "type": "LLC",
+        "locality": "51121"
+      },
+      {
+        "name": "Lakeside Golf LLC",
+        "date": "2026-12-02",
+        "type": "LLC",
+        "locality": "51775"
+      },
+      {
+        "name": "Liberty SELL Club Inc.",
+        "date": "2026-12-07",
+        "type": "Corporation",
+        "locality": "51019"
+      },
+      {
+        "name": "M&J SRSIC, L.L.C.",
+        "date": "2026-12-07",
+        "type": "LLC",
+        "locality": "51019"
+      },
+      {
+        "name": "Madison Heights Memorials LLC",
+        "date": "2026-12-01",
+        "type": "LLC",
+        "locality": "51009"
+      },
+      {
+        "name": "Maevi Printing Co. LLC",
+        "date": "2026-12-04",
+        "type": "LLC",
+        "locality": "51019"
+      },
+      {
+        "name": "Mountain Ridge Properties LLC",
+        "date": "2026-12-07",
+        "type": "LLC",
+        "locality": "51009"
+      },
+      {
+        "name": "Nomad Hair Society LLC",
+        "date": "2026-12-02",
+        "type": "LLC",
+        "locality": "51770"
+      },
+      {
+        "name": "Nubo Little Adventures LLC",
+        "date": "2026-12-02",
+        "type": "LLC",
+        "locality": "51770"
+      },
+      {
+        "name": "OmniView, LLC",
+        "date": "2026-12-01",
+        "type": "LLC",
+        "locality": "51023"
+      },
+      {
+        "name": "On Time Transit, LLC",
+        "date": "2026-12-02",
+        "type": "LLC",
+        "locality": "51067"
+      },
+      {
+        "name": "P&P Infotech LLC",
+        "date": "2026-12-03",
+        "type": "LLC",
+        "locality": "51750"
+      },
+      {
+        "name": "Panda Container Sales LLC",
+        "date": "2026-12-02",
+        "type": "LLC",
+        "locality": "51770"
+      },
+      {
+        "name": "PEGGINS DELIVERY LLC",
+        "date": "2026-12-01",
+        "type": "LLC",
+        "locality": "51770"
+      },
+      {
+        "name": "PlainWriter LLC",
+        "date": "2026-12-02",
+        "type": "LLC",
+        "locality": "51071"
+      },
+      {
+        "name": "Porch Perfect, LLC",
+        "date": "2026-12-07",
+        "type": "LLC",
+        "locality": "51121"
+      },
+      {
+        "name": "Poverty Farms LLC",
+        "date": "2026-12-02",
+        "type": "LLC",
+        "locality": "51023"
+      },
+      {
+        "name": "Proverbs 31 Property Holdings LLC",
+        "date": "2026-12-07",
+        "type": "LLC",
+        "locality": "51031"
+      },
+      {
+        "name": "QS Group LLC",
+        "date": "2026-12-04",
+        "type": "LLC",
+        "locality": "51770"
+      },
+      {
+        "name": "Quality Mechanical Services LLC",
+        "date": "2026-12-02",
+        "type": "LLC",
+        "locality": "51031"
+      },
+      {
+        "name": "RA GroundWorX LLC",
+        "date": "2026-12-04",
+        "type": "LLC",
+        "locality": "51009"
+      },
+      {
+        "name": "Real Homes LLC",
+        "date": "2026-12-04",
+        "type": "LLC",
+        "locality": "51680"
+      },
+      {
+        "name": "Robin's Nest Collective, LLC",
+        "date": "2026-12-03",
+        "type": "LLC",
+        "locality": "51161"
+      },
+      {
+        "name": "Robin's Wing, LLC",
+        "date": "2026-12-03",
+        "type": "LLC",
+        "locality": "51161"
+      },
+      {
+        "name": "Romney Smith Farm",
+        "date": "2026-12-04",
+        "type": "Business trust",
+        "locality": "51045"
+      },
+      {
+        "name": "RYMER LLC",
+        "date": "2026-12-03",
+        "type": "LLC",
+        "locality": "51019"
+      },
+      {
+        "name": "Salty Souls LLC",
+        "date": "2026-12-07",
+        "type": "LLC",
+        "locality": "51770"
+      },
+      {
+        "name": "Scruggs Excavation and Land Clearing LLC",
+        "date": "2026-12-04",
+        "type": "LLC",
+        "locality": "51067"
+      },
+      {
+        "name": "SEALS FAMILY FARM LLC",
+        "date": "2026-12-03",
+        "type": "LLC",
+        "locality": "51045"
+      },
+      {
+        "name": "Session, LLC",
+        "date": "2026-12-03",
+        "type": "LLC",
+        "locality": "51680"
+      },
+      {
+        "name": "Sharp Top Sheds, LLC",
+        "date": "2026-12-03",
+        "type": "LLC",
+        "locality": "51019"
+      },
+      {
+        "name": "Sippin' Siblings LLC",
+        "date": "2026-12-01",
+        "type": "LLC",
+        "locality": "51067"
+      },
+      {
+        "name": "Skin Rituals Esthetics Studio, LLC",
+        "date": "2026-12-04",
+        "type": "LLC",
+        "locality": "51067"
+      },
+      {
+        "name": "SML MACHADO MANAGEMENT COMPANY LLC",
+        "date": "2026-12-02",
+        "type": "LLC",
+        "locality": "51019"
+      },
+      {
+        "name": "Snavely Farms LLC",
+        "date": "2026-12-02",
+        "type": "LLC",
+        "locality": "51023"
+      },
+      {
+        "name": "Socially Rooted LLC",
+        "date": "2026-12-07",
+        "type": "LLC",
+        "locality": "51023"
+      },
+      {
+        "name": "Solid Footprint LLC",
+        "date": "2026-12-01",
+        "type": "LLC",
+        "locality": "51023"
+      },
+      {
+        "name": "Star City Glimmer Co. LLC",
+        "date": "2026-12-07",
+        "type": "LLC",
+        "locality": "51770"
+      },
+      {
+        "name": "Stone Wilder Holdings LLC",
+        "date": "2026-12-01",
+        "type": "LLC",
+        "locality": "51067"
+      },
+      {
+        "name": "SugarPop Growing Co., LLC",
+        "date": "2026-12-01",
+        "type": "LLC",
+        "locality": "51161"
+      },
+      {
+        "name": "SWVA Garage & Storage LLC",
+        "date": "2026-12-02",
+        "type": "LLC",
+        "locality": "51121"
+      },
+      {
+        "name": "TalicePlay LLC",
+        "date": "2026-12-05",
+        "type": "LLC",
+        "locality": "51161"
+      },
+      {
+        "name": "Tap for 99 LLC",
+        "date": "2026-12-01",
+        "type": "LLC",
+        "locality": "51770"
+      },
+      {
+        "name": "Techthetic LLC",
+        "date": "2026-12-04",
+        "type": "LLC",
+        "locality": "51161"
+      },
+      {
+        "name": "The Knob LLC",
+        "date": "2026-12-07",
+        "type": "LLC",
+        "locality": "51161"
+      },
+      {
+        "name": "They Went Thataway, LLC",
+        "date": "2026-12-02",
+        "type": "LLC",
+        "locality": "51161"
+      },
+      {
+        "name": "Threefold LLC",
+        "date": "2026-12-07",
+        "type": "LLC",
+        "locality": "51067"
+      },
+      {
+        "name": "TRSKI LLC",
+        "date": "2026-12-01",
+        "type": "LLC",
+        "locality": "51019"
+      },
+      {
+        "name": "Two Huskies Entertainment LLC",
+        "date": "2026-12-01",
+        "type": "LLC",
+        "locality": "51005"
+      },
+      {
+        "name": "Valley Care Errands, LLC",
+        "date": "2026-12-07",
+        "type": "LLC",
+        "locality": "51770"
+      },
+      {
+        "name": "Vertti Ochoa llc",
+        "date": "2026-12-07",
+        "type": "LLC",
+        "locality": "51019"
+      },
+      {
+        "name": "VIAGENEVATRAVELREVIEWS, LLC",
+        "date": "2026-12-04",
+        "type": "LLC",
+        "locality": "51121"
+      },
+      {
+        "name": "Viper One Combat LLC",
+        "date": "2026-12-07",
+        "type": "LLC",
+        "locality": "51161"
+      },
+      {
+        "name": "Virginia's Best Challenge LLC",
+        "date": "2026-12-02",
+        "type": "LLC",
+        "locality": "51067"
+      },
+      {
+        "name": "White Room, LLC",
+        "date": "2026-12-03",
+        "type": "LLC",
+        "locality": "51775"
+      },
+      {
+        "name": "Whitestone Ventures LLC",
+        "date": "2026-12-05",
+        "type": "LLC",
+        "locality": "51770"
+      },
+      {
+        "name": "Wilkin Capital Fund 2 LLC",
+        "date": "2026-12-07",
+        "type": "LLC",
+        "locality": "51161"
+      },
+      {
+        "name": "Witcher Logistics LLC",
+        "date": "2026-12-02",
+        "type": "LLC",
+        "locality": "51067"
+      },
+      {
+        "name": "WORNE LLC",
+        "date": "2026-12-04",
+        "type": "LLC",
+        "locality": "51067"
+      },
+      {
+        "name": "Zalopany Casey, LLC",
+        "date": "2026-12-03",
+        "type": "LLC",
+        "locality": "51121"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "region-2-weekly-formation-2026-12-08",
+      "category": "Regional activity",
+      "title": "Weekly formation activity",
+      "summary": "Entity types: 113 LLC, 6 Corporation, 1 Business trust. These are legal registrations, not confirmed operating businesses, employment gains, or business closures.",
+      "organization_status": "Monitoring new regional business registrations through Membership Mapper. No specific outreach outcomes are reported here.",
+      "member_play": "Explore registrations by locality and identify potential customers, suppliers, and partners. Verify the business and its activity before outreach.",
+      "sources": [
+        {
+          "name": "Virginia SCC business entity records",
+          "url": "https://cis.scc.virginia.gov/"
+        },
+        {
+          "name": "Membership Mapper (sign-in required)",
+          "url": "https://membership.bobbert.com/?layer=formations"
+        }
+      ]
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
+from formation_view import render_formations
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT.parent / "public" / "landscape-reports"
@@ -107,6 +108,8 @@ def build():
         if issue.get("best_move"):
             article.append(f'<p class="best-move"><strong>Best move this week</strong><br>{escape(issue["best_move"])}</p>')
         article.append(paragraphs(issue["lead"]))
+        if issue.get("report_type") == "formations":
+            article.append(render_formations(issue["formations"]))
         watchlist = [item for item in issue["items"] if is_nofo and item["category"].casefold() == "funding watchlist"]
         opportunities = [item for item in issue["items"] if item.get("date") and item not in watchlist]
         if opportunities:
