@@ -77,7 +77,7 @@ def page(title, content):
 <link rel="stylesheet" id="labs-theme-fallback" href="/landscape-reports/labs-theme-fallback.css?v=7">
 <script src="/landscape-reports/theme-fallback.js?v=7"></script>
 <link rel="stylesheet" id="labs-theme-canonical" href="/shared/labs-theme.css">
-<link rel="stylesheet" href="/landscape-reports/reports.css?v=6">
+<link rel="stylesheet" href="/landscape-reports/reports.css?v=7">
 <link rel="alternate" type="application/rss+xml" title="{TITLE}" href="{BASE}rss.xml">
 </head>
 <body>
@@ -173,6 +173,7 @@ def build():
         ET.SubElement(channel, key).text = value
     entries = []
     latest = []
+    executive = []
     archive = []
     # Deterministic build-time fallback. The browser updates this rolling cutoff
     # against today's date without requiring a fresh deployment.
@@ -187,7 +188,10 @@ def build():
         kind = report_type(issue)
         if kind not in REPORT_ELIGIBILITY:
             kind = "other"
-        destination_list = archive if cutoff and day < cutoff else latest
+        if kind == "executive":
+            destination_list = executive if not executive else archive
+        else:
+            destination_list = archive if cutoff and day < cutoff else latest
         destination_list.append(f'<li class="block" data-type="{escape(kind, quote=True)}" data-date="{iso_day}"><div class="report-heading"><div><time datetime="{iso_day}">{day:%B %d, %Y}</time>'
                                 f'<h3><a href="{url}">{escape(display_title)}</a></h3></div>{eligibility}</div>'
                                 f'<p>{escape(issue["summary"])}</p></li>')
@@ -247,12 +251,16 @@ def build():
     latest_empty = " hidden" if latest else ""
     archive_empty = " hidden" if archive else ""
     archive_count = f"{len(archive)} archived briefing{'s' if len(archive) != 1 else ''}" if archive else ""
+    executive_empty = " hidden" if executive else ""
     listing = (
+        '<section aria-labelledby="executive-heading" class="executive-section"><h2 id="executive-heading">Latest Executive Briefing</h2>'
+        f'<ol id="executive-reports" class="archive">{"".join(executive)}</ol>'
+        f'<p id="executive-empty" class="archive-message"{executive_empty}>No executive briefing published yet.</p></section>'
         '<section aria-labelledby="latest-heading"><h2 id="latest-heading">Latest Briefings</h2>'
         f'<ol id="latest-reports" class="archive">{"".join(latest)}</ol>'
         f'<p id="latest-empty" class="archive-message"{latest_empty}>No briefings published in the last 30 days.</p></section>'
         '<section id="archive" class="archive-section" aria-labelledby="archive-heading">'
-        '<h2 id="archive-heading">Archive</h2><p class="archive-intro">Find briefings older than 30 days.</p>'
+        '<h2 id="archive-heading">Archive</h2><p class="archive-intro">Find previous Executive Briefings and other briefings older than 30 days.</p>'
         '<div class="archive-filters" role="group" aria-label="Filter archived briefings">'
         '<label for="archive-from">From<input type="date" id="archive-from"></label>'
         '<label for="archive-through">Through<input type="date" id="archive-through"></label>'
@@ -262,10 +270,10 @@ def build():
         '<option value="executive">Executive Briefing</option><option value="employment">Aggregated Regional Employment Opportunities</option><option value="other">Other reports</option></select></label>'
         '<button type="button" id="archive-clear">Clear filters</button></div>'
         f'<p id="archive-status" class="archive-message" role="status">{archive_count}</p>'
-        f'<p id="archive-empty" class="archive-message"{archive_empty}>No briefings older than 30 days yet.</p>'
+        f'<p id="archive-empty" class="archive-message"{archive_empty}>No archived briefings yet.</p>'
         f'<ol id="archived-reports" class="archive">{"".join(archive)}</ol>'
         '<noscript><p class="archive-message">Enable JavaScript to filter briefings and update the rolling 30-day cutoff.</p></noscript>'
-        '</section><script src="/landscape-reports/archive-filter.js?v=2" defer></script>'
+        '</section><script src="/landscape-reports/archive-filter.js?v=3" defer></script>'
     )
     (OUTPUT / "index.html").write_text(page(TITLE, f'<h1>{TITLE}</h1><p class="intro">{intro}</p>{listing}'), encoding="utf-8")
     ET.ElementTree(rss).write(OUTPUT / "rss.xml", encoding="utf-8", xml_declaration=True)

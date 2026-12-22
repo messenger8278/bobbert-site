@@ -17,7 +17,7 @@ jobs:
         run: |
           PYTHONDONTWRITEBYTECODE=1 python3 landscape/build.py
           python3 landscape/check_assets.py
-          node --test landscape/test_worker_routes.mjs
+          node --test landscape/test_worker_routes.mjs landscape/test_archive_filter.mjs
           git diff --exit-code -- public/landscape-reports
       - name: Deploy to Cloudflare Workers
         uses: cloudflare/wrangler-action@v3

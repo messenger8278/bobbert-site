@@ -41,7 +41,7 @@ The report generator maintains membership-class eligibility centrally in `REPORT
 
 ## Latest briefings and archive
 
-The archive landing page shows the most recent 30 days under Latest Executive Briefing and older reports in the Archive section at the bottom. Archive filters use an inclusive date range and report type. The static generator divides cards relative to the newest published issue for reproducible builds; its local browser script recalculates the rolling 30-day boundary from today's date and moves older cards to the archive without requiring a deployment. The original dated report URLs and feeds remain unchanged.
+The archive landing page shows only the newest Executive Briefing under Latest Executive Briefing, above Latest Briefings. All superseded executive editions move directly to Archive, regardless of age. Other report types stay under Latest Briefings for 30 days and then move to Archive. Archive filters use an inclusive date range and report type. The static generator divides cards relative to the newest published issue for reproducible builds; its local browser script recalculates the rolling 30-day boundary from today's date and moves older cards to the archive without requiring a deployment. The original dated report URLs and feeds remain unchanged.
 
 ## Report appearance
 
@@ -62,8 +62,7 @@ Cloudflare deployment workflow as the other report types.
 
 ## Monthly Executive Briefing
 
-Prepare one approved synthesis after each calendar month closes (ideally after
-the last overlapping formation report is available):
+Refresh the month-to-date Executive Briefing weekly on Tuesdays, after the regular Monday briefings. The first Tuesday of a new month may close out the previous month (when source coverage permits). Each update is a new dated edition; the preceding edition immediately moves to Archive. Prepare the approved synthesis with:
 
 ```sh
 python3 landscape/executive_view.py 2026-12 2027-01-05
