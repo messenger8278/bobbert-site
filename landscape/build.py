@@ -76,8 +76,8 @@ def eligibility_label(issue):
 
 
 def page(title, content, *, admin=False):
-    nav_label = "Reports" if admin else "Admin"
-    nav_url = "/landscape-reports/" if admin else "/landscape-reports/admin/"
+    reports_current = ' aria-current="page"' if not admin and title == TITLE else ""
+    admin_current = ' aria-current="page"' if admin else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -89,7 +89,7 @@ def page(title, content, *, admin=False):
 <link rel="stylesheet" id="labs-theme-fallback" href="/landscape-reports/labs-theme-fallback.css?v=7">
 <script src="/landscape-reports/theme-fallback.js?v=7"></script>
 <link rel="stylesheet" id="labs-theme-canonical" href="/shared/labs-theme.css">
-<link rel="stylesheet" href="/landscape-reports/reports.css?v=9">
+<link rel="stylesheet" href="/landscape-reports/reports.css?v=10">
 <link rel="alternate" type="application/rss+xml" title="{TITLE}" href="{BASE}rss.xml">
 </head>
 <body>
@@ -97,7 +97,7 @@ def page(title, content, *, admin=False):
 <a class="brand-logo rbia-wordmark" href="/" aria-label="Roanoke Blacksburg Innovation Alliance — Labs home"><img class="rbia-mark" src="/landscape-reports/rbia-mark.svg" width="108" height="113" alt=""><span class="rbia-region">Roanoke Blacksburg</span><span class="rbia-innovation">innovation</span><span class="rbia-alliance">alliance</span></a>
 <div class="project-identity"><strong>RBIA Labs</strong><span>Landscape Reports</span></div>
 <div class="header-links">
-<nav class="report-nav" aria-label="Main navigation"><a class="report-nav-button" href="{nav_url}">{nav_label}</a></nav>
+<nav class="report-nav" aria-label="Main navigation"><a class="report-nav-button" href="/landscape-reports/"{reports_current}>Reports</a><a class="report-nav-button" href="/landscape-reports/admin/"{admin_current}>Admin</a></nav>
 <button id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">☾ Dark mode</button>
 </div>
 </header>

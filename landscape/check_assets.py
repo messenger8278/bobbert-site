@@ -37,10 +37,11 @@ for page in sorted(REPORTS.rglob("index.html")):
     if 'class="brand-logo rbia-wordmark"' not in source or 'am2-logo.png' in source:
         raise SystemExit(f"Incorrect RBIA wordmark: {page}")
     admin_page = page.parent == REPORTS / "admin"
-    nav_url = "/landscape-reports/" if admin_page else "/landscape-reports/admin/"
-    nav_label = "Reports" if admin_page else "Admin"
-    if f'<a class="report-nav-button" href="{nav_url}">{nav_label}</a>' not in source:
-        raise SystemExit(f"Missing report/admin navigation: {page}")
+    reports_current = ' aria-current="page"' if page == REPORTS / "index.html" else ""
+    admin_current = ' aria-current="page"' if admin_page else ""
+    for nav_url, nav_label, current in (("/landscape-reports/", "Reports", reports_current), ("/landscape-reports/admin/", "Admin", admin_current)):
+        if source.count(f'<a class="report-nav-button" href="{nav_url}"{current}>{nav_label}</a>') != 1:
+            raise SystemExit(f"Missing or duplicated {nav_label} navigation: {page}")
     if '>Labs home</a>' in source or (admin_page and '>All reports</a>' in source):
         raise SystemExit(f"Obsolete report navigation: {page}")
     parsed = Assets()
