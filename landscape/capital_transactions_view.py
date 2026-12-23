@@ -57,7 +57,7 @@ def rank_table(rows,region):
 
 def render_transactions(t,quarter_data):
     validate_transactions(t)
-    return ('<section class="block"><h2>Significant Capital Transactions</h2>'
+    return ('<section class="block"><details class="capital-transactions" open><summary>Significant Capital Transactions</summary>'
         f'<p><strong>Coverage: {E(display_quarters(t["quarter"]))} only.</strong> Ranked by the positive change in reported securities sold during the edition quarter: the latest in-quarter filing minus the most recent pre-quarter filing (or zero for a new offering). These are reported changes, not cash received during the quarter or independently verified closing amounts. '
         'Includes specified issuers outside identified pooled funds and real estate; these are not necessarily venture deals. '
         'Amounts and investors are self-reported. An issuer can appear more than once for separate offerings. Click an issuer to inspect its SEC filing.</p>'

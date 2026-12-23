@@ -65,7 +65,7 @@ def render_capital(d):
     v,r=d["va"],d["region"]
     latest=d["quarters"][-1]
     rate=d["matched"]/v["filings"] if v["filings"] else 0
-    out=['<link rel="stylesheet" href="/landscape-reports/employment.css?v=1"><link rel="stylesheet" href="/landscape-reports/capital.css?v=4">',
+    out=['<link rel="stylesheet" href="/landscape-reports/employment.css?v=1"><link rel="stylesheet" href="/landscape-reports/capital.css?v=5">',
          f'<section class="block capital-edition"><h2>{escape(display_quarters(d["latest_quarter"]))} Edition</h2><div class="capital-edition-meta"><div><strong>Quarterly publication</strong><span>Historical analysis through {escape(display_quarters(d["latest_quarter"]))}</span></div><div><strong>Weekly updates</strong><span>Not yet available — EDGAR incremental ingestion is pending.</span></div></div></section>',
          f'<section class="block"><h2>Five-year baseline | {escape(display_quarters(d["period"]))}</h2><div class="employment-metrics">']
     for label,n in [("Virginia new notices",v["notices"]),("Region 2 matched new notices",r["notices"]),("Region 2 matched issuers",r["issuers"]),("Region 2 selected-sector notices",r["tech"]["notices"])]:
@@ -102,7 +102,7 @@ def render_capital(d):
     out.append("</section>")
     if "transactions" in d:
         out.append(render_transactions(d["transactions"],latest))
-    out.append('<section class="block"><details class="capital-localities" open><summary>Investments by Locality</summary><p>Exact Census address matches only. Zero means no matched filings in this snapshot, not confirmed absence of private offerings.</p>')
+    out.append(f'<section class="block"><details class="capital-localities" open><summary>Investments by Locality</summary><p><strong>Historical coverage: {escape(display_quarters(d["period"]))}.</strong> Exact Census address matches only. Zero means no matched filings in this snapshot, not confirmed absence of private offerings.</p>')
     out.append(render_locality_map(d["localities"]))
     out.append(table(["Locality","Matched filings","New notices","Amendments","Selected-sector notices","Initially reported sold"],
         [(FIPS[x["fips"]],x["filings"],x["notices"],x["amendments"],x["tech"]["notices"],fmt_money(sum(c["sold"] for c in x["categories"].values())) if any(c["sold_known"] for c in x["categories"].values()) else "—") for x in sorted(d["localities"],key=lambda x:(-x["notices"],FIPS[x["fips"]]))],"Region 2 matched filing activity"))
