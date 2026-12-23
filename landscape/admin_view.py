@@ -229,7 +229,7 @@ def render_admin(issues, report_type):
                      + "".join(cells) + '</tbody></table></div>'
                      '<h3>Edition history</h3><ul class="admin-history">'+history+'</ul></div></details>')
     return ('<link rel="stylesheet" href="/landscape-reports/admin.css?v=3">'
-            '<div class="admin-heading"><h1>Landscape Reports Admin</h1><a href="/landscape-reports/">All reports</a></div>'
+            '<div class="admin-heading"><h1>Landscape Reports Admin</h1></div>'
             '<p class="intro">Source coverage and publication status from the latest approved report data.</p>'
             '<div class="admin-metrics">'
             f'<div><small>Monitored reports</small><strong>{len(cards)}</strong></div>'

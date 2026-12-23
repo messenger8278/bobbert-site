@@ -36,6 +36,13 @@ for page in sorted(REPORTS.rglob("index.html")):
         raise SystemExit(f"Unresolved conflict in {page}")
     if 'class="brand-logo rbia-wordmark"' not in source or 'am2-logo.png' in source:
         raise SystemExit(f"Incorrect RBIA wordmark: {page}")
+    admin_page = page.parent == REPORTS / "admin"
+    nav_url = "/landscape-reports/" if admin_page else "/landscape-reports/admin/"
+    nav_label = "Reports" if admin_page else "Admin"
+    if f'<a class="report-nav-button" href="{nav_url}">{nav_label}</a>' not in source:
+        raise SystemExit(f"Missing report/admin navigation: {page}")
+    if '>Labs home</a>' in source or (admin_page and '>All reports</a>' in source):
+        raise SystemExit(f"Obsolete report navigation: {page}")
     parsed = Assets()
     parsed.feed(source)
     if any(parsed.paths.count(path) != 1 for path in EXPECTED):

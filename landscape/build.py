@@ -73,7 +73,9 @@ def eligibility_label(issue):
     ) + "</div>"
 
 
-def page(title, content):
+def page(title, content, *, admin=False):
+    nav_label = "Reports" if admin else "Admin"
+    nav_url = "/landscape-reports/" if admin else "/landscape-reports/admin/"
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -85,7 +87,7 @@ def page(title, content):
 <link rel="stylesheet" id="labs-theme-fallback" href="/landscape-reports/labs-theme-fallback.css?v=7">
 <script src="/landscape-reports/theme-fallback.js?v=7"></script>
 <link rel="stylesheet" id="labs-theme-canonical" href="/shared/labs-theme.css">
-<link rel="stylesheet" href="/landscape-reports/reports.css?v=8">
+<link rel="stylesheet" href="/landscape-reports/reports.css?v=9">
 <link rel="alternate" type="application/rss+xml" title="{TITLE}" href="{BASE}rss.xml">
 </head>
 <body>
@@ -93,7 +95,7 @@ def page(title, content):
 <a class="brand-logo rbia-wordmark" href="/" aria-label="Roanoke Blacksburg Innovation Alliance — Labs home"><img class="rbia-mark" src="/landscape-reports/rbia-mark.svg" width="108" height="113" alt=""><span class="rbia-region">Roanoke Blacksburg</span><span class="rbia-innovation">innovation</span><span class="rbia-alliance">alliance</span></a>
 <div class="project-identity"><strong>RBIA Labs</strong><span>Landscape Reports</span></div>
 <div class="header-links">
-<nav class="report-nav" aria-label="Main navigation"><a href="/">Labs home</a></nav>
+<nav class="report-nav" aria-label="Main navigation"><a class="report-nav-button" href="{nav_url}">{nav_label}</a></nav>
 <button id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">☾ Dark mode</button>
 </div>
 </header>
@@ -341,7 +343,7 @@ def build():
     (OUTPUT / "index.html").write_text(page(TITLE, f'<h1>{TITLE}</h1><p class="intro">{intro}</p>{listing}'), encoding="utf-8")
     admin = OUTPUT / "admin"
     admin.mkdir(exist_ok=True)
-    (admin / "index.html").write_text(page("Landscape Reports Admin", render_admin(issues, report_type)).replace("</head>", '<meta name="robots" content="noindex, nofollow">\n</head>'), encoding="utf-8")
+    (admin / "index.html").write_text(page("Landscape Reports Admin", render_admin(issues, report_type), admin=True).replace("</head>", '<meta name="robots" content="noindex, nofollow">\n</head>'), encoding="utf-8")
     ET.ElementTree(rss).write(OUTPUT / "rss.xml", encoding="utf-8", xml_declaration=True)
     feed = {"version": "https://jsonfeed.org/version/1.1", "title": TITLE,
             "home_page_url": BASE, "feed_url": BASE + "feed.json", "items": entries}
