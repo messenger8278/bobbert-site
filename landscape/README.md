@@ -213,3 +213,26 @@ mutation endpoints. The noindex directive is not authentication.
 Future instrumentation should record individual attempts, successes, error codes,
 record counts, and schedules in an authenticated operations backend. Until then,
 unknown collection health must not be interpreted as success or failure.
+
+
+### Admin freshness and source health
+
+The report registry in `admin_view.py` defines independent freshness policies.
+Weekly NOFO, startup, jobs, events and executive editions become Stale after
+8 days and Rotten after 16 days. Monthly formation and QCEW editions are
+Stale at 32 days and Rotten at 64 days. Legislative Intelligence is as needed
+and exempt. Dates are evaluated as Eastern calendar days. Source refresh
+timestamps, when available, are shown separately from publication dates.
+Live jobs/events will require timestamp-based freshness when those API feeds
+are implemented; the current weekly publication policy remains in effect.
+
+Source health describes intended coverage, not publication age. Successful
+Novi limited-feed collection is Healthy because the six-week published outlook
+is by design. Research-driven NOFO and startup editions can include a reviewed
+top-level `source_health` value of `healthy`, `partial`, `failed` or
+`unverified`; absent assessments are explicitly Unverified, not failed.
+Executive source health checks the most recent edition actually included from
+each dependency family (not every historical edition); stale/rotten dependencies,
+missing required families, or coverage warnings trigger Dependency warning.
+Legislative Intelligence is excluded from that scoring. No automation schedule
+or live API connection is changed by this dashboard policy.

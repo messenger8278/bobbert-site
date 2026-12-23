@@ -23,5 +23,35 @@ class AdminTests(unittest.TestCase):
         self.assertEqual(rows[0]["count"],0)
         self.assertEqual(report_status("employment",issue,rows),"collected")
 
+
+class FreshnessAdminTests(unittest.TestCase):
+    def test_config_and_health(self):
+        from admin_view import POLICIES, health_status
+        self.assertEqual(POLICIES["nofo"][3:], (8,16,False))
+        self.assertEqual(POLICIES["formations"][3:], (32,64,True))
+        self.assertEqual(POLICIES["qcew"][3:], (32,64,True))
+        self.assertEqual(POLICIES["legislative"][3:], (0,0,False))
+        issues = read_issues()
+        events = next(i for _,_,i in issues if report_type(i)=="events")
+        self.assertEqual(health_status("events", events, sources_for("events",events)), "healthy")
+        self.assertEqual(sources_for("events",events)[0]["status"], "healthy")
+        self.assertEqual(health_status("events", {"event_coverage":{"novi":{"status":"failed"}}}, []), "failed")
+        output = render_admin(issues,report_type)
+        self.assertEqual(output.count("Last Published Edition"), 8)
+        self.assertNotIn("Not instrumented", output)
+        self.assertNotIn("Open latest report", output)
+        self.assertIn("Rollup dependencies", output)
+        self.assertIn("Publication frequency follows the legislative calendar", output)
+    def test_rollup_checks_latest_included_per_family(self):
+        from admin_view import executive_dependencies, dependency_status
+        issues = read_issues()
+        by_slug = {slug:(day,slug,i) for day,slug,i in issues}
+        executive = next(i for _,_,i in issues if report_type(i)=="executive")
+        deps = executive_dependencies(executive,by_slug,report_type)
+        self.assertEqual(len(deps),7)
+        self.assertEqual(next(d for d in deps if d[0]=="formations")[2],"2026-12-15")
+        self.assertEqual(dependency_status(deps),"dependency_warning")
+        self.assertEqual(dependency_status([("formations","Business Formation","2026-12-15","x","healthy"),("legislative","Policy","2026-12-18","y","as_needed")]),"healthy")
+
 if __name__ == "__main__":
     unittest.main()

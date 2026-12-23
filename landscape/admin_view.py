@@ -5,28 +5,34 @@ import csv
 import json
 
 ROOT = Path(__file__).resolve().parent
+# Each report owns its own SLA. Weekly buffers are exceeded after 8/16 days;
+# monthly thresholds start at 32/64 days. Zero denotes an exempt report.
 REPORTS = [
-    ("nofo", "NOFO Briefing", "Weekly", 7),
-    ("startup", "Startup Briefing", "Weekly", 7),
-    ("formations", "Business Formation Briefing", "Weekly", 7),
-    ("employment", "Jobs Report | Region 2", "Weekly", 7),
-    ("qcew", "Employment Growth | QCEW", "Weekly check", 7),
-    ("events", "Regional Ecosystem Events", "Weekly", 7),
-    ("legislative", "Legislative Intelligence", "Email-driven / monthly review", 0),
-    ("executive", "Executive Briefing", "Weekly month-to-date rollup", 7),
+    ("nofo", "NOFO Briefing", "Weekly", 8, 16, False),
+    ("startup", "Startup Briefing", "Weekly", 8, 16, False),
+    ("formations", "Business Formation Briefing", "Monthly", 32, 64, True),
+    ("employment", "Jobs Report | Region 2", "Weekly", 8, 16, False),
+    ("qcew", "Employment Growth | QCEW", "Monthly", 32, 64, True),
+    ("events", "Regional Ecosystem Events", "Weekly", 8, 16, False),
+    ("legislative", "Legislative Intelligence", "As needed", 0, 0, False),
+    ("executive", "Executive Briefing", "Weekly rollup", 8, 16, False),
 ]
+POLICIES = {r[0]: r for r in REPORTS}
+LEGISLATIVE_NOTE = ("Publication frequency follows the legislative calendar and the emergence "
+                    "of policy developments relevant to our regional ecosystem.")
 STATUS = {
     "partial": ("Partial coverage", "warning"), "imported": ("Imported", "good"),
     "collected": ("Collected", "good"), "feed_required": ("Feed required", "warning"),
     "permission_required": ("Permission required", "warning"),
     "directory": ("Referral only", "neutral"), "needs_review": ("Needs review", "warning"),
     "failed": ("Failed", "bad"), "error": ("Failed", "bad"),
-    "not_collected": ("Not collected", "warning"), "not_run": ("Not collected", "warning"), "unknown": ("Not instrumented", "neutral"),
+    "not_collected": ("Not collected", "warning"), "not_run": ("Not collected", "warning"), "unknown": ("Unverified", "neutral"),
     "cited": ("Cited in edition", "neutral"), "snapshot": ("Snapshot recorded", "good"),
     "manual": ("External input", "neutral"), "rollup": ("Included in rollup", "neutral"),
-    "disabled": ("Disabled", "neutral"), "updated": ("Updated", "good"),
+    "disabled": ("Disabled", "neutral"), "healthy": ("Healthy", "good"),
+    "as_needed": ("As needed", "neutral"), "dependency_warning": ("Dependency warning", "warning"), "updated": ("Healthy", "good"),
     "unchanged": ("Checked / unchanged", "good"),
-    "unverified": ("Unverified", "warning"), "baseline": ("Baseline only", "warning"),
+    "unverified": ("Unverified", "neutral"), "baseline": ("Baseline only", "warning"),
 }
 def source(name, url="", status="unknown", method="", checked="", count=None, note=""):
     return dict(name=name, url=url, status=status, method=method, checked=checked, count=count, note=note)
@@ -55,8 +61,8 @@ def sources_for(kind, issue):
     if kind == "events":
         n = issue.get("event_coverage", {}).get("novi", {})
         return [source("Novi public calendar","https://signage.bobbert.com/api/rbtc-events",
-                       n.get("status","not_collected"),"Read-only feed",n.get("checked_at",""),n.get("count"),
-                       "Feed is limited to six upcoming listings within 60 days."),
+                       ("healthy" if n.get("status") in {"partial","collected"} else n.get("status","not_collected")),"Read-only feed",n.get("checked_at",""),n.get("count"),
+                       "Intended scope: six-week outlook; upstream feed capped at six listings within 60 days."),
                 source("Slack partner events",status="manual",method="Reviewed inventory",
                        note="No independent collection timestamp is recorded.")]
     if kind == "qcew":
@@ -102,27 +108,93 @@ def report_status(kind, issue, rows):
             return "partial"
         return "collected" if rows and statuses <= {"collected","imported"} else "unknown"
     if kind == "events":
-        return issue.get("event_coverage",{}).get("novi",{}).get("status","not_collected")
+        return "healthy" if issue.get("event_coverage",{}).get("novi",{}).get("status") in {"partial","collected"} else issue.get("event_coverage",{}).get("novi",{}).get("status","not_collected")
     if kind == "qcew":
         return issue["qcew"].get("status","unknown")
     if kind == "formations":
-        return "snapshot"
+        return "healthy"
     if kind == "legislative":
-        return "manual"
+        return "as_needed"
     if kind == "executive":
         return "rollup"
-    return "unknown"
+    # Research-driven reports can publish an explicit reviewed assessment.
+    assessment = issue.get("source_health")
+    return assessment if isinstance(assessment, str) and assessment in {"healthy", "partial", "failed", "unverified"} else "unverified"
+
+def health_status(kind, issue, rows):
+    """Report-level status, distinct from an individual source's label."""
+    value = report_status(kind, issue, rows)
+    if value in {"collected", "imported", "updated", "unchanged", "snapshot", "healthy"}:
+        return "healthy"
+    if value in {"unknown", "cited", "rollup", "unverified", "manual"}:
+        return "unverified"
+    return value
+
+def freshness_attrs(kind, day):
+    _, _, _, stale, rotten, inclusive = POLICIES[kind]
+    return (f'data-date="{escape(str(day), quote=True)}" data-stale="{stale}" '
+            f'data-rotten="{rotten}" data-inclusive="{int(inclusive)}"')
+
+def executive_dependencies(issue, by_slug, report_type):
+    """Evaluate newest edition actually incorporated per report family."""
+    selected = {}
+    for entry in issue["executive"]["sources"]:
+        match = by_slug.get(entry["slug"])
+        kind = entry.get("kind") or (report_type(match[2]) if match else None)
+        if kind not in POLICIES or kind == "executive":
+            continue
+        if kind not in selected or entry["date"] > selected[kind]["date"]:
+            selected[kind] = entry
+    deps = []
+    for kind, title, *_ in REPORTS:
+        if kind == "executive":
+            continue
+        entry = selected.get(kind)
+        if not entry and kind == "legislative":  # As-needed policy does not penalize rollups.
+            continue
+        if not entry:
+            deps.append((kind, title, None, "", "not_collected"))
+            continue
+        match = by_slug.get(entry["slug"])
+        status = health_status(kind, match[2], sources_for(kind, match[2])) if match else "unverified"
+        deps.append((kind, title, entry["date"], entry["slug"], status))
+    return deps
+
+def dependency_status(deps):
+    statuses = [d[4] for d in deps if d[0] != "legislative"]
+    if any(STATUS.get(s, ("","neutral"))[1] in {"warning","bad"} for s in statuses):
+        return "dependency_warning"
+    if any(s != "healthy" for s in statuses):
+        return "unverified"
+    return "healthy" if statuses else "unverified"
+
+def render_dependencies(deps):
+    rows = []
+    for kind, title, day, slug, status in deps:
+        name = escape(title)
+        if slug:
+            name = f'<a href="/landscape-reports/{escape(slug, quote=True)}/">{name}</a>'
+        rows.append(f'<tr class="admin-dependency" {freshness_attrs(kind, day or "")} data-health="{status}">'
+                    f'<th scope="row">{name}</th><td>{escape(day or "Not included")}</td>'
+                    f'<td><span class="admin-freshness admin-badge neutral">{"As needed" if kind == "legislative" else "Not included" if not day else "—"}</span></td>'
+                    f'<td>{badge(status)}</td></tr>')
+    return ('<h3>Rollup dependencies</h3><p class="admin-dependency-note">Latest edition actually included from each report family; '
+            'historical editions remain in the source inventory.</p><div class="table-scroll" tabindex="0">'
+            '<table><thead><tr><th>Underlying report</th><th>Included edition</th><th>Freshness</th><th>Source health</th></tr></thead><tbody>'
+            + "".join(rows) + '</tbody></table></div>')
 
 def render_admin(issues, report_type):
     cards = []
     totals = {"good":0,"warning":0,"neutral":0,"bad":0}
-    for kind, title, cadence, interval in REPORTS:
+    by_slug = {slug: (day,slug,issue) for day,slug,issue in issues}
+    for kind, title, cadence, stale, rotten, inclusive in REPORTS:
         editions = [(day,slug,i) for day,slug,i in issues if report_type(i)==kind]
         if not editions:
             continue
         day,slug,issue = editions[0]
         rows = sources_for(kind,issue)
-        status = report_status(kind,issue,rows)
+        deps = executive_dependencies(issue, by_slug, report_type) if kind == "executive" else []
+        status = dependency_status(deps) if kind == "executive" else health_status(kind,issue,rows)
         tone = STATUS.get(status, ("","neutral"))[1]
         totals[tone] += 1
         rows.sort(key=lambda r: ({"bad":0,"warning":1,"neutral":2,"good":3}[STATUS.get(r["status"],("","neutral"))[1]],r["name"].casefold()))
@@ -136,26 +208,34 @@ def render_admin(issues, report_type):
             cells.append(f'<tr><th scope="row">{name}<small>{escape(r["method"])}</small></th>'
                          f'<td>{badge(r["status"])}</td><td>{checked}</td><td>{count}</td><td>{escape(r["note"] or "—")}</td></tr>')
         history = "".join(f'<li><a href="/landscape-reports/{s}/">{d.isoformat()}</a></li>' for d,s,_ in editions[:12])
-        cards.append(f'<details class="admin-report" data-date="{day.isoformat()}" data-interval="{interval}" data-tone="{tone}">'
+        freshness = "As needed" if not stale else "—"
+        note = f'<p class="admin-notice">{LEGISLATIVE_NOTE}</p>' if kind == "legislative" else ""
+        refresh = (issue.get("employment",{}).get("collected_at") if kind == "employment" else
+                   issue.get("event_coverage",{}).get("novi",{}).get("checked_at") if kind == "events" else
+                   issue.get("qcew",{}).get("monthly_checked") if kind == "qcew" else
+                   issue.get("formations",{}).get("snapshot") if kind == "formations" else None)
+        refresh_note = f'<small>Last recorded data refresh: {escape(refresh)}</small>' if refresh else ""
+        cards.append(f'<details class="admin-report" {freshness_attrs(kind, day.isoformat())} data-kind="{kind}" data-health="{status}" data-tone="{tone}">'
                      f'<summary><span class="admin-chevron" aria-hidden="true"></span><span class="admin-title"><strong>{escape(title)}</strong>'
-                     f'<small>{escape(cadence)} · {len(rows)} sources · Edition {day.isoformat()}</small></span>'
-                     f'<span class="admin-freshness"></span>{badge(status)}</summary>'
-                     f'<div class="admin-body"><div class="admin-toolbar"><h2>Source inventory</h2>'
-                     f'<a href="/landscape-reports/{slug}/">Open latest report</a></div>'
+                     f'<small>{escape(cadence)} · {len(rows)} sources · <a class="admin-edition" href="/landscape-reports/{slug}/">Last Published Edition</a> · {day:%B %d, %Y}</small>{refresh_note}</span>'
+                     f'<span class="admin-indicator"><small>Freshness</small><span class="admin-freshness admin-badge neutral">{freshness}</span><small class="admin-age"></small></span>'
+                     f'<span class="admin-indicator"><small>Source health</small><span class="admin-health">{badge(status)}</span></span></summary>'
+                     f'<div class="admin-body">{note}<div class="admin-toolbar"><h2>Source inventory</h2></div>'
+                     + (render_dependencies(deps) if deps else "") +
                      '<div class="table-scroll" tabindex="0"><table><thead><tr><th>Source / method</th><th>Recorded status</th>'
                      '<th>Snapshot / check</th><th>Records</th><th>Follow-up</th></tr></thead><tbody>'
                      + "".join(cells) + '</tbody></table></div>'
                      '<h3>Edition history</h3><ul class="admin-history">'+history+'</ul></div></details>')
-    return ('<link rel="stylesheet" href="/landscape-reports/admin.css?v=1">'
+    return ('<link rel="stylesheet" href="/landscape-reports/admin.css?v=2">'
             '<div class="admin-heading"><h1>Landscape Reports Admin</h1><a href="/landscape-reports/">All reports</a></div>'
             '<p class="intro">Source coverage and publication status from the latest approved report data.</p>'
             '<div class="admin-metrics">'
             f'<div><small>Monitored reports</small><strong>{len(cards)}</strong></div>'
-            f'<div><small>Recorded updates</small><strong>{totals["good"]}</strong></div>'
-            f'<div><small>Coverage needs attention</small><strong>{totals["warning"]+totals["bad"]}</strong></div>'
-            f'<div><small>Other / not instrumented</small><strong>{totals["neutral"]}</strong></div></div>'
-            '<p class="admin-notice">Read-only publication snapshot. Dates shown are recorded source or edition dates, not live job-run timestamps. '
-            'Scheduler health, retry controls and private execution logs are not connected.</p>'
+            '<div><small>Freshness warnings</small><strong id="admin-freshness-count">—</strong></div>'
+            f'<div><small>Healthy reports</small><strong id="admin-healthy-count">{totals["good"]}</strong></div>'
+            f'<div><small>Source health warnings</small><strong id="admin-source-count">{totals["warning"]+totals["bad"]}</strong></div></div>'
+            '<p class="admin-notice">Freshness uses each report’s publication cadence; source health reflects expected coverage. Legislative Intelligence is assessed as needed. Unverified means completeness has not been established. '
+            'Source refresh dates are shown when recorded; no live job-run telemetry is implied.</p>'
             '<div class="admin-toolbar"><h2>Report monitor</h2><div><button type="button" id="admin-expand">Expand all</button> '
             '<button type="button" id="admin-collapse">Collapse all</button></div></div>'
-            + "".join(cards) + '<script src="/landscape-reports/admin.js?v=1" defer></script>')
+            + "".join(cards) + '<script src="/landscape-reports/admin.js?v=2" defer></script>')
