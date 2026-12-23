@@ -35,7 +35,7 @@ REPORT_ELIGIBILITY = {
     "qcew": MEMBER_CLASSES,
     "executive": ("Ecosystem Partner", "Gold Partner", "Platinum Partner", "Titanium Partner"),
     "nofo": ("Tech Company", "Ecosystem Partner", "Gold Partner", "Platinum Partner", "Titanium Partner"),
-    "capital": ("Investor", "Ecosystem Partner", "Gold Partner", "Platinum Partner", "Titanium Partner"),
+    "capital": ("Investor", "Ecosystem Partner"),
     "formations": ("Investor", "Ecosystem Partner", "Gold Partner", "Platinum Partner", "Titanium Partner"),
 }
 

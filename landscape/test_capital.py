@@ -16,7 +16,11 @@ class CapitalTests(unittest.TestCase):
         self.assertEqual(self.d["unmatched"],759)
         self.assertEqual(self.d["latest_quarter"],"2026Q3")
         self.assertEqual(self.d["va"]["tech"]["notices"],623)
-        self.assertIn("Investors",eligibility_label(self.issue))
+        label=eligibility_label(self.issue)
+        self.assertIn("Investors",label)
+        self.assertIn("Ecosystem Partners",label)
+        for tier in ("Gold", "Platinum", "Titanium", "Tech Companies", "Individual"):
+            self.assertNotIn(tier,label)
     def test_inconsistent_totals_rejected(self):
         d=copy.deepcopy(self.d)
         d["region"]["notices"]+=1
