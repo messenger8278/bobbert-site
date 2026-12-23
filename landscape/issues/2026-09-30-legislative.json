@@ -39,6 +39,12 @@
           "name": "Two Capitols Consulting email, 2026-09-30 (publisher website)",
           "url": "https://www.2capconsulting.com/"
         }
+      ],
+      "public_links": [
+        {
+          "name": "Augusta Health — rural healthcare retreat",
+          "url": "https://www.augustahealth.com/2026/09/augusta-health-showcases-community-based-approach-to-strengthening-rural-health-care/"
+        }
       ]
     },
     {
@@ -53,6 +59,12 @@
           "name": "Two Capitols Consulting email, 2026-09-30 (publisher website)",
           "url": "https://www.2capconsulting.com/"
         }
+      ],
+      "public_links": [
+        {
+          "name": "COVITS 2026 conference agenda",
+          "url": "https://events.govtech.com/COVITS"
+        }
       ]
     },
     {
@@ -66,6 +78,16 @@
         {
           "name": "Two Capitols Consulting email, 2026-09-30 (publisher website)",
           "url": "https://www.2capconsulting.com/"
+        }
+      ],
+      "public_links": [
+        {
+          "name": "Virginia election date and district information",
+          "url": "https://www.elections.virginia.gov/news-releases/supreme-court-of-virginia-voids-april-21-redistricting-referendum-2.html"
+        },
+        {
+          "name": "Virginia official historical election database",
+          "url": "https://historical.elections.virginia.gov/"
         }
       ]
     }

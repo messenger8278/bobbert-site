@@ -30,6 +30,7 @@ class LegislativeTests(unittest.TestCase):
         self.assertFalse(parser.cards.get("latest-reports"))
         self.assertTrue(parser.hidden_archive)
         self.assertIn("Latest Executive Briefings",(root/"index.html").read_text())
+        self.assertIn("RBTC actively advocates for a Region 2 business environment",(root/"index.html").read_text())
         self.assertNotIn("legislative", (root/"feed.json").read_text().lower())
         self.assertNotIn("legislative intelligence", (root/"rss.xml").read_text().lower())
         for d,slug,issue in read_issues():
@@ -41,6 +42,12 @@ class LegislativeTests(unittest.TestCase):
                 self.assertNotIn("two capitols",page.lower())
                 self.assertNotIn("two capitals",page.lower())
                 self.assertNotIn("2capconsulting",page.lower())
-                self.assertIn("About this briefing",page)
+                self.assertNotIn("About this briefing",page)
+                self.assertNotIn("list-manage.com",page)
+                from html import escape
+                for item in issue["items"]:
+                    for link in item.get("public_links", []):
+                        self.assertIn('href="' + escape(link["url"], quote=True) + '"', page)
+                        self.assertIn(escape(link["name"]),page)
 
 if __name__=="__main__": unittest.main()

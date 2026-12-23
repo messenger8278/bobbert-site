@@ -35,6 +35,16 @@
           "name": "Two Capitols Consulting email, 2026-08-24 (publisher website)",
           "url": "https://www.2capconsulting.com/"
         }
+      ],
+      "public_links": [
+        {
+          "name": "Governor's August Joint Money Committee remarks",
+          "url": "https://www.governor.virginia.gov/newsroom/news-releases/2026/august-releases/name-1122619-en.html"
+        },
+        {
+          "name": "Virginia Association of Counties fiscal briefing",
+          "url": "https://www.vaco.org/county-connections/governor-spanberger-briefs-money-committees-on-fy-2026-revenues/"
+        }
       ]
     },
     {
@@ -48,6 +58,16 @@
         {
           "name": "Two Capitols Consulting email, 2026-08-24 (publisher website)",
           "url": "https://www.2capconsulting.com/"
+        }
+      ],
+      "public_links": [
+        {
+          "name": "Governor's August Joint Money Committee remarks",
+          "url": "https://www.governor.virginia.gov/newsroom/news-releases/2026/august-releases/name-1122619-en.html"
+        },
+        {
+          "name": "Virginia Association of Counties fiscal briefing",
+          "url": "https://www.vaco.org/county-connections/governor-spanberger-briefs-money-committees-on-fy-2026-revenues/"
         }
       ]
     },
@@ -63,6 +83,16 @@
           "name": "Two Capitols Consulting email, 2026-08-24 (publisher website)",
           "url": "https://www.2capconsulting.com/"
         }
+      ],
+      "public_links": [
+        {
+          "name": "Governor's August Joint Money Committee remarks",
+          "url": "https://www.governor.virginia.gov/newsroom/news-releases/2026/august-releases/name-1122619-en.html"
+        },
+        {
+          "name": "HB30 adopted budget — Chapter 1",
+          "url": "https://budget.lis.virginia.gov/bill/2026/2/"
+        }
       ]
     },
     {
@@ -76,6 +106,12 @@
         {
           "name": "Two Capitols Consulting email, 2026-08-24 (publisher website)",
           "url": "https://www.2capconsulting.com/"
+        }
+      ],
+      "public_links": [
+        {
+          "name": "Virginia official historical election database",
+          "url": "https://historical.elections.virginia.gov/"
         }
       ]
     }

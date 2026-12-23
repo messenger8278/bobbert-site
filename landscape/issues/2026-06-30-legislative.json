@@ -35,6 +35,16 @@
           "name": "Two Capitols Consulting email, 2026-06-30 (publisher website)",
           "url": "https://www.2capconsulting.com/"
         }
+      ],
+      "public_links": [
+        {
+          "name": "HB30 adopted budget — Chapter 1",
+          "url": "https://budget.lis.virginia.gov/bill/2026/2/"
+        },
+        {
+          "name": "Governor's final budget announcement",
+          "url": "https://www.governor.virginia.gov/newsroom/news-releases/2026/june-releases/name-1120418-en.html"
+        }
       ]
     },
     {
@@ -48,6 +58,16 @@
         {
           "name": "Two Capitols Consulting email, 2026-06-30 (publisher website)",
           "url": "https://www.2capconsulting.com/"
+        }
+      ],
+      "public_links": [
+        {
+          "name": "HB30 executive amendments",
+          "url": "https://budget.lis.virginia.gov/amendment/2026/2/HB30/Enrolled/GR"
+        },
+        {
+          "name": "Governor's final budget announcement",
+          "url": "https://www.governor.virginia.gov/newsroom/news-releases/2026/june-releases/name-1120418-en.html"
         }
       ]
     },
@@ -63,6 +83,16 @@
           "name": "Two Capitols Consulting email, 2026-06-30 (publisher website)",
           "url": "https://www.2capconsulting.com/"
         }
+      ],
+      "public_links": [
+        {
+          "name": "HB30 adopted budget — Chapter 1",
+          "url": "https://budget.lis.virginia.gov/bill/2026/2/"
+        },
+        {
+          "name": "Governor's final budget announcement",
+          "url": "https://www.governor.virginia.gov/newsroom/news-releases/2026/june-releases/name-1120418-en.html"
+        }
       ]
     },
     {
@@ -76,6 +106,24 @@
         {
           "name": "Two Capitols Consulting email, 2026-06-30 (publisher website)",
           "url": "https://www.2capconsulting.com/"
+        }
+      ],
+      "public_links": [
+        {
+          "name": "HB636 — wage transparency",
+          "url": "https://lis.virginia.gov/bill-details/20261/HB636"
+        },
+        {
+          "name": "SB170 — restrictive covenants",
+          "url": "https://lis.virginia.gov/bill-details/20261/SB0170"
+        },
+        {
+          "name": "HB627 — health care professional covenants",
+          "url": "https://lis.blob.core.windows.net/files/1225695.PDF#page=1"
+        },
+        {
+          "name": "SB84 — traffic monitoring systems",
+          "url": "https://lis.virginia.gov/bill-details/20261/SB84/text/CHAP0967"
         }
       ]
     }

@@ -184,3 +184,13 @@ The collector retains the existing file if a Novi request fails. A successful re
 replaces Novi entries but retains the separately reviewed Slack inventory
 (`slack_events`, once initialized). Update that inventory when preparing a new
 edition. No recurring collection schedule is installed by this change.
+
+### Legislative Intelligence public links
+
+Keep private email provenance in the issue's internal source fields. Put only
+reviewed, direct public documents and official or other relevant public
+materials in each legislative item's optional `public_links` array (same
+`name` and `url` structure as sources). Do not copy newsletter tracking URLs
+or publisher identity into those public links. The renderer deliberately uses
+only `public_links` for legislative developments, not the private sources.
+Omit a link if no reliable direct public destination is available.

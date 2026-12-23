@@ -149,6 +149,15 @@ def read_issues():
                 link = urlsplit(source["url"])
                 if link.scheme not in ("https", "http") or not link.hostname or not source["name"].strip():
                     raise ValueError(f"Invalid source in {path.name}")
+            if kind == "legislative":
+                for source in item.get("public_links", []):
+                    link = urlsplit(source["url"])
+                    host = (link.hostname or "").lower()
+                    name = source["name"].strip()
+                    if (link.scheme != "https" or not host or not name
+                        or "2capconsulting" in host or "list-manage.com" in host
+                        or "two capitols" in name.lower() or "two capitals" in name.lower()):
+                        raise ValueError(f"Invalid public legislative link in {path.name}")
         issues.append((issue_date, path.stem, issue))
     return issues
 
@@ -213,7 +222,7 @@ def build():
             destination_list = archive if events else events
         else:
             destination_list = archive if cutoff and day < cutoff else latest
-        card_summary = "Restricted legislative briefing — ecosystem partners only." if kind == "legislative" else issue["summary"]
+        card_summary = "RBTC actively advocates for a Region 2 business environment that is favorable to the technology industries we are in service to.  This report is curated for ecosystem organizers regarding policy discussions that are relevant for their strategic planning." if kind == "legislative" else issue["summary"]
         card_hidden = " hidden" if destination_list is archive else ""
         destination_list.append(f'<li class="block"{card_hidden} data-type="{escape(kind, quote=True)}" data-date="{iso_day}"><div class="report-heading"><div><time datetime="{iso_day}">{day:%B %d, %Y}</time>'
                                 f'<h3><a href="{url}">{escape(display_title)}</a></h3></div>{eligibility}</div>'
@@ -262,7 +271,9 @@ def build():
                         '<h4>What Is RBIA/RBTC Doing</h4>' + paragraphs(item["organization_status"])
                         + '<h4>RBIA/RBTC Member Plays</h4>' + paragraphs(item["member_play"])
                     )
-                if kind != "legislative":
+                if kind == "legislative" and item.get("public_links"):
+                    article.append('<p class="sources">' + source_links({"sources": item["public_links"]}) + "</p>")
+                elif kind != "legislative":
                     article.append('<p class="sources">' + source_links(item) + "</p>")
                 article.append("</div>")
             article.append("</section>")
@@ -274,7 +285,6 @@ def build():
                 for event in issue["dates"]:
                     article.append(f'<li><strong>{escape(event["date"])}</strong> — {escape(event["event"])}</li>')
                 article.append('</ul></section>')
-            article.append('<section class="block"><h2>About this briefing</h2><p>This historical reconstruction reflects information available on the issue date. Policy status and figures have not been independently verified. Regional implications are analysis, not statements of organizational commitments.</p></section>')
         article.append("</article>")
         destination = OUTPUT / slug
         destination.mkdir(exist_ok=True)
