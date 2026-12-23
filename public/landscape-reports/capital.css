@@ -28,3 +28,5 @@
 .capital-map-controls label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 #capital-map-info{margin-top:12px;font-weight:650}
 @media print{.capital-rank-table{max-height:none;overflow:visible}.capital-rank-table table{min-width:0}.capital-map-controls{display:none}}
+.capital-map-controls{display:flex;gap:12px 24px;flex-wrap:wrap;align-items:center}
+#capital-map-coverage{font-weight:650}

@@ -60,11 +60,30 @@ class CapitalTests(unittest.TestCase):
         self.assertEqual(t["va"][0]["issuer"],"Twenty Technologies, Inc.")
         self.assertTrue(all("2026-07-01"<=r["filed"]<="2026-09-30" for r in t["va"]))
         html=render_capital(self.d)
-        self.assertIn('<details class="capital-localities" open><summary>Investments by Locality</summary><p><strong>Historical coverage: 2021 Q4–2026 Q3.</strong>',html)
+        self.assertIn('<details class="capital-localities" open><summary>Investments by Locality</summary>',html)
         self.assertIn('<details class="capital-transactions" open><summary>Significant Capital Transactions</summary>',html)
         self.assertIn("Region 2 investment activity heat map",html)
         self.assertEqual(html.count('data-count-level='),18)
+        self.assertIn('<option value="1yr" selected>1 year</option>',html)
+        self.assertIn('Coverage: 2025 Q4–2026 Q3.',html)
+        self.assertEqual(html.count('<tr data-fips='),18)
+        self.assertIn('id="capital-locality-data"',html)
         self.assertIn("Virginia | Top 55",html)
         self.assertIn("2026 Q3 only",html)
         self.assertIn("No qualifying positive reported",html)
         self.assertNotIn("STREET1",str(t))
+
+
+    def test_locality_windows(self):
+        p=self.d["locality_periods"]
+        for key,start,notices in (("5yr","2021Q4",54),("3yr","2023Q4",37),("1yr","2025Q4",14),("6m","2026Q2",5),("3m","2026Q3",2)):
+            self.assertEqual(p[key]["start"],start)
+            self.assertEqual(p[key]["end"],"2026Q3")
+            self.assertEqual(len(p[key]["rows"]),18)
+            self.assertEqual(sum(r["notices"] for r in p[key]["rows"]),notices)
+        d=copy.deepcopy(self.d)
+        d["locality_periods"]["1yr"]["rows"][0]["categories"]["other_issuer"]["sold"]+=1
+        with self.assertRaises(ValueError): validate_capital(d)
+        old=copy.deepcopy(self.d)
+        old.pop("locality_periods")
+        self.assertIn('Coverage: 2021 Q4–2026 Q3.',render_capital(old))

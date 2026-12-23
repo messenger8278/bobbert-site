@@ -53,11 +53,19 @@ def prepare(root, day):
     periods=[dict(period=q,va=stats([r for r in rows if quarter(r["filed"])==q]),
                   region=stats([r for r in regional if quarter(r["filed"])==q])) for q in quarters]
     loc=[dict(fips=c,**stats([r for r in regional if counties[r["accession"]]==c])) for c in sorted(REGION2)]
+    locality_periods={}
+    for key,n in (("5yr",20),("3yr",12),("1yr",4),("6m",2),("3m",1)):
+        if len(quarters)<n:
+            continue
+        window=set(quarters[-n:])
+        locality_periods[key]=dict(start=quarters[-n],end=quarters[-1],rows=[
+            dict(fips=c,**stats([r for r in regional if counties[r["accession"]]==c and quarter(r["filed"]) in window]))
+            for c in sorted(REGION2)])
     sectors=[dict(sector=s,va=sum(r["form"]=="D" and r["category"]=="other_issuer" and r["sector"]==s for r in rows),
                   region=sum(r["form"]=="D" and r["category"]=="other_issuer" and r["sector"]==s for r in regional)) for s in sorted(TECH)]
     ranked=rank(rows,counties,load_terms(root,a["archives"],acc),quarter=quarters[-1])
     data=dict(transactions=ranked,period=a["period"],latest_quarter=quarters[-1],archive_count=len(quarters),va=va,region=region,
-              matched=len(counties),unmatched=len(rows)-len(counties),quarters=periods,localities=loc,sectors=sectors,
+              matched=len(counties),unmatched=len(rows)-len(counties),quarters=periods,localities=loc,locality_periods=locality_periods,sectors=sectors,
               sec_checked=a["source_checked_at"],census_checked=g["response_recorded_at"],
               census_benchmark=g["benchmark"],census_vintage=g["vintage"],
               sources=[dict(name="SEC Form D quarterly datasets",url=SOURCE),dict(name="SEC Form D data dictionary",url=DOCS),

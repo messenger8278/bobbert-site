@@ -42,6 +42,26 @@ def validate_capital(d):
     for r in d["localities"]: check_stats(r)
     for k in ("filings","notices","amendments"):
         if sum(r[k] for r in d["localities"])!=d["region"][k]: raise ValueError("Locality totals mismatch")
+    if "locality_periods" in d:
+        expected={key:n for key,n in (("5yr",20),("3yr",12),("1yr",4),("6m",2),("3m",1)) if len(qs)>=n}
+        if set(d["locality_periods"])!=set(expected):
+            raise ValueError("Locality period inventory mismatch")
+        for key,n in expected.items():
+            window=d["locality_periods"][key]
+            rows=window["rows"]
+            if window["start"]!=qs[-n]["period"] or window["end"]!=qs[-1]["period"] or len(rows)!=len(FIPS) or {r["fips"] for r in rows}!=set(FIPS):
+                raise ValueError("Locality period coverage mismatch")
+            for r in rows: check_stats(r)
+            for k in ("filings","notices","amendments"):
+                if sum(r[k] for r in rows)!=sum(q["region"][k] for q in qs[-n:]):
+                    raise ValueError("Locality period count mismatch")
+            for c in CATS:
+                for k in ("notices","sold","sold_known","offered","offering_known"):
+                    if sum(r["categories"][c][k] for r in rows)!=sum(q["region"]["categories"][c][k] for q in qs[-n:]):
+                        raise ValueError("Locality period classification mismatch")
+            for k in ("notices","sold","sold_known","offered","offering_known"):
+                if sum(r["tech"][k] for r in rows)!=sum(q["region"]["tech"][k] for q in qs[-n:]):
+                    raise ValueError("Locality period selected-sector mismatch")
     if sum(r["va"] for r in d["sectors"])!=d["va"]["tech"]["notices"] or sum(r["region"] for r in d["sectors"])!=d["region"]["tech"]["notices"]:
         raise ValueError("Sector totals mismatch")
     if "transactions" in d:
@@ -65,7 +85,7 @@ def render_capital(d):
     v,r=d["va"],d["region"]
     latest=d["quarters"][-1]
     rate=d["matched"]/v["filings"] if v["filings"] else 0
-    out=['<link rel="stylesheet" href="/landscape-reports/employment.css?v=1"><link rel="stylesheet" href="/landscape-reports/capital.css?v=5">',
+    out=['<link rel="stylesheet" href="/landscape-reports/employment.css?v=1"><link rel="stylesheet" href="/landscape-reports/capital.css?v=6">',
          f'<section class="block capital-edition"><h2>{escape(display_quarters(d["latest_quarter"]))} Edition</h2><div class="capital-edition-meta"><div><strong>Quarterly publication</strong><span>Historical analysis through {escape(display_quarters(d["latest_quarter"]))}</span></div><div><strong>Weekly updates</strong><span>Not yet available — EDGAR incremental ingestion is pending.</span></div></div></section>',
          f'<section class="block"><h2>Five-year baseline | {escape(display_quarters(d["period"]))}</h2><div class="employment-metrics">']
     for label,n in [("Virginia new notices",v["notices"]),("Region 2 matched new notices",r["notices"]),("Region 2 matched issuers",r["issuers"]),("Region 2 selected-sector notices",r["tech"]["notices"])]:
@@ -102,10 +122,8 @@ def render_capital(d):
     out.append("</section>")
     if "transactions" in d:
         out.append(render_transactions(d["transactions"],latest))
-    out.append(f'<section class="block"><details class="capital-localities" open><summary>Investments by Locality</summary><p><strong>Historical coverage: {escape(display_quarters(d["period"]))}.</strong> Exact Census address matches only. Zero means no matched filings in this snapshot, not confirmed absence of private offerings.</p>')
-    out.append(render_locality_map(d["localities"]))
-    out.append(table(["Locality","Matched filings","New notices","Amendments","Selected-sector notices","Initially reported sold"],
-        [(FIPS[x["fips"]],x["filings"],x["notices"],x["amendments"],x["tech"]["notices"],fmt_money(sum(c["sold"] for c in x["categories"].values())) if any(c["sold_known"] for c in x["categories"].values()) else "—") for x in sorted(d["localities"],key=lambda x:(-x["notices"],FIPS[x["fips"]]))],"Region 2 matched filing activity"))
+    out.append('<section class="block"><details class="capital-localities" open><summary>Investments by Locality</summary><p>Exact Census address matches only. Zero means no matched filings in this snapshot, not confirmed absence of private offerings.</p>')
+    out.append(render_locality_map(d))
     out.append('</details></section><section class="block"><details class="capital-sources"><summary>Sources and methodology</summary><p>Form D is a notice of an exempt securities offering, not proof of a completed raise or a current investment opportunity. '
                'Amounts reported on amendments are cumulative; they are counted as filings but not added to initial notice dollar totals. Quarterly transaction rankings use the change between the last unambiguous filing in the quarter and the last filing before the quarter in each complete observed chain (zero baseline for new offerings). '
                'The reporting address is the primary issuer address, not the investor location or evidence of where proceeds were deployed. '

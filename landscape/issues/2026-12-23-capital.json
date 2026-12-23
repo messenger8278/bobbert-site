@@ -3746,6 +3746,3998 @@
       "no_positive_change": 4,
       "quarter": "2026Q3",
       "limit": 100
+    },
+    "locality_periods": {
+      "5yr": {
+        "start": "2021Q4",
+        "end": "2026Q3",
+        "rows": [
+          {
+            "fips": "51005",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51009",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51011",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51019",
+            "filings": 15,
+            "notices": 11,
+            "amendments": 4,
+            "issuers": 11,
+            "tech": {
+              "notices": 1,
+              "sold_known": 1,
+              "sold": 200000,
+              "offering_known": 1,
+              "offered": 1000000
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 1,
+                "sold_known": 1,
+                "sold": 200000,
+                "offering_known": 1,
+                "offered": 1000000
+              },
+              "investment_fund": {
+                "notices": 10,
+                "sold_known": 10,
+                "sold": 25518284,
+                "offering_known": 7,
+                "offered": 60400000
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51023",
+            "filings": 3,
+            "notices": 2,
+            "amendments": 1,
+            "issuers": 2,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 1,
+                "sold_known": 1,
+                "sold": 0,
+                "offering_known": 1,
+                "offered": 20000000
+              },
+              "real_estate": {
+                "notices": 1,
+                "sold_known": 1,
+                "sold": 7150000,
+                "offering_known": 1,
+                "offered": 7150000
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51031",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51045",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51063",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51067",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51071",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51121",
+            "filings": 24,
+            "notices": 16,
+            "amendments": 8,
+            "issuers": 13,
+            "tech": {
+              "notices": 7,
+              "sold_known": 7,
+              "sold": 8819715,
+              "offering_known": 7,
+              "offered": 13914219
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 10,
+                "sold_known": 10,
+                "sold": 9319715,
+                "offering_known": 8,
+                "offered": 14914219
+              },
+              "investment_fund": {
+                "notices": 2,
+                "sold_known": 2,
+                "sold": 4925971,
+                "offering_known": 2,
+                "offered": 4925971
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 4,
+                "sold_known": 4,
+                "sold": 3929998,
+                "offering_known": 4,
+                "offered": 6729997
+              }
+            }
+          },
+          {
+            "fips": "51155",
+            "filings": 7,
+            "notices": 5,
+            "amendments": 2,
+            "issuers": 4,
+            "tech": {
+              "notices": 5,
+              "sold_known": 5,
+              "sold": 2066500,
+              "offering_known": 5,
+              "offered": 36400000
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 5,
+                "sold_known": 5,
+                "sold": 2066500,
+                "offering_known": 5,
+                "offered": 36400000
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51161",
+            "filings": 5,
+            "notices": 4,
+            "amendments": 1,
+            "issuers": 3,
+            "tech": {
+              "notices": 3,
+              "sold_known": 3,
+              "sold": 11810000,
+              "offering_known": 3,
+              "offered": 14000000
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 3,
+                "sold_known": 3,
+                "sold": 11810000,
+                "offering_known": 3,
+                "offered": 14000000
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 1,
+                "sold_known": 1,
+                "sold": 1900000,
+                "offering_known": 1,
+                "offered": 1900000
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51580",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51680",
+            "filings": 5,
+            "notices": 5,
+            "amendments": 0,
+            "issuers": 4,
+            "tech": {
+              "notices": 1,
+              "sold_known": 1,
+              "sold": 535827,
+              "offering_known": 1,
+              "offered": 600000
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 2,
+                "sold_known": 2,
+                "sold": 960827,
+                "offering_known": 2,
+                "offered": 1100000
+              },
+              "investment_fund": {
+                "notices": 2,
+                "sold_known": 2,
+                "sold": 1925000,
+                "offering_known": 2,
+                "offered": 26768000
+              },
+              "real_estate": {
+                "notices": 1,
+                "sold_known": 1,
+                "sold": 0,
+                "offering_known": 1,
+                "offered": 10000000
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51750",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51770",
+            "filings": 13,
+            "notices": 9,
+            "amendments": 4,
+            "issuers": 9,
+            "tech": {
+              "notices": 6,
+              "sold_known": 6,
+              "sold": 53592500,
+              "offering_known": 6,
+              "offered": 68810000
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 6,
+                "sold_known": 6,
+                "sold": 53592500,
+                "offering_known": 6,
+                "offered": 68810000
+              },
+              "investment_fund": {
+                "notices": 1,
+                "sold_known": 1,
+                "sold": 0,
+                "offering_known": 1,
+                "offered": 30000000
+              },
+              "real_estate": {
+                "notices": 2,
+                "sold_known": 2,
+                "sold": 0,
+                "offering_known": 2,
+                "offered": 29000000
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51775",
+            "filings": 3,
+            "notices": 2,
+            "amendments": 1,
+            "issuers": 1,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 2,
+                "sold_known": 2,
+                "sold": 6550000,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          }
+        ]
+      },
+      "3yr": {
+        "start": "2023Q4",
+        "end": "2026Q3",
+        "rows": [
+          {
+            "fips": "51005",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51009",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51011",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51019",
+            "filings": 12,
+            "notices": 9,
+            "amendments": 3,
+            "issuers": 10,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 9,
+                "sold_known": 9,
+                "sold": 25518284,
+                "offering_known": 7,
+                "offered": 60400000
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51023",
+            "filings": 3,
+            "notices": 2,
+            "amendments": 1,
+            "issuers": 2,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 1,
+                "sold_known": 1,
+                "sold": 0,
+                "offering_known": 1,
+                "offered": 20000000
+              },
+              "real_estate": {
+                "notices": 1,
+                "sold_known": 1,
+                "sold": 7150000,
+                "offering_known": 1,
+                "offered": 7150000
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51031",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51045",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51063",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51067",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51071",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51121",
+            "filings": 15,
+            "notices": 9,
+            "amendments": 6,
+            "issuers": 8,
+            "tech": {
+              "notices": 2,
+              "sold_known": 2,
+              "sold": 605000,
+              "offering_known": 2,
+              "offered": 2500000
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 4,
+                "sold_known": 4,
+                "sold": 805000,
+                "offering_known": 3,
+                "offered": 3500000
+              },
+              "investment_fund": {
+                "notices": 2,
+                "sold_known": 2,
+                "sold": 4925971,
+                "offering_known": 2,
+                "offered": 4925971
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 3,
+                "sold_known": 3,
+                "sold": 905000,
+                "offering_known": 3,
+                "offered": 3550000
+              }
+            }
+          },
+          {
+            "fips": "51155",
+            "filings": 4,
+            "notices": 2,
+            "amendments": 2,
+            "issuers": 2,
+            "tech": {
+              "notices": 2,
+              "sold_known": 2,
+              "sold": 526000,
+              "offering_known": 2,
+              "offered": 4800000
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 2,
+                "sold_known": 2,
+                "sold": 526000,
+                "offering_known": 2,
+                "offered": 4800000
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51161",
+            "filings": 3,
+            "notices": 3,
+            "amendments": 0,
+            "issuers": 2,
+            "tech": {
+              "notices": 3,
+              "sold_known": 3,
+              "sold": 11810000,
+              "offering_known": 3,
+              "offered": 14000000
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 3,
+                "sold_known": 3,
+                "sold": 11810000,
+                "offering_known": 3,
+                "offered": 14000000
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51580",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51680",
+            "filings": 4,
+            "notices": 4,
+            "amendments": 0,
+            "issuers": 3,
+            "tech": {
+              "notices": 1,
+              "sold_known": 1,
+              "sold": 535827,
+              "offering_known": 1,
+              "offered": 600000
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 2,
+                "sold_known": 2,
+                "sold": 960827,
+                "offering_known": 2,
+                "offered": 1100000
+              },
+              "investment_fund": {
+                "notices": 1,
+                "sold_known": 1,
+                "sold": 0,
+                "offering_known": 1,
+                "offered": 1768000
+              },
+              "real_estate": {
+                "notices": 1,
+                "sold_known": 1,
+                "sold": 0,
+                "offering_known": 1,
+                "offered": 10000000
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51750",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51770",
+            "filings": 8,
+            "notices": 6,
+            "amendments": 2,
+            "issuers": 7,
+            "tech": {
+              "notices": 5,
+              "sold_known": 5,
+              "sold": 53300000,
+              "offering_known": 5,
+              "offered": 68310000
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 5,
+                "sold_known": 5,
+                "sold": 53300000,
+                "offering_known": 5,
+                "offered": 68310000
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 1,
+                "sold_known": 1,
+                "sold": 0,
+                "offering_known": 1,
+                "offered": 20000000
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51775",
+            "filings": 3,
+            "notices": 2,
+            "amendments": 1,
+            "issuers": 1,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 2,
+                "sold_known": 2,
+                "sold": 6550000,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          }
+        ]
+      },
+      "1yr": {
+        "start": "2025Q4",
+        "end": "2026Q3",
+        "rows": [
+          {
+            "fips": "51005",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51009",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51011",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51019",
+            "filings": 4,
+            "notices": 2,
+            "amendments": 2,
+            "issuers": 4,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 2,
+                "sold_known": 2,
+                "sold": 0,
+                "offering_known": 2,
+                "offered": 9800000
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51023",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51031",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51045",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51063",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51067",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51071",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51121",
+            "filings": 8,
+            "notices": 5,
+            "amendments": 3,
+            "issuers": 5,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 1,
+                "sold_known": 1,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 2,
+                "sold_known": 2,
+                "sold": 4925971,
+                "offering_known": 2,
+                "offered": 4925971
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 2,
+                "sold_known": 2,
+                "sold": 605000,
+                "offering_known": 2,
+                "offered": 3250000
+              }
+            }
+          },
+          {
+            "fips": "51155",
+            "filings": 2,
+            "notices": 1,
+            "amendments": 1,
+            "issuers": 2,
+            "tech": {
+              "notices": 1,
+              "sold_known": 1,
+              "sold": 500000,
+              "offering_known": 1,
+              "offered": 2800000
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 1,
+                "sold_known": 1,
+                "sold": 500000,
+                "offering_known": 1,
+                "offered": 2800000
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51161",
+            "filings": 1,
+            "notices": 1,
+            "amendments": 0,
+            "issuers": 1,
+            "tech": {
+              "notices": 1,
+              "sold_known": 1,
+              "sold": 310000,
+              "offering_known": 1,
+              "offered": 750000
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 1,
+                "sold_known": 1,
+                "sold": 310000,
+                "offering_known": 1,
+                "offered": 750000
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51580",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51680",
+            "filings": 3,
+            "notices": 3,
+            "amendments": 0,
+            "issuers": 3,
+            "tech": {
+              "notices": 1,
+              "sold_known": 1,
+              "sold": 535827,
+              "offering_known": 1,
+              "offered": 600000
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 2,
+                "sold_known": 2,
+                "sold": 960827,
+                "offering_known": 2,
+                "offered": 1100000
+              },
+              "investment_fund": {
+                "notices": 1,
+                "sold_known": 1,
+                "sold": 0,
+                "offering_known": 1,
+                "offered": 1768000
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51750",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51770",
+            "filings": 1,
+            "notices": 0,
+            "amendments": 1,
+            "issuers": 1,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51775",
+            "filings": 3,
+            "notices": 2,
+            "amendments": 1,
+            "issuers": 1,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 2,
+                "sold_known": 2,
+                "sold": 6550000,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          }
+        ]
+      },
+      "6m": {
+        "start": "2026Q2",
+        "end": "2026Q3",
+        "rows": [
+          {
+            "fips": "51005",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51009",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51011",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51019",
+            "filings": 2,
+            "notices": 0,
+            "amendments": 2,
+            "issuers": 2,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51023",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51031",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51045",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51063",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51067",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51071",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51121",
+            "filings": 5,
+            "notices": 3,
+            "amendments": 2,
+            "issuers": 3,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 1,
+                "sold_known": 1,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 1,
+                "sold_known": 1,
+                "sold": 1504766,
+                "offering_known": 1,
+                "offered": 1504766
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 1,
+                "sold_known": 1,
+                "sold": 505000,
+                "offering_known": 1,
+                "offered": 1250000
+              }
+            }
+          },
+          {
+            "fips": "51155",
+            "filings": 1,
+            "notices": 0,
+            "amendments": 1,
+            "issuers": 1,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51161",
+            "filings": 1,
+            "notices": 1,
+            "amendments": 0,
+            "issuers": 1,
+            "tech": {
+              "notices": 1,
+              "sold_known": 1,
+              "sold": 310000,
+              "offering_known": 1,
+              "offered": 750000
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 1,
+                "sold_known": 1,
+                "sold": 310000,
+                "offering_known": 1,
+                "offered": 750000
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51580",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51680",
+            "filings": 1,
+            "notices": 1,
+            "amendments": 0,
+            "issuers": 1,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 1,
+                "sold_known": 1,
+                "sold": 0,
+                "offering_known": 1,
+                "offered": 1768000
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51750",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51770",
+            "filings": 1,
+            "notices": 0,
+            "amendments": 1,
+            "issuers": 1,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51775",
+            "filings": 1,
+            "notices": 0,
+            "amendments": 1,
+            "issuers": 1,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          }
+        ]
+      },
+      "3m": {
+        "start": "2026Q3",
+        "end": "2026Q3",
+        "rows": [
+          {
+            "fips": "51005",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51009",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51011",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51019",
+            "filings": 2,
+            "notices": 0,
+            "amendments": 2,
+            "issuers": 2,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51023",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51031",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51045",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51063",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51067",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51071",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51121",
+            "filings": 3,
+            "notices": 2,
+            "amendments": 1,
+            "issuers": 2,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 1,
+                "sold_known": 1,
+                "sold": 1504766,
+                "offering_known": 1,
+                "offered": 1504766
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 1,
+                "sold_known": 1,
+                "sold": 505000,
+                "offering_known": 1,
+                "offered": 1250000
+              }
+            }
+          },
+          {
+            "fips": "51155",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51161",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51580",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51680",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51750",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51770",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          },
+          {
+            "fips": "51775",
+            "filings": 0,
+            "notices": 0,
+            "amendments": 0,
+            "issuers": 0,
+            "tech": {
+              "notices": 0,
+              "sold_known": 0,
+              "sold": 0,
+              "offering_known": 0,
+              "offered": 0
+            },
+            "categories": {
+              "other_issuer": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "investment_fund": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "real_estate": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              },
+              "unspecified": {
+                "notices": 0,
+                "sold_known": 0,
+                "sold": 0,
+                "offering_known": 0,
+                "offered": 0
+              }
+            }
+          }
+        ]
+      }
     }
   }
 }

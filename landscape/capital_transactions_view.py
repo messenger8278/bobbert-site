@@ -70,29 +70,58 @@ def render_transactions(t,quarter_data):
         f'<p class="sources">{t["unresolved_amendments"]:,} amendments could not be linked to an initial notice in the captured archive; '
         f'{t["ambiguous_chains"]:,} offering chains with activity in the quarter had competing terminal filings. {t["unknown_prior"]:,} otherwise eligible chains had unknown reported amounts and {t["no_positive_change"]:,} reported no positive increase. These are excluded. Counts are statewide; historical aggregate tables retain their initial-notice methodology.</p></section>')
 
-def render_locality_map(rows):
-    geo=json.loads(Path(__file__).with_name("formation-boundaries.json").read_text())
+PERIOD_LABELS={"5yr":"5 years","3yr":"3 years","1yr":"1 year","6m":"6 months","3m":"3 months","archive":"Available archive"}
+
+def locality_snapshot(rows, coverage):
     vals=[]
     for r in rows:
         sold=sum(c["sold"] for c in r["categories"].values())
         known=sum(c["sold_known"] for c in r["categories"].values())
-        vals.append((r, sold, known))
+        vals.append((r,sold,known))
     maxsold=max([n for r,n,k in vals]+[1])
     maxcount=max([r["notices"] for r,n,k in vals]+[1])
     def level(v,m):
         return 0 if not v else min(4,1+int(v*4/m))
-    paths=[]
-    for r,sold,known in sorted(vals,key=lambda v:(FIPS[v[0]["fips"]].endswith("City"),FIPS[v[0]["fips"]])):
+    result=[]
+    for r,sold,known in sorted(vals,key=lambda v:(-v[0]["notices"],FIPS[v[0]["fips"]])):
         name=FIPS[r["fips"]]
         sold_caption=money(sold) if known else "Not reported"
         label=f'{name}: {r["notices"]} matched new notices; {sold_caption} initially reported sold'
-        paths.append(f'<path d="{E(geo["paths"][r["fips"]])}" class="formation-area level-{level(sold,maxsold)}" data-count-level="{level(r["notices"],maxcount)}" data-dollar-level="{level(sold,maxsold)}" data-info="{E(label)}" tabindex="0" role="button" aria-label="{E(label)}"><title>{E(label)}</title></path>')
+        result.append(dict(fips=r["fips"],name=name,countLevel=level(r["notices"],maxcount),
+            dollarLevel=level(sold,maxsold),info=label,
+            cells=[r["filings"],r["notices"],r["amendments"],r["tech"]["notices"],money(sold) if known else "—"]))
+    return dict(coverage=coverage,rows=result)
+
+def render_locality_map(d):
+    geo=json.loads(Path(__file__).with_name("formation-boundaries.json").read_text())
+    windows=d.get("locality_periods")
+    snapshots={key:locality_snapshot(w["rows"],display_quarters(w["start"] if w["start"]==w["end"] else w["start"]+"–"+w["end"]))
+               for key,w in (windows or {}).items()}
+    if not snapshots:
+        snapshots={"archive":locality_snapshot(d["localities"],display_quarters(d["period"]))}
+    default="1yr" if "1yr" in snapshots else next(iter(snapshots))
+    active=snapshots[default]
+    paths=[]
+    for r in sorted(active["rows"],key=lambda v:(v["name"].endswith("City"),v["name"])):
+        paths.append(f'<path d="{E(geo["paths"][r["fips"]])}" class="formation-area level-{r["dollarLevel"]}" data-fips="{E(r["fips"])}" data-count-level="{r["countLevel"]}" data-dollar-level="{r["dollarLevel"]}" data-info="{E(r["info"])}" tabindex="0" role="button" aria-label="{E(r["info"])}"><title>{E(r["info"])}</title></path>')
+    options="".join(f'<option value="{key}"{" selected" if key==default else ""}{" disabled" if key not in snapshots else ""}>{label}</option>'
+                    for key,label in PERIOD_LABELS.items() if key!="archive" or key in snapshots)
+    headings=["Locality","Matched filings","New notices","Amendments","Selected-sector notices","Initially reported sold"]
+    body="".join(f'<tr data-fips="{E(r["fips"])}"><th scope="row">{E(r["name"])}</th>'
+        +"".join(f'<td>{E(c)}</td>' for c in r["cells"])+"</tr>" for r in active["rows"])
+    payload=json.dumps(snapshots,ensure_ascii=True,separators=(",",":")).replace("<",r"\u003c")
     return ('<link rel="stylesheet" href="/landscape-reports/formations.css?v=3">'
-      '<div class="formation-report capital-map-report"><div class="capital-map-controls"><label>Heat map metric <select id="capital-map-metric">'
+      '<div class="formation-report capital-map-report"><div class="capital-map-controls"><label>Time range <select id="capital-map-period">'
+      +options+'</select></label><label>Heat map metric <select id="capital-map-metric">'
       '<option value="dollar">Initially reported sold (USD)</option><option value="count">New offering notices</option></select></label></div>'
+      f'<p id="capital-map-coverage" role="status"><strong>Coverage: {E(active["coverage"])}.</strong></p>'
       f'<div class="formation-map"><svg viewBox="{E(geo["viewBox"])}" role="group" aria-label="Region 2 investment activity heat map">{"".join(paths)}</svg>'
       '<div class="formation-legend"><span><i class="level-0"></i> Zero / no known amount</span><span><i class="level-1"></i> Lower</span><span><i class="level-4"></i> Higher</span></div></div>'
       '<p id="capital-map-info" role="status" aria-live="polite">Select a locality to see its reported investment activity.</p>'
-      '<p class="sources">All issuer categories, including pooled funds and real estate. Dollar shading uses amounts reported sold on initial notices only; no amounts from amendments are added. '
+      '<p class="sources">Periods end at the latest SEC quarter covered by this edition. Map shading is relative to the selected period and metric. All issuer categories, including pooled funds and real estate. Dollar shading uses amounts reported sold on initial notices only; no amounts from amendments are added. '
       'Location denotes issuer filing address, not where proceeds were spent. Map boundaries: existing Census TIGER locality geometry.</p></div>'
-      '<script src="/landscape-reports/capital-map.js?v=1" defer></script>')
+      '<div class="table-scroll" tabindex="0" role="region" aria-label="Region 2 matched filing activity"><table><thead><tr>'
+      +"".join(f'<th scope="col">{E(h)}</th>' for h in headings)+'</tr></thead>'
+      f'<tbody id="capital-locality-table">{body}</tbody></table></div>'
+      f'<script type="application/json" id="capital-locality-data">{payload}</script>'
+      '<script src="/landscape-reports/capital-map.js?v=2" defer></script>')
