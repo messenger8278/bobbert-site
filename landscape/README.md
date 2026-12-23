@@ -261,3 +261,22 @@ Source rows expand to show provenance, collection dates, counts, and follow-up
 notes. Search, report/status filters, and sortable columns operate locally.
 No new API calls, collectors, credentials, private emails, or schedules are
 introduced; no raw private logs are published.
+
+## Capital Intelligence Briefing
+
+Monthly report with separate quarterly archive and batch geocoding source
+monitoring. See [capital/README.md](capital/README.md) for the private pipeline.
+The first edition is an aggregate-only historical baseline. Prepare and review
+a new dated issue from the private data folder:
+
+```sh
+python3 landscape/capital/prepare.py --data "$HOME/Documents/ChatGPT/Landscape Reports/capital-data" --date YYYY-MM-DD --output landscape/issues/YYYY-MM-DD-capital.json
+python3 landscape/build.py
+python3 landscape/check_assets.py
+```
+
+Only aggregated statistics enter the public repository. Region 2 figures are
+county-matched subsets, not estimates of missing records. Report freshness is
+monthly (32/64 days); the two quarterly source check thresholds are 96/192
+days. Do not advance source dates for a cached replay. Incremental EDGAR
+collection and executive rollup integration remain future work.

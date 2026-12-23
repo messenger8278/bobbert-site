@@ -39,6 +39,17 @@ class SourceMonitorTests(unittest.TestCase):
         self.assertEqual(self.rows["legislative-email"]["policy"],"as_needed")
         self.assertEqual(day_stamp("2026-12-23T02:00:00Z"),"2026-12-22")
 
+    def test_capital_sources(self):
+        sec=self.rows["sec-form-d"]
+        census=self.rows["census-geocoder"]
+        self.assertEqual(sec["reports"],["capital"])
+        self.assertEqual(sec["health"],"healthy")
+        self.assertEqual(sec["policy"],"quarterly")
+        self.assertEqual(census["health"],"partial")
+        latest=next(i["capital"] for _,_,i in self.issues if report_type(i)=="capital")
+        self.assertEqual(census["count"],latest["matched"])
+        self.assertTrue(census["success"])
+
     def test_render(self):
         html=render_admin(self.issues,report_type)
         self.assertIn("Used in Reports",html)

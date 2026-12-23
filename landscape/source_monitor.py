@@ -25,6 +25,8 @@ def identity(row, kind):
     path = urlsplit(url).path
     if kind == "employment":
         return "jobs:"+url.rstrip("/"), row["name"]
+    if kind == "capital":
+        return ("sec-form-d", "SEC Form D quarterly archives") if host == "www.sec.gov" else ("census-geocoder", "U.S. Census Geocoder")
     if kind == "legislative":
         return "legislative-email", "Legislative correspondence"
     if kind == "events":
@@ -58,6 +60,8 @@ def method_policy(kind, row, key):
         return ("Data snapshot import","monthly") if key == "mapper" else ("Upstream registry","monthly")
     if kind == "qcew":
         return ("Official CSV / API","monthly") if key == "bls-qcew" else ("Reference","unscheduled")
+    if kind == "capital":
+        return ("Quarterly ZIP / TSV", "quarterly") if key == "sec-form-d" else ("Batch geocoding API", "quarterly")
     if kind == "legislative":
         return "Email / manual","as_needed"
     return "Research automation","weekly"
@@ -104,7 +108,7 @@ def registry(issues, report_type, sources_for):
     active = {}
     for day,slug,issue in issues:
         kind = report_type(issue)
-        if kind not in {"nofo","startup","formations","employment","qcew","events","legislative"}:
+        if kind not in {"nofo","startup","formations","employment","qcew","events","legislative","capital"}:
             continue
         is_latest = kind not in latest
         if is_latest:

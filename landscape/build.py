@@ -13,6 +13,7 @@ from executive_view import render_executive
 from qcew_view import render_qcew, validate_qcew
 from event_view import render_events, validate_events
 from admin_view import render_admin
+from capital_view import render_capital, validate_capital
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT.parent / "public" / "landscape-reports"
@@ -34,6 +35,7 @@ REPORT_ELIGIBILITY = {
     "qcew": MEMBER_CLASSES,
     "executive": ("Ecosystem Partner", "Gold Partner", "Platinum Partner", "Titanium Partner"),
     "nofo": ("Tech Company", "Ecosystem Partner", "Gold Partner", "Platinum Partner", "Titanium Partner"),
+    "capital": ("Investor", "Ecosystem Partner", "Gold Partner", "Platinum Partner", "Titanium Partner"),
     "formations": ("Investor", "Ecosystem Partner", "Gold Partner", "Platinum Partner", "Titanium Partner"),
 }
 
@@ -131,6 +133,10 @@ def read_issues():
             if issue["items"]:
                 raise ValueError("QCEW data belong in qcew")
             validate_qcew(issue["qcew"])
+        elif kind == "capital":
+            if issue["items"]:
+                raise ValueError("Capital statistics belong in capital")
+            validate_capital(issue["capital"])
         elif kind == "events":
             if issue["items"]:
                 raise ValueError("Partner events belong in events")
@@ -244,6 +250,8 @@ def build():
             article.append(render_employment(issue["employment"]))
         if kind == "qcew":
             article.append(render_qcew(issue["qcew"]))
+        if kind == "capital":
+            article.append(render_capital(issue["capital"]))
         if kind == "executive":
             article.append(render_executive(issue["executive"]))
         if kind == "events":
@@ -293,7 +301,7 @@ def build():
         destination.mkdir(exist_ok=True)
         (destination / "index.html").write_text(page(display_title, "".join(article)), encoding="utf-8")
         # Never put restricted analysis into the general-purpose feeds.
-        if kind in {"legislative", "events"}:
+        if kind in {"legislative", "events", "capital"}:
             continue
         entry = ET.SubElement(channel, "item")
         timestamp = (day - date(1970, 1, 1)).days * 86400
@@ -331,7 +339,7 @@ def build():
         '<label for="archive-through">Through<input type="date" id="archive-through"></label>'
         '<label for="archive-type">Report type<select id="archive-type">'
         '<option value="">All report types</option><option value="nofo">NOFO Briefing</option>'
-        '<option value="startup">Startup Briefing</option><option value="formations">Business Formation Briefing</option>'
+        '<option value="startup">Startup Briefing</option><option value="formations">Business Formation Briefing</option><option value="capital">Capital Intelligence Briefing</option>'
         '<option value="legislative">Legislative Intelligence</option><option value="executive">Executive Briefing</option><option value="employment">Aggregated Regional Employment Opportunities</option><option value="qcew">Region 2 Employment Growth Briefing</option><option value="events">Regional Ecosystem Events</option><option value="other">Other reports</option></select></label>'
         '<button type="button" id="archive-clear">Clear filters</button></div>'
         f'<p id="archive-status" class="archive-message" role="status">{archive_count}</p>'

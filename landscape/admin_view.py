@@ -12,6 +12,7 @@ REPORTS = [
     ("nofo", "NOFO Briefing", "Weekly", 8, 16, False),
     ("startup", "Startup Briefing", "Weekly", 8, 16, False),
     ("formations", "Business Formation Briefing", "Monthly", 32, 64, True),
+    ("capital", "Capital Intelligence Briefing", "Monthly", 32, 64, True),
     ("employment", "Jobs Report | Region 2", "Weekly", 8, 16, False),
     ("qcew", "Employment Growth | QCEW", "Monthly", 32, 64, True),
     ("events", "Regional Ecosystem Events", "Weekly", 8, 16, False),
@@ -66,6 +67,14 @@ def sources_for(kind, issue):
                        "Intended scope: six-week outlook; upstream feed capped at six listings within 60 days."),
                 source("Slack partner events",status="manual",method="Reviewed inventory",
                        note="No independent collection timestamp is recorded.")]
+    if kind == "capital":
+        d = issue["capital"]
+        return [
+            source("SEC Form D quarterly archives",d["sources"][0]["url"],"collected","Quarterly ZIP / TSV",d["sec_checked"],d["va"]["filings"],
+                   f"Archive coverage: {d['period']}; incremental EDGAR feed not yet implemented."),
+            source("U.S. Census Geocoder",d["sources"][2]["url"],"partial" if d["unmatched"] else "collected","Batch geocoding API",d["census_checked"],d["matched"],
+                   f"{d['unmatched']:,} statewide filings unmatched; results use current geography and exact matches only."),
+        ]
     if kind == "qcew":
         q = issue["qcew"]
         return [source(s["name"],s["url"],"snapshot" if q.get("monthly_checked") else "unknown",
@@ -151,7 +160,7 @@ def executive_dependencies(issue, by_slug, report_type):
         if kind == "executive":
             continue
         entry = selected.get(kind)
-        if not entry and kind == "legislative":  # As-needed policy does not penalize rollups.
+        if not entry and kind in {"legislative", "capital"}:  # As-needed or not yet included in the rollup schema.
             continue
         if not entry:
             deps.append((kind, title, None, "", "not_collected"))
@@ -215,7 +224,8 @@ def render_admin(issues, report_type):
         refresh = (issue.get("employment",{}).get("collected_at") if kind == "employment" else
                    issue.get("event_coverage",{}).get("novi",{}).get("checked_at") if kind == "events" else
                    issue.get("qcew",{}).get("monthly_checked") if kind == "qcew" else
-                   issue.get("formations",{}).get("snapshot") if kind == "formations" else None)
+                   issue.get("formations",{}).get("snapshot") if kind == "formations" else
+                   issue.get("capital",{}).get("sec_checked") if kind == "capital" else None)
         refresh_note = f'<small>Last recorded data refresh: {escape(refresh)}</small>' if refresh else ""
         cards.append(f'<details id="admin-report-{kind}" class="admin-report" {freshness_attrs(kind, day.isoformat())} data-kind="{kind}" data-health="{status}" data-tone="{tone}">'
                      f'<summary><span class="admin-chevron" aria-hidden="true"></span><span class="admin-title"><strong>{escape(title)}</strong>'

@@ -1,0 +1,9 @@
+/* Capital Intelligence charts inherit the existing light/dark palette. */
+.capital-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:24px 0 8px}
+.capital-chart{min-width:0;border:1px solid var(--line);border-radius:8px;padding:16px;background:var(--bg)}
+.capital-bar-row{display:grid;grid-template-columns:4.5rem minmax(0,1fr) 3.5rem;align-items:center;gap:10px;margin:7px 0;font-size:.85rem;font-variant-numeric:tabular-nums}
+.capital-bar-row strong{text-align:right}
+.capital-track{display:block;border-radius:3px;height:12px;background:var(--line);overflow:hidden}
+.capital-track>span{display:block;height:100%;background:var(--accent);border-radius:3px;min-width:0}
+@media(max-width:740px){.capital-charts{grid-template-columns:1fr}}
+.capital-history>summary{cursor:pointer;color:var(--ink);font-weight:650;padding:8px 0}

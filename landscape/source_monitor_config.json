@@ -2,6 +2,7 @@
   "cadences": {
     "weekly": {"label": "Weekly", "stale": 8, "rotten": 16, "inclusive": false},
     "monthly": {"label": "Monthly", "stale": 32, "rotten": 64, "inclusive": true},
+    "quarterly": {"label": "Quarterly", "stale": 96, "rotten": 192, "inclusive": true},
     "as_needed": {"label": "As needed", "stale": 0, "rotten": 0, "inclusive": false},
     "unscheduled": {"label": "Not scheduled", "stale": null, "rotten": null, "inclusive": false}
   },
