@@ -97,9 +97,9 @@ def render_capital(d):
                'The quarterly archive does not cover the current month. An incremental EDGAR feed is not yet implemented.</p>')
     recent=d["quarters"][-8:]
     out.append('<div class="capital-charts">')
-    for key,label in (("va","Virginia"),("region","Region 2 matched subset")):
+    for key,label in (("va","Virginia Statewide Notices"),("region","Region 2 Notices")):
         mx=max(1,max(q[key]["notices"] for q in recent))
-        out.append(f'<div class="capital-chart"><h3>{label} — new notices</h3>')
+        out.append(f'<div class="capital-chart"><h3>{label}</h3>')
         for q in recent:
             n=q[key]["notices"]
             out.append(f'<div class="capital-bar-row"><span>{escape(display_quarters(q["period"]))}</span><span class="capital-track" aria-hidden="true"><span style="width:{100*n/mx:.2f}%"></span></span><strong>{n:,}</strong></div>')

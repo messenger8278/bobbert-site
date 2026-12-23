@@ -46,6 +46,8 @@ class CapitalTests(unittest.TestCase):
         html=render_capital(self.d)
         self.assertEqual(self.issue["title"],"Investor Digest")
         self.assertIn("2026 Q3 Edition",html)
+        self.assertIn("<h3>Virginia Statewide Notices</h3>",html)
+        self.assertIn("<h3>Region 2 Notices</h3>",html)
         self.assertIn("Weekly updates",html)
         self.assertIn("Not yet available",html)
         self.assertIn("Investor Members",self.issue["lead"])
