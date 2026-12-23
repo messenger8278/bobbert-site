@@ -39,3 +39,24 @@ then implement amendment-chain accounting and a reviewed monthly aggregate repor
 Register quarterly archive coverage and a separate monthly EDGAR incremental source
 in the source-health dashboard before scheduling. Do not mark a cached replay
 as a successful fresh network collection.
+
+## County matching
+
+The Census batch geographies endpoint assigns county/independent-city FIPS from
+public SEC address fields. Only exact Virginia matches are accepted; unresolved
+or non-exact matches remain missing. TIGER street-range results are approximations
+and use current geography, not proof of historical location. The submitted CSV
+contains only distinct public filing addresses with synthetic IDs; no issuer names,
+CIKs, investor information, or amounts are submitted. Use the explicit `--submit`
+flag to authorize the external lookup:
+
+```sh
+DATA="$HOME/Documents/ChatGPT/Landscape Reports/capital-data"
+python3 landscape/capital/geocode.py --output "$DATA" --submit
+python3 landscape/capital/form_d.py --output "$DATA" --offline --counties "$DATA/counties.csv"
+```
+
+The response is cached by address batch digest. The second command replays the
+existing SEC ZIP files, retaining the prior source check timestamp when the archive
+hashes and period match. It also correctly classifies Form D's Commercial and
+Residential industry codes as real estate. This updates private data only.

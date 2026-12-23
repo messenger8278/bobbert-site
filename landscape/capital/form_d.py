@@ -69,7 +69,7 @@ def classify(o):
     industry = o["INDUSTRYGROUPTYPE"].strip().casefold()
     if yes(o.get("ISPOOLEDINVESTMENTFUNDTYPE", "")) or o.get("INVESTMENTFUNDTYPE", "").strip() or "pooled investment" in industry:
         return "investment_fund"
-    if any(s in industry for s in ("real estate", "reits", "realestate")):
+    if industry in {"commercial", "residential"} or any(s in industry for s in ("real estate", "reits", "realestate")):
         return "real_estate"
     if not industry or industry == "other":
         return "unspecified"
@@ -139,7 +139,8 @@ def audit(rows, county):
     regional = [r for r in matched if county[r["accession"]] in REGION2]
     return dict(virginia=summarize(rows), region2_reviewed_subset=summarize(regional) if matched else None,
                 county_matched=len(matched), county_unmatched=len(rows)-len(matched),
-                geography_note="State is primary issuer filing address, not investor location. Region 2 is only the reviewed county-matched subset.",
+                geography_note="State is primary issuer filing address, not investor location. Region 2 contains only county-matched filing addresses.",
+                region2_by_county={code: summarize([r for r in regional if county[r["accession"]] == code]) for code in sorted({county[r["accession"]] for r in regional})},
                 issuer_cities=dict(Counter(r["city"].strip().upper() for r in rows).most_common()),
                 methodology="New Form D notices only in dollar totals; amendments counted separately. Initial amounts sold are neither final proceeds nor necessarily cash received in the filing month. Funds and real estate isolated; other issuers are not necessarily startups.")
 
@@ -160,6 +161,9 @@ def run(args):
     expected = [f"{year}Q{q}" for year in range(args.start, args.end+1) for q in range(1,5) if f"{year}Q{q}" <= args.through and f"{year}Q{q}" >= args.since]
     if not expected or set(expected)-set(urls):
         raise ValueError(f"Required archives missing: {sorted(set(expected)-set(urls))}")
+    prior_path = root / "audit.json"
+    prior = json.loads(prior_path.read_text()) if prior_path.exists() else {}
+    prior_archives = {a["quarter"]: a for a in prior.get("archives", [])}
     all_rows, manifest = {}, []
     for quarter in expected:
         p = cache / (quarter + ".zip")
@@ -175,13 +179,19 @@ def run(args):
             if a in all_rows and all_rows[a] != r:
                 raise ValueError(f"Conflicting repeated accession: {a}")
             all_rows[a] = r
-        manifest.append(dict(quarter=quarter, url=urls[quarter] or None, sha256=hashlib.sha256(p.read_bytes()).hexdigest(), virginia_filings=len(rows)))
+        digest = hashlib.sha256(p.read_bytes()).hexdigest()
+        old = prior_archives.get(quarter, {})
+        manifest.append(dict(quarter=quarter, url=urls[quarter] or (old.get("url") if old.get("sha256") == digest else None), sha256=digest, virginia_filings=len(rows)))
         print(f"{quarter}: {len(rows)} Virginia filings")
     rows = sorted(all_rows.values(), key=lambda r: (r["filed"], r["accession"]))
     if not rows:
         raise ValueError("No Virginia filings: verify source/schema before interpreting")
     result = audit(rows, county_lookup(args.counties))
-    result.update(source=SOURCE, documentation=DOCS, archives=manifest, generated_at=datetime.now(timezone.utc).isoformat(),
+    now = datetime.now(timezone.utc).isoformat()
+    checked = (prior.get("source_checked_at") or (prior.get("generated_at") if prior.get("mode") == "archive index checked" else None)) if args.offline else now
+    if args.offline and [(a["quarter"],a["sha256"]) for a in manifest] != [(a["quarter"],a["sha256"]) for a in prior.get("archives", [])]:
+        checked = None
+    result.update(source=SOURCE, documentation=DOCS, archives=manifest, generated_at=now, source_checked_at=checked,
                   mode="cached replay" if args.offline else "archive index checked", status="research baseline",
                   period=f"{expected[0]}–{expected[-1]}")
     # Only complete validated runs overwrite previous output.
