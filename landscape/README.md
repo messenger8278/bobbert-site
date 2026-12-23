@@ -194,3 +194,22 @@ materials in each legislative item's optional `public_links` array (same
 or publisher identity into those public links. The renderer deliberately uses
 only `public_links` for legislative developments, not the private sources.
 Omit a link if no reliable direct public destination is available.
+
+## Landscape Reports Admin
+
+The read-only console at `/landscape-reports/admin/` is generated from approved
+issues on every normal build. Expand a report to inspect source status, counts,
+collection methods, source links and edition history. Weekly edition freshness
+is computed in the browser using Eastern calendar days; it is an expected-cadence
+indicator, not a confirmed scheduler run. Email-driven reports have no automatic
+overdue deadline. No private intake logs, raw email, or Slack content are exported.
+
+The public repository and the existing Worker do not provide an admin-only
+authorization boundary. Configure Cloudflare Access for `/landscape-reports/admin*`
+before adding any sensitive data or write controls. The current console contains
+only public-report provenance and generic source follow-up guidance; it has no
+mutation endpoints. The noindex directive is not authentication.
+
+Future instrumentation should record individual attempts, successes, error codes,
+record counts, and schedules in an authenticated operations backend. Until then,
+unknown collection health must not be interpreted as success or failure.

@@ -12,6 +12,7 @@ from employment_view import render_employment, validate_employment
 from executive_view import render_executive
 from qcew_view import render_qcew, validate_qcew
 from event_view import render_events, validate_events
+from admin_view import render_admin
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT.parent / "public" / "landscape-reports"
@@ -302,7 +303,7 @@ def build():
                         "date_published": f"{iso_day}T00:00:00Z",
                         "_landscape": {"developments": issue["items"], **({"employment": issue["employment"]} if kind == "employment" else {}), **({"qcew": issue["qcew"]} if kind == "qcew" else {}), **({"executive": issue["executive"]} if kind == "executive" and not issue["executive"].get("schema_version") == 2 else {})}})
     for folder in OUTPUT.iterdir():
-        if folder.is_dir() and folder.name not in {slug for _, slug, _ in issues}:
+        if folder.is_dir() and folder.name not in {slug for _, slug, _ in issues} | {"admin"}:
             raise ValueError(f"Remove the obsolete generated issue directory: {folder}")
     intro = escape(DESCRIPTION).replace("navigator@rbtc.tech", '<a href="mailto:navigator@rbtc.tech">navigator@rbtc.tech</a>')
     latest_empty = " hidden" if latest else ""
@@ -338,6 +339,9 @@ def build():
         '</section><script src="/landscape-reports/archive-filter.js?v=5" defer></script>'
     )
     (OUTPUT / "index.html").write_text(page(TITLE, f'<h1>{TITLE}</h1><p class="intro">{intro}</p>{listing}'), encoding="utf-8")
+    admin = OUTPUT / "admin"
+    admin.mkdir(exist_ok=True)
+    (admin / "index.html").write_text(page("Landscape Reports Admin", render_admin(issues, report_type)).replace("</head>", '<meta name="robots" content="noindex, nofollow">\n</head>'), encoding="utf-8")
     ET.ElementTree(rss).write(OUTPUT / "rss.xml", encoding="utf-8", xml_declaration=True)
     feed = {"version": "https://jsonfeed.org/version/1.1", "title": TITLE,
             "home_page_url": BASE, "feed_url": BASE + "feed.json", "items": entries}

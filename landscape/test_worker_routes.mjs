@@ -48,3 +48,10 @@ test('every Legislative Intelligence issue resolves within the existing Labs acc
     }
   }
 });
+
+test('admin resolves with or without slash', async () => {
+  for (const path of ['/landscape-reports/admin','/landscape-reports/admin/','/landscape-reports/admin/index.html']) {
+    assert.equal((await routed(path)).pathname, '/landscape-reports/admin/index.html');
+  }
+  assert.ok(existsSync(new URL('landscape-reports/admin/index.html',publicDir)));
+});
