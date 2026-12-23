@@ -18,6 +18,7 @@ jobs:
           PYTHONDONTWRITEBYTECODE=1 python3 landscape/build.py
           python3 landscape/check_assets.py
           python3 -m unittest discover -s landscape -p test_admin.py
+          python3 -m unittest discover -s landscape -p test_source_monitor.py
           python3 -m unittest discover -s landscape -p test_executive.py
           node --test landscape/test_worker_routes.mjs landscape/test_archive_filter.mjs landscape/test_admin_freshness.mjs
           git diff --exit-code -- public/landscape-reports

@@ -29,3 +29,13 @@ test('rollup health reflects actual underlying publication freshness and coverag
   assert.equal(dependencyHealth([{health:'partial',freshness:'Fresh'}]),'dependency_warning');
   assert.equal(dependencyHealth([{health:'unverified',freshness:'Fresh'}]),'unverified');
 });
+
+test('source freshness can be unverified, unscheduled, exempt or stale independently',()=>{
+  assert.equal(admin.sourceFreshness('',8,16,false,'2026-12-23').label,'Unverified');
+  assert.equal(admin.sourceFreshness('',-1,-1,false,'2026-12-23').label,'Not scheduled');
+  assert.equal(admin.sourceFreshness('',0,0,false,'2026-12-23').label,'As needed');
+  assert.equal(admin.sourceFreshness('2026-12-01',8,16,false,'2026-12-23').label,'Rotten');
+  assert.equal(admin.sourceAttention('good','Stale'),true);
+  assert.equal(admin.sourceAttention('warning','Fresh'),true);
+  assert.equal(admin.sourceAttention('neutral','Unverified'),false);
+});

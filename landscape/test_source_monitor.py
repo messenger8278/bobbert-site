@@ -1,0 +1,52 @@
+import unittest
+from build import read_issues, report_type
+from admin_view import sources_for, render_admin
+from source_monitor import registry, day_stamp
+
+class SourceMonitorTests(unittest.TestCase):
+    def setUp(self):
+        self.issues=read_issues()
+        self.rows={row["key"]:row for row in registry(self.issues,report_type,sources_for)}
+
+    def test_provider_dedup_and_reports(self):
+        vipc=self.rows["vipc"]
+        self.assertEqual(set(vipc["reports"]),{"nofo","startup"})
+        self.assertGreaterEqual(len(vipc["links"]),2)
+        self.assertEqual(vipc["health"],"unverified")
+        self.assertEqual(vipc["success"],"")
+        bls=self.rows["bls-qcew"]
+        self.assertEqual(bls["health"],"healthy")
+        self.assertEqual(bls["policy"],"monthly")
+        self.assertGreaterEqual(len(bls["links"]),6)
+        self.assertTrue(bls["success"])
+
+    def test_job_coverage_and_no_false_success(self):
+        r=self.rows["jobs:https://jobs.rbtc.tech/jobs"]
+        self.assertEqual(r["health"],"partial")
+        self.assertTrue(r["success"])
+        self.assertEqual(r["policy"],"weekly")
+        f=self.rows["jobs:https://jobs.get2knownoke.com/jobs"]
+        self.assertEqual(f["health"],"feed_required")
+        self.assertFalse(f["success"])
+        self.assertFalse(f["attempt"])
+        d=self.rows["jobs:https://newrivervalleyva.org/work/jobs"]
+        self.assertEqual(d["policy"],"unscheduled")
+        self.assertFalse(d["success"])
+
+    def test_calendar_and_private_source_exemption(self):
+        self.assertEqual(self.rows["novi-calendar"]["health"],"healthy")
+        self.assertEqual(self.rows["novi-calendar"]["method"],"Read-only API")
+        self.assertEqual(self.rows["legislative-email"]["policy"],"as_needed")
+        self.assertEqual(day_stamp("2026-12-23T02:00:00Z"),"2026-12-22")
+
+    def test_render(self):
+        html=render_admin(self.issues,report_type)
+        self.assertIn("Used in Reports",html)
+        self.assertIn('href="#admin-report-employment"',html)
+        self.assertEqual(html.count('class="admin-source-row"'),len(self.rows))
+        self.assertEqual(html.count('class="admin-source-detail"'),len(self.rows))
+        self.assertNotIn("2capconsulting",html.lower())
+        self.assertIn('<span class="admin-badge good">Rollup</span>',html)
+
+if __name__ == "__main__":
+    unittest.main()

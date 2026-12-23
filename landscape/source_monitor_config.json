@@ -1,0 +1,18 @@
+{
+  "cadences": {
+    "weekly": {"label": "Weekly", "stale": 8, "rotten": 16, "inclusive": false},
+    "monthly": {"label": "Monthly", "stale": 32, "rotten": 64, "inclusive": true},
+    "as_needed": {"label": "As needed", "stale": 0, "rotten": 0, "inclusive": false},
+    "unscheduled": {"label": "Not scheduled", "stale": null, "rotten": null, "inclusive": false}
+  },
+  "providers": [
+    {"id":"vipc","name":"Virginia Innovation Partnership Corporation (VIPC)","hosts":["vipc.org","virginiaipc.org"]},
+    {"id":"grants-gov","name":"Grants.gov","hosts":["grants.gov"]},
+    {"id":"nsf","name":"National Science Foundation","hosts":["nsf.gov"]},
+    {"id":"dol","name":"U.S. Department of Labor","hosts":["dol.gov"]},
+    {"id":"go-virginia-r2","name":"GO Virginia Region 2","hosts":["cece.vt.edu"],"path_prefix":"/GOVAR2"},
+    {"id":"vt-news","name":"Virginia Tech News","hosts":["news.vt.edu"]},
+    {"id":"bls-qcew","name":"BLS QCEW","hosts":["bls.gov"]}
+  ],
+  "source_policies": {}
+}

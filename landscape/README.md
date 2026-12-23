@@ -231,8 +231,33 @@ Novi limited-feed collection is Healthy because the six-week published outlook
 is by design. Research-driven NOFO and startup editions can include a reviewed
 top-level `source_health` value of `healthy`, `partial`, `failed` or
 `unverified`; absent assessments are explicitly Unverified, not failed.
-Executive source health checks the most recent edition actually included from
-each dependency family (not every historical edition); stale/rotten dependencies,
-missing required families, or coverage warnings trigger Dependency warning.
-Legislative Intelligence is excluded from that scoring. No automation schedule
+Executive Briefing displays a green Rollup badge. Its expanded dependency inventory
+shows the most recent edition actually included from each dependency family, with
+individual freshness and source health indicators. The rollup itself is not counted
+as a source health warning or an independently healthy report. Legislative Intelligence
+is exempt from freshness scoring. No automation schedule
 or live API connection is changed by this dashboard policy.
+
+### Source Health monitor
+
+The source table below the report monitor aggregates the latest approved
+direct source inventories, including configured jobs adapters even when omitted
+from an edition. It merges explicitly configured provider aliases (e.g.,
+VIPC and BLS QCEW), research links on the same publisher host, and independent
+job boards by endpoint. Each row links to dependent report monitor cards.
+Executive Briefing is an indirect rollup, not a separate collector.
+
+Source cadence defaults are independent of report cadence and can be overridden
+by stable source key in `source_monitor_config.json`. Current defaults are
+weekly for jobs, Novi and research, monthly for Mapper/SCC and QCEW, as-needed
+for legislative email, and unscheduled for referral directories and reference
+documents. Freshness uses the last recorded successful collection, including
+partial results, not the report edition date. Previous approved issues provide
+historical successful checks for current sources; a citation or batch snapshot
+timestamp by itself does not prove a collection attempt. Missing collection
+records are Unverified. Batch-level dates and count limitations remain explicit.
+
+Source rows expand to show provenance, collection dates, counts, and follow-up
+notes. Search, report/status filters, and sortable columns operate locally.
+No new API calls, collectors, credentials, private emails, or schedules are
+introduced; no raw private logs are published.

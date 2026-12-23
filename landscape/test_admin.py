@@ -6,7 +6,7 @@ class AdminTests(unittest.TestCase):
     def test_all_reports_and_real_job_inventory(self):
         issues = read_issues()
         result = render_admin(issues, report_type)
-        self.assertEqual(result.count('<details class="admin-report"'), 8)
+        self.assertEqual(result.count('class="admin-report"'), 8)
         job = next(i for _, _, i in issues if report_type(i) == "employment")
         rows = sources_for("employment", job)
         self.assertEqual(len(rows), len(job["employment"]["coverage"]))
@@ -41,6 +41,9 @@ class FreshnessAdminTests(unittest.TestCase):
         self.assertNotIn("Not instrumented", output)
         self.assertNotIn("Open latest report", output)
         self.assertIn("Rollup dependencies", output)
+        self.assertIn('data-kind="executive" data-health="rollup_summary" data-tone="good"',output)
+        self.assertIn('<span class="admin-badge good">Rollup</span>',output)
+        self.assertNotIn('>Dependency warning</span>',output)
         self.assertIn("Publication frequency follows the legislative calendar", output)
     def test_rollup_checks_latest_included_per_family(self):
         from admin_view import executive_dependencies, dependency_status

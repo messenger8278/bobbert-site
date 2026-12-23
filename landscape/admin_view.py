@@ -3,6 +3,7 @@ from html import escape
 from pathlib import Path
 import csv
 import json
+from source_monitor import render_source_monitor
 
 ROOT = Path(__file__).resolve().parent
 # Each report owns its own SLA. Weekly buffers are exceeded after 8/16 days;
@@ -30,7 +31,7 @@ STATUS = {
     "cited": ("Cited in edition", "neutral"), "snapshot": ("Snapshot recorded", "good"),
     "manual": ("External input", "neutral"), "rollup": ("Included in rollup", "neutral"),
     "disabled": ("Disabled", "neutral"), "healthy": ("Healthy", "good"),
-    "as_needed": ("As needed", "neutral"), "dependency_warning": ("Dependency warning", "warning"), "updated": ("Healthy", "good"),
+    "as_needed": ("As needed", "neutral"), "rollup_summary": ("Rollup", "good"), "dependency_warning": ("Dependency warning", "warning"), "updated": ("Healthy", "good"),
     "unchanged": ("Checked / unchanged", "good"),
     "unverified": ("Unverified", "neutral"), "baseline": ("Baseline only", "warning"),
 }
@@ -194,9 +195,10 @@ def render_admin(issues, report_type):
         day,slug,issue = editions[0]
         rows = sources_for(kind,issue)
         deps = executive_dependencies(issue, by_slug, report_type) if kind == "executive" else []
-        status = dependency_status(deps) if kind == "executive" else health_status(kind,issue,rows)
+        status = "rollup_summary" if kind == "executive" else health_status(kind,issue,rows)
         tone = STATUS.get(status, ("","neutral"))[1]
-        totals[tone] += 1
+        if status != "rollup_summary":
+            totals[tone] += 1
         rows.sort(key=lambda r: ({"bad":0,"warning":1,"neutral":2,"good":3}[STATUS.get(r["status"],("","neutral"))[1]],r["name"].casefold()))
         cells = []
         for r in rows:
@@ -215,7 +217,7 @@ def render_admin(issues, report_type):
                    issue.get("qcew",{}).get("monthly_checked") if kind == "qcew" else
                    issue.get("formations",{}).get("snapshot") if kind == "formations" else None)
         refresh_note = f'<small>Last recorded data refresh: {escape(refresh)}</small>' if refresh else ""
-        cards.append(f'<details class="admin-report" {freshness_attrs(kind, day.isoformat())} data-kind="{kind}" data-health="{status}" data-tone="{tone}">'
+        cards.append(f'<details id="admin-report-{kind}" class="admin-report" {freshness_attrs(kind, day.isoformat())} data-kind="{kind}" data-health="{status}" data-tone="{tone}">'
                      f'<summary><span class="admin-chevron" aria-hidden="true"></span><span class="admin-title"><strong>{escape(title)}</strong>'
                      f'<small>{escape(cadence)} · {len(rows)} sources · <a class="admin-edition" href="/landscape-reports/{slug}/">Last Published Edition</a> · {day:%B %d, %Y}</small>{refresh_note}</span>'
                      f'<span class="admin-indicator"><small>Freshness</small><span class="admin-freshness admin-badge neutral">{freshness}</span><small class="admin-age"></small></span>'
@@ -226,7 +228,7 @@ def render_admin(issues, report_type):
                      '<th>Snapshot / check</th><th>Records</th><th>Follow-up</th></tr></thead><tbody>'
                      + "".join(cells) + '</tbody></table></div>'
                      '<h3>Edition history</h3><ul class="admin-history">'+history+'</ul></div></details>')
-    return ('<link rel="stylesheet" href="/landscape-reports/admin.css?v=2">'
+    return ('<link rel="stylesheet" href="/landscape-reports/admin.css?v=3">'
             '<div class="admin-heading"><h1>Landscape Reports Admin</h1><a href="/landscape-reports/">All reports</a></div>'
             '<p class="intro">Source coverage and publication status from the latest approved report data.</p>'
             '<div class="admin-metrics">'
@@ -238,4 +240,4 @@ def render_admin(issues, report_type):
             'Source refresh dates are shown when recorded; no live job-run telemetry is implied.</p>'
             '<div class="admin-toolbar"><h2>Report monitor</h2><div><button type="button" id="admin-expand">Expand all</button> '
             '<button type="button" id="admin-collapse">Collapse all</button></div></div>'
-            + "".join(cards) + '<script src="/landscape-reports/admin.js?v=2" defer></script>')
+            + "".join(cards) + render_source_monitor(issues, report_type, sources_for, REPORTS, STATUS, badge) + '<script src="/landscape-reports/admin.js?v=4" defer></script>')
