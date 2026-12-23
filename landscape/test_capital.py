@@ -29,3 +29,11 @@ class CapitalTests(unittest.TestCase):
         self.assertNotIn("accession",str(self.d))
         self.assertEqual(POLICIES["capital"][3:],(32,64,True))
         self.assertEqual(health_status("capital",self.issue,sources_for("capital",self.issue)),"partial")
+
+    def test_readable_quarter_labels_and_collapsed_sources(self):
+        html=render_capital(self.d)
+        self.assertIn("2021 Q4–2026 Q3", html)
+        self.assertNotRegex(html, r"\b\d{4}Q[1-4]\b")
+        self.assertIn('<details class="capital-sources"><summary>Sources and methodology</summary>',html)
+        self.assertIn("2026 Q3",self.issue["summary"])
+        self.assertIn("2021 Q4–2026 Q3",sources_for("capital",self.issue)[0]["note"])

@@ -9,6 +9,7 @@ import sys
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from form_d import audit, county_lookup, REGION2, SOURCE, DOCS
+from labels import display_quarters
 
 CENSUS = "https://geocoding.geo.census.gov/geocoder/Geocoding_Services_API.html"
 TECH = {"Other Technology","Computers","Telecommunications","Biotechnology","Pharmaceuticals","Manufacturing"}
@@ -60,7 +61,7 @@ def prepare(root, day):
               sources=[dict(name="SEC Form D quarterly datasets",url=SOURCE),dict(name="SEC Form D data dictionary",url=DOCS),
                        dict(name="U.S. Census Geocoding Services",url=CENSUS)])
     return dict(report_type="capital",title="Capital Intelligence Briefing",
-        summary=f"{va['notices']:,} new Virginia offering notices; {region['notices']:,} identified in Region 2 over {a['period']}. Latest released archive: {quarters[-1]}.",
+        summary=f"{va['notices']:,} new Virginia offering notices; {region['notices']:,} identified in Region 2 over {display_quarters(a['period'])}. Latest released archive: {display_quarters(quarters[-1])}.",
         lead="Regional and statewide intelligence on private securities offerings, based on public SEC Form D notices and Census county matching. The inaugural edition establishes a historical baseline rather than a live deal-flow list.",
         source_health="partial" if data["unmatched"] else "healthy",items=[],capital=data)
 

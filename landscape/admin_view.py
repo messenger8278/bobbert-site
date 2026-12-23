@@ -4,6 +4,7 @@ from pathlib import Path
 import csv
 import json
 from source_monitor import render_source_monitor
+from capital.labels import display_quarters
 
 ROOT = Path(__file__).resolve().parent
 # Each report owns its own SLA. Weekly buffers are exceeded after 8/16 days;
@@ -71,7 +72,7 @@ def sources_for(kind, issue):
         d = issue["capital"]
         return [
             source("SEC Form D quarterly archives",d["sources"][0]["url"],"collected","Quarterly ZIP / TSV",d["sec_checked"],d["va"]["filings"],
-                   f"Archive coverage: {d['period']}; incremental EDGAR feed not yet implemented."),
+                   f"Archive coverage: {display_quarters(d['period'])}; incremental EDGAR feed not yet implemented."),
             source("U.S. Census Geocoder",d["sources"][2]["url"],"partial" if d["unmatched"] else "collected","Batch geocoding API",d["census_checked"],d["matched"],
                    f"{d['unmatched']:,} statewide filings unmatched; results use current geography and exact matches only."),
         ]

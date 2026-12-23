@@ -4,6 +4,7 @@ from html import escape
 from urllib.parse import urlsplit
 import re
 from qcew_monthly import FIPS
+from capital.labels import display_quarters
 
 CATS={"other_issuer":"Other specified issuers","investment_fund":"Pooled investment funds","real_estate":"Real estate","unspecified":"Unspecified / other"}
 def validate_capital(d):
@@ -60,12 +61,12 @@ def render_capital(d):
     v,r=d["va"],d["region"]
     latest=d["quarters"][-1]
     rate=d["matched"]/v["filings"] if v["filings"] else 0
-    out=['<link rel="stylesheet" href="/landscape-reports/employment.css?v=1"><link rel="stylesheet" href="/landscape-reports/capital.css?v=1">',
-         f'<section class="block"><h2>Five-year baseline | {escape(d["period"])}</h2><div class="employment-metrics">']
+    out=['<link rel="stylesheet" href="/landscape-reports/employment.css?v=1"><link rel="stylesheet" href="/landscape-reports/capital.css?v=2">',
+         f'<section class="block"><h2>Five-year baseline | {escape(display_quarters(d["period"]))}</h2><div class="employment-metrics">']
     for label,n in [("Virginia new notices",v["notices"]),("Region 2 matched new notices",r["notices"]),("Region 2 matched issuers",r["issuers"]),("Region 2 selected-sector notices",r["tech"]["notices"])]:
         out.append(f'<div><strong>{n:,}</strong><span>{escape(label)}</span></div>')
     out.append(f'</div><p><strong>Geographic coverage:</strong> {d["matched"]:,} of {v["filings"]:,} Virginia filings matched to a county or independent city ({rate:.1%}); {d["unmatched"]:,} remain unresolved statewide. Region 2 counts are identified filings only, not complete regional totals.</p></section>')
-    out.append(f'<section class="block"><h2>Latest released quarter | {escape(d["latest_quarter"])}</h2>'
+    out.append(f'<section class="block"><h2>Latest released quarter | {escape(display_quarters(d["latest_quarter"]))}</h2>'
                f'<p>{latest["va"]["notices"]:,} new statewide notices and {latest["va"]["amendments"]:,} amendments; '
                f'{latest["region"]["notices"]:,} identified new notices and {latest["region"]["amendments"]:,} amendments in Region 2. '
                'The quarterly archive does not cover the current month. An incremental EDGAR feed is not yet implemented.</p>')
@@ -76,11 +77,11 @@ def render_capital(d):
         out.append(f'<div class="capital-chart"><h3>{label} — new notices</h3>')
         for q in recent:
             n=q[key]["notices"]
-            out.append(f'<div class="capital-bar-row"><span>{escape(q["period"])}</span><span class="capital-track" aria-hidden="true"><span style="width:{100*n/mx:.2f}%"></span></span><strong>{n:,}</strong></div>')
+            out.append(f'<div class="capital-bar-row"><span>{escape(display_quarters(q["period"]))}</span><span class="capital-track" aria-hidden="true"><span style="width:{100*n/mx:.2f}%"></span></span><strong>{n:,}</strong></div>')
         out.append('</div>')
     out.append('</div><p class="sources">The two series use independent horizontal scales; compare changes within each geography.</p><details class="capital-history"><summary>View all quarterly observations</summary>')
     out.append(table(["Quarter","Virginia new notices","VA amendments","Region 2 new notices","Region 2 amendments"],
-         [(q["period"],f'{q["va"]["notices"]:,}',f'{q["va"]["amendments"]:,}',f'{q["region"]["notices"]:,}',f'{q["region"]["amendments"]:,}') for q in reversed(d["quarters"])],"Quarterly filing activity"))
+         [(display_quarters(q["period"]),f'{q["va"]["notices"]:,}',f'{q["va"]["amendments"]:,}',f'{q["region"]["notices"]:,}',f'{q["region"]["amendments"]:,}') for q in reversed(d["quarters"])],"Quarterly filing activity"))
     out.append('</details></section><section class="block"><h2>Capital activity by issuer classification</h2><p>Initial notices only. Dollar values are reported amounts sold at the first notice, not final proceeds or net capital flows. Amounts for pooled funds may include capital managed outside Virginia.</p>')
     out.append(table(["Classification","VA new notices","VA initially reported sold","Region 2 new notices","Region 2 initially reported sold"],
           [(label,f'{v["categories"][c]["notices"]:,}',fmt_money(v["categories"][c]["sold"]) if v["categories"][c]["sold_known"] else "—",
@@ -96,12 +97,12 @@ def render_capital(d):
     out.append('</section><section class="block"><h2>Region 2 locality distribution</h2><p>Exact Census address matches only. Zero means no matched filings in this snapshot, not confirmed absence of private offerings.</p>')
     out.append(table(["Locality","Matched filings","New notices","Amendments","Selected-sector notices"],
         [(FIPS[x["fips"]],x["filings"],x["notices"],x["amendments"],x["tech"]["notices"]) for x in sorted(d["localities"],key=lambda x:(-x["notices"],FIPS[x["fips"]]))],"Region 2 matched filing activity"))
-    out.append('</section><section class="block"><h2>Sources and methodology</h2><p>Form D is a notice of an exempt securities offering, not proof of a completed raise or a current investment opportunity. '
+    out.append('</section><section class="block"><details class="capital-sources"><summary>Sources and methodology</summary><p>Form D is a notice of an exempt securities offering, not proof of a completed raise or a current investment opportunity. '
                'Amounts reported on amendments are cumulative; they are counted as filings but not added to initial notice dollar totals. '
                'The reporting address is the primary issuer address, not the investor location or evidence of where proceeds were deployed. '
                'Distinct issuer counts use SEC CIKs. Current Census TIGER address-range matches are approximate and may not reflect historical boundaries. '
                'No fundraising recommendations or issuer contact details are included.</p>')
     out.append(f'<p>SEC archive index checked {escape(d["sec_checked"][:10])}; Census results recorded {escape(d["census_checked"][:10])}. '
                f'{d["archive_count"]} quarterly archives; geocoder benchmark {escape(d["census_benchmark"])} / {escape(d["census_vintage"])}.</p>')
-    out.append('<p class="sources">'+ " · ".join(f'<a href="{escape(s["url"],quote=True)}">{escape(s["name"])}</a>' for s in d["sources"])+'</p></section>')
+    out.append('<p class="sources">'+ " · ".join(f'<a href="{escape(s["url"],quote=True)}">{escape(s["name"])}</a>' for s in d["sources"])+'</p></details></section>')
     return "".join(out)
