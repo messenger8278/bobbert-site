@@ -6,6 +6,7 @@ from datetime import date
 from urllib.parse import urlsplit
 import re
 from qcew_monthly import FIPS
+from capital.labels import display_quarters
 
 E=lambda v: escape(str(v),quote=True)
 def money(v):
@@ -14,54 +15,60 @@ def money(v):
 def validate_transactions(t):
     if t["limit"]!=100:
         raise ValueError("Expected top 100 transaction limit")
-    for k in ("va_eligible","region_eligible","unresolved_amendments","ambiguous_chains"):
+    if not re.fullmatch(r"\d{4}Q[1-4]",t["quarter"] or ""): raise ValueError("Missing ranking quarter")
+    for k in ("va_eligible","region_eligible","unresolved_amendments","ambiguous_chains","unknown_prior","no_positive_change"):
         if type(t[k]) is not int or t[k]<0: raise ValueError("Invalid transaction coverage")
     for key in ("va","region"):
         rows=t[key]
         if len(rows)!=min(t["limit"],t[key+"_eligible"]) or len({r["url"] for r in rows})!=len(rows):
             raise ValueError("Incorrect ranking coverage")
-        if [r["sold"] for r in rows]!=sorted((r["sold"] for r in rows),reverse=True):
+        if [r["quarter_increase"] for r in rows]!=sorted((r["quarter_increase"] for r in rows),reverse=True):
             raise ValueError("Unsorted offering ranking")
         for r in rows:
             if type(r["sold"]) is not int or r["sold"]<=0 or (r["offered"] is not None and (type(r["offered"]) is not int or r["offered"]<0)):
                 raise ValueError("Invalid offering amount")
+            if type(r["quarter_increase"]) is not int or r["quarter_increase"]<=0 or type(r["prior_sold"]) is not int or r["prior_sold"]<0 or r["sold"]-r["prior_sold"]!=r["quarter_increase"]:
+                raise ValueError("Invalid quarterly reported sales increase")
+            filed=date.fromisoformat(r["filed"])
+            if f"{filed.year}Q{(filed.month-1)//3+1}"!=t["quarter"]: raise ValueError("Transaction outside edition quarter")
             if key=="region" and r["county"] not in FIPS: raise ValueError("Invalid Region 2 ranking geography")
             if not r["issuer"].strip() or r["form"] not in {"D","D/A"}: raise ValueError("Invalid offering")
             if date.fromisoformat(r["initial_date"])>date.fromisoformat(r["filed"]): raise ValueError("Invalid amendment dates")
             link=urlsplit(r["url"])
             if link.scheme!="https" or link.netloc!="www.sec.gov" or not re.fullmatch(r"/Archives/edgar/data/\d+/\d{18}/\d{10}-\d{2}-\d{6}-index\.htm",link.path):
                 raise ValueError("Invalid SEC link")
-            if set(r)!={"issuer","sector","city","county","initial_date","filed","sold","offered","form","securities","investors","url"}:
+            if set(r)!={"issuer","sector","city","county","initial_date","filed","sold","quarter_increase","prior_sold","offered","form","securities","investors","url"}:
                 raise ValueError("Unexpected transaction public fields")
             if not isinstance(r["securities"],list) or (r["investors"] is not None and (type(r["investors"]) is not int or r["investors"]<0)): raise ValueError("Invalid offering terms")
 
 def rank_table(rows,region):
-    if not rows: return '<p>No qualifying reported securities sales in this snapshot.</p>'
+    if not rows: return '<p>No qualifying positive reported securities-sales changes identified in the covered quarter. This does not establish that no investments occurred.</p>'
     body=[]
     for n,r in enumerate(rows,1):
         locality=FIPS[r["county"]] if region else r["city"]
         body.append(f'<tr><td>{n}</td><th scope="row"><a href="{E(r["url"])}">{E(r["issuer"])}</a></th>'
-          f'<td>{E(locality or "Not reported")}</td><td>{E(r["sector"])}</td><td>{money(r["sold"])}</td><td>{money(r["offered"])}</td>'
+          f'<td>{E(locality or "Not reported")}</td><td>{E(r["sector"])}</td><td>{money(r["quarter_increase"])}</td><td>{money(r["sold"])}</td><td>{money(r["offered"])}</td>'
           f'<td>{E(", ".join(r["securities"]) or "Not specified")}</td>'
           f'<td>{E(r["filed"])}<small class="capital-filing-type">{E("Amended notice" if r["form"]=="D/A" else "Initial notice")}</small></td>'
           f'<td>{r["investors"] if r["investors"] is not None else "—"}</td></tr>')
     return ('<div class="table-scroll capital-rank-table" tabindex="0" role="region" aria-label="Ranked reported securities sales"><table><thead><tr>'
-        '<th>Rank</th><th>Issuer / SEC filing</th><th>Locality</th><th>Industry</th><th>Reported sold</th><th>Offering amount</th><th>Security type</th><th>Latest filing</th><th>Reported investors</th></tr></thead><tbody>'
+        '<th>Rank</th><th>Issuer / SEC filing</th><th>Locality</th><th>Industry</th><th>Newly reported sold in quarter</th><th>Cumulative reported sold</th><th>Offering amount</th><th>Security type</th><th>Latest filing</th><th>Reported investors</th></tr></thead><tbody>'
         +"".join(body)+'</tbody></table></div>')
 
-def render_transactions(t,period):
+def render_transactions(t,quarter_data):
     validate_transactions(t)
     return ('<section class="block"><h2>Significant Capital Transactions</h2>'
-        f'<p><strong>Coverage: {E(period)}.</strong> Ranked by the most recent reported amount of securities sold per complete observed offering chain, not cash received or independently verified closing amounts. '
+        f'<p><strong>Coverage: {E(display_quarters(t["quarter"]))} only.</strong> Ranked by the positive change in reported securities sold during the edition quarter: the latest in-quarter filing minus the most recent pre-quarter filing (or zero for a new offering). These are reported changes, not cash received during the quarter or independently verified closing amounts. '
         'Includes specified issuers outside identified pooled funds and real estate; these are not necessarily venture deals. '
         'Amounts and investors are self-reported. An issuer can appear more than once for separate offerings. Click an issuer to inspect its SEC filing.</p>'
         f'<details class="capital-transaction-list" open><summary>Region 2 | {len(t["region"])} of {t["region_eligible"]} eligible offerings</summary>'
-        '<p>Exact locality match on the latest filing. Unresolved addresses are not included in this regional ranking.</p>'
+        '<p>Exact locality match on the latest filing. Unresolved addresses are not included in this regional ranking. '
+        f'{quarter_data["region"]["filings"]} matched filing records in the quarter, including {quarter_data["region"]["notices"]} initial notices and {quarter_data["region"]["amendments"]} amendments across all issuer categories.</p>'
         +rank_table(t["region"],True)+'</details>'
         f'<details class="capital-transaction-list"><summary>Virginia | Top {len(t["va"])} of {t["va_eligible"]:,} eligible offerings</summary>'
         +rank_table(t["va"],False)+'</details>'
         f'<p class="sources">{t["unresolved_amendments"]:,} amendments could not be linked to an initial notice in the captured archive; '
-        f'{t["ambiguous_chains"]:,} offering chains had competing terminal filings. Those unresolved records are excluded from these rankings. The historical aggregate tables retain their initial-notice methodology.</p></section>')
+        f'{t["ambiguous_chains"]:,} offering chains with activity in the quarter had competing terminal filings. {t["unknown_prior"]:,} otherwise eligible chains had unknown reported amounts and {t["no_positive_change"]:,} reported no positive increase. These are excluded. Counts are statewide; historical aggregate tables retain their initial-notice methodology.</p></section>')
 
 def render_locality_map(rows):
     geo=json.loads(Path(__file__).with_name("formation-boundaries.json").read_text())

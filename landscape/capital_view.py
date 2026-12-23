@@ -46,6 +46,7 @@ def validate_capital(d):
         raise ValueError("Sector totals mismatch")
     if "transactions" in d:
         validate_transactions(d["transactions"])
+        if d["transactions"]["quarter"]!=d["latest_quarter"]: raise ValueError("Investor transaction quarter mismatch")
     for k in ("sec_checked","census_checked"):
         if not datetime.fromisoformat(d[k]).tzinfo: raise ValueError("Source check must be timezone-aware")
     if len(d["sources"])<2 or any(urlsplit(s["url"]).scheme!="https" or not s["name"].strip() for s in d["sources"]):
@@ -100,13 +101,13 @@ def render_capital(d):
     out.append(table(["Sector","Virginia new notices","Region 2 matched new notices"],[(s["sector"],s["va"],s["region"]) for s in sorted(d["sectors"],key=lambda s:-s["va"])],"Selected sector activity"))
     out.append("</section>")
     if "transactions" in d:
-        out.append(render_transactions(d["transactions"],display_quarters(d["period"])))
+        out.append(render_transactions(d["transactions"],latest))
     out.append('<section class="block"><details class="capital-localities" open><summary>Investments by Locality</summary><p>Exact Census address matches only. Zero means no matched filings in this snapshot, not confirmed absence of private offerings.</p>')
     out.append(render_locality_map(d["localities"]))
     out.append(table(["Locality","Matched filings","New notices","Amendments","Selected-sector notices","Initially reported sold"],
         [(FIPS[x["fips"]],x["filings"],x["notices"],x["amendments"],x["tech"]["notices"],fmt_money(sum(c["sold"] for c in x["categories"].values())) if any(c["sold_known"] for c in x["categories"].values()) else "—") for x in sorted(d["localities"],key=lambda x:(-x["notices"],FIPS[x["fips"]]))],"Region 2 matched filing activity"))
     out.append('</details></section><section class="block"><details class="capital-sources"><summary>Sources and methodology</summary><p>Form D is a notice of an exempt securities offering, not proof of a completed raise or a current investment opportunity. '
-               'Amounts reported on amendments are cumulative; they are counted as filings but not added to initial notice dollar totals. Ranked transactions instead use only the last unambiguous filing in each complete observed amendment chain. '
+               'Amounts reported on amendments are cumulative; they are counted as filings but not added to initial notice dollar totals. Quarterly transaction rankings use the change between the last unambiguous filing in the quarter and the last filing before the quarter in each complete observed chain (zero baseline for new offerings). '
                'The reporting address is the primary issuer address, not the investor location or evidence of where proceeds were deployed. '
                'Distinct issuer counts use SEC CIKs. Current Census TIGER address-range matches are approximate and may not reflect historical boundaries. '
                'No fundraising recommendations or issuer contact details are included.</p>')

@@ -24,3 +24,18 @@ class TransactionsTests(unittest.TestCase):
         self.assertEqual(result["va"],[])
         self.assertEqual(result["unresolved_amendments"],1)
         self.assertEqual(result["ambiguous_chains"],1)
+
+    def test_quarterly_rank_uses_prior_baseline_and_excludes_future(self):
+        a=row(1,sold=100,day="2025-03-15")
+        b=row(2,"D/A",a["accession"],200,"2025-04-01")
+        c=row(3,"D/A",b["accession"],250,"2025-06-01")
+        future=row(4,"D/A",c["accession"],400,"2025-07-01")
+        new=row(5,sold=80,day="2025-04-03")
+        old=row(6,sold=500,day="2025-01-01")
+        unchanged=row(7,"D/A",old["accession"],500,"2025-05-01")
+        result=rank([a,b,c,future,new,old,unchanged],{c["accession"]:"51770"},{},quarter="2025Q2")
+        self.assertEqual([r["quarter_increase"] for r in result["va"]],[150,80])
+        self.assertEqual(result["va"][0]["sold"],250)
+        self.assertEqual(result["va"][0]["prior_sold"],100)
+        self.assertEqual(result["no_positive_change"],1)
+        self.assertEqual(result["region_eligible"],1)

@@ -61,4 +61,4 @@ existing SEC ZIP files, retaining the prior source check timestamp when the arch
 hashes and period match. It also correctly classifies Form D's Commercial and
 Residential industry codes as real estate. This updates private data only.
 
-The Investor Digest also publishes top 100 qualifying statewide offerings (and up to 100 verified Region 2 offerings) using only public selected fields. A complete initial-notice chain with an unambiguous terminal filing is required; never add cumulative amendment amounts together. Savings and estimates are not verified final proceeds. Raw addresses stay outside the repository.
+The Investor Digest also publishes top 100 qualifying statewide offerings (and up to 100 verified Region 2 offerings) for the covered quarter using only public selected fields. A complete initial-notice chain with an unambiguous terminal filing is required; never add cumulative amendment amounts together. Rank positive changes relative to the pre-quarter cumulative amount; use zero as baseline for new offerings and exclude unknown or nonpositive changes. Savings and estimates are not verified final proceeds. Raw addresses stay outside the repository.

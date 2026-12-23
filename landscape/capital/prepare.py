@@ -55,7 +55,7 @@ def prepare(root, day):
     loc=[dict(fips=c,**stats([r for r in regional if counties[r["accession"]]==c])) for c in sorted(REGION2)]
     sectors=[dict(sector=s,va=sum(r["form"]=="D" and r["category"]=="other_issuer" and r["sector"]==s for r in rows),
                   region=sum(r["form"]=="D" and r["category"]=="other_issuer" and r["sector"]==s for r in regional)) for s in sorted(TECH)]
-    ranked=rank(rows,counties,load_terms(root,a["archives"],acc))
+    ranked=rank(rows,counties,load_terms(root,a["archives"],acc),quarter=quarters[-1])
     data=dict(transactions=ranked,period=a["period"],latest_quarter=quarters[-1],archive_count=len(quarters),va=va,region=region,
               matched=len(counties),unmatched=len(rows)-len(counties),quarters=periods,localities=loc,sectors=sectors,
               sec_checked=a["source_checked_at"],census_checked=g["response_recorded_at"],
