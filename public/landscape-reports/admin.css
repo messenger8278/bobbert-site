@@ -56,3 +56,7 @@
 .admin-report{scroll-margin-top:20px}
 .admin-source-table a{overflow-wrap:anywhere}
 @media(max-width:760px){.admin-source-filters{grid-template-columns:1fr}.admin-source-monitor{margin-top:28px}}
+
+.admin-body .admin-capital-ops{min-width:0}
+.admin-capital-ops th{width:38%;white-space:normal}
+.admin-capital-ops td{overflow-wrap:anywhere}

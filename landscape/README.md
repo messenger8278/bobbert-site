@@ -265,8 +265,8 @@ introduced; no raw private logs are published.
 ## Investor Digest
 
 Quarterly edition with planned weekly EDGAR supplements and separate quarterly archive and batch geocoding source
-monitoring. See [capital/README.md](capital/README.md) for the private pipeline.
-The first edition is an aggregate-only historical baseline. Prepare and review
+monitoring. The admin report card records archive coverage, publication quarter, geographic match rate, ranked offering coverage, and available locality views. The source registry distinguishes the quarterly archive, planned incremental EDGAR input, Census batch geocoder, SEC schema reference, and the shared TIGERweb boundary asset. Reference assets are unscheduled; the weekly EDGAR input displays Not implemented / Not scheduled until a real collector is installed. No weekly timestamps are inferred from quarterly data. See [capital/README.md](capital/README.md) for the private pipeline.
+The first edition combines a historical baseline with quarterly transaction rankings and interactive locality summaries. Prepare and review
 a new dated issue from the private data folder:
 
 ```sh

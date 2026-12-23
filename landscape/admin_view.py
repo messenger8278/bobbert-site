@@ -13,7 +13,7 @@ REPORTS = [
     ("nofo", "NOFO Briefing", "Weekly", 8, 16, False),
     ("startup", "Startup Briefing", "Weekly", 8, 16, False),
     ("formations", "Business Formation Briefing", "Monthly", 32, 64, True),
-    ("capital", "Investor Digest", "Quarterly", 96, 192, True),
+    ("capital", "Investor Digest", "Quarterly · weekly supplement planned", 96, 192, True),
     ("employment", "Jobs Report | Region 2", "Weekly", 8, 16, False),
     ("qcew", "Employment Growth | QCEW", "Monthly", 32, 64, True),
     ("events", "Regional Ecosystem Events", "Weekly", 8, 16, False),
@@ -24,6 +24,7 @@ POLICIES = {r[0]: r for r in REPORTS}
 LEGISLATIVE_NOTE = ("Publication frequency follows the legislative calendar and the emergence "
                     "of policy developments relevant to our regional ecosystem.")
 STATUS = {
+    "pending": ("Not implemented", "warning"), "reference": ("Reference only", "neutral"),
     "partial": ("Partial coverage", "warning"), "imported": ("Imported", "good"),
     "collected": ("Collected", "good"), "feed_required": ("Feed required", "warning"),
     "permission_required": ("Permission required", "warning"),
@@ -39,6 +40,12 @@ STATUS = {
 }
 def source(name, url="", status="unknown", method="", checked="", count=None, note=""):
     return dict(name=name, url=url, status=status, method=method, checked=checked, count=count, note=note)
+
+def boundary_source():
+    geometry=json.loads((ROOT / "formation-boundaries.json").read_text())
+    return source("Census TIGERweb locality boundaries", "https://tigerweb.geo.census.gov/", "reference",
+                  "Bundled map geometry", count=len(geometry["paths"]),
+                  note=f'{geometry["source"]}. Shared map layer; no live boundary refresh or collection timestamp is recorded.')
 
 def sources_for(kind, issue):
     if kind == "employment":
@@ -70,11 +77,18 @@ def sources_for(kind, issue):
                        note="No independent collection timestamp is recorded.")]
     if kind == "capital":
         d = issue["capital"]
+        rate = d["matched"]/d["va"]["filings"] if d["va"]["filings"] else 0
         return [
             source("SEC Form D quarterly archives",d["sources"][0]["url"],"collected","Quarterly ZIP / TSV",d["sec_checked"],d["va"]["filings"],
-                   f"Archive coverage: {display_quarters(d['period'])}; incremental EDGAR feed not yet implemented."),
+                   f"Archive coverage: {display_quarters(d['period'])}; {d['archive_count']} published quarters. Virginia filings; a cached replay is not a new check."),
+            source("SEC EDGAR incremental filings","https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data",
+                   "pending","Daily/full filing index + Form D filings",
+                   note="Planned weekly supplement: collect new Form D and D/A filings, deduplicate against the quarterly archive, resolve amendment chains and geocode new addresses. No collector or recurring job is installed."),
             source("U.S. Census Geocoder",d["sources"][2]["url"],"partial" if d["unmatched"] else "collected","Batch geocoding API",d["census_checked"],d["matched"],
-                   f"{d['unmatched']:,} statewide filings unmatched; results use current geography and exact matches only."),
+                   f"{d['matched']:,} of {d['va']['filings']:,} statewide filings matched ({rate:.1%}); {d['unmatched']:,} unresolved. {d['region']['filings']:,} matched Region 2 filings. Quarterly baseline; weekly matching of new filings is planned."),
+            source("SEC Form D data dictionary",d["sources"][1]["url"],"reference","Schema documentation",
+                   note="Reference for archive schema and reported amounts; no independent refresh schedule."),
+            boundary_source(),
         ]
     if kind == "qcew":
         q = issue["qcew"]
@@ -86,7 +100,8 @@ def sources_for(kind, issue):
         return [source("Membership Mapper","https://membership.bobbert.com/?layer=formations","snapshot",
                        "Reviewed Mapper export",d.get("snapshot",""),len(d.get("records",[]))),
                 source("Virginia SCC","https://cis.scc.virginia.gov/","cited","Upstream registry",
-                       note="Direct collection health is not recorded here.")]
+                       note="Direct collection health is not recorded here."),
+                boundary_source()]
     if kind == "legislative":
         return [source("Legislative correspondence",status="manual",method="Reviewed email",
                        note="No automated inbox telemetry is recorded.")]
@@ -120,6 +135,14 @@ def report_status(kind, issue, rows):
         return "collected" if rows and statuses <= {"collected","imported"} else "unknown"
     if kind == "events":
         return "healthy" if issue.get("event_coverage",{}).get("novi",{}).get("status") in {"partial","collected"} else issue.get("event_coverage",{}).get("novi",{}).get("status","not_collected")
+    if kind == "capital":
+        assessment = issue.get("source_health","unverified")
+        states={r["status"] for r in rows}
+        if assessment=="failed" or states & {"failed","error"}:
+            return "failed"
+        if assessment=="partial" or states & {"partial","pending","not_collected","not_run","needs_review"}:
+            return "partial"
+        return assessment if assessment in {"healthy","unverified"} else "unverified"
     if kind == "qcew":
         return issue["qcew"].get("status","unknown")
     if kind == "formations":
@@ -194,6 +217,35 @@ def render_dependencies(deps):
             '<table><thead><tr><th>Underlying report</th><th>Included edition</th><th>Freshness</th><th>Source health</th></tr></thead><tbody>'
             + "".join(rows) + '</tbody></table></div>')
 
+def render_capital_operations(d):
+    va=d["va"]["filings"]
+    rate=d["matched"]/va if va else 0
+    tx=d.get("transactions")
+    metrics=[
+        ("Archive coverage", f"{display_quarters(d['period'])} · {d['archive_count']} quarters"),
+        ("Edition quarter", display_quarters(d["latest_quarter"])),
+        ("Statewide filing records", f"{va:,}"),
+        ("Geographic match coverage", f"{d['matched']:,} / {va:,} ({rate:.1%}) · {d['unmatched']:,} unresolved"),
+        ("Matched Region 2 filing records", f"{d['region']['filings']:,}"),
+        ("Last SEC archive check", d["sec_checked"]),
+        ("Last recorded Census response", d["census_checked"]),
+    ]
+    if tx:
+        metrics.extend([
+            ("Quarterly transaction ranking", f"{tx['va_eligible']:,} statewide / {tx['region_eligible']:,} Region 2 eligible offerings"),
+            ("Unresolved / ambiguous amendment chains", f"{tx['unresolved_amendments']:,} unresolved amendments · {tx['ambiguous_chains']:,} ambiguous chains"),
+        ])
+    if d.get("locality_periods"):
+        metrics.append(("Locality views", " · ".join(label for key,label in (("5yr","5 yr"),("3yr","3 yr"),("1yr","1 yr (default)"),("6m","6 mo"),("3m","3 mo")) if key in d["locality_periods"])))
+    cells="".join(f'<tr><th scope="row">{escape(label)}</th><td>{escape(value)}</td></tr>' for label,value in metrics)
+    return ('<h3>Investor Digest operations</h3>'
+            '<p class="admin-notice"><strong>Quarterly edition:</strong> '
+            +badge("collected")+' Published baseline; freshness measured from the edition publication date (96/192 days). '
+            '<strong>Weekly supplement:</strong> '+badge("pending")+' No collection, publication or recurring job is recorded. '
+            'Planned weekly thresholds are greater than 8 and 16 days after the pipeline goes live.</p>'
+            '<div class="table-scroll" tabindex="0" role="region" aria-label="Investor Digest operational coverage"><table class="admin-capital-ops"><tbody>'+cells+'</tbody></table></div>'
+            '<p class="admin-notice">Coverage is measured from the approved publication snapshot, not live scheduler telemetry. The locality map and transaction rankings are derived outputs, not independent sources. Regional counts represent verified address matches only. Zero eligible regional transactions is not proof of zero regional investment.</p>')
+
 def render_admin(issues, report_type):
     cards = []
     totals = {"good":0,"warning":0,"neutral":0,"bad":0}
@@ -222,13 +274,14 @@ def render_admin(issues, report_type):
         history = "".join(f'<li><a href="/landscape-reports/{s}/">{d.isoformat()}</a></li>' for d,s,_ in editions[:12])
         freshness = "As needed" if not stale else "—"
         note = (f'<p class="admin-notice">{LEGISLATIVE_NOTE}</p>' if kind == "legislative" else
-                '<p class="admin-notice">Weekly digest supplement: pending EDGAR integration. No weekly collection or publication date is recorded yet. Quarterly edition freshness is measured independently; planned weekly supplement thresholds are greater than 8 and 16 days.</p>' if kind == "capital" else "")
+                render_capital_operations(issue["capital"]) if kind == "capital" else "")
         refresh = (issue.get("employment",{}).get("collected_at") if kind == "employment" else
                    issue.get("event_coverage",{}).get("novi",{}).get("checked_at") if kind == "events" else
                    issue.get("qcew",{}).get("monthly_checked") if kind == "qcew" else
                    issue.get("formations",{}).get("snapshot") if kind == "formations" else
                    issue.get("capital",{}).get("sec_checked") if kind == "capital" else None)
-        refresh_note = f'<small>Last recorded data refresh: {escape(refresh)}</small>' if refresh else ""
+        refresh_label = "Last SEC archive check" if kind == "capital" else "Last recorded data refresh"
+        refresh_note = f'<small>{refresh_label}: {escape(refresh)}</small>' if refresh else ""
         cards.append(f'<details id="admin-report-{kind}" class="admin-report" {freshness_attrs(kind, day.isoformat())} data-kind="{kind}" data-health="{status}" data-tone="{tone}">'
                      f'<summary><span class="admin-chevron" aria-hidden="true"></span><span class="admin-title"><strong>{escape(title)}</strong>'
                      f'<small>{escape(cadence)} · {len(rows)} sources · <a class="admin-edition" href="/landscape-reports/{slug}/">Last Published Edition</a> · {day:%B %d, %Y}</small>{refresh_note}</span>'
@@ -240,7 +293,7 @@ def render_admin(issues, report_type):
                      '<th>Snapshot / check</th><th>Records</th><th>Follow-up</th></tr></thead><tbody>'
                      + "".join(cells) + '</tbody></table></div>'
                      '<h3>Edition history</h3><ul class="admin-history">'+history+'</ul></div></details>')
-    return ('<link rel="stylesheet" href="/landscape-reports/admin.css?v=3">'
+    return ('<link rel="stylesheet" href="/landscape-reports/admin.css?v=4">'
             '<div class="admin-heading"><h1>Landscape Reports Admin</h1></div>'
             '<p class="intro">Source coverage and publication status from the latest approved report data.</p>'
             '<div class="admin-metrics">'

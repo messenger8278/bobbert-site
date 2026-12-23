@@ -16,7 +16,7 @@ GOOD = {"healthy","snapshot","collected","imported","updated","unchanged"}
 SUCCESS = GOOD | {"partial"}
 ATTEMPT = SUCCESS | {"failed","error"}
 PRIORITY = {"failed":5,"error":5,"partial":4,"feed_required":4,"permission_required":4,
-            "needs_review":4,"not_run":4,"not_collected":4,"unverified":3,
+            "needs_review":4,"pending":4,"not_run":4,"not_collected":4,"unverified":3,
             "unknown":2,"cited":1,"manual":1,"directory":1,"as_needed":1}
 
 def identity(row, kind):
@@ -25,8 +25,16 @@ def identity(row, kind):
     path = urlsplit(url).path
     if kind == "employment":
         return "jobs:"+url.rstrip("/"), row["name"]
+    if kind in {"capital","formations"} and row["name"] == "Census TIGERweb locality boundaries":
+        return "census-tigerweb", row["name"]
     if kind == "capital":
-        return ("sec-form-d", "SEC Form D quarterly archives") if host == "www.sec.gov" else ("census-geocoder", "U.S. Census Geocoder")
+        key = {
+            "SEC Form D quarterly archives":"sec-form-d",
+            "SEC EDGAR incremental filings":"sec-edgar",
+            "U.S. Census Geocoder":"census-geocoder",
+            "SEC Form D data dictionary":"sec-form-d-dictionary",
+        }[row["name"]]
+        return key,row["name"]
     if kind == "legislative":
         return "legislative-email", "Legislative correspondence"
     if kind == "events":
@@ -56,12 +64,19 @@ def method_policy(kind, row, key):
         return "Web scrape","weekly"
     if kind == "events":
         return ("Read-only API","weekly") if key == "novi-calendar" else ("Reviewed Slack inventory","weekly")
+    if key == "census-tigerweb":
+        return "Bundled map geometry","unscheduled"
     if kind == "formations":
         return ("Data snapshot import","monthly") if key == "mapper" else ("Upstream registry","monthly")
     if kind == "qcew":
         return ("Official CSV / API","monthly") if key == "bls-qcew" else ("Reference","unscheduled")
     if kind == "capital":
-        return ("Quarterly ZIP / TSV", "quarterly") if key == "sec-form-d" else ("Batch geocoding API", "quarterly")
+        return {
+            "sec-form-d":("Quarterly ZIP / TSV","quarterly"),
+            "sec-edgar":("Daily/full index + filing documents","weekly_planned"),
+            "census-geocoder":("Batch geocoding API","quarterly"),
+            "sec-form-d-dictionary":("Schema documentation","unscheduled"),
+        }[key]
     if kind == "legislative":
         return "Email / manual","as_needed"
     return "Research automation","weekly"
@@ -135,7 +150,7 @@ def registry(issues, report_type, sources_for):
         entries=[o for _,o in observations]
         # Actual result takes precedence over reference-only rows in the same
         # provider group; penalties from real outcomes are preserved.
-        actual=[o for o in entries if o["health"] not in {"unverified","as_needed","directory"}]
+        actual=[o for o in entries if o["health"] not in {"unverified","as_needed","directory","reference"}]
         chosen=max(actual or entries,key=lambda o:PRIORITY.get(o["health"],0))
         past=all_obs.get(key,[])
         latest_attempt=max((o["attempt"] for o in past),default="")

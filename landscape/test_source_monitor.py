@@ -49,10 +49,31 @@ class SourceMonitorTests(unittest.TestCase):
         latest=next(i["capital"] for _,_,i in self.issues if report_type(i)=="capital")
         self.assertEqual(census["count"],latest["matched"])
         self.assertTrue(census["success"])
+        edgar=self.rows["sec-edgar"]
+        self.assertEqual(edgar["reports"],["capital"])
+        self.assertEqual(edgar["health"],"pending")
+        self.assertEqual(edgar["policy"],"weekly_planned")
+        self.assertEqual(edgar["attempt"],"")
+        self.assertEqual(edgar["success"],"")
+        self.assertIsNone(edgar["count"])
+        dictionary=self.rows["sec-form-d-dictionary"]
+        self.assertEqual(dictionary["health"],"reference")
+        self.assertEqual(dictionary["policy"],"unscheduled")
+        self.assertFalse(dictionary["success"])
+        tiger=self.rows["census-tigerweb"]
+        self.assertEqual(set(tiger["reports"]),{"capital","formations"})
+        self.assertEqual(tiger["health"],"reference")
+        self.assertEqual(tiger["count"],18)
+        self.assertFalse(tiger["success"])
+        self.assertEqual(len([r for r in self.rows.values() if "capital" in r["reports"]]),5)
+
 
     def test_render(self):
         html=render_admin(self.issues,report_type)
         self.assertIn("Used in Reports",html)
+        self.assertIn('data-key="sec-edgar" data-date="" data-stale="-1" data-rotten="-1"',html)
+        self.assertIn("Weekly (planned)",html)
+        self.assertIn("Not implemented",html)
         self.assertIn('href="#admin-report-employment"',html)
         self.assertEqual(html.count('class="admin-source-row"'),len(self.rows))
         self.assertEqual(html.count('class="admin-source-detail"'),len(self.rows))

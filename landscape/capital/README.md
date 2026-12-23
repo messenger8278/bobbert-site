@@ -35,9 +35,10 @@ real estate and pooled investment funds are classified separately. Other issuers
 are not automatically venture-backed or technology businesses.
 
 Next: inspect counts and sectors, establish verified Region 2 address matching,
-then implement amendment-chain accounting and a reviewed monthly aggregate report.
-Register quarterly archive coverage and a separate monthly EDGAR incremental source
-in the source-health dashboard before scheduling. Do not mark a cached replay
+then implement amendment-chain accounting and a reviewed quarterly aggregate report.
+Quarterly archive coverage, Census matching, the planned weekly EDGAR incremental source,
+and reference assets are registered in the source-health dashboard. The weekly feed
+is not implemented or scheduled. Do not mark a cached replay
 as a successful fresh network collection.
 
 ## County matching

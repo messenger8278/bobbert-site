@@ -45,6 +45,22 @@ class FreshnessAdminTests(unittest.TestCase):
         self.assertIn('<span class="admin-badge good">Rollup</span>',output)
         self.assertNotIn('>Dependency warning</span>',output)
         self.assertIn("Publication frequency follows the legislative calendar", output)
+    def test_investor_digest_operations(self):
+        from admin_view import health_status
+        issues=read_issues()
+        issue=next(i for _,_,i in issues if report_type(i)=="capital")
+        rows=sources_for("capital",issue)
+        html=render_admin(issues,report_type)
+        self.assertIn('data-kind="capital" data-health="partial" data-tone="warning"',html)
+        self.assertIn("Investor Digest operations",html)
+        self.assertIn("2021 Q4–2026 Q3 · 20 quarters",html)
+        self.assertIn("2,968 / 3,727 (79.6%) · 759 unresolved",html)
+        self.assertIn("55 statewide / 0 Region 2 eligible offerings",html)
+        self.assertIn("1 yr (default)",html)
+        self.assertIn("No collection, publication or recurring job is recorded",html)
+        self.assertEqual(health_status("capital",{**issue,"source_health":"healthy"},rows),"partial")
+        self.assertEqual(health_status("capital",issue,[*rows,{"status":"failed"}]),"failed")
+
     def test_rollup_checks_latest_included_per_family(self):
         from admin_view import executive_dependencies, dependency_status
         issues = read_issues()
