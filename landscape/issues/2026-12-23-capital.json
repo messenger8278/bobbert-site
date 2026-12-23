@@ -2722,6 +2722,2064 @@
         "name": "U.S. Census Geocoding Services",
         "url": "https://geocoding.geo.census.gov/geocoder/Geocoding_Services_API.html"
       }
-    ]
+    ],
+    "transactions": {
+      "va": [
+        {
+          "issuer": "High Band Holdings, LLC",
+          "sector": "Telecommunications",
+          "city": "Alexandria",
+          "county": "51510",
+          "initial_date": "2022-03-23",
+          "filed": "2022-03-23",
+          "sold": 309250000,
+          "offered": null,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 29,
+          "url": "https://www.sec.gov/Archives/edgar/data/1917444/000156761922007403/0001567619-22-007403-index.htm"
+        },
+        {
+          "issuer": "NEXTNAV INC.",
+          "sector": "Other Technology",
+          "city": "RESTON",
+          "county": "51059",
+          "initial_date": "2025-04-07",
+          "filed": "2025-04-07",
+          "sold": 190000000,
+          "offered": 190000000,
+          "form": "D",
+          "securities": [
+            "Debt",
+            "Options/warrants",
+            "Underlying security"
+          ],
+          "investors": 15,
+          "url": "https://www.sec.gov/Archives/edgar/data/1865631/000089843225000244/0000898432-25-000244-index.htm"
+        },
+        {
+          "issuer": "AeroVironment Inc",
+          "sector": "Manufacturing",
+          "city": "ARLINGTON",
+          "county": "51013",
+          "initial_date": "2026-03-24",
+          "filed": "2026-03-24",
+          "sold": 157428188,
+          "offered": 157428188,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 21,
+          "url": "https://www.sec.gov/Archives/edgar/data/1368622/000136862226000001/0001368622-26-000001-index.htm"
+        },
+        {
+          "issuer": "BLUE RIDGE BANKSHARES, INC.",
+          "sector": "Commercial Banking",
+          "city": "Charlottesville",
+          "county": "51003",
+          "initial_date": "2024-04-16",
+          "filed": "2024-04-16",
+          "sold": 150000000,
+          "offered": 163852042,
+          "form": "D",
+          "securities": [
+            "Equity",
+            "Options/warrants",
+            "Underlying security"
+          ],
+          "investors": 46,
+          "url": "https://www.sec.gov/Archives/edgar/data/842717/000084271724000003/0000842717-24-000003-index.htm"
+        },
+        {
+          "issuer": "CSP Parent LLC",
+          "sector": "Other Banking and Financial Services",
+          "city": "RICHMOND",
+          "county": "51760",
+          "initial_date": "2025-06-11",
+          "filed": "2025-06-11",
+          "sold": 148389885,
+          "offered": 148389885,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 88,
+          "url": "https://www.sec.gov/Archives/edgar/data/2072028/000207202825000001/0002072028-25-000001-index.htm"
+        },
+        {
+          "issuer": "HawkEye 360, Inc.",
+          "sector": "Other Technology",
+          "city": "HERNDON",
+          "county": "51059",
+          "initial_date": "2021-11-18",
+          "filed": "2021-11-18",
+          "sold": 144999796,
+          "offered": 150769809,
+          "form": "D",
+          "securities": [
+            "Equity",
+            "Options/warrants",
+            "Underlying security"
+          ],
+          "investors": 38,
+          "url": "https://www.sec.gov/Archives/edgar/data/1750704/000175070421000003/0001750704-21-000003-index.htm"
+        },
+        {
+          "issuer": "Expel, Inc.",
+          "sector": "Other Technology",
+          "city": "Herndon",
+          "county": "51059",
+          "initial_date": "2022-02-01",
+          "filed": "2022-02-01",
+          "sold": 141299936,
+          "offered": 141299936,
+          "form": "D",
+          "securities": [
+            "Equity",
+            "Other"
+          ],
+          "investors": 10,
+          "url": "https://www.sec.gov/Archives/edgar/data/1684049/000168404922000001/0001684049-22-000001-index.htm"
+        },
+        {
+          "issuer": "Twenty Technologies, Inc.",
+          "sector": "Other Technology",
+          "city": "ARLINGTON",
+          "county": "51013",
+          "initial_date": "2026-09-25",
+          "filed": "2026-09-25",
+          "sold": 131314503,
+          "offered": 131499718,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 12,
+          "url": "https://www.sec.gov/Archives/edgar/data/2156358/000215635826000001/0002156358-26-000001-index.htm"
+        },
+        {
+          "issuer": "Interos Inc.",
+          "sector": "Other Technology",
+          "city": "ARLINGTON",
+          "county": "51013",
+          "initial_date": "2022-01-25",
+          "filed": "2022-01-25",
+          "sold": 126268886,
+          "offered": 126268886,
+          "form": "D",
+          "securities": [
+            "Equity",
+            "Underlying security",
+            "Other"
+          ],
+          "investors": 69,
+          "url": "https://www.sec.gov/Archives/edgar/data/1797513/000179751322000001/0001797513-22-000001-index.htm"
+        },
+        {
+          "issuer": "POWERUP TECHNOLOGY INC.",
+          "sector": "Other Technology",
+          "city": "VIENNA",
+          "county": "51059",
+          "initial_date": "2021-12-29",
+          "filed": "2021-12-29",
+          "sold": 125000000,
+          "offered": 125000000,
+          "form": "D/A",
+          "securities": [
+            "Equity",
+            "Other"
+          ],
+          "investors": 18,
+          "url": "https://www.sec.gov/Archives/edgar/data/1731898/000173189821000004/0001731898-21-000004-index.htm"
+        },
+        {
+          "issuer": "Quartermaster AI, Inc",
+          "sector": "Other Technology",
+          "city": "ARLINGTON",
+          "county": "51013",
+          "initial_date": "2026-09-29",
+          "filed": "2026-09-29",
+          "sold": 122649481,
+          "offered": 123649412,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 17,
+          "url": "https://www.sec.gov/Archives/edgar/data/2132947/000213294726000002/0002132947-26-000002-index.htm"
+        },
+        {
+          "issuer": "Zephyr AI, Inc.",
+          "sector": "Biotechnology",
+          "city": "McLean",
+          "county": "51059",
+          "initial_date": "2024-03-13",
+          "filed": "2024-03-13",
+          "sold": 111354487,
+          "offered": 120663249,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 30,
+          "url": "https://www.sec.gov/Archives/edgar/data/1915384/000191538424000001/0001915384-24-000001-index.htm"
+        },
+        {
+          "issuer": "PFF, LLC",
+          "sector": "Other Banking and Financial Services",
+          "city": "MCLEAN",
+          "county": "51059",
+          "initial_date": "2023-09-12",
+          "filed": "2024-09-12",
+          "sold": 109124651,
+          "offered": null,
+          "form": "D/A",
+          "securities": [
+            "Debt"
+          ],
+          "investors": 150,
+          "url": "https://www.sec.gov/Archives/edgar/data/1647560/000164756024000002/0001647560-24-000002-index.htm"
+        },
+        {
+          "issuer": "AeroVironment Inc",
+          "sector": "Manufacturing",
+          "city": "ARLINGTON",
+          "county": "51013",
+          "initial_date": "2023-09-19",
+          "filed": "2023-09-19",
+          "sold": 109007119,
+          "offered": 109007119,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 39,
+          "url": "https://www.sec.gov/Archives/edgar/data/1368622/000136862223000068/0001368622-23-000068-index.htm"
+        },
+        {
+          "issuer": "HawkEye 360, Inc.",
+          "sector": "Other Technology",
+          "city": "HERNDON",
+          "county": "51059",
+          "initial_date": "2026-01-02",
+          "filed": "2026-01-02",
+          "sold": 106019569,
+          "offered": 274999703,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 35,
+          "url": "https://www.sec.gov/Archives/edgar/data/1750704/000123191926000001/0001231919-26-000001-index.htm"
+        },
+        {
+          "issuer": "Quoin Pharmaceuticals, Ltd.",
+          "sector": "Pharmaceuticals",
+          "city": "ASHBURN",
+          "county": "",
+          "initial_date": "2025-10-23",
+          "filed": "2025-10-23",
+          "sold": 105254891,
+          "offered": 105254891,
+          "form": "D",
+          "securities": [
+            "Equity",
+            "Options/warrants"
+          ],
+          "investors": 27,
+          "url": "https://www.sec.gov/Archives/edgar/data/1671502/000110465925101869/0001104659-25-101869-index.htm"
+        },
+        {
+          "issuer": "Void Star Holdings Inc.",
+          "sector": "Other Technology",
+          "city": "Vienna",
+          "county": "51059",
+          "initial_date": "2025-12-12",
+          "filed": "2025-12-12",
+          "sold": 103065719,
+          "offered": 106537758,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 30,
+          "url": "https://www.sec.gov/Archives/edgar/data/1793491/000179349125000002/0001793491-25-000002-index.htm"
+        },
+        {
+          "issuer": "CSC Leasing Co.",
+          "sector": "Other Banking and Financial Services",
+          "city": "RICHMOND",
+          "county": "51087",
+          "initial_date": "2023-09-15",
+          "filed": "2024-04-04",
+          "sold": 93000000,
+          "offered": 93000000,
+          "form": "D/A",
+          "securities": [
+            "Debt"
+          ],
+          "investors": 20,
+          "url": "https://www.sec.gov/Archives/edgar/data/1735961/000187978524000013/0001879785-24-000013-index.htm"
+        },
+        {
+          "issuer": "Auterion Group Inc.",
+          "sector": "Other Technology",
+          "city": "ARLINGTON",
+          "county": "",
+          "initial_date": "2025-10-01",
+          "filed": "2025-10-01",
+          "sold": 87684134,
+          "offered": 107799157,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 17,
+          "url": "https://www.sec.gov/Archives/edgar/data/2089119/000208911925000002/0002089119-25-000002-index.htm"
+        },
+        {
+          "issuer": "CareSave Technologies, Inc.",
+          "sector": "Other Health Care",
+          "city": "MCLEAN",
+          "county": "51059",
+          "initial_date": "2023-01-04",
+          "filed": "2023-01-04",
+          "sold": 86616156,
+          "offered": 115818500,
+          "form": "D",
+          "securities": [
+            "Equity",
+            "Other"
+          ],
+          "investors": 9,
+          "url": "https://www.sec.gov/Archives/edgar/data/1648258/000164825823000001/0001648258-23-000001-index.htm"
+        },
+        {
+          "issuer": "Lynk Global, Inc.",
+          "sector": "Other Technology",
+          "city": "FALLS CHURCH",
+          "county": "51610",
+          "initial_date": "2024-06-26",
+          "filed": "2025-02-11",
+          "sold": 85192703,
+          "offered": 215060651,
+          "form": "D/A",
+          "securities": [
+            "Equity",
+            "Options/warrants",
+            "Underlying security"
+          ],
+          "investors": 71,
+          "url": "https://www.sec.gov/Archives/edgar/data/1723785/000172378525000001/0001723785-25-000001-index.htm"
+        },
+        {
+          "issuer": "Urgent.ly Inc.",
+          "sector": "Other Technology",
+          "city": "VIENNA",
+          "county": "51059",
+          "initial_date": "2023-10-20",
+          "filed": "2023-10-20",
+          "sold": 84657529,
+          "offered": 84657529,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 66,
+          "url": "https://www.sec.gov/Archives/edgar/data/1603652/000160365223000005/0001603652-23-000005-index.htm"
+        },
+        {
+          "issuer": "Advantia Holdings LLC",
+          "sector": "Hospitals and Physicians",
+          "city": "ARLINGTON",
+          "county": "51013",
+          "initial_date": "2024-01-16",
+          "filed": "2024-01-16",
+          "sold": 82717899,
+          "offered": 88717899,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 3,
+          "url": "https://www.sec.gov/Archives/edgar/data/1619307/000161930724000001/0001619307-24-000001-index.htm"
+        },
+        {
+          "issuer": "SG Holdings, LLC",
+          "sector": "Agriculture",
+          "city": "HARRISONBURG",
+          "county": "51165",
+          "initial_date": "2022-06-21",
+          "filed": "2022-06-21",
+          "sold": 70150000,
+          "offered": null,
+          "form": "D",
+          "securities": [
+            "Equity",
+            "Debt"
+          ],
+          "investors": 5,
+          "url": "https://www.sec.gov/Archives/edgar/data/1620271/000162027122000001/0001620271-22-000001-index.htm"
+        },
+        {
+          "issuer": "Spire Global, Inc.",
+          "sector": "Other Technology",
+          "city": "VIENNA",
+          "county": "51059",
+          "initial_date": "2026-04-20",
+          "filed": "2026-04-20",
+          "sold": 70000000,
+          "offered": 70000000,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 20,
+          "url": "https://www.sec.gov/Archives/edgar/data/1816017/000181601726000002/0001816017-26-000002-index.htm"
+        },
+        {
+          "issuer": "Second Front Systems, Inc.",
+          "sector": "Other Technology",
+          "city": "Arlington",
+          "county": "51013",
+          "initial_date": "2024-09-18",
+          "filed": "2024-09-18",
+          "sold": 69999860,
+          "offered": 70000000,
+          "form": "D",
+          "securities": [
+            "Equity",
+            "Underlying security"
+          ],
+          "investors": 7,
+          "url": "https://www.sec.gov/Archives/edgar/data/1817057/000181705724000002/0001817057-24-000002-index.htm"
+        },
+        {
+          "issuer": "Rivus Pharmaceuticals, Inc.",
+          "sector": "Pharmaceuticals",
+          "city": "CHARLOTTESVILLE",
+          "county": "",
+          "initial_date": "2024-09-17",
+          "filed": "2024-09-17",
+          "sold": 66000000,
+          "offered": 66000000,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 7,
+          "url": "https://www.sec.gov/Archives/edgar/data/1773293/000177329324000004/0001773293-24-000004-index.htm"
+        },
+        {
+          "issuer": "Rivus Pharmaceuticals, Inc.",
+          "sector": "Pharmaceuticals",
+          "city": "CHARLOTTESVILLE",
+          "county": "",
+          "initial_date": "2024-09-17",
+          "filed": "2024-09-17",
+          "sold": 65999999,
+          "offered": 65999999,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 7,
+          "url": "https://www.sec.gov/Archives/edgar/data/1773293/000177329324000003/0001773293-24-000003-index.htm"
+        },
+        {
+          "issuer": "GenLogs Corp",
+          "sector": "Other Technology",
+          "city": "ARLINGTON",
+          "county": "51013",
+          "initial_date": "2026-02-02",
+          "filed": "2026-02-02",
+          "sold": 63335810,
+          "offered": 63335810,
+          "form": "D",
+          "securities": [
+            "Equity",
+            "Options/warrants"
+          ],
+          "investors": 14,
+          "url": "https://www.sec.gov/Archives/edgar/data/2006121/000200612126000001/0002006121-26-000001-index.htm"
+        },
+        {
+          "issuer": "Range Finance, Inc.",
+          "sector": "Other Technology",
+          "city": "McLean",
+          "county": "51059",
+          "initial_date": "2026-02-05",
+          "filed": "2026-02-06",
+          "sold": 62287479,
+          "offered": 63499986,
+          "form": "D/A",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 22,
+          "url": "https://www.sec.gov/Archives/edgar/data/1981363/000198136326000004/0001981363-26-000004-index.htm"
+        },
+        {
+          "issuer": "HawkEye 360, Inc.",
+          "sector": "Other Technology",
+          "city": "HERNDON",
+          "county": "51059",
+          "initial_date": "2023-07-18",
+          "filed": "2023-07-18",
+          "sold": 57999878,
+          "offered": 99999999,
+          "form": "D",
+          "securities": [
+            "Equity",
+            "Options/warrants",
+            "Underlying security"
+          ],
+          "investors": 28,
+          "url": "https://www.sec.gov/Archives/edgar/data/1750704/000175070423000001/0001750704-23-000001-index.htm"
+        },
+        {
+          "issuer": "EJF Capital LLC",
+          "sector": "Other Banking and Financial Services",
+          "city": "ARLINGTON",
+          "county": "51013",
+          "initial_date": "2022-03-16",
+          "filed": "2022-03-16",
+          "sold": 57000000,
+          "offered": 57000000,
+          "form": "D",
+          "securities": [
+            "Debt"
+          ],
+          "investors": 29,
+          "url": "https://www.sec.gov/Archives/edgar/data/1353254/000191299922000011/0001912999-22-000011-index.htm"
+        },
+        {
+          "issuer": "Rivus Pharmaceuticals, Inc.",
+          "sector": "Pharmaceuticals",
+          "city": "CHARLOTTESVILLE",
+          "county": "51540",
+          "initial_date": "2025-01-16",
+          "filed": "2025-01-16",
+          "sold": 56979133,
+          "offered": 56979133,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 7,
+          "url": "https://www.sec.gov/Archives/edgar/data/1773293/000177329325000002/0001773293-25-000002-index.htm"
+        },
+        {
+          "issuer": "Contraline, Inc.",
+          "sector": "Biotechnology",
+          "city": "CHARLOTTESVILLE",
+          "county": "",
+          "initial_date": "2026-06-10",
+          "filed": "2026-06-10",
+          "sold": 55804741,
+          "offered": 115929658,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 77,
+          "url": "https://www.sec.gov/Archives/edgar/data/1818752/000181875226000003/0001818752-26-000003-index.htm"
+        },
+        {
+          "issuer": "Richmond National Group, Inc.",
+          "sector": "Insurance",
+          "city": "RICHMOND",
+          "county": "51087",
+          "initial_date": "2024-05-20",
+          "filed": "2024-05-20",
+          "sold": 55208650,
+          "offered": null,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 46,
+          "url": "https://www.sec.gov/Archives/edgar/data/1876954/000090866224000009/0000908662-24-000009-index.htm"
+        },
+        {
+          "issuer": "Richmond National Group, Inc.",
+          "sector": "Insurance",
+          "city": "Glen Allen",
+          "county": "51087",
+          "initial_date": "2025-03-27",
+          "filed": "2025-03-27",
+          "sold": 55127753,
+          "offered": 55127753,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 59,
+          "url": "https://www.sec.gov/Archives/edgar/data/1876954/000187695425000002/0001876954-25-000002-index.htm"
+        },
+        {
+          "issuer": "Worldeye Technologies, Inc.",
+          "sector": "Other Technology",
+          "city": "RESTON",
+          "county": "",
+          "initial_date": "2023-02-15",
+          "filed": "2023-02-27",
+          "sold": 55000000,
+          "offered": 55000000,
+          "form": "D/A",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 63,
+          "url": "https://www.sec.gov/Archives/edgar/data/1965564/000196556423000002/0001965564-23-000002-index.htm"
+        },
+        {
+          "issuer": "POWERUP TECHNOLOGY INC.",
+          "sector": "Other Technology",
+          "city": "Arlington",
+          "county": "51013",
+          "initial_date": "2024-11-04",
+          "filed": "2024-11-04",
+          "sold": 50999915,
+          "offered": 50999915,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 15,
+          "url": "https://www.sec.gov/Archives/edgar/data/1731898/000173189824000002/0001731898-24-000002-index.htm"
+        },
+        {
+          "issuer": "POWERUP TECHNOLOGY INC.",
+          "sector": "Other Technology",
+          "city": "Arlington",
+          "county": "51013",
+          "initial_date": "2022-09-12",
+          "filed": "2022-09-12",
+          "sold": 50070810,
+          "offered": null,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 13,
+          "url": "https://www.sec.gov/Archives/edgar/data/1731898/000173189822000001/0001731898-22-000001-index.htm"
+        },
+        {
+          "issuer": "Quoin Pharmaceuticals Ltd.",
+          "sector": "Pharmaceuticals",
+          "city": "ASHBURN",
+          "county": "",
+          "initial_date": "2026-09-10",
+          "filed": "2026-09-10",
+          "sold": 50000649,
+          "offered": 50000649,
+          "form": "D",
+          "securities": [
+            "Equity",
+            "Options/warrants",
+            "Underlying security"
+          ],
+          "investors": 33,
+          "url": "https://www.sec.gov/Archives/edgar/data/1671502/000110465926106751/0001104659-26-106751-index.htm"
+        },
+        {
+          "issuer": "LUNA INNOVATIONS INC",
+          "sector": "Other Technology",
+          "city": "ROANOKE",
+          "county": "51770",
+          "initial_date": "2024-02-08",
+          "filed": "2024-02-08",
+          "sold": 50000000,
+          "offered": 62500000,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 3,
+          "url": "https://www.sec.gov/Archives/edgar/data/1239819/000123191924000013/0001231919-24-000013-index.htm"
+        },
+        {
+          "issuer": "Quartermaster AI, Inc",
+          "sector": "Other Technology",
+          "city": "ARLINGTON",
+          "county": "51013",
+          "initial_date": "2026-06-23",
+          "filed": "2026-06-23",
+          "sold": 48599955,
+          "offered": 48599955,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 15,
+          "url": "https://www.sec.gov/Archives/edgar/data/2132947/000213294726000001/0002132947-26-000001-index.htm"
+        },
+        {
+          "issuer": "CareSave Technologies, Inc.",
+          "sector": "Other Health Care",
+          "city": "MCLEAN",
+          "county": "51059",
+          "initial_date": "2024-05-23",
+          "filed": "2024-05-23",
+          "sold": 46999682,
+          "offered": 46999682,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 3,
+          "url": "https://www.sec.gov/Archives/edgar/data/1648258/000164825824000001/0001648258-24-000001-index.htm"
+        },
+        {
+          "issuer": "Interos Inc.",
+          "sector": "Other Technology",
+          "city": "ARLINGTON",
+          "county": "51013",
+          "initial_date": "2024-10-25",
+          "filed": "2024-10-25",
+          "sold": 45560033,
+          "offered": 75610033,
+          "form": "D",
+          "securities": [
+            "Equity",
+            "Underlying security"
+          ],
+          "investors": 10,
+          "url": "https://www.sec.gov/Archives/edgar/data/1797513/000179751324000001/0001797513-24-000001-index.htm"
+        },
+        {
+          "issuer": "Avicena North America Inc.",
+          "sector": "Other Health Care",
+          "city": "ALEXANDRIA",
+          "county": "51510",
+          "initial_date": "2022-03-24",
+          "filed": "2022-03-24",
+          "sold": 44416500,
+          "offered": 44416500,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 3,
+          "url": "https://www.sec.gov/Archives/edgar/data/1909215/000190921522000001/0001909215-22-000001-index.htm"
+        },
+        {
+          "issuer": "MainStreet Bancshares, Inc.",
+          "sector": "Commercial Banking",
+          "city": "FAIRFAX",
+          "county": "51600",
+          "initial_date": "2022-03-15",
+          "filed": "2022-03-15",
+          "sold": 43750000,
+          "offered": 43750000,
+          "form": "D",
+          "securities": [
+            "Debt"
+          ],
+          "investors": 28,
+          "url": "https://www.sec.gov/Archives/edgar/data/1693577/000190824422000004/0001908244-22-000004-index.htm"
+        },
+        {
+          "issuer": "Greenwave Technology Solutions, Inc.",
+          "sector": "Other Technology",
+          "city": "VIRGINIA BEACH",
+          "county": "",
+          "initial_date": "2024-05-24",
+          "filed": "2024-05-24",
+          "sold": 43031837,
+          "offered": 43031837,
+          "form": "D",
+          "securities": [
+            "Options/warrants"
+          ],
+          "investors": 21,
+          "url": "https://www.sec.gov/Archives/edgar/data/1589149/000149315224021411/0001493152-24-021411-index.htm"
+        },
+        {
+          "issuer": "Artis Holdings, LLC",
+          "sector": "Other Health Care",
+          "city": "McLean",
+          "county": "51059",
+          "initial_date": "2023-05-05",
+          "filed": "2023-05-05",
+          "sold": 40000000,
+          "offered": 40000000,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 20,
+          "url": "https://www.sec.gov/Archives/edgar/data/1974005/000197400523000001/0001974005-23-000001-index.htm"
+        },
+        {
+          "issuer": "SG Holdings, LLC",
+          "sector": "Agriculture",
+          "city": "ROCKINGHAM",
+          "county": "51165",
+          "initial_date": "2024-03-28",
+          "filed": "2024-03-28",
+          "sold": 40000000,
+          "offered": null,
+          "form": "D",
+          "securities": [
+            "Equity",
+            "Debt",
+            "Options/warrants"
+          ],
+          "investors": 3,
+          "url": "https://www.sec.gov/Archives/edgar/data/1620271/000162027124000002/0001620271-24-000002-index.htm"
+        },
+        {
+          "issuer": "Spire Global, Inc.",
+          "sector": "Other Technology",
+          "city": "Vienna",
+          "county": "51059",
+          "initial_date": "2025-03-21",
+          "filed": "2025-03-21",
+          "sold": 40000000,
+          "offered": 40000000,
+          "form": "D",
+          "securities": [
+            "Equity",
+            "Options/warrants"
+          ],
+          "investors": 17,
+          "url": "https://www.sec.gov/Archives/edgar/data/1816017/000095012325003133/0000950123-25-003133-index.htm"
+        },
+        {
+          "issuer": "SG Holdings, LLC",
+          "sector": "Agriculture",
+          "city": "HARRISONBURG",
+          "county": "51165",
+          "initial_date": "2022-08-01",
+          "filed": "2022-08-01",
+          "sold": 39132860,
+          "offered": null,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 10,
+          "url": "https://www.sec.gov/Archives/edgar/data/1620271/000162027122000002/0001620271-22-000002-index.htm"
+        },
+        {
+          "issuer": "EarthOptics, Inc.",
+          "sector": "Other Technology",
+          "city": "ARLINGTON",
+          "county": "51013",
+          "initial_date": "2024-09-12",
+          "filed": "2024-09-12",
+          "sold": 38379912,
+          "offered": null,
+          "form": "D",
+          "securities": [
+            "Equity",
+            "Options/warrants"
+          ],
+          "investors": 31,
+          "url": "https://www.sec.gov/Archives/edgar/data/1763007/000176300724000002/0001763007-24-000002-index.htm"
+        },
+        {
+          "issuer": "MERLIN VENTURES FUND I, L.P.",
+          "sector": "Investing",
+          "city": "VIENNA",
+          "county": "51059",
+          "initial_date": "2024-11-29",
+          "filed": "2024-11-29",
+          "sold": 37200000,
+          "offered": 75000000,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 23,
+          "url": "https://www.sec.gov/Archives/edgar/data/2046777/000204677724000002/0002046777-24-000002-index.htm"
+        },
+        {
+          "issuer": "UZURV Holdings, Inc.",
+          "sector": "Other Technology",
+          "city": "RICHMOND",
+          "county": "51760",
+          "initial_date": "2024-02-14",
+          "filed": "2024-02-14",
+          "sold": 34801677,
+          "offered": 34801677,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 5,
+          "url": "https://www.sec.gov/Archives/edgar/data/1775591/000177559124000001/0001775591-24-000001-index.htm"
+        },
+        {
+          "issuer": "Rivus Pharmaceuticals, Inc.",
+          "sector": "Pharmaceuticals",
+          "city": "CHARLOTTESVILLE",
+          "county": "",
+          "initial_date": "2021-10-04",
+          "filed": "2021-10-04",
+          "sold": 34500000,
+          "offered": 35000532,
+          "form": "D",
+          "securities": [
+            "Equity",
+            "Options/warrants",
+            "Underlying security",
+            "Other"
+          ],
+          "investors": 4,
+          "url": "https://www.sec.gov/Archives/edgar/data/1773293/000177329321000001/0001773293-21-000001-index.htm"
+        },
+        {
+          "issuer": "GroundTruth Ag, Inc.",
+          "sector": "Other Technology",
+          "city": "ARLINGTON",
+          "county": "51013",
+          "initial_date": "2023-03-21",
+          "filed": "2023-03-21",
+          "sold": 34347310,
+          "offered": 34347310,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 19,
+          "url": "https://www.sec.gov/Archives/edgar/data/1763007/000176300723000002/0001763007-23-000002-index.htm"
+        },
+        {
+          "issuer": "Corvex, Inc.",
+          "sector": "Other Technology",
+          "city": "ARLINGTON",
+          "county": "",
+          "initial_date": "2026-09-04",
+          "filed": "2026-09-04",
+          "sold": 33000027,
+          "offered": 33000027,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 26,
+          "url": "https://www.sec.gov/Archives/edgar/data/1734750/000121390026097675/0001213900-26-097675-index.htm"
+        },
+        {
+          "issuer": "SuccessKPI, Inc.",
+          "sector": "Other Technology",
+          "city": "CENTREVILLE",
+          "county": "51059",
+          "initial_date": "2022-01-13",
+          "filed": "2022-01-13",
+          "sold": 33000000,
+          "offered": 33000000,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 1,
+          "url": "https://www.sec.gov/Archives/edgar/data/1904276/000190427622000001/0001904276-22-000001-index.htm"
+        },
+        {
+          "issuer": "Searchlight TYP Holdco, LLC",
+          "sector": "Telecommunications",
+          "city": "RICHMOND",
+          "county": "51760",
+          "initial_date": "2022-04-20",
+          "filed": "2022-04-20",
+          "sold": 32830506,
+          "offered": 32830506,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 19,
+          "url": "https://www.sec.gov/Archives/edgar/data/1923839/000156761922008686/0001567619-22-008686-index.htm"
+        },
+        {
+          "issuer": "CPG Beyond the Cloud, LLC",
+          "sector": "Other Technology",
+          "city": "Ashburn",
+          "county": "51107",
+          "initial_date": "2023-06-01",
+          "filed": "2023-12-29",
+          "sold": 32217579,
+          "offered": 45000000,
+          "form": "D/A",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 5,
+          "url": "https://www.sec.gov/Archives/edgar/data/1979647/000197964723000002/0001979647-23-000002-index.htm"
+        },
+        {
+          "issuer": "Phlow Corp.",
+          "sector": "Pharmaceuticals",
+          "city": "RICHMOND",
+          "county": "51760",
+          "initial_date": "2025-02-14",
+          "filed": "2025-02-14",
+          "sold": 30527397,
+          "offered": 40000000,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 9,
+          "url": "https://www.sec.gov/Archives/edgar/data/1832917/000183291725000001/0001832917-25-000001-index.htm"
+        },
+        {
+          "issuer": "Richmond National Group, Inc.",
+          "sector": "Insurance",
+          "city": "RICHMOND",
+          "county": "51087",
+          "initial_date": "2023-03-31",
+          "filed": "2023-03-31",
+          "sold": 30422988,
+          "offered": null,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 34,
+          "url": "https://www.sec.gov/Archives/edgar/data/1876954/000090866223000009/0000908662-23-000009-index.htm"
+        },
+        {
+          "issuer": "Void Star Holdings Inc.",
+          "sector": "Other Technology",
+          "city": "Vienna",
+          "county": "51059",
+          "initial_date": "2022-05-20",
+          "filed": "2022-05-20",
+          "sold": 30000079,
+          "offered": 30000079,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 16,
+          "url": "https://www.sec.gov/Archives/edgar/data/1793491/000179349122000001/0001793491-22-000001-index.htm"
+        },
+        {
+          "issuer": "AURA Network Systems, Inc.",
+          "sector": "Telecommunications",
+          "city": "McLean",
+          "county": "",
+          "initial_date": "2022-11-14",
+          "filed": "2022-11-14",
+          "sold": 30000000,
+          "offered": 55000000,
+          "form": "D",
+          "securities": [
+            "Debt",
+            "Options/warrants"
+          ],
+          "investors": 2,
+          "url": "https://www.sec.gov/Archives/edgar/data/1808172/000180817222000002/0001808172-22-000002-index.htm"
+        },
+        {
+          "issuer": "EAGLE FINANCIAL SERVICES INC",
+          "sector": "Commercial Banking",
+          "city": "BERRYVILLE",
+          "county": "51043",
+          "initial_date": "2022-04-15",
+          "filed": "2022-04-15",
+          "sold": 30000000,
+          "offered": 30000000,
+          "form": "D",
+          "securities": [
+            "Debt"
+          ],
+          "investors": 20,
+          "url": "https://www.sec.gov/Archives/edgar/data/880641/000088064122000002/0000880641-22-000002-index.htm"
+        },
+        {
+          "issuer": "Expel, Inc.",
+          "sector": "Other Technology",
+          "city": "Herndon",
+          "county": "51059",
+          "initial_date": "2022-11-07",
+          "filed": "2022-11-07",
+          "sold": 30000000,
+          "offered": 30000000,
+          "form": "D",
+          "securities": [
+            "Equity",
+            "Other"
+          ],
+          "investors": 10,
+          "url": "https://www.sec.gov/Archives/edgar/data/1684049/000168404922000002/0001684049-22-000002-index.htm"
+        },
+        {
+          "issuer": "ReAlta Life Sciences, Inc.",
+          "sector": "Biotechnology",
+          "city": "NORFOLK",
+          "county": "",
+          "initial_date": "2025-05-21",
+          "filed": "2025-05-21",
+          "sold": 29929943,
+          "offered": 30000002,
+          "form": "D",
+          "securities": [
+            "Equity",
+            "Other"
+          ],
+          "investors": 149,
+          "url": "https://www.sec.gov/Archives/edgar/data/1752530/000175253025000002/0001752530-25-000002-index.htm"
+        },
+        {
+          "issuer": "MarginEdge Co.",
+          "sector": "Other Technology",
+          "city": "FAIRFAX",
+          "county": "",
+          "initial_date": "2022-12-19",
+          "filed": "2022-12-19",
+          "sold": 29436094,
+          "offered": 29436094,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 10,
+          "url": "https://www.sec.gov/Archives/edgar/data/1739613/000173961322000001/0001739613-22-000001-index.htm"
+        },
+        {
+          "issuer": "Shenandoah Valley Organic, LLC",
+          "sector": "Agriculture",
+          "city": "HARRISONBURG",
+          "county": "51660",
+          "initial_date": "2025-07-10",
+          "filed": "2025-07-10",
+          "sold": 29311956,
+          "offered": 29311956,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 9,
+          "url": "https://www.sec.gov/Archives/edgar/data/1692870/000169287025000003/0001692870-25-000003-index.htm"
+        },
+        {
+          "issuer": "MOLG Inc.",
+          "sector": "Manufacturing",
+          "city": "CHANTILLY",
+          "county": "51059",
+          "initial_date": "2026-01-14",
+          "filed": "2026-01-14",
+          "sold": 29145196,
+          "offered": 32000003,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 11,
+          "url": "https://www.sec.gov/Archives/edgar/data/2016761/000201676126000001/0002016761-26-000001-index.htm"
+        },
+        {
+          "issuer": "Permiso Security Inc.",
+          "sector": "Other Technology",
+          "city": "MCLEAN",
+          "county": "51059",
+          "initial_date": "2024-05-03",
+          "filed": "2024-05-03",
+          "sold": 29056893,
+          "offered": 29056893,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 34,
+          "url": "https://www.sec.gov/Archives/edgar/data/2010318/000201031824000001/0002010318-24-000001-index.htm"
+        },
+        {
+          "issuer": "ODNB Financial Corp",
+          "sector": "Commercial Banking",
+          "city": "TYSONS CORNER",
+          "county": "51059",
+          "initial_date": "2023-05-30",
+          "filed": "2023-06-26",
+          "sold": 28095199,
+          "offered": 28095199,
+          "form": "D/A",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 160,
+          "url": "https://www.sec.gov/Archives/edgar/data/1947463/000194746323000005/0001947463-23-000005-index.htm"
+        },
+        {
+          "issuer": "CARY STREET PARTNERS FINANCIAL LLC",
+          "sector": "Other Banking and Financial Services",
+          "city": "RICHMOND",
+          "county": "51760",
+          "initial_date": "2022-06-30",
+          "filed": "2022-06-30",
+          "sold": 27965000,
+          "offered": 27965000,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 2,
+          "url": "https://www.sec.gov/Archives/edgar/data/1475045/000147504522000002/0001475045-22-000002-index.htm"
+        },
+        {
+          "issuer": "RegScale, Inc.",
+          "sector": "Other Technology",
+          "city": "TYSONS",
+          "county": "51059",
+          "initial_date": "2025-09-11",
+          "filed": "2025-09-11",
+          "sold": 27449986,
+          "offered": 27449986,
+          "form": "D",
+          "securities": [
+            "Equity",
+            "Other"
+          ],
+          "investors": 8,
+          "url": "https://www.sec.gov/Archives/edgar/data/1943681/000123191925000187/0001231919-25-000187-index.htm"
+        },
+        {
+          "issuer": "Range Finance, Inc.",
+          "sector": "Other Technology",
+          "city": "McLean",
+          "county": "51059",
+          "initial_date": "2026-02-05",
+          "filed": "2026-02-06",
+          "sold": 27164433,
+          "offered": 27164433,
+          "form": "D/A",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 16,
+          "url": "https://www.sec.gov/Archives/edgar/data/1981363/000198136326000003/0001981363-26-000003-index.htm"
+        },
+        {
+          "issuer": "Istari Digital, Inc.",
+          "sector": "Other Technology",
+          "city": "ARLINGTON",
+          "county": "51013",
+          "initial_date": "2025-01-10",
+          "filed": "2025-01-10",
+          "sold": 27050000,
+          "offered": 35549978,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 11,
+          "url": "https://www.sec.gov/Archives/edgar/data/2051439/000205143925000001/0002051439-25-000001-index.htm"
+        },
+        {
+          "issuer": "ivWatch LLC",
+          "sector": "Other Health Care",
+          "city": "NEWPORT NEWS",
+          "county": "",
+          "initial_date": "2024-01-26",
+          "filed": "2024-09-19",
+          "sold": 26933659,
+          "offered": 33283659,
+          "form": "D/A",
+          "securities": [
+            "Debt",
+            "Options/warrants",
+            "Underlying security"
+          ],
+          "investors": 16,
+          "url": "https://www.sec.gov/Archives/edgar/data/1511754/000151175424000005/0001511754-24-000005-index.htm"
+        },
+        {
+          "issuer": "ConnectDER, Inc.",
+          "sector": "Other Energy",
+          "city": "FALLS CHURCH",
+          "county": "51610",
+          "initial_date": "2023-03-17",
+          "filed": "2023-03-17",
+          "sold": 26853973,
+          "offered": 26853973,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 35,
+          "url": "https://www.sec.gov/Archives/edgar/data/1861770/000186177023000002/0001861770-23-000002-index.htm"
+        },
+        {
+          "issuer": "Avenlea, L.P.",
+          "sector": "Construction",
+          "city": "HENRICO",
+          "county": "51087",
+          "initial_date": "2025-01-15",
+          "filed": "2025-01-15",
+          "sold": 26500000,
+          "offered": 30000000,
+          "form": "D",
+          "securities": [
+            "Other"
+          ],
+          "investors": 25,
+          "url": "https://www.sec.gov/Archives/edgar/data/2049798/000204979825000001/0002049798-25-000001-index.htm"
+        },
+        {
+          "issuer": "SVT Robotics, Inc.",
+          "sector": "Other Technology",
+          "city": "NORFOLK",
+          "county": "51710",
+          "initial_date": "2021-11-19",
+          "filed": "2021-11-19",
+          "sold": 26500000,
+          "offered": 26500000,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 19,
+          "url": "https://www.sec.gov/Archives/edgar/data/1749026/000174902621000002/0001749026-21-000002-index.htm"
+        },
+        {
+          "issuer": "ReAlta Life Sciences, Inc.",
+          "sector": "Biotechnology",
+          "city": "NORFOLK",
+          "county": "",
+          "initial_date": "2025-05-21",
+          "filed": "2025-05-21",
+          "sold": 25000141,
+          "offered": 25000141,
+          "form": "D",
+          "securities": [
+            "Equity",
+            "Other"
+          ],
+          "investors": 109,
+          "url": "https://www.sec.gov/Archives/edgar/data/1752530/000175253025000003/0001752530-25-000003-index.htm"
+        },
+        {
+          "issuer": "CHESAPEAKE FINANCIAL SHARES INC",
+          "sector": "Commercial Banking",
+          "city": "KILMARNOCK",
+          "county": "51103",
+          "initial_date": "2025-03-11",
+          "filed": "2025-03-11",
+          "sold": 25000000,
+          "offered": 25000000,
+          "form": "D",
+          "securities": [
+            "Debt"
+          ],
+          "investors": 40,
+          "url": "https://www.sec.gov/Archives/edgar/data/847538/000084753825000001/0000847538-25-000001-index.htm"
+        },
+        {
+          "issuer": "FVCBankcorp, Inc.",
+          "sector": "Commercial Banking",
+          "city": "FAIRFAX",
+          "county": "51059",
+          "initial_date": "2026-02-19",
+          "filed": "2026-02-19",
+          "sold": 25000000,
+          "offered": 25000000,
+          "form": "D",
+          "securities": [
+            "Debt"
+          ],
+          "investors": 18,
+          "url": "https://www.sec.gov/Archives/edgar/data/1675644/000167564426000009/0001675644-26-000009-index.htm"
+        },
+        {
+          "issuer": "John Marshall Bancorp, Inc.",
+          "sector": "Commercial Banking",
+          "city": "RESTON",
+          "county": "51059",
+          "initial_date": "2022-06-17",
+          "filed": "2022-06-17",
+          "sold": 25000000,
+          "offered": 25000000,
+          "form": "D",
+          "securities": [
+            "Debt"
+          ],
+          "investors": 1,
+          "url": "https://www.sec.gov/Archives/edgar/data/1710482/000156761922013053/0001567619-22-013053-index.htm"
+        },
+        {
+          "issuer": "Circ, INC.",
+          "sector": "Manufacturing",
+          "city": "DANVILLE",
+          "county": "51143",
+          "initial_date": "2023-03-20",
+          "filed": "2023-03-20",
+          "sold": 24999961,
+          "offered": 24999961,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 8,
+          "url": "https://www.sec.gov/Archives/edgar/data/1784087/000178408723000003/0001784087-23-000003-index.htm"
+        },
+        {
+          "issuer": "Rhino.ai, Inc.",
+          "sector": "Other Technology",
+          "city": "ALEXANDRIA",
+          "county": "51510",
+          "initial_date": "2025-02-07",
+          "filed": "2025-02-07",
+          "sold": 24499986,
+          "offered": 124499946,
+          "form": "D",
+          "securities": [
+            "Equity",
+            "Options/warrants",
+            "Underlying security"
+          ],
+          "investors": 3,
+          "url": "https://www.sec.gov/Archives/edgar/data/2054934/000205493425000001/0002054934-25-000001-index.htm"
+        },
+        {
+          "issuer": "Phlow Corp.",
+          "sector": "Pharmaceuticals",
+          "city": "RICHMOND",
+          "county": "51760",
+          "initial_date": "2022-09-02",
+          "filed": "2022-09-02",
+          "sold": 24200000,
+          "offered": 50000000,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 11,
+          "url": "https://www.sec.gov/Archives/edgar/data/1832917/000183291722000001/0001832917-22-000001-index.htm"
+        },
+        {
+          "issuer": "ODNB Financial Corp",
+          "sector": "Commercial Banking",
+          "city": "TYSONS CORNER",
+          "county": "",
+          "initial_date": "2022-09-22",
+          "filed": "2022-09-22",
+          "sold": 24000000,
+          "offered": 24000000,
+          "form": "D",
+          "securities": [
+            "Debt"
+          ],
+          "investors": 18,
+          "url": "https://www.sec.gov/Archives/edgar/data/1947463/000194746322000001/0001947463-22-000001-index.htm"
+        },
+        {
+          "issuer": "Istari Digital, Inc.",
+          "sector": "Other Technology",
+          "city": "ARLINGTON",
+          "county": "51013",
+          "initial_date": "2026-07-24",
+          "filed": "2026-07-24",
+          "sold": 22649970,
+          "offered": 40000001,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 3,
+          "url": "https://www.sec.gov/Archives/edgar/data/2051439/000205143926000003/0002051439-26-000003-index.htm"
+        },
+        {
+          "issuer": "ReAlta Life Sciences, Inc.",
+          "sector": "Biotechnology",
+          "city": "NORFOLK",
+          "county": "",
+          "initial_date": "2023-09-13",
+          "filed": "2023-09-13",
+          "sold": 22500017,
+          "offered": 22500017,
+          "form": "D",
+          "securities": [
+            "Equity",
+            "Other"
+          ],
+          "investors": 92,
+          "url": "https://www.sec.gov/Archives/edgar/data/1752530/000175253023000002/0001752530-23-000002-index.htm"
+        },
+        {
+          "issuer": "AgroSpheres, Inc.",
+          "sector": "Other Technology",
+          "city": "CHARLOTTESVILLE",
+          "county": "51003",
+          "initial_date": "2022-10-20",
+          "filed": "2022-10-20",
+          "sold": 22153089,
+          "offered": 22153089,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 7,
+          "url": "https://www.sec.gov/Archives/edgar/data/1714466/000171446622000001/0001714466-22-000001-index.htm"
+        },
+        {
+          "issuer": "Shenandoah Valley Organic, LLC",
+          "sector": "Agriculture",
+          "city": "HARRISONBURG",
+          "county": "51660",
+          "initial_date": "2025-07-10",
+          "filed": "2025-07-10",
+          "sold": 21454425,
+          "offered": 21454425,
+          "form": "D",
+          "securities": [
+            "Equity",
+            "Debt"
+          ],
+          "investors": 9,
+          "url": "https://www.sec.gov/Archives/edgar/data/1692870/000169287025000002/0001692870-25-000002-index.htm"
+        },
+        {
+          "issuer": "PRIVATE TECH INC.",
+          "sector": "Telecommunications",
+          "city": "ARLINGTON",
+          "county": "51013",
+          "initial_date": "2023-06-06",
+          "filed": "2023-06-06",
+          "sold": 21376348,
+          "offered": 21376348,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 5,
+          "url": "https://www.sec.gov/Archives/edgar/data/1979903/000197990323000001/0001979903-23-000001-index.htm"
+        },
+        {
+          "issuer": "NM-ASWC Holdings, LLC",
+          "sector": "Other Health Care",
+          "city": "ARLINGTON",
+          "county": "51013",
+          "initial_date": "2022-07-14",
+          "filed": "2022-07-14",
+          "sold": 21225000,
+          "offered": 21225000,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 7,
+          "url": "https://www.sec.gov/Archives/edgar/data/1903795/000190379522000003/0001903795-22-000003-index.htm"
+        },
+        {
+          "issuer": "ScienceLogic, Inc.",
+          "sector": "Computers",
+          "city": "RESTON",
+          "county": "51059",
+          "initial_date": "2022-10-21",
+          "filed": "2022-10-21",
+          "sold": 21167632,
+          "offered": 21167632,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 28,
+          "url": "https://www.sec.gov/Archives/edgar/data/1489047/000148904722000002/0001489047-22-000002-index.htm"
+        },
+        {
+          "issuer": "DILON TECHNOLOGIES INC",
+          "sector": "Biotechnology",
+          "city": "NEWPORT NEWS",
+          "county": "",
+          "initial_date": "2024-01-30",
+          "filed": "2025-01-14",
+          "sold": 21098500,
+          "offered": 30000000,
+          "form": "D/A",
+          "securities": [
+            "Debt",
+            "Options/warrants"
+          ],
+          "investors": 148,
+          "url": "https://www.sec.gov/Archives/edgar/data/1047810/000104781025000001/0001047810-25-000001-index.htm"
+        },
+        {
+          "issuer": "MarginEdge Co.",
+          "sector": "Other Technology",
+          "city": "ARLINGTON",
+          "county": "51013",
+          "initial_date": "2026-07-28",
+          "filed": "2026-07-28",
+          "sold": 20619438,
+          "offered": 23119452,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 4,
+          "url": "https://www.sec.gov/Archives/edgar/data/1739613/000173961326000004/0001739613-26-000004-index.htm"
+        },
+        {
+          "issuer": "AURA Network Systems, Inc.",
+          "sector": "Telecommunications",
+          "city": "McLean",
+          "county": "",
+          "initial_date": "2022-08-03",
+          "filed": "2022-08-03",
+          "sold": 20050002,
+          "offered": 20050002,
+          "form": "D",
+          "securities": [
+            "Other"
+          ],
+          "investors": 3,
+          "url": "https://www.sec.gov/Archives/edgar/data/1808172/000180817222000001/0001808172-22-000001-index.htm"
+        },
+        {
+          "issuer": "Freedom Financial Holdings, Inc.",
+          "sector": "Commercial Banking",
+          "city": "FAIRFAX",
+          "county": "51600",
+          "initial_date": "2021-11-30",
+          "filed": "2021-11-30",
+          "sold": 20000000,
+          "offered": 20000000,
+          "form": "D",
+          "securities": [
+            "Debt"
+          ],
+          "investors": 26,
+          "url": "https://www.sec.gov/Archives/edgar/data/1896119/000189611921000001/0001896119-21-000001-index.htm"
+        },
+        {
+          "issuer": "Verituity, Inc.",
+          "sector": "Other Technology",
+          "city": "MCLEAN",
+          "county": "51059",
+          "initial_date": "2024-07-01",
+          "filed": "2025-02-19",
+          "sold": 19799988,
+          "offered": 23799997,
+          "form": "D/A",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 8,
+          "url": "https://www.sec.gov/Archives/edgar/data/1855831/000185583125000001/0001855831-25-000001-index.htm"
+        }
+      ],
+      "region": [
+        {
+          "issuer": "LUNA INNOVATIONS INC",
+          "sector": "Other Technology",
+          "city": "ROANOKE",
+          "county": "51770",
+          "initial_date": "2024-02-08",
+          "filed": "2024-02-08",
+          "sold": 50000000,
+          "offered": 62500000,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 3,
+          "url": "https://www.sec.gov/Archives/edgar/data/1239819/000123191924000013/0001231919-24-000013-index.htm"
+        },
+        {
+          "issuer": "KBS Analytics LLC",
+          "sector": "Other Technology",
+          "city": "ROANOKE",
+          "county": "51161",
+          "initial_date": "2024-01-11",
+          "filed": "2024-01-11",
+          "sold": 11000000,
+          "offered": 12750000,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 9,
+          "url": "https://www.sec.gov/Archives/edgar/data/2006850/000200685024000001/0002006850-24-000001-index.htm"
+        },
+        {
+          "issuer": "Ozmo Holdings, Inc.",
+          "sector": "Other Technology",
+          "city": "BLACKSBURG",
+          "county": "51121",
+          "initial_date": "2022-07-28",
+          "filed": "2022-07-28",
+          "sold": 3000000,
+          "offered": 3000000,
+          "form": "D",
+          "securities": [
+            "Equity",
+            "Debt",
+            "Options/warrants"
+          ],
+          "investors": 1,
+          "url": "https://www.sec.gov/Archives/edgar/data/1939615/000193961522000002/0001939615-22-000002-index.htm"
+        },
+        {
+          "issuer": "MOVA Technologies, Inc.",
+          "sector": "Agriculture",
+          "city": "PULASKI",
+          "county": "51155",
+          "initial_date": "2025-03-19",
+          "filed": "2026-05-15",
+          "sold": 2500000,
+          "offered": 2500000,
+          "form": "D/A",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 51,
+          "url": "https://www.sec.gov/Archives/edgar/data/1682315/000168231526000001/0001682315-26-000001-index.htm"
+        },
+        {
+          "issuer": "CytoRecovery, Inc.",
+          "sector": "Biotechnology",
+          "city": "BLACKSBURG",
+          "county": "51121",
+          "initial_date": "2022-07-18",
+          "filed": "2022-07-18",
+          "sold": 2105000,
+          "offered": 4000000,
+          "form": "D",
+          "securities": [
+            "Equity",
+            "Options/warrants",
+            "Underlying security"
+          ],
+          "investors": 24,
+          "url": "https://www.sec.gov/Archives/edgar/data/1741666/000174166622000001/0001741666-22-000001-index.htm"
+        },
+        {
+          "issuer": "S1P Therapeutics Inc.",
+          "sector": "Pharmaceuticals",
+          "city": "BLACKSBURG",
+          "county": "51121",
+          "initial_date": "2023-06-09",
+          "filed": "2023-06-09",
+          "sold": 2016999,
+          "offered": 3000000,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 1,
+          "url": "https://www.sec.gov/Archives/edgar/data/1980623/000198062323000001/0001980623-23-000001-index.htm"
+        },
+        {
+          "issuer": "ASR Acquisition Company, LLC",
+          "sector": "Manufacturing",
+          "city": "ROANOKE",
+          "county": "51770",
+          "initial_date": "2023-10-11",
+          "filed": "2023-10-11",
+          "sold": 2000000,
+          "offered": 2000000,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 2,
+          "url": "https://www.sec.gov/Archives/edgar/data/1996933/000199693323000001/0001996933-23-000001-index.htm"
+        },
+        {
+          "issuer": "Rendyr, Inc.",
+          "sector": "Other Technology",
+          "city": "BLACKSBURG",
+          "county": "51121",
+          "initial_date": "2022-12-12",
+          "filed": "2023-05-22",
+          "sold": 1188216,
+          "offered": 1314219,
+          "form": "D/A",
+          "securities": [
+            "Debt"
+          ],
+          "investors": 28,
+          "url": "https://www.sec.gov/Archives/edgar/data/1957462/000195746223000001/0001957462-23-000001-index.htm"
+        },
+        {
+          "issuer": "Draper Provisions & The Library Cafe, Inc.",
+          "sector": "Restaurants",
+          "city": "BLACKSBURG",
+          "county": "51121",
+          "initial_date": "2025-07-11",
+          "filed": "2026-03-03",
+          "sold": 1000000,
+          "offered": 1000000,
+          "form": "D/A",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 18,
+          "url": "https://www.sec.gov/Archives/edgar/data/2075638/000207563826000001/0002075638-26-000001-index.htm"
+        },
+        {
+          "issuer": "Trova Commercial Vehicles, Inc.",
+          "sector": "Other Technology",
+          "city": "RADFORD",
+          "county": "51155",
+          "initial_date": "2022-10-25",
+          "filed": "2022-10-25",
+          "sold": 1000000,
+          "offered": 30000000,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 1,
+          "url": "https://www.sec.gov/Archives/edgar/data/1951943/000195194322000001/0001951943-22-000001-index.htm"
+        },
+        {
+          "issuer": "Txtur LLC",
+          "sector": "Manufacturing",
+          "city": "ROANOKE",
+          "county": "51770",
+          "initial_date": "2025-04-28",
+          "filed": "2025-04-28",
+          "sold": 1000000,
+          "offered": 3000000,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 1,
+          "url": "https://www.sec.gov/Archives/edgar/data/1946495/000194649525000003/0001946495-25-000003-index.htm"
+        },
+        {
+          "issuer": "MOVA Technologies, Inc.",
+          "sector": "Other Technology",
+          "city": "Pulaski",
+          "county": "51155",
+          "initial_date": "2024-03-14",
+          "filed": "2025-01-10",
+          "sold": 800000,
+          "offered": 1500000,
+          "form": "D/A",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 16,
+          "url": "https://www.sec.gov/Archives/edgar/data/1682315/000168231525000001/0001682315-25-000001-index.htm"
+        },
+        {
+          "issuer": "Card Isle Corp",
+          "sector": "Other Technology",
+          "city": "BLACKSBURG",
+          "county": "51121",
+          "initial_date": "2022-05-06",
+          "filed": "2022-05-06",
+          "sold": 666500,
+          "offered": 750000,
+          "form": "D",
+          "securities": [
+            "Other"
+          ],
+          "investors": 11,
+          "url": "https://www.sec.gov/Archives/edgar/data/1605695/000160569522000002/0001605695-22-000002-index.htm"
+        },
+        {
+          "issuer": "Cloud Card, LLC",
+          "sector": "Other Technology",
+          "city": "LYNCHBURG",
+          "county": "51680",
+          "initial_date": "2026-01-02",
+          "filed": "2026-01-02",
+          "sold": 535827,
+          "offered": 600000,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 7,
+          "url": "https://www.sec.gov/Archives/edgar/data/2102851/000210285125000001/0002102851-25-000001-index.htm"
+        },
+        {
+          "issuer": "MOVA Technologies, Inc.",
+          "sector": "Other Technology",
+          "city": "Pulaski",
+          "county": "51155",
+          "initial_date": "2022-11-23",
+          "filed": "2022-11-23",
+          "sold": 530000,
+          "offered": 1000000,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 20,
+          "url": "https://www.sec.gov/Archives/edgar/data/1682315/000168231522000002/0001682315-22-000002-index.htm"
+        },
+        {
+          "issuer": "Narro Trucks Inc.",
+          "sector": "Other Technology",
+          "city": "DUBLIN",
+          "county": "51155",
+          "initial_date": "2026-01-27",
+          "filed": "2026-01-27",
+          "sold": 500000,
+          "offered": 2800000,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 15,
+          "url": "https://www.sec.gov/Archives/edgar/data/2105878/000210587826000001/0002105878-26-000001-index.htm"
+        },
+        {
+          "issuer": "Qlutch, Inc.",
+          "sector": "Other Technology",
+          "city": "ROANOKE",
+          "county": "51161",
+          "initial_date": "2025-02-24",
+          "filed": "2025-02-24",
+          "sold": 500000,
+          "offered": 500000,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 6,
+          "url": "https://www.sec.gov/Archives/edgar/data/2050698/000205069825000001/0002050698-25-000001-index.htm"
+        },
+        {
+          "issuer": "Rendyr, Inc.",
+          "sector": "Other Technology",
+          "city": "BLACKSBURG",
+          "county": "51121",
+          "initial_date": "2023-11-03",
+          "filed": "2023-11-03",
+          "sold": 430000,
+          "offered": 1000000,
+          "form": "D",
+          "securities": [
+            "Debt"
+          ],
+          "investors": 9,
+          "url": "https://www.sec.gov/Archives/edgar/data/1957462/000195746223000002/0001957462-23-000002-index.htm"
+        },
+        {
+          "issuer": "Harvest App LLC",
+          "sector": "Investing",
+          "city": "LYNCHBURG",
+          "county": "51680",
+          "initial_date": "2026-01-09",
+          "filed": "2026-01-09",
+          "sold": 425000,
+          "offered": 500000,
+          "form": "D",
+          "securities": [
+            "Equity",
+            "Options/warrants",
+            "Underlying security"
+          ],
+          "investors": 7,
+          "url": "https://www.sec.gov/Archives/edgar/data/2103642/000109690626000058/0001096906-26-000058-index.htm"
+        },
+        {
+          "issuer": "Qlutch, Inc.",
+          "sector": "Other Technology",
+          "city": "ROANOKE",
+          "county": "51161",
+          "initial_date": "2026-05-29",
+          "filed": "2026-05-29",
+          "sold": 310000,
+          "offered": 750000,
+          "form": "D",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 12,
+          "url": "https://www.sec.gov/Archives/edgar/data/2050698/000205069826000002/0002050698-26-000002-index.htm"
+        },
+        {
+          "issuer": "Coeurative, Inc.",
+          "sector": "Pharmaceuticals",
+          "city": "ROANOKE",
+          "county": "51770",
+          "initial_date": "2023-10-11",
+          "filed": "2024-04-02",
+          "sold": 300000,
+          "offered": 3700000,
+          "form": "D/A",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 2,
+          "url": "https://www.sec.gov/Archives/edgar/data/1577355/000157735524000001/0001577355-24-000001-index.htm"
+        },
+        {
+          "issuer": "Chorda Pharma, Inc.",
+          "sector": "Pharmaceuticals",
+          "city": "ROANOKE",
+          "county": "51770",
+          "initial_date": "2022-02-01",
+          "filed": "2022-04-26",
+          "sold": 292500,
+          "offered": 500000,
+          "form": "D/A",
+          "securities": [
+            "Equity"
+          ],
+          "investors": 13,
+          "url": "https://www.sec.gov/Archives/edgar/data/1906254/000190625422000002/0001906254-22-000002-index.htm"
+        },
+        {
+          "issuer": "Chorda Pharma, Inc.",
+          "sector": "Pharmaceuticals",
+          "city": "ROANOKE",
+          "county": "51770",
+          "initial_date": "2024-12-20",
+          "filed": "2024-12-20",
+          "sold": 200000,
+          "offered": 600000,
+          "form": "D",
+          "securities": [
+            "Other"
+          ],
+          "investors": 4,
+          "url": "https://www.sec.gov/Archives/edgar/data/1906254/000204611924000002/0002046119-24-000002-index.htm"
+        },
+        {
+          "issuer": "LiteSheet Solutions LLC",
+          "sector": "Manufacturing",
+          "city": "FOREST",
+          "county": "51019",
+          "initial_date": "2022-06-01",
+          "filed": "2022-06-01",
+          "sold": 200000,
+          "offered": 1000000,
+          "form": "D",
+          "securities": [
+            "Debt"
+          ],
+          "investors": 2,
+          "url": "https://www.sec.gov/Archives/edgar/data/1831791/000183179122000001/0001831791-22-000001-index.htm"
+        },
+        {
+          "issuer": "VEGG, Inc.",
+          "sector": "Other Technology",
+          "city": "PULASKI",
+          "county": "51155",
+          "initial_date": "2023-08-31",
+          "filed": "2023-08-31",
+          "sold": 10500,
+          "offered": 600000,
+          "form": "D",
+          "securities": [
+            "Debt"
+          ],
+          "investors": 2,
+          "url": "https://www.sec.gov/Archives/edgar/data/1991523/000199152323000001/0001991523-23-000001-index.htm"
+        }
+      ],
+      "va_eligible": 861,
+      "region_eligible": 25,
+      "unresolved_amendments": 570,
+      "ambiguous_chains": 13,
+      "limit": 100
+    }
   }
 }

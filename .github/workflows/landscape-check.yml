@@ -17,7 +17,7 @@ jobs:
       - run: python3 -m unittest discover -s landscape -p test_source_monitor.py
       - run: python3 -m unittest discover -s landscape -p test_capital.py
       - run: python3 -m unittest discover -s landscape/capital
-      - run: node --test landscape/test_worker_routes.mjs landscape/test_archive_filter.mjs landscape/test_admin_freshness.mjs
+      - run: node --test landscape/test_worker_routes.mjs landscape/test_archive_filter.mjs landscape/test_admin_freshness.mjs landscape/test_capital_map.mjs
       - run: |
           git diff --exit-code -- public/landscape-reports
           test -z "$(git ls-files --others --exclude-standard -- public/landscape-reports)"

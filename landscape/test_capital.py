@@ -49,3 +49,19 @@ class CapitalTests(unittest.TestCase):
         self.assertIn("Weekly updates",html)
         self.assertIn("Not yet available",html)
         self.assertIn("Investor Members",self.issue["lead"])
+
+    def test_ranked_transactions_and_heat_map(self):
+        from capital_transactions_view import validate_transactions
+        t=self.d["transactions"]
+        validate_transactions(t)
+        self.assertEqual(len(t["va"]),100)
+        self.assertEqual(len(t["region"]),25)
+        self.assertEqual(t["region"][0]["sold"],50000000)
+        self.assertEqual(t["region"][0]["issuer"],"LUNA INNOVATIONS INC")
+        self.assertTrue(any(r["issuer"]=="MOVA Technologies, Inc." and r["sold"]==2500000 for r in t["region"]))
+        html=render_capital(self.d)
+        self.assertIn('<details class="capital-localities" open><summary>Investments by Locality</summary>',html)
+        self.assertIn("Region 2 investment activity heat map",html)
+        self.assertEqual(html.count('data-count-level='),18)
+        self.assertIn("Virginia | Top 100",html)
+        self.assertNotIn("STREET1",str(t))

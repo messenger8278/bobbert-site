@@ -275,6 +275,6 @@ python3 landscape/build.py
 python3 landscape/check_assets.py
 ```
 
-Only aggregated statistics enter the public repository. Region 2 figures are
+Only aggregate statistics and the explicitly selected public SEC offering fields (issuer, industry, city, county, dates, amounts, security type, investor count and filing link) enter the public repository. No addresses or private contacts enter the ranking. Rankings exclude funds, real estate, and unspecified issuers; use the latest terminal filing in a uniquely linked chain rooted in a captured initial Form D. Unresolved amendments and conflicting chains are excluded from rankings. Region 2 figures are
 county-matched subsets, not estimates of missing records. Quarterly edition and both quarterly source check thresholds are 96/192 days. The latest Investor Digest edition stays on the landing page until superseded, not just 30 days. Weekly supplements will use the same edition URL and independent 8/16-day thresholds once operational. Do not advance source dates for a cached replay. Incremental EDGAR
 collection and executive rollup integration remain future work.

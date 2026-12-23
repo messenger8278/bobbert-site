@@ -1,10 +1,11 @@
-"""Render aggregate-only capital activity, with filing and match limitations."""
+"""Render capital activity and selected public filings, with filing and match limitations."""
 from datetime import datetime
 from html import escape
 from urllib.parse import urlsplit
 import re
 from qcew_monthly import FIPS
 from capital.labels import display_quarters
+from capital_transactions_view import render_transactions, validate_transactions, render_locality_map
 
 CATS={"other_issuer":"Other specified issuers","investment_fund":"Pooled investment funds","real_estate":"Real estate","unspecified":"Unspecified / other"}
 def validate_capital(d):
@@ -43,6 +44,8 @@ def validate_capital(d):
         if sum(r[k] for r in d["localities"])!=d["region"][k]: raise ValueError("Locality totals mismatch")
     if sum(r["va"] for r in d["sectors"])!=d["va"]["tech"]["notices"] or sum(r["region"] for r in d["sectors"])!=d["region"]["tech"]["notices"]:
         raise ValueError("Sector totals mismatch")
+    if "transactions" in d:
+        validate_transactions(d["transactions"])
     for k in ("sec_checked","census_checked"):
         if not datetime.fromisoformat(d[k]).tzinfo: raise ValueError("Source check must be timezone-aware")
     if len(d["sources"])<2 or any(urlsplit(s["url"]).scheme!="https" or not s["name"].strip() for s in d["sources"]):
@@ -61,7 +64,7 @@ def render_capital(d):
     v,r=d["va"],d["region"]
     latest=d["quarters"][-1]
     rate=d["matched"]/v["filings"] if v["filings"] else 0
-    out=['<link rel="stylesheet" href="/landscape-reports/employment.css?v=1"><link rel="stylesheet" href="/landscape-reports/capital.css?v=3">',
+    out=['<link rel="stylesheet" href="/landscape-reports/employment.css?v=1"><link rel="stylesheet" href="/landscape-reports/capital.css?v=4">',
          f'<section class="block capital-edition"><h2>{escape(display_quarters(d["latest_quarter"]))} Edition</h2><div class="capital-edition-meta"><div><strong>Quarterly publication</strong><span>Historical analysis through {escape(display_quarters(d["latest_quarter"]))}</span></div><div><strong>Weekly updates</strong><span>Not yet available — EDGAR incremental ingestion is pending.</span></div></div></section>',
          f'<section class="block"><h2>Five-year baseline | {escape(display_quarters(d["period"]))}</h2><div class="employment-metrics">']
     for label,n in [("Virginia new notices",v["notices"]),("Region 2 matched new notices",r["notices"]),("Region 2 matched issuers",r["issuers"]),("Region 2 selected-sector notices",r["tech"]["notices"])]:
@@ -95,11 +98,15 @@ def render_capital(d):
     out.append('<p>Offered amounts exclude indefinite or missing amounts; they represent intended offering sizes, not amounts sold. Other specified issuers are not necessarily operating companies, startups or venture-backed firms. Real estate and pooled funds are classified separately; unspecified issuers are retained rather than inferred.</p></section>')
     out.append('<section class="block"><h2>Selected technology and innovation sectors</h2><p>Counts exclude pooled funds, real estate and unspecified issuers. These six SEC industry labels do not cover every technology company or establish a venture round.</p>')
     out.append(table(["Sector","Virginia new notices","Region 2 matched new notices"],[(s["sector"],s["va"],s["region"]) for s in sorted(d["sectors"],key=lambda s:-s["va"])],"Selected sector activity"))
-    out.append('</section><section class="block"><h2>Region 2 locality distribution</h2><p>Exact Census address matches only. Zero means no matched filings in this snapshot, not confirmed absence of private offerings.</p>')
-    out.append(table(["Locality","Matched filings","New notices","Amendments","Selected-sector notices"],
-        [(FIPS[x["fips"]],x["filings"],x["notices"],x["amendments"],x["tech"]["notices"]) for x in sorted(d["localities"],key=lambda x:(-x["notices"],FIPS[x["fips"]]))],"Region 2 matched filing activity"))
-    out.append('</section><section class="block"><details class="capital-sources"><summary>Sources and methodology</summary><p>Form D is a notice of an exempt securities offering, not proof of a completed raise or a current investment opportunity. '
-               'Amounts reported on amendments are cumulative; they are counted as filings but not added to initial notice dollar totals. '
+    out.append("</section>")
+    if "transactions" in d:
+        out.append(render_transactions(d["transactions"],display_quarters(d["period"])))
+    out.append('<section class="block"><details class="capital-localities" open><summary>Investments by Locality</summary><p>Exact Census address matches only. Zero means no matched filings in this snapshot, not confirmed absence of private offerings.</p>')
+    out.append(render_locality_map(d["localities"]))
+    out.append(table(["Locality","Matched filings","New notices","Amendments","Selected-sector notices","Initially reported sold"],
+        [(FIPS[x["fips"]],x["filings"],x["notices"],x["amendments"],x["tech"]["notices"],fmt_money(sum(c["sold"] for c in x["categories"].values())) if any(c["sold_known"] for c in x["categories"].values()) else "—") for x in sorted(d["localities"],key=lambda x:(-x["notices"],FIPS[x["fips"]]))],"Region 2 matched filing activity"))
+    out.append('</details></section><section class="block"><details class="capital-sources"><summary>Sources and methodology</summary><p>Form D is a notice of an exempt securities offering, not proof of a completed raise or a current investment opportunity. '
+               'Amounts reported on amendments are cumulative; they are counted as filings but not added to initial notice dollar totals. Ranked transactions instead use only the last unambiguous filing in each complete observed amendment chain. '
                'The reporting address is the primary issuer address, not the investor location or evidence of where proceeds were deployed. '
                'Distinct issuer counts use SEC CIKs. Current Census TIGER address-range matches are approximate and may not reflect historical boundaries. '
                'No fundraising recommendations or issuer contact details are included.</p>')
