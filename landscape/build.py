@@ -114,6 +114,7 @@ def paragraphs(value):
 
 def read_issues():
     issues = []
+    capital_quarters = set()
     for path in sorted((ROOT / "issues").glob("*.json"), reverse=True):
         match = re.fullmatch(r"(\d{4}-\d{2}-\d{2})(?:-([a-z][a-z0-9-]*))?", path.stem)
         if not match:
@@ -137,6 +138,10 @@ def read_issues():
             if issue["items"]:
                 raise ValueError("Capital statistics belong in capital")
             validate_capital(issue["capital"])
+            edition_quarter = issue["capital"]["latest_quarter"]
+            if edition_quarter in capital_quarters:
+                raise ValueError(f"Duplicate Investor Digest quarterly edition: {edition_quarter}; append supplements to the existing edition")
+            capital_quarters.add(edition_quarter)
         elif kind == "events":
             if issue["items"]:
                 raise ValueError("Partner events belong in events")
@@ -210,6 +215,7 @@ def build():
     events = []
     executive_types = {"executive", "legislative"}
     current_executive_types = set()
+    current_capital = False
     archive = []
     # Deterministic build-time fallback. The browser updates this rolling cutoff
     # against today's date without requiring a fresh deployment.
@@ -229,6 +235,9 @@ def build():
             current_executive_types.add(kind)
         elif kind == "events":
             destination_list = archive if events else events
+        elif kind == "capital":
+            destination_list = archive if current_capital else latest
+            current_capital = True
         else:
             destination_list = archive if cutoff and day < cutoff else latest
         card_summary = "RBTC actively advocates for a Region 2 business environment that is favorable to the technology industries we are in service to.  This report is curated for ecosystem organizers regarding policy discussions that are relevant for their strategic planning." if kind == "legislative" else issue["summary"]
@@ -330,23 +339,23 @@ def build():
         f'<p id="events-empty" class="archive-message"{events_empty}>No event tracking reports published yet.</p></section>'
         '<section aria-labelledby="latest-heading"><h2 id="latest-heading">Latest Briefings</h2>'
         f'<ol id="latest-reports" class="archive">{"".join(latest)}</ol>'
-        f'<p id="latest-empty" class="archive-message"{latest_empty}>No briefings published in the last 30 days.</p></section>'
+        f'<p id="latest-empty" class="archive-message"{latest_empty}>No current briefings.</p></section>'
         '<section id="archive" class="archive-section" aria-labelledby="archive-heading">'
-        '<h2 id="archive-heading">Archive</h2><p class="archive-intro">Search previous executive and event tracking reports, and other briefings older than 30 days.</p>'
+        '<h2 id="archive-heading">Archive</h2><p class="archive-intro">Search previous executive, event tracking and Investor Digest editions, and other briefings older than 30 days.</p>'
         '<div class="archive-filters" role="group" aria-label="Search archived briefings">'
         '<label for="archive-query" class="archive-query">Search<input type="search" id="archive-query" placeholder="Search titles, summaries or dates"></label>'
         '<label for="archive-from">From<input type="date" id="archive-from"></label>'
         '<label for="archive-through">Through<input type="date" id="archive-through"></label>'
         '<label for="archive-type">Report type<select id="archive-type">'
         '<option value="">All report types</option><option value="nofo">NOFO Briefing</option>'
-        '<option value="startup">Startup Briefing</option><option value="formations">Business Formation Briefing</option><option value="capital">Capital Intelligence Briefing</option>'
+        '<option value="startup">Startup Briefing</option><option value="formations">Business Formation Briefing</option><option value="capital">Investor Digest</option>'
         '<option value="legislative">Legislative Intelligence</option><option value="executive">Executive Briefing</option><option value="employment">Aggregated Regional Employment Opportunities</option><option value="qcew">Region 2 Employment Growth Briefing</option><option value="events">Regional Ecosystem Events</option><option value="other">Other reports</option></select></label>'
         '<button type="button" id="archive-clear">Clear filters</button></div>'
         f'<p id="archive-status" class="archive-message" role="status">{archive_count}</p>'
         f'<p id="archive-empty" class="archive-message"{archive_empty}>No archived briefings yet.</p>'
         f'<ol id="archived-reports" class="archive" hidden>{"".join(archive)}</ol>'
         '<noscript><p class="archive-message">Enable JavaScript to search archived briefings.</p></noscript>'
-        '</section><script src="/landscape-reports/archive-filter.js?v=5" defer></script>'
+        '</section><script src="/landscape-reports/archive-filter.js?v=6" defer></script>'
     )
     (OUTPUT / "index.html").write_text(page(TITLE, f'<h1>{TITLE}</h1><p class="intro">{intro}</p>{listing}'), encoding="utf-8")
     admin = OUTPUT / "admin"

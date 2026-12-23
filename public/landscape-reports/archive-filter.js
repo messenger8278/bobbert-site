@@ -19,12 +19,13 @@
   const executiveTypes = new Set(['executive', 'legislative']);
   const currentExecutives = new Set([...executiveTypes].map(kind => all.find(card => card.dataset.type === kind)).filter(Boolean));
   const currentEvent = all.find(card => card.dataset.type === 'events');
+  const currentCapital = all.find(card => card.dataset.type === 'capital');
   const localDate = d => [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
   function update() {
     const today = new Date();
     const cutoff = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 30);
     const cutoffISO = localDate(cutoff);
-    const previousDedicated = all.filter(card => (executiveTypes.has(card.dataset.type) && !currentExecutives.has(card)) || (card.dataset.type === 'events' && card !== currentEvent));
+    const previousDedicated = all.filter(card => (executiveTypes.has(card.dataset.type) && !currentExecutives.has(card)) || (card.dataset.type === 'events' && card !== currentEvent) || (card.dataset.type === 'capital' && card !== currentCapital));
     const ordinaryArchiveMax = localDate(new Date(cutoff.getFullYear(), cutoff.getMonth(), cutoff.getDate() - 1));
     const archiveMax = [ordinaryArchiveMax, ...previousDedicated.map(card => card.dataset.date)].sort().at(-1);
     from.max = through.max = archiveMax;
@@ -44,7 +45,7 @@
         card.hidden = false;
         continue;
       }
-      const isArchived = executiveTypes.has(card.dataset.type) || card.dataset.type === 'events' || date < cutoffISO;
+      const isArchived = card !== currentCapital && (executiveTypes.has(card.dataset.type) || card.dataset.type === 'events' || card.dataset.type === 'capital' || date < cutoffISO);
       if (isArchived) {
         archive.append(card);
         archivedCount++;

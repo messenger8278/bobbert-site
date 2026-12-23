@@ -31,7 +31,7 @@ class CapitalTests(unittest.TestCase):
         self.assertIn("759",html)
         self.assertIn("not complete regional totals",html)
         self.assertNotIn("accession",str(self.d))
-        self.assertEqual(POLICIES["capital"][3:],(32,64,True))
+        self.assertEqual(POLICIES["capital"][3:],(96,192,True))
         self.assertEqual(health_status("capital",self.issue,sources_for("capital",self.issue)),"partial")
 
     def test_readable_quarter_labels_and_collapsed_sources(self):
@@ -41,3 +41,11 @@ class CapitalTests(unittest.TestCase):
         self.assertIn('<details class="capital-sources"><summary>Sources and methodology</summary>',html)
         self.assertIn("2026 Q3",self.issue["summary"])
         self.assertIn("2021 Q4–2026 Q3",sources_for("capital",self.issue)[0]["note"])
+
+    def test_quarterly_edition_identity(self):
+        html=render_capital(self.d)
+        self.assertEqual(self.issue["title"],"Investor Digest")
+        self.assertIn("2026 Q3 Edition",html)
+        self.assertIn("Weekly updates",html)
+        self.assertIn("Not yet available",html)
+        self.assertIn("Investor Members",self.issue["lead"])

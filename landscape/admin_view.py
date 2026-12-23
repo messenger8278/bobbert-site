@@ -13,7 +13,7 @@ REPORTS = [
     ("nofo", "NOFO Briefing", "Weekly", 8, 16, False),
     ("startup", "Startup Briefing", "Weekly", 8, 16, False),
     ("formations", "Business Formation Briefing", "Monthly", 32, 64, True),
-    ("capital", "Capital Intelligence Briefing", "Monthly", 32, 64, True),
+    ("capital", "Investor Digest", "Quarterly", 96, 192, True),
     ("employment", "Jobs Report | Region 2", "Weekly", 8, 16, False),
     ("qcew", "Employment Growth | QCEW", "Monthly", 32, 64, True),
     ("events", "Regional Ecosystem Events", "Weekly", 8, 16, False),
@@ -221,7 +221,8 @@ def render_admin(issues, report_type):
                          f'<td>{badge(r["status"])}</td><td>{checked}</td><td>{count}</td><td>{escape(r["note"] or "—")}</td></tr>')
         history = "".join(f'<li><a href="/landscape-reports/{s}/">{d.isoformat()}</a></li>' for d,s,_ in editions[:12])
         freshness = "As needed" if not stale else "—"
-        note = f'<p class="admin-notice">{LEGISLATIVE_NOTE}</p>' if kind == "legislative" else ""
+        note = (f'<p class="admin-notice">{LEGISLATIVE_NOTE}</p>' if kind == "legislative" else
+                '<p class="admin-notice">Weekly digest supplement: pending EDGAR integration. No weekly collection or publication date is recorded yet. Quarterly edition freshness is measured independently; planned weekly supplement thresholds are greater than 8 and 16 days.</p>' if kind == "capital" else "")
         refresh = (issue.get("employment",{}).get("collected_at") if kind == "employment" else
                    issue.get("event_coverage",{}).get("novi",{}).get("checked_at") if kind == "events" else
                    issue.get("qcew",{}).get("monthly_checked") if kind == "qcew" else

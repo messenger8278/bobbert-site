@@ -262,9 +262,9 @@ notes. Search, report/status filters, and sortable columns operate locally.
 No new API calls, collectors, credentials, private emails, or schedules are
 introduced; no raw private logs are published.
 
-## Capital Intelligence Briefing
+## Investor Digest
 
-Monthly report with separate quarterly archive and batch geocoding source
+Quarterly edition with planned weekly EDGAR supplements and separate quarterly archive and batch geocoding source
 monitoring. See [capital/README.md](capital/README.md) for the private pipeline.
 The first edition is an aggregate-only historical baseline. Prepare and review
 a new dated issue from the private data folder:
@@ -276,7 +276,5 @@ python3 landscape/check_assets.py
 ```
 
 Only aggregated statistics enter the public repository. Region 2 figures are
-county-matched subsets, not estimates of missing records. Report freshness is
-monthly (32/64 days); the two quarterly source check thresholds are 96/192
-days. Do not advance source dates for a cached replay. Incremental EDGAR
+county-matched subsets, not estimates of missing records. Quarterly edition and both quarterly source check thresholds are 96/192 days. The latest Investor Digest edition stays on the landing page until superseded, not just 30 days. Weekly supplements will use the same edition URL and independent 8/16-day thresholds once operational. Do not advance source dates for a cached replay. Incremental EDGAR
 collection and executive rollup integration remain future work.

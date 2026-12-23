@@ -61,7 +61,8 @@ def render_capital(d):
     v,r=d["va"],d["region"]
     latest=d["quarters"][-1]
     rate=d["matched"]/v["filings"] if v["filings"] else 0
-    out=['<link rel="stylesheet" href="/landscape-reports/employment.css?v=1"><link rel="stylesheet" href="/landscape-reports/capital.css?v=2">',
+    out=['<link rel="stylesheet" href="/landscape-reports/employment.css?v=1"><link rel="stylesheet" href="/landscape-reports/capital.css?v=3">',
+         f'<section class="block capital-edition"><h2>{escape(display_quarters(d["latest_quarter"]))} Edition</h2><div class="capital-edition-meta"><div><strong>Quarterly publication</strong><span>Historical analysis through {escape(display_quarters(d["latest_quarter"]))}</span></div><div><strong>Weekly updates</strong><span>Not yet available — EDGAR incremental ingestion is pending.</span></div></div></section>',
          f'<section class="block"><h2>Five-year baseline | {escape(display_quarters(d["period"]))}</h2><div class="employment-metrics">']
     for label,n in [("Virginia new notices",v["notices"]),("Region 2 matched new notices",r["notices"]),("Region 2 matched issuers",r["issuers"]),("Region 2 selected-sector notices",r["tech"]["notices"])]:
         out.append(f'<div><strong>{n:,}</strong><span>{escape(label)}</span></div>')

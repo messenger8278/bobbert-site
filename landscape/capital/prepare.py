@@ -1,4 +1,4 @@
-"""Freeze aggregate-only Capital Intelligence issue from the private SEC/Census audit."""
+"""Freeze aggregate-only Investor Digest edition from the private SEC/Census audit."""
 import argparse
 from collections import Counter
 import csv
@@ -60,9 +60,9 @@ def prepare(root, day):
               census_benchmark=g["benchmark"],census_vintage=g["vintage"],
               sources=[dict(name="SEC Form D quarterly datasets",url=SOURCE),dict(name="SEC Form D data dictionary",url=DOCS),
                        dict(name="U.S. Census Geocoding Services",url=CENSUS)])
-    return dict(report_type="capital",title="Capital Intelligence Briefing",
-        summary=f"{va['notices']:,} new Virginia offering notices; {region['notices']:,} identified in Region 2 over {display_quarters(a['period'])}. Latest released archive: {display_quarters(quarters[-1])}.",
-        lead="Regional and statewide intelligence on private securities offerings, based on public SEC Form D notices and Census county matching. The inaugural edition establishes a historical baseline rather than a live deal-flow list.",
+    return dict(report_type="capital",title="Investor Digest",
+        summary=f"{display_quarters(quarters[-1])} Edition. Curated for our Investor Members and Ecosystem Partners. Issued quarterly in alignment with SEC Form D releases, with weekly updates as EDGAR filings and geographic matches become available. Weekly updates are not yet active.",
+        lead="Curated for our Investor Members and Ecosystem Partners. The Investor Digest is issued quarterly to align with the SEC’s Form D releases, with weekly updates as new EDGAR filings and geographic matches become available.",
         source_health="partial" if data["unmatched"] else "healthy",items=[],capital=data)
 
 def main():

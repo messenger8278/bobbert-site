@@ -1,8 +1,8 @@
 {
   "report_type": "capital",
-  "title": "Capital Intelligence Briefing",
-  "summary": "2,567 new Virginia offering notices; 54 identified in Region 2 over 2021 Q4–2026 Q3. Latest released archive: 2026 Q3.",
-  "lead": "Regional and statewide intelligence on private securities offerings, based on public SEC Form D notices and Census county matching. The inaugural edition establishes a historical baseline rather than a live deal-flow list.",
+  "title": "Investor Digest",
+  "summary": "2026 Q3 Edition. Curated for our Investor Members and Ecosystem Partners. Issued quarterly in alignment with SEC Form D releases, with weekly updates as EDGAR filings and geographic matches become available. Weekly updates are not yet active.",
+  "lead": "Curated for our Investor Members and Ecosystem Partners. The Investor Digest is issued quarterly to align with the SEC’s Form D releases, with weekly updates as new EDGAR filings and geographic matches become available.",
   "source_health": "partial",
   "items": [],
   "capital": {

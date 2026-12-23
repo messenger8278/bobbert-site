@@ -79,3 +79,32 @@ test('archive starts hidden, keeps latest of both executive-level types, and rev
   fields.get('archive-clear').listeners.click();
   assert.equal(archive.hidden,true);
 });
+
+test('current Investor Digest remains visible beyond 30 days and superseded editions archive immediately', () => {
+  const fields = new Map();
+  for (const id of ['latest-reports','archived-reports','executive-reports','event-reports','archive-query','archive-from','archive-through','archive-type','archive-clear','latest-empty','executive-empty','events-empty','archive-empty','archive-status']) {
+    fields.set(id, { children: [], value: '', listeners: {}, addEventListener(event, handler) { this.listeners[event] = handler; },
+      append(card) {
+        for (const field of fields.values()) field.children = field.children.filter(c => c !== card);
+        this.children.push(card);
+      } });
+  }
+  const day = offset => {
+    const today = new Date();
+    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - offset);
+    return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-');
+  };
+  const current = {dataset:{type:'capital',date:day(75)},textContent:'Investor Digest'};
+  const previous = {dataset:{type:'capital',date:day(160)},textContent:'Investor Digest'};
+  const ordinary = {dataset:{type:'startup',date:day(40)},textContent:'Startup Briefing'};
+  fields.get('archived-reports').children=[current,previous,ordinary];
+  vm.runInNewContext(source,{document:{getElementById:id=>fields.get(id)},Date});
+  assert.deepEqual(fields.get('latest-reports').children,[current]);
+  assert.deepEqual(fields.get('archived-reports').children,[ordinary,previous]);
+  assert.equal(current.hidden,false);
+  fields.get('archive-type').value='capital';
+  fields.get('archive-type').listeners.change();
+  assert.equal(previous.hidden,false);
+  assert.equal(ordinary.hidden,true);
+  assert.equal(fields.get('archive-status').textContent,'Showing 1 of 2 archived briefings.');
+});
