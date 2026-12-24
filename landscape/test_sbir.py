@@ -118,11 +118,18 @@ class NationalComparisonTest(unittest.TestCase):
         from sbir_view import quarterly_series,national_comparison
         c={"source_period_counts":{"2025 Q3":{"virginia":150,"national":2677},"2026 Q3":{"virginia":4,"national":112}}}
         html=national_comparison(quarterly_series([],DAY,c))
-        self.assertIn('<th scope="row">2026 Q4 (partial)</th><td>0</td><td>0</td><td>0</td>',html)
-        self.assertIn('<th scope="row">2025 Q3</th><td>0</td><td>150</td><td>2,677</td>',html)
-        self.assertIn('<th scope="row">2026 Q3</th><td>0</td><td>4</td><td>112</td>',html)
+        self.assertIn('class="sbir-quarter-grid"',html)
+        self.assertNotIn("<table",html)
+        def card(label): return html.split(f'<h4>{label}</h4>',1)[1].split('</dl>',1)[0]
+        self.assertIn('<dt>Region 2 awards</dt><dd>0</dd><',card("2026 Q4 (partial)"))
+        self.assertIn('<dt>Virginia source records</dt><dd>0</dd>',card("2026 Q4 (partial)"))
+        self.assertIn('<dt>Nationwide source records</dt><dd>0</dd>',card("2026 Q4 (partial)"))
+        self.assertIn('<dt>Virginia source records</dt><dd>150</dd>',card("2025 Q3"))
+        self.assertIn('<dt>Nationwide source records</dt><dd>2,677</dd>',card("2025 Q3"))
+        self.assertIn('<dt>Nationwide source records</dt><dd>112</dd>',card("2026 Q3"))
         missing=national_comparison(quarterly_series([],DAY,{}))
-        self.assertIn('<td>0</td><td>—</td><td>—</td>',missing)
+        self.assertIn('<dt>Virginia source records</dt><dd>—</dd>',missing)
+        self.assertIn('<dt>Nationwide source records</dt><dd>—</dd>',missing)
 
 
 class SpendingLayoutTest(unittest.TestCase):

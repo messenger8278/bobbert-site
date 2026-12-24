@@ -144,7 +144,7 @@ def toggle(title,body):
     return '<details class="block sbir-section"><summary>'+escape(title)+'</summary>'+body+'</details>'
 
 def render_digest(d):
-    out=['<link rel="stylesheet" href="/landscape-reports/sbir.css?v=5">',f'<p class="sources">Reporting week beginning {week_of(date.fromisoformat(d["as_of"]))} · edition as of {escape(d["as_of"])}</p>',f'<p><a href="{TRACKER}">Open SBIR | STTR Tracker →</a></p>']
+    out=['<link rel="stylesheet" href="/landscape-reports/sbir.css?v=6">',f'<p class="sources">Reporting week beginning {week_of(date.fromisoformat(d["as_of"]))} · edition as of {escape(d["as_of"])}</p>',f'<p><a href="{TRACKER}">Open SBIR | STTR Tracker →</a></p>']
     q=d["quarter"]
     out.append('<section class="block"><h2>Regional activity'+(" | "+escape(q["label"]) if q else "")+'</h2>'+metrics(q)+coverage_notice(d.get("coverage",{}))+supplemental_context(d.get("spending",{}),date.fromisoformat(d["as_of"]))+lapse_note()+'</section>')
     out.append('<details class="block sbir-section"><summary>New and changed awards</summary>')
@@ -198,13 +198,17 @@ def quarterly_series(rows,day,coverage):
 
 def national_comparison(periods):
     def count(value): return "—" if value is None else f"{value:,}"
-    out=['<h3>How does VA Region 2 stack up nationally?</h3><div class="table-scroll sbir-comparison" tabindex="0" role="region" aria-label="Quarterly SBA award record comparison"><table><thead><tr><th>Calendar quarter</th><th>VA Region 2 identified awards</th><th>Virginia source records</th><th>Nationwide source records</th></tr></thead><tbody>']
+    out=['<h3>How does VA Region 2 stack up nationally?</h3><div class="sbir-quarter-grid" role="group" aria-label="Quarterly SBA award record comparison">']
     for p in periods:
-        out.append(f'<tr><th scope="row">{escape(p["label"])}</th><td>{count(p["totals"]["awards"])}</td><td>{count(p["virginia"])}</td><td>{count(p["national"])}</td></tr>')
-    return "".join(out)+'</tbody></table></div>'
+        out.append(f'<div class="sbir-quarter-card"><h4>{escape(p["label"])}</h4><dl class="sbir-quarter-values">')
+        for label,value in (("Region 2 awards",p["totals"]["awards"]),("Virginia source records",p["virginia"]),("Nationwide source records",p["national"])):
+            out.append(f'<div><dt>{label}</dt><dd>{count(value)}</dd></div>')
+        out.append('</dl></div>')
+    return "".join(out)+'</div>'
+
 
 def render_tracker(state, latest_slug):
-    out=['<link rel="stylesheet" href="/landscape-reports/sbir.css?v=5"><h1>SBIR | STTR Tracker</h1><p class="intro">Federal small-business research awards and regional research partnerships. Quarterly focus, rolling 24-month inventory.</p><p class="sbir-lapse">New awards under the SBIR / STTR grant programs were suspended from October 1, 2025, through April 12, 2026. Reporting data will be limited during this period. Existing awards continued; the programs were reauthorized April 13, 2026.</p>']
+    out=['<link rel="stylesheet" href="/landscape-reports/sbir.css?v=6"><h1>SBIR | STTR Tracker</h1><p class="intro">Federal small-business research awards and regional research partnerships. Quarterly focus, rolling 24-month inventory.</p><p class="sbir-lapse">New awards under the SBIR / STTR grant programs were suspended from October 1, 2025, through April 12, 2026. Reporting data will be limited during this period. Existing awards continued; the programs were reauthorized April 13, 2026.</p>']
     if latest_slug: out.append(f'<p><a href="/landscape-reports/{escape(latest_slug)}/">Latest weekly digest →</a></p>')
     c=state.get("coverage",{})
     if not state["last_success"]:
