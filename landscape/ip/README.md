@@ -8,10 +8,9 @@ Do not rerun an archived edition against a newer snapshot; the checked-in issue
 is authoritative for that publication. For the next edition, update the reviewed
 sources and use the new date. A future production collector should fetch and
 validate USPTO ODP publication, grant and assignment data, implement historic
-backfill and geography matching, add trademark and research feeds, and connect
-the weekly scheduler only after successful live validation. Manual sample
+backfill and geography matching, add trademark and research feeds, and validate the recurring pipeline against live feeds. Manual sample
 records and aggregate source counts must remain visibly distinguished.
-Membership eligibility: Gold, Platinum and Titanium Partners. The demo uses the existing MVP visibility; this eligibility label does not implement authenticated Novi membership enforcement. Intended cadence: quarterly digest with weekly updates; no active scheduler.
+Membership eligibility: Ecosystem, Gold, Platinum and Titanium Partners. The demo uses the existing MVP visibility; this eligibility label does not implement authenticated Novi membership enforcement. Cadence: quarterly digest with weekly updates; install the default-branch workflow to activate the schedule.
 
 ## National weekly XML import (offline adapter)
 Download the official weekly grant bibliographic ZIPs and patent application XML
@@ -28,8 +27,7 @@ matches for a conservative list of regional city/state proxies for inventors and
 assignees/applicants. This is not a comprehensive county geocoder; records with
 unlisted places, missing geographies or unsupported names can be missed. Counts
 are for the supplied files only, not verified weekly completeness. The XML adapter
-has fixture tests but still requires live official-file validation. Do not
-schedule until completeness and refresh checks are implemented.
+has fixture tests but still requires live official-file validation. Missing credentials are reported separately from collection failure.
 
 ## MVP upgrade: official-source preflight
 
@@ -67,13 +65,17 @@ not verified legal entity identifiers.
 4. Run `python3 landscape/build.py && python3 landscape/check_assets.py`,
    review the generated issue and Admin, then commit successful compact snapshots
    and generated reports. No raw national archives or credentials belong in Git.
-5. After a validated baseline, copy .github/workflows/landscape-ip.yml to main,
-   add the repository Actions secret USPTO_API_KEY, and set repository Actions
-   variable LANDSCAPE_IP_AUTOMATION_ENABLED=true. This workflow is disabled by
-   default; failed collection blocks automatic publication. Verify a manual run,
-   then the Monday schedule and deployment. Before enabling, assess runner storage,
-   run time and the ODP archive access limits. Add its live job health to Admin
-   after verifying the workflow is installed on main.
+5. Install .github/workflows/landscape-ip.yml and the guarded Labs deployment
+   receiver on main. The workflow runs Monday at 15:30 UTC and can be dispatched
+   manually. NIH and NSF collection starts without USPTO credentials. To enable
+   weekly patent collection, add repository Actions secret USPTO_API_KEY; no
+   credential is required for the public research feeds. Missing credentials,
+   retained data, and source failure are distinguished in Admin. The scheduler
+   builds and publishes validated output, verifies deployment and flags failed
+   collection afterward. Historical PatentsView imports remain manual.
+   Verify the first run and the next scheduled run; assess runner storage,
+   run time and ODP archive access limits before enabling patent downloads.
+
 
 Pending: validated live collection, completeness auditing, publication-to-grant
 family matching, assignment/trademark feeds, institution licensing catalog feeds,

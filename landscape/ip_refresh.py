@@ -16,11 +16,13 @@ def run(as_of,cache,history=None,days=42):
     start=(date.fromisoformat(as_of)-timedelta(days=days)).isoformat()
     try:
         key=os.environ.get("USPTO_API_KEY")
-        if not key: raise RuntimeError("Missing API key")
-        new=refresh(start,as_of,cache,key)
-        # Preserve previous weeks outside overlapping refreshed interval.
-        new["patents"]=[r for r in old.get("patents",[]) if r["date"]<start]+new["patents"]
-        new.update(status="collected",checked=as_of,last_success=as_of)
+        if not key:
+            new={**old,"status":"permission_required","checked":as_of,"patents":old.get("patents",[])}
+        else:
+            new=refresh(start,as_of,cache,key)
+            # Preserve previous weeks outside overlapping refreshed interval.
+            new["patents"]=[r for r in old.get("patents",[]) if r["date"]<start]+new["patents"]
+            new.update(status="collected",checked=as_of,last_success=as_of)
     except Exception as exc:
         print(f"USPTO: {type(exc).__name__}; retained previous snapshot")
         new={**old,"status":"failed","checked":as_of,"patents":old.get("patents",[])}
@@ -34,9 +36,10 @@ def run(as_of,cache,history=None,days=42):
     bulk={**historical,"patents":historical.get("patents",[])+new["patents"],"weekly_import":{k:v for k,v in new.items() if k!="patents"}}
     issue=make_issue(as_of,bulk)
     atomic_json(ROOT/"issues"/(as_of+"-ip.json"),issue)
-    return all(s["status"]=="collected" for s in research.values()) and new["status"]=="collected"
+    return all(s["status"]=="collected" for s in research.values()) and new["status"] in {"collected","permission_required"}
 
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--date",default=datetime.now(ZoneInfo("America/New_York")).date().isoformat());p.add_argument("--cache",type=Path,default=Path.home()/".cache/rbia-ip");p.add_argument("--history",type=Path);p.add_argument("--days",type=int,default=42);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--date",default=datetime.now(ZoneInfo("America/New_York")).date().isoformat());p.add_argument("--cache",type=Path,default=Path.home()/".cache/rbia-ip");p.add_argument("--history",type=Path);p.add_argument("--days",type=int,default=42);p.add_argument("--publish-partial",action="store_true",help="Prepare retained data for publication; separately check individual source outcomes.");a=p.parse_args()
     if a.days<7: p.error("Use at least 7 days of overlap")
-    raise SystemExit(0 if run(a.date,a.cache,a.history,a.days) else 1)
+    ok=run(a.date,a.cache,a.history,a.days)
+    raise SystemExit(0 if ok or a.publish_partial else 1)

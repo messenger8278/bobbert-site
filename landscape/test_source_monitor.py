@@ -89,6 +89,21 @@ class SourceMonitorTests(unittest.TestCase):
         self.assertEqual(obs["attempt"],"2026-12-28")
         self.assertEqual(obs["success"],"2026-12-24")
 
+    def test_ip_source_registry_and_retained_success(self):
+        from source_monitor import normalize
+        from admin_view import health_status
+        issue=next(i for _,_,i in self.issues if report_type(i)=="ip")
+        rows=sources_for("ip",issue)
+        for name in ("NIH RePORTER","NSF Award Search","USPTO Open Data Portal"):
+            row=self.rows["ip:"+name]
+            self.assertEqual(row["reports"],["ip"])
+            self.assertEqual(row["policy"],"weekly")
+        failed=dict(next(r for r in rows if r["name"]=="NIH RePORTER"),status="failed",checked="2026-12-28",last_success="2026-12-21")
+        obs=normalize("ip",issue,failed)
+        self.assertEqual(obs["attempt"],"2026-12-28")
+        self.assertEqual(obs["success"],"2026-12-21")
+        self.assertEqual(health_status("ip",issue,[*rows,failed]),"failed")
+
     def test_render(self):
         html=render_admin(self.issues,report_type)
         self.assertIn("Used in Reports",html)

@@ -6,6 +6,7 @@ const {nextMondayUtc,nextLocalDay,schedulerHealth}=require('../public/landscape-
 test('weekly schedule is UTC and strictly after now',()=>{
   assert.equal(nextMondayUtc(new Date('2026-12-24T12:00:00Z')).toISOString(),'2026-12-28T13:30:00.000Z');
   assert.equal(nextMondayUtc(new Date('2026-12-28T13:30:00Z')).toISOString(),'2027-01-04T13:30:00.000Z');
+  assert.equal(nextMondayUtc(new Date('2026-12-28T13:30:00Z'),15,30).toISOString(),'2026-12-28T15:30:00.000Z');
 });
 test('scheduler health never infers success from configuration',()=>{
   const now=new Date('2026-12-28T18:00:00Z');

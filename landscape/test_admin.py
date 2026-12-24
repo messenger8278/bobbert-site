@@ -21,10 +21,12 @@ class AdminTests(unittest.TestCase):
         html=render_admin(read_issues(),report_type)
         self.assertIn("Automation Health",html)
         self.assertIn('id="admin-automation-sbir"',html)
+        self.assertIn('id="admin-automation-ip" data-workflow="landscape-ip.yml"',html)
+        self.assertIn("Monday · 15:30 UTC",html)
         self.assertEqual(html.count('>Schedule confirmed</span>'),5)
         self.assertIn("Manual by design",html)
         self.assertIn("GitHub Actions history",html)
-        self.assertIn("automation.js?v=1",html)
+        self.assertIn("automation.js?v=2",html)
         self.assertNotIn("Automation_92c0",html)
 
     def test_zero_count_is_not_failure(self):
@@ -38,6 +40,7 @@ class FreshnessAdminTests(unittest.TestCase):
     def test_config_and_health(self):
         from admin_view import POLICIES, health_status
         self.assertEqual(POLICIES["nofo"][3:], (8,16,False))
+        self.assertEqual(POLICIES["ip"][3:], (8,16,False))
         self.assertEqual(POLICIES["formations"][3:], (32,64,True))
         self.assertEqual(POLICIES["qcew"][3:], (32,64,True))
         self.assertEqual(POLICIES["legislative"][3:], (0,0,False))

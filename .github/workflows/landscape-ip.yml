@@ -6,28 +6,30 @@ on:
 permissions:
   contents: write
   actions: write
+  checks: read
 concurrency:
   group: landscape-ip-refresh
   cancel-in-progress: false
 jobs:
   refresh:
-    # Install on main and enable only after successful live collection.
-    if: github.ref == 'refs/heads/main' && vars.LANDSCAPE_IP_AUTOMATION_ENABLED == 'true'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:
           ref: labs-site
-      - name: Validate and refresh
+      - name: Refresh public research feeds and available patent sources
         env:
           USPTO_API_KEY: ${{ secrets.USPTO_API_KEY }}
         run: |
-          test -n "$USPTO_API_KEY"
-          python3 landscape/ip_refresh.py
+          python3 landscape/ip_refresh.py --publish-partial
           python3 landscape/build.py
           python3 landscape/check_assets.py
-      - name: Commit validated snapshots
+          python3 -m unittest discover -s landscape -p test_ip.py
+          python3 -m unittest discover -s landscape -p test_source_monitor.py
+      - name: Commit source snapshots and build
+        id: snapshot
         run: |
           git config user.name "Landscape Reports"
           git config user.email "actions@users.noreply.github.com"
@@ -36,7 +38,22 @@ jobs:
             git commit -m "Refresh weekly translation and commercialization intelligence"
             git push origin HEAD:labs-site
           fi
-      - name: Deploy validated refresh
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Dispatch Labs deployment and verify outcome
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run deploy-labs.yml --ref labs-site
+          SNAPSHOT_SHA: ${{ steps.snapshot.outputs.sha }}
+        run: |
+          started=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          gh workflow run deploy-labs.yml --ref labs-site
+          run_id=""
+          for i in $(seq 1 30); do
+            run_id=$(gh run list --workflow deploy-labs.yml --branch labs-site --commit "$SNAPSHOT_SHA" --event workflow_dispatch --limit 10 --json databaseId,createdAt --jq "[.[] | select(.createdAt >= \"$started\")][0].databaseId // empty")
+            if [ -n "$run_id" ]; then break; fi
+            sleep 10
+          done
+          test -n "$run_id"
+          gh run watch "$run_id" --exit-status
+      - name: Flag failed collection after publishing retained records
+        run: |
+          python3 -c 'import json; r=json.load(open("landscape/ip/research.json")); p=json.load(open("landscape/ip/weekly.json")); assert all(s["status"]=="collected" for s in r.values()), "Research collection failed; last good data retained"; assert p["status"] in {"collected","permission_required"}, "Patent collection failed; last good data retained"'

@@ -14,7 +14,7 @@ REPORTS = [
     ("nofo", "NOFO Briefing", "Weekly", 8, 16, False),
     ("startup", "Startup Briefing", "Weekly", 8, 16, False),
     ("formations", "Business Formation Briefing", "Monthly", 32, 64, True),
-    ("ip", "Translation and Commercialization Activity Digest", "Quarterly digest · weekly updates planned", 0, 0, False),
+    ("ip", "Translation and Commercialization Activity Digest", "Quarterly digest · weekly updates", 8, 16, False),
     ("sbir", "SBIR | STTR Tracker", "Weekly", 8, 16, False),
     ("capital", "Investor Digest", "Quarterly · weekly supplement planned", 96, 192, True),
     ("employment", "Jobs Report | Region 2", "Weekly", 8, 16, False),
@@ -84,15 +84,16 @@ def sources_for(kind, issue):
         rows=[source("IP reviewed public evidence","https://patents.google.com/","manual","Reviewed public records",d["reviewed_on"],note="Selected inventory, not a census."),
               source("IP shared SBA award snapshot","https://www.sbir.gov/awards/","snapshot","Existing report snapshot",d["sbir_checked"],note="Reuses SBIR collection."),
               source("IP shared USAspending snapshot","https://www.usaspending.gov/","snapshot","Existing report snapshot",d["spending_checked"],note="Reuses keyword supplement."),
-              dict(source("USPTO Open Data Portal","https://data.uspto.gov/",weekly.get("status","pending"),"Official weekly XML",weekly.get("checked",""),weekly.get("national_documents_scanned"),"City/state proxy; live validation required; failures retain previous data."),last_success=weekly.get("last_success","")),
+              dict(source("USPTO Open Data Portal","https://data.uspto.gov/",weekly.get("status","permission_required"),"Official weekly XML",weekly.get("checked",""),weekly.get("national_documents_scanned"),"City/state proxy. Requires USPTO API key; missing credentials or failed requests retain existing evidence."),last_success=weekly.get("last_success","")),
               source("PatentsView historical data","https://www.uspto.gov/ip-policy/economic-research/patentsview/data","snapshot" if bulk.get("patentsview") else "pending","Official bulk TSV",note="County FIPS; historical releases require import; applicant-only coverage limited."),
               source("USPTO patent assignments","https://data.uspto.gov/","pending","Bulk data",note="Collector not implemented."),
               source("USPTO trademarks","https://data.uspto.gov/","pending","Bulk data",note="Collector not implemented."),
               source("University technology licensing catalogs",status="pending",method="Public catalog feeds",note="Reviewed announcements included; recurring licensing feed not implemented."),
-              source("SCC / SEC / jobs enrichment",status="snapshot",method="Exact name matching",note="Reuses dated issue records when available; identity not independently verified.")]
+              source("Virginia SCC business formations","https://cis.scc.virginia.gov/",status="reference",method="Existing report snapshot / exact name matching",note="Reuses dated formation records when available; identity not independently verified.")]
+        rows.extend([source("SEC Form D capital activity","https://www.sec.gov/data-research/sec-markets-data/form-d-data-sets",status="reference",method="Existing Investor Digest / exact name matching",note="Reuses reported transactions when available; no separate collection."),source("Regional jobs report",status="reference",method="Existing jobs snapshot / exact name matching",note="Reuses dated advertised employment records where available; not proof of hiring.")])
         for key,name,url in [("nih","NIH RePORTER","https://reporter.nih.gov/"),("nsf","NSF Award Search","https://www.nsf.gov/award-search")]:
             r=d.get("research_sources",{}).get(key,{})
-            rows.append(dict(source(name,url,r.get("status","pending"),"Official API",r.get("checked",""),r.get("count"),"Regional recipient matches; date basis and geography vary by source."),last_success=r.get("last_success","")))
+            rows.append(dict(source(name,url,"not_run" if r.get("status","pending")=="pending" else r["status"],"Official API",r.get("checked",""),r.get("count"),"Regional recipient matches; date basis and geography vary by source."),last_success=r.get("last_success","")))
         return rows
     if kind == "sbir":
         d = issue["sbir"]
@@ -170,12 +171,12 @@ def report_status(kind, issue, rows):
         return "collected" if rows and statuses <= {"collected","imported"} else "unknown"
     if kind == "events":
         return "healthy" if issue.get("event_coverage",{}).get("novi",{}).get("status") in {"partial","collected"} else issue.get("event_coverage",{}).get("novi",{}).get("status","not_collected")
-    if kind in {"capital","sbir"}:
+    if kind in {"capital","sbir","ip"}:
         assessment = issue.get("source_health","unverified")
         states={r["status"] for r in rows}
         if assessment=="failed" or states & {"failed","error"}:
             return "failed"
-        if assessment=="partial" or states & {"partial","pending","not_collected","not_run","needs_review"}:
+        if assessment=="partial" or states & {"partial","pending","not_collected","not_run","needs_review","permission_required"}:
             return "partial"
         return assessment if assessment in {"healthy","unverified"} else "unverified"
     if kind == "qcew":
@@ -363,4 +364,4 @@ def render_admin(issues, report_type):
             'Source refresh dates are shown when recorded; no live job-run telemetry is implied.</p>'
             '<div class="admin-toolbar"><h2>Report monitor</h2><div><button type="button" id="admin-expand">Expand all</button> '
             '<button type="button" id="admin-collapse">Collapse all</button></div></div>'
-            + "".join(cards) + render_source_monitor(issues, report_type, sources_for, REPORTS, STATUS, badge) + render_automation_monitor() + '<script src="/landscape-reports/admin.js?v=5" defer></script><script src="/landscape-reports/automation.js?v=1" defer></script>')
+            + "".join(cards) + render_source_monitor(issues, report_type, sources_for, REPORTS, STATUS, badge) + render_automation_monitor() + '<script src="/landscape-reports/admin.js?v=5" defer></script><script src="/landscape-reports/automation.js?v=2" defer></script>')

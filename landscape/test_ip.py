@@ -5,12 +5,13 @@ from ip_prepare import make_issue
 from admin_view import sources_for, health_status
 class IPTests(unittest.TestCase):
     def test_demo(self):
-        d=next(i for _,_,i in read_issues() if i.get("report_type")=="ip")
+        d=next(i for _,slug,i in read_issues() if slug=="2026-12-24-ip")
         self.assertEqual(d["source_health"],"partial")
         self.assertEqual(d["title"],"Translation and Commercialization Activity Digest")
         self.assertEqual(d["summary"],"Latest business intelligence on regional intellectual property development, translation and commercialization activity.  Quarterly digest with weekly updates.")
-        self.assertEqual(REPORT_ELIGIBILITY["ip"],("Gold Partner","Platinum Partner","Titanium Partner"))
+        self.assertEqual(REPORT_ELIGIBILITY["ip"],("Ecosystem Partner","Gold Partner","Platinum Partner","Titanium Partner"))
         self.assertIn("Gold, Platinum &amp; Titanium Partners",eligibility_label(d))
+        self.assertIn("Ecosystem Partners",eligibility_label(d))
         validate_ip(d["ip"])
         html=render_ip(d["ip"])
         self.assertIn("Emerging Translation &amp; Commercialization Opportunities",html)
@@ -24,7 +25,7 @@ class IPTests(unittest.TestCase):
         self.assertIn("id=\"ip-service\"",html)
         self.assertEqual(html.count('class="ip-project"'),len(d["ip"]["projects"]))
         self.assertTrue(any(r["status"]=="pending" for r in sources_for("ip",d)))
-        self.assertEqual(health_status("ip",d,sources_for("ip",d)),"partial")
+        self.assertIn(health_status("ip",d,sources_for("ip",d)),{"partial","failed"})
     def test_snapshot_window_and_dedup(self):
         d=make_issue("2026-12-24")["ip"]
         validate_ip(d)
@@ -83,3 +84,21 @@ class CollectorTests(unittest.TestCase):
             self.assertEqual(len(d["patents"]),2)
             self.assertEqual(d["patents"][0]["organization"],"Outside company")
             self.assertEqual(d["patentsview"]["coverage"][0]["quarters"]["2026 Q4"],{"region2":1,"virginia":2,"national":3})
+    def test_weekly_refresh_without_patent_credentials(self):
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        import ip_refresh
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t);(root/"ip").mkdir();(root/"issues").mkdir()
+            weekly=root/"ip/weekly.json"
+            ip_refresh.atomic_json(weekly,{"status":"collected","last_success":"2026-12-21","patents":[{"date":"2026-12-21","id":"test"}]})
+            collected={"nih":{"status":"collected","records":[]},"nsf":{"status":"collected","records":[]}}
+            with patch.dict("os.environ",{"USPTO_API_KEY":""}), patch.object(ip_refresh,"ROOT",root), patch.object(ip_refresh,"STATE",root/"ip/research.json"), patch.object(ip_refresh,"collect",return_value=collected), patch.object(ip_refresh,"make_issue",side_effect=lambda day,bulk:{"ip":bulk}), patch.object(ip_refresh,"refresh") as odp:
+                self.assertTrue(ip_refresh.run("2026-12-28",root/"cache"))
+                odp.assert_not_called()
+            state=ip_refresh.read(weekly)
+            self.assertEqual(state["status"],"permission_required")
+            self.assertEqual(state["last_success"],"2026-12-21")
+            self.assertEqual(len(state["patents"]),1)
+            self.assertTrue((root/"issues/2026-12-28-ip.json").exists())

@@ -1,8 +1,8 @@
 /* Only anonymous, public GitHub Actions metadata. No credentials or private task data. */
 const automationApi = 'https://api.github.com/repos/messenger8278/bobbert-site/actions/workflows/';
-function nextMondayUtc(now) {
+function nextMondayUtc(now,hour=13,minute=30) {
   const next = new Date(now);
-  next.setUTCHours(13,30,0,0);
+  next.setUTCHours(hour,minute,0,0);
   next.setUTCDate(next.getUTCDate() + (8-next.getUTCDay())%7);
   if (next <= now) next.setUTCDate(next.getUTCDate()+7);
   return next;
@@ -28,7 +28,6 @@ if (typeof document !== 'undefined') {
   for (const task of document.querySelectorAll('.admin-automation tr[data-zone]')) {
     task.querySelector('.automation-next').textContent='Next expected: '+nextLocalDay(new Date(),+task.dataset.weekday,+task.dataset.hour,task.dataset.zone);
   }
-  const row = document.querySelector('#admin-automation-sbir');
   const metric = document.querySelector('#automation-github-state');
   const deploy = document.querySelector('#automation-deploy');
   const date = timestamp => timestamp ? new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',dateStyle:'medium',timeStyle:'short'}).format(new Date(timestamp))+' ET' : 'Not recorded';
@@ -37,18 +36,28 @@ if (typeof document !== 'undefined') {
     if (!response.ok) {const error=new Error('API unavailable');error.status=response.status;throw error;}
     return response.json();
   };
-  const show = (label,tone) => {const badge=row.querySelector('.automation-status');badge.textContent=label;badge.className='admin-badge automation-status '+tone;metric.textContent=label;};
-  const workflow = 'landscape-sbir.yml';
-  get(workflow).then(async metadata => {
-    if (metadata.state !== 'active') {show('Scheduler disabled','bad');return;}
-    const [attempt, good] = await Promise.all([get(workflow+'/runs?branch=main&per_page=1'),get(workflow+'/runs?branch=main&status=success&per_page=1')]);
-    const latest=attempt.workflow_runs[0], success=good.workflow_runs[0];
-    const health=schedulerHealth(metadata,latest,new Date());
-    show(health.label,health.tone);
-    row.querySelector('.automation-next').textContent=date(nextMondayUtc(new Date()));
-    row.querySelector('.automation-attempt').textContent=date(latest?.created_at);
-    row.querySelector('.automation-success').textContent=date(success?.updated_at);
-  }).catch(error => show(error.status===404?'Scheduler not verified on main':'Execution status unavailable','warning'));
+  const rows = Array.from(document.querySelectorAll('.admin-automation tr[data-workflow]'));
+  const states = new Map();
+  function show(row,label,tone) {
+    const badge=row.querySelector('.automation-status');
+    badge.textContent=label;badge.className='admin-badge automation-status '+tone;
+    states.set(row.dataset.workflow,tone);
+    const healthy=[...states.values()].filter(t=>t==='good').length;
+    metric.textContent=healthy+' / '+rows.length+(states.size<rows.length?' · checking':'');
+  }
+  for (const row of rows) {
+    const workflow=row.dataset.workflow;
+    get(workflow).then(async metadata => {
+      if (metadata.state !== 'active') {show(row,'Scheduler disabled','bad');return;}
+      const [attempt,good]=await Promise.all([get(workflow+'/runs?branch=main&per_page=1'),get(workflow+'/runs?branch=main&status=success&per_page=1')]);
+      const latest=attempt.workflow_runs[0],success=good.workflow_runs[0];
+      const health=schedulerHealth(metadata,latest,new Date());
+      show(row,health.label,health.tone);
+      row.querySelector('.automation-next').textContent=date(nextMondayUtc(new Date(),+row.dataset.utcHour,+row.dataset.utcMinute));
+      row.querySelector('.automation-attempt').textContent=date(latest?.created_at);
+      row.querySelector('.automation-success').textContent=date(success?.updated_at);
+    }).catch(error => show(row,error.status===404?'Scheduler not verified on main':'Execution status unavailable','warning'));
+  }
   get('deploy-labs.yml/runs?branch=labs-site&status=success&per_page=1').then(data => {
     deploy.textContent=date(data.workflow_runs[0]?.updated_at);
   }).catch(()=>{deploy.textContent='Status unavailable';});

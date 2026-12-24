@@ -38,7 +38,7 @@ REPORT_ELIGIBILITY = {
     "executive": ("Ecosystem Partner", "Gold Partner", "Platinum Partner", "Titanium Partner"),
     "nofo": ("Tech Company", "Ecosystem Partner", "Gold Partner", "Platinum Partner", "Titanium Partner"),
     "capital": ("Investor", "Ecosystem Partner"),
-    "ip": ("Gold Partner", "Platinum Partner", "Titanium Partner"),
+    "ip": ("Ecosystem Partner", "Gold Partner", "Platinum Partner", "Titanium Partner"),
     "sbir": None,  # Eligibility to be confirmed before membership gating.
     "formations": ("Investor", "Ecosystem Partner", "Gold Partner", "Platinum Partner", "Titanium Partner"),
 }

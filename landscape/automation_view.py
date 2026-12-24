@@ -9,7 +9,7 @@ TASKS = [
     ("startup", "Startup Briefing", "ChatGPT task", "Monday · 7:00 a.m. CT", "scheduled", "Editorial research; task execution and publication are not connected to Admin."),
     ("formations", "Business Formation Briefing", "Mapper snapshot / importer", "Not scheduled", "blocked", "Requires an approved current Mapper export and unattended import path."),
     ("sbir", "SBIR | STTR Tracker + weekly digest", "GitHub Actions", "Monday · 13:30 UTC", "github", "Public SBA and USAspending collection, build, checks and deployment."),
-    ("ip", "Translation and Commercialization Activity Digest", "Python research API / patent bulk refresh", "Not scheduled", "blocked", "Refresh entry point installed; validate NIH, NSF and USPTO pulls, import history, then enable scheduler."),
+    ("ip", "Translation and Commercialization Activity Digest", "GitHub Actions", "Monday · 15:30 UTC", "github", "Weekly NIH/NSF and shared award snapshots; USPTO runs when its API key is configured. Check source health separately; historical imports remain manual."),
     ("capital", "Investor Digest", "SEC archive / private pipeline", "Not scheduled", "blocked", "Quarterly archive preparation exists; incremental EDGAR collector and scheduler are not implemented."),
     ("employment", "Aggregated Regional Employment Opportunities", "Python collector / importer", "Not scheduled", "blocked", "Collection scripts exist; source reuse permission and approved publication path are required."),
     ("qcew", "Jobs Report | Region 2", "ChatGPT task", "Monday · 9:00 a.m. ET", "scheduled", "BLS checks require release and reconciliation validation; task execution and publication are not connected to Admin."),
@@ -23,7 +23,7 @@ def render_automation_monitor():
     for kind, name, method, cadence, state, note in TASKS:
         label, tone = {"scheduled": ("Schedule confirmed", "neutral"), "github": ("Checking scheduler", "neutral"),
                        "blocked": ("Not scheduled", "warning"), "manual": ("Manual by design", "neutral")}[state]
-        live = ' id="admin-automation-sbir"' if state == "github" else ""
+        live = f' id="admin-automation-{kind}" data-workflow="landscape-{kind}.yml" data-utc-hour="{13 if kind=="sbir" else 15}" data-utc-minute="30"' if state == "github" else ""
         next_run = "See live scheduler" if state == "github" else ("Per schedule" if state == "scheduled" else "—")
         scheduled = {"nofo": (1,8,"America/New_York"), "startup": (1,7,"America/Chicago"),
                      "qcew": (1,9,"America/New_York"), "events": (1,8,"America/New_York"),
@@ -44,8 +44,8 @@ def render_automation_monitor():
             f'ChatGPT task schedules were verified {AUDIT_DATE}; their run history is not synced to this public console. '
             'GitHub status is checked on page load from the public Actions API; an unavailable response is not evidence of failure or success.</p>'
             '<div class="admin-metrics automation-metrics"><div><small>ChatGPT schedules confirmed</small><strong>5</strong></div>'
-            '<div><small>GitHub scheduled pipeline</small><strong id="automation-github-state">—</strong></div>'
-            '<div><small>Unscheduled pipelines</small><strong>4</strong></div>'
+            '<div><small>GitHub pipelines healthy / monitored</small><strong id="automation-github-state">Checking 2</strong></div>'
+            '<div><small>Unscheduled pipelines</small><strong>3</strong></div>'
             '<div><small>Last successful Labs deploy</small><strong id="automation-deploy">Not checked</strong></div></div>'
             '<p class="admin-notice" id="automation-deploy-note">Deployment is site-wide, not proof of an individual report refresh.</p>'
             '<div class="table-scroll" tabindex="0" role="region" aria-label="Automation health"><table><thead><tr>'
