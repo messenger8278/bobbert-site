@@ -1,0 +1,47 @@
+name: Deploy labs.bobbert.com
+
+on:
+  push:
+    branches: [labs-site]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/labs-site'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify generated report pages and local theme fallback
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python3 landscape/build.py
+          python3 landscape/check_assets.py
+          python3 -m unittest discover -s landscape -p test_admin.py
+          python3 -m unittest discover -s landscape -p test_source_monitor.py
+          python3 -m unittest discover -s landscape -p test_sbir.py
+          python3 -m unittest discover -s landscape -p test_ip.py
+          node --test landscape/test_ip.mjs
+          python3 -m unittest discover -s landscape -p test_capital.py
+          python3 -m unittest discover -s landscape/capital
+          python3 -m unittest discover -s landscape -p test_executive.py
+          node --test landscape/test_worker_routes.mjs landscape/test_archive_filter.mjs landscape/test_admin_freshness.mjs landscape/test_capital_map.mjs landscape/test_automation.mjs
+          git diff --exit-code -- public/landscape-reports
+      - name: Deploy to Cloudflare Workers
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.LABS_CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.LABS_CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4.176.1"
+          command: deploy
+      - name: Check live endpoint
+        run: |
+          status=$(curl --silent --show-error --retry 5 --max-time 15 \
+            --output /tmp/cwa.html --write-out '%{http_code}' \
+            https://labs.bobbert.com/cwa.html)
+          case "$status" in
+            200) cmp public/cwa.html /tmp/cwa.html ;;
+            302) echo "The live endpoint requires Cloudflare Access sign-in." ;;
+            *) echo "Unexpected HTTP status: $status"; exit 1 ;;
+          esac
