@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/labs-site'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -23,7 +24,7 @@ jobs:
           python3 -m unittest discover -s landscape -p test_capital.py
           python3 -m unittest discover -s landscape/capital
           python3 -m unittest discover -s landscape -p test_executive.py
-          node --test landscape/test_worker_routes.mjs landscape/test_archive_filter.mjs landscape/test_admin_freshness.mjs landscape/test_capital_map.mjs
+          node --test landscape/test_worker_routes.mjs landscape/test_archive_filter.mjs landscape/test_admin_freshness.mjs landscape/test_capital_map.mjs landscape/test_automation.mjs
           git diff --exit-code -- public/landscape-reports
       - name: Deploy to Cloudflare Workers
         uses: cloudflare/wrangler-action@v3

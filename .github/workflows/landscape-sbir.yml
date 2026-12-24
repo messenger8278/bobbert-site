@@ -6,12 +6,16 @@ on:
 permissions:
   contents: write
   actions: write
+  checks: read
 concurrency:
   group: landscape-sbir-refresh
   cancel-in-progress: false
 jobs:
   refresh:
+    # GitHub schedule definitions must exist on main; the actual report lives on labs-site.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,20 +26,34 @@ jobs:
           PYTHONDONTWRITEBYTECODE=1 python3 landscape/build.py
           python3 landscape/check_assets.py
           python3 -m unittest discover -s landscape -p test_sbir.py
-      - name: Commit new snapshot and deploy using existing Labs workflow
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Commit and push only report data
+        id: snapshot
         run: |
           git config user.name "Landscape Reports"
           git config user.email "actions@users.noreply.github.com"
           git add landscape/sbir/latest.json 'landscape/issues/*-sbir.json' public/landscape-reports
-          if git diff --cached --quiet; then
-            echo "No changed snapshot or edition"
-            exit 0
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh weekly SBIR/STTR intelligence"
+            git push origin HEAD:labs-site
           fi
-          git commit -m "Refresh weekly SBIR/STTR intelligence"
-          git push origin HEAD:labs-site
-          gh workflow run deploy-labs.yml --ref labs-site
-      - name: Flag failed source checks
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Dispatch and verify existing Labs deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SNAPSHOT_SHA: ${{ steps.snapshot.outputs.sha }}
         run: |
-          python3 -c 'import json; d=json.load(open("landscape/sbir/latest.json")); assert d["status"] != "failed", "SBIR source collection failed; last good snapshot retained and published with warning"'
+          # Pushes with GITHUB_TOKEN do not trigger another push workflow.
+          # Explicit dispatch requires deploy-labs.yml to be present on main.
+          started=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          gh workflow run deploy-labs.yml --ref labs-site
+          run_id=""
+          for i in $(seq 1 30); do
+            run_id=$(gh run list --workflow deploy-labs.yml --branch labs-site --commit "$SNAPSHOT_SHA" --event workflow_dispatch --limit 10 --json databaseId,createdAt --jq "[.[] | select(.createdAt >= \"$started\")][0].databaseId // empty")
+            if [ -n "$run_id" ]; then break; fi
+            sleep 10
+          done
+          test -n "$run_id"
+          gh run watch "$run_id" --exit-status
+      - name: Flag failed source checks after publishing retained data
+        run: |
+          python3 -c 'import json; d=json.load(open("landscape/sbir/latest.json")); assert d["status"] != "failed", "SBA collection failed; last good snapshot retained and published with warning"; assert d.get("spending",{}).get("status") not in ("failed","error"), "USAspending collection failed; retained data is separately flagged"'

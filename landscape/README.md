@@ -278,3 +278,33 @@ python3 landscape/check_assets.py
 Only aggregate statistics and the explicitly selected public SEC offering fields (issuer, industry, city, county, dates, amounts, security type, investor count and filing link) enter the public repository. No addresses or private contacts enter the ranking. Rankings exclude funds, real estate, and unspecified issuers; rank positive in-quarter changes (latest terminal filing as of quarter end minus the prior-quarter cumulative amount, or zero for a new offering) in a uniquely linked chain rooted in a captured initial Form D. Unresolved amendments, conflicting chains and nonpositive or unknown changes are excluded from rankings. Region 2 figures are
 county-matched subsets, not estimates of missing records. Quarterly edition and both quarterly source check thresholds are 96/192 days. The latest Investor Digest edition stays on the landing page until superseded, not just 30 days. Weekly supplements will use the same edition URL and independent 8/16-day thresholds once operational. Do not advance source dates for a cached replay. Incremental EDGAR
 collection and executive rollup integration remain future work.
+
+### Automation Health and weekly scheduler
+
+The Admin console displays the latest verified scheduler inventory, separate from
+source health and report freshness. ChatGPT task schedules are a dated configuration
+audit, not a live run feed. Expected dates are computed in the task's time zone;
+the private task history and publication status are not exported. Anonymous public
+GitHub Actions metadata supplies the SBIR scheduler attempt/success and latest
+successful Labs deployment. An unavailable API response stays unverified.
+
+The GitHub scheduler and the guarded Labs dispatch receiver must be installed on
+the repository's **default branch (main)**. The scheduler checks out labs-site,
+refreshes the public SBA and USAspending snapshots, validates the output, commits
+only approved report data and dispatches the Labs deployment on labs-site. It waits
+for the deployment of the exact snapshot commit and propagates failures. A source
+failure retains last-good data and flags the run after publication. A push conflict
+fails rather than overwriting another publisher. The deploy receiver only deploys
+labs-site; the personal bobbert.com deploy ignores these two scheduler/receiver
+workflow-only changes.
+
+On GitHub, manually dispatch Refresh SBIR/STTR intelligence using main once to
+confirm repository permissions, live data access, commit and deployment before
+relying on Monday's schedule. Never run the scheduler on labs-site. Report-specific
+publication cannot be inferred from the site-wide latest deploy alone.
+
+The jobs-board collector requires an approved source list and publication path;
+the Mapper snapshot importer requires a verified automated export; the Investor
+Digest needs an incremental EDGAR collector and validation. These remain explicitly
+unscheduled instead of being falsely marked automated. Legislative Intelligence
+retains reviewed email intake.

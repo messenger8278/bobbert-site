@@ -60,3 +60,10 @@
 .admin-body .admin-capital-ops{min-width:0}
 .admin-capital-ops th{width:38%;white-space:normal}
 .admin-capital-ops td{overflow-wrap:anywhere}
+
+.admin-automation{margin-top:36px}
+.admin-automation .table-scroll table{min-width:66rem}
+.admin-automation th small,.admin-automation td small{display:block;color:var(--muted);font-size:.8rem;margin-top:5px}
+.admin-automation td{font-size:.88rem;vertical-align:top}
+.admin-automation td:last-child{min-width:16rem;max-width:24rem}
+.automation-metrics strong{font-size:clamp(1rem,2vw,1.5rem);overflow-wrap:anywhere}

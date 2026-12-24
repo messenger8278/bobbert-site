@@ -17,6 +17,16 @@ class AdminTests(unittest.TestCase):
         self.assertIn("Permission required",result)
         self.assertNotIn("2capconsulting", result.lower())
         self.assertNotIn("source_publisher", result)
+    def test_automation_monitor(self):
+        html=render_admin(read_issues(),report_type)
+        self.assertIn("Automation Health",html)
+        self.assertIn('id="admin-automation-sbir"',html)
+        self.assertEqual(html.count('>Schedule confirmed</span>'),5)
+        self.assertIn("Manual by design",html)
+        self.assertIn("GitHub Actions history",html)
+        self.assertIn("automation.js?v=1",html)
+        self.assertNotIn("Automation_92c0",html)
+
     def test_zero_count_is_not_failure(self):
         issue={"employment":{"coverage":[{"id":"x","name":"Example","url":"https://example.com","status":"imported","count":0}]}}
         rows=sources_for("employment",issue)

@@ -4,6 +4,7 @@ from pathlib import Path
 import csv
 import json
 from source_monitor import render_source_monitor
+from automation_view import render_automation_monitor
 from capital.labels import display_quarters
 
 ROOT = Path(__file__).resolve().parent
@@ -333,7 +334,7 @@ def render_admin(issues, report_type):
                      '<th>Snapshot / check</th><th>Records</th><th>Follow-up</th></tr></thead><tbody>'
                      + "".join(cells) + '</tbody></table></div>'
                      '<h3>Edition history</h3><ul class="admin-history">'+history+'</ul></div></details>')
-    return ('<link rel="stylesheet" href="/landscape-reports/admin.css?v=4">'
+    return ('<link rel="stylesheet" href="/landscape-reports/admin.css?v=5">'
             '<div class="admin-heading"><h1>Landscape Reports Admin</h1></div>'
             '<p class="intro">Source coverage and publication status from the latest approved report data.</p>'
             '<div class="admin-metrics">'
@@ -345,4 +346,4 @@ def render_admin(issues, report_type):
             'Source refresh dates are shown when recorded; no live job-run telemetry is implied.</p>'
             '<div class="admin-toolbar"><h2>Report monitor</h2><div><button type="button" id="admin-expand">Expand all</button> '
             '<button type="button" id="admin-collapse">Collapse all</button></div></div>'
-            + "".join(cards) + render_source_monitor(issues, report_type, sources_for, REPORTS, STATUS, badge) + '<script src="/landscape-reports/admin.js?v=4" defer></script>')
+            + "".join(cards) + render_source_monitor(issues, report_type, sources_for, REPORTS, STATUS, badge) + render_automation_monitor() + '<script src="/landscape-reports/admin.js?v=5" defer></script><script src="/landscape-reports/automation.js?v=1" defer></script>')
