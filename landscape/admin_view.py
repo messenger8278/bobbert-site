@@ -80,7 +80,20 @@ def sources_for(kind, issue):
                        note="No independent collection timestamp is recorded.")]
     if kind == "ip":
         d=issue["ip"]
-        return [source("IP reviewed public evidence","https://patents.google.com/","manual","Reviewed patent / university records",d["reviewed_on"],len(d["patents"]), "Selected public-document inventory; includes corporate and inventor-linked records. No regional census."),source("IP shared SBA award snapshot","https://www.sbir.gov/awards/","snapshot","Existing report snapshot",d["sbir_checked"],note="Reuses SBIR collection; no independent refresh."),source("IP shared USAspending snapshot","https://www.usaspending.gov/","snapshot","Existing report snapshot",d["spending_checked"],note="Reuses keyword supplement; no independent refresh."),source("USPTO Open Data Portal","https://data.uspto.gov/","pending","API / bulk data",note="Offline weekly XML import adapter installed; no live USPTO pull validated. Assignment and trademark collectors pending."),source("NIH RePORTER and NSF research feeds","https://reporter.nih.gov/","pending","API",note="Planned upstream research coverage.")]
+        bulk=d.get("bulk_import",{}); weekly=bulk.get("weekly_import",{})
+        rows=[source("IP reviewed public evidence","https://patents.google.com/","manual","Reviewed public records",d["reviewed_on"],note="Selected inventory, not a census."),
+              source("IP shared SBA award snapshot","https://www.sbir.gov/awards/","snapshot","Existing report snapshot",d["sbir_checked"],note="Reuses SBIR collection."),
+              source("IP shared USAspending snapshot","https://www.usaspending.gov/","snapshot","Existing report snapshot",d["spending_checked"],note="Reuses keyword supplement."),
+              dict(source("USPTO Open Data Portal","https://data.uspto.gov/",weekly.get("status","pending"),"Official weekly XML",weekly.get("checked",""),weekly.get("national_documents_scanned"),"City/state proxy; live validation required; failures retain previous data."),last_success=weekly.get("last_success","")),
+              source("PatentsView historical data","https://www.uspto.gov/ip-policy/economic-research/patentsview/data","snapshot" if bulk.get("patentsview") else "pending","Official bulk TSV",note="County FIPS; historical releases require import; applicant-only coverage limited."),
+              source("USPTO patent assignments","https://data.uspto.gov/","pending","Bulk data",note="Collector not implemented."),
+              source("USPTO trademarks","https://data.uspto.gov/","pending","Bulk data",note="Collector not implemented."),
+              source("University technology licensing catalogs",status="pending",method="Public catalog feeds",note="Reviewed announcements included; recurring licensing feed not implemented."),
+              source("SCC / SEC / jobs enrichment",status="snapshot",method="Exact name matching",note="Reuses dated issue records when available; identity not independently verified.")]
+        for key,name,url in [("nih","NIH RePORTER","https://reporter.nih.gov/"),("nsf","NSF Award Search","https://www.nsf.gov/award-search")]:
+            r=d.get("research_sources",{}).get(key,{})
+            rows.append(dict(source(name,url,r.get("status","pending"),"Official API",r.get("checked",""),r.get("count"),"Regional recipient matches; date basis and geography vary by source."),last_success=r.get("last_success","")))
+        return rows
     if kind == "sbir":
         d = issue["sbir"]
         c = d["coverage"]

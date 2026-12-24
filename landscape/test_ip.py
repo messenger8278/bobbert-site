@@ -15,7 +15,7 @@ class IPTests(unittest.TestCase):
         html=render_ip(d["ip"])
         self.assertIn("Emerging Translation &amp; Commercialization Opportunities",html)
         self.assertIn("MiPeptoids",html)
-        self.assertEqual(html.count('<details class="ip-section">'),2)
+        self.assertGreaterEqual(html.count('<details class="ip-section">'),5)
         self.assertNotIn('<details class="ip-section" open',html)
         self.assertIn("Mill Mountain Technologies",html)
         self.assertIn("GE Vernova",html)
@@ -44,3 +44,42 @@ class BulkTests(unittest.TestCase):
         self.assertEqual(r["organization"],"Test Corp")
         self.assertEqual(len(list(documents(BytesIO(doc+doc)))),2)
         self.assertIsNone(parse(ET.fromstring(doc.replace(b"<state>VA</state>",b"<state>NC</state>"))))
+
+class CollectorTests(unittest.TestCase):
+    def test_coverage_and_failure_retention(self):
+        from ip_collect import collect,region
+        self.assertEqual(region("Roanoke","VA","51770"),"county FIPS")
+        self.assertEqual(region("Roanoke","NC"),"")
+        self.assertEqual(region("Roanoke","VA","51001"),"")
+        def fail(a,b): raise ValueError("private details")
+        old={"nih":{"records":[{"id":"test"}],"last_success":"2026-12-20"}}
+        r=collect("2026-12-24",old,{"nih":fail,"nsf":lambda a,b:([],0)})
+        self.assertEqual(r["nih"]["records"],old["nih"]["records"])
+        self.assertEqual(r["nih"]["last_success"],"2026-12-20")
+        self.assertEqual(r["nsf"]["status"],"collected")
+    def test_dashboard(self):
+        d=make_issue("2026-12-24")["ip"]
+        self.assertEqual(d["analytics"]["quarter"],"2026 Q4")
+        self.assertEqual(d["analytics"]["grants"],4)
+        self.assertEqual(d["analytics"]["applications"],4)
+        h=render_ip(d)
+        for word in ("Suggestions for engagement","Legal Professionals","General business recommendations","Executive recommendation","Patent activity by quarter"):
+            self.assertIn(word,h)
+    def test_patentsview_geography(self):
+        import tempfile
+        from pathlib import Path
+        from ip_patentsview import import_tables
+        with tempfile.TemporaryDirectory() as t:
+            folder=Path(t)
+            for prefix,idkey,table,datekey,titlekey in (
+                ("g","patent_id","g_patent","patent_date","patent_title"),
+                ("pg","pgpub_id","pg_published_application","published_date","application_title")):
+                def write(name,content): (folder/(name+".tsv")).write_text(content)
+                write(prefix+"_location_disambiguated","location_id\tcounty_fips\tstate\tcity\n1\t51770\tVA\tRoanoke\n2\t51001\tVA\tAccomac\n")
+                write(prefix+"_inventor_disambiguated",idkey+"\tlocation_id\tdisambig_inventor_name_first\tdisambig_inventor_name_last\n123\t1\tTest\tInventor\n456\t2\tOther\tInventor\n")
+                write(prefix+"_assignee_disambiguated",idkey+"\tlocation_id\tdisambig_assignee_organization\n123\t2\tOutside company\n")
+                write(table,idkey+"\t"+datekey+"\t"+titlekey+"\n123\t2026-11-01\tTest device\n456\t2026-11-02\tElsewhere\n789\t2026-11-02\tNational\n")
+            d=import_tables(folder,"2026-10-01","2026-12-24")
+            self.assertEqual(len(d["patents"]),2)
+            self.assertEqual(d["patents"][0]["organization"],"Outside company")
+            self.assertEqual(d["patentsview"]["coverage"][0]["quarters"]["2026 Q4"],{"region2":1,"virginia":2,"national":3})

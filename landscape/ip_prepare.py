@@ -1,11 +1,12 @@
-"""Build a dated, reproducible IP demo from the approved award snapshot and reviewed evidence.
-No network requests or invented patent counts. A future collector replaces reviewed evidence.
+"""Build a dated IP edition from reviewed evidence and independently collected snapshots.
+No network requests or invented patent counts.
 """
 from datetime import date, timedelta
 import json
 import re
 from pathlib import Path
 from urllib.parse import quote
+from ip_analysis import summarize, profile, engagement
 ROOT = Path(__file__).resolve().parent
 
 def make_issue(as_of, bulk=None):
@@ -31,16 +32,37 @@ def make_issue(as_of, bulk=None):
             continue
         if r.get("contract"): seen.add(r["contract"])
         projects.append(dict(id=r["id"],date=r["date"],organization=r["company"],location=r["city"]+", VA ("+("exact county match" if r["region_method"]=="exact" else "ZIP proxy")+")",kind="SBIR/STTR award",stage=r["phase"] or "Award",title=r["title"],description=f'{r["program"]} award recorded by {r["agency"]}.',services=["IP strategy","Government contracting","Technology licensing"],url="https://www.sbir.gov/awards/",source="SBA award inventory · "+str(r.get("contract") or r.get("tracking") or r["id"]),amount=f'${r["amount_cents"]/100:,.0f} recorded award amount' if r.get("amount_cents") is not None else "Amount unavailable",website=r.get("website","")))
+    research=json.loads((ROOT/"ip/research.json").read_text()) if (ROOT/"ip/research.json").exists() else {}
+    for source in research.values():
+        for r in source.get("records",[]):
+            if recent(r) and r.get("award_id") not in seen:
+                if r.get("award_id"): seen.add(r["award_id"])
+                projects.append(r)
     patents=sorted((r for r in reviewed["patents"] if recent(r)),key=lambda r:(r["date"],r["id"]),reverse=True)
+    historical=list(patents)
     if bulk:
-        def key(r): return r["id"].removesuffix("A1") if r["kind"]=="Published application" else re.sub(r"[A-Z][0-9]?$","",r["id"])
+        def key(r): return (r["kind"], re.sub(r"[A-Z][0-9]?$","",r["id"]))
         merged={key(r):r for r in patents}
-        merged.update({key(r):r for r in bulk["patents"] if recent(r)})
-        patents=sorted(merged.values(),key=lambda r:(r["date"],r["id"]),reverse=True)
+        history_start=(date.fromisoformat(as_of)-timedelta(days=5*365+2)).isoformat()
+        for r in bulk["patents"]:
+            if history_start<=r["date"]<=as_of:
+                k=key(r)
+                if "PatentsView county FIPS" in merged.get(k,{}).get("geography",""): continue
+                merged[k]=r
+        historical=sorted(merged.values(),key=lambda r:(r["date"],r["id"]),reverse=True)
+        patents=[r for r in historical if recent(r)]
     projects.sort(key=lambda r:(r["date"],r["id"]),reverse=True)
-    return {"report_type":"ip","title":"Translation and Commercialization Activity Digest","summary":"Latest business intelligence on regional intellectual property development, translation and commercialization activity.  Quarterly digest with weekly updates.","lead":"Latest business intelligence on regional intellectual property development, translation and commercialization activity.  Quarterly digest with weekly updates.\n\nDemo edition: This report uses real published records; coverage is partial and scheduled weekly updates are not yet active.","source_health":"partial","items":[],"ip":{"as_of":as_of,"cutoff":cutoff,"reviewed_on":reviewed["reviewed_on"],"sbir_checked":s["checked"],"spending_checked":s.get("spending",{}).get("checked",""),"projects":projects,"patents":patents,**({"bulk_import":{k:v for k,v in bulk.items() if k!="patents"}} if bulk else {})}}
+    issue={"report_type":"ip","title":"Translation and Commercialization Activity Digest","summary":"Latest business intelligence on regional intellectual property development, translation and commercialization activity.  Quarterly digest with weekly updates.","lead":"Latest business intelligence on regional intellectual property development, translation and commercialization activity.  Quarterly digest with weekly updates.\n\nDemo edition: This report uses real published records; coverage is partial and scheduled weekly updates are not yet active.","source_health":"partial","items":[],"ip":{"as_of":as_of,"cutoff":cutoff,"reviewed_on":reviewed["reviewed_on"],"sbir_checked":s["checked"],"spending_checked":s.get("spending",{}).get("checked",""),"projects":projects,"patents":patents,"research_sources":{k:{a:b for a,b in v.items() if a!="records"}|{"count":len(v.get("records",[]))} for k,v in research.items()},**({"bulk_import":{k:v for k,v in bulk.items() if k!="patents"}} if bulk else {})}}
+    d=issue["ip"]; d["analytics"]=summarize({**d,"patents":historical});d["profiles"]=profile(d);d["engagement"]=engagement(d)
+    return issue
 if __name__=="__main__":
     import argparse
-    p=argparse.ArgumentParser();p.add_argument("date");p.add_argument("--patent-bulk",type=Path);a=p.parse_args()
-    d=make_issue(a.date,json.loads(a.patent_bulk.read_text()) if a.patent_bulk else None)
+    p=argparse.ArgumentParser();p.add_argument("date");p.add_argument("--patent-bulk",type=Path);p.add_argument("--patentsview",type=Path);a=p.parse_args()
+    bulk=json.loads(a.patentsview.read_text()) if a.patentsview else None
+    if a.patent_bulk:
+        weekly=json.loads(a.patent_bulk.read_text())
+        if bulk:
+            bulk={**bulk,"patents":bulk["patents"]+weekly["patents"],"weekly_import":{k:v for k,v in weekly.items() if k!="patents"}}
+        else: bulk=weekly
+    d=make_issue(a.date,bulk)
     (ROOT/"issues"/(a.date+"-ip.json")).write_text(json.dumps(d,indent=2,ensure_ascii=False)+"\n")

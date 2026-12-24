@@ -1,0 +1,42 @@
+name: Refresh translation and commercialization intelligence
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 15 * * 1"
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: landscape-ip-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    # Install on main and enable only after successful live collection.
+    if: github.ref == 'refs/heads/main' && vars.LANDSCAPE_IP_AUTOMATION_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: labs-site
+      - name: Validate and refresh
+        env:
+          USPTO_API_KEY: ${{ secrets.USPTO_API_KEY }}
+        run: |
+          test -n "$USPTO_API_KEY"
+          python3 landscape/ip_refresh.py
+          python3 landscape/build.py
+          python3 landscape/check_assets.py
+      - name: Commit validated snapshots
+        run: |
+          git config user.name "Landscape Reports"
+          git config user.email "actions@users.noreply.github.com"
+          git add landscape/ip/research.json landscape/ip/weekly.json 'landscape/issues/*-ip.json' public/landscape-reports
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh weekly translation and commercialization intelligence"
+            git push origin HEAD:labs-site
+          fi
+      - name: Deploy validated refresh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy-labs.yml --ref labs-site

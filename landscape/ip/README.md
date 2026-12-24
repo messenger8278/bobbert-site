@@ -30,3 +30,52 @@ unlisted places, missing geographies or unsupported names can be missed. Counts
 are for the supplied files only, not verified weekly completeness. The XML adapter
 has fixture tests but still requires live official-file validation. Do not
 schedule until completeness and refresh checks are implemented.
+
+## MVP upgrade: official-source preflight
+
+The dashboard is quarter-to-date from captured dated records. The report inventory
+remains rolling 365 days; historical patent trend uses up to five years of imported
+records. All totals remain explicitly partial until actual source release coverage
+has been validated. NIH uses award notice dates; NSF uses award start dates, which
+are distinct events. NIH and NSF statewide fetches are filtered to Region 2 by
+county FIPS where supplied, otherwise conservative city proxy. No award amounts
+are combined across programs. Organizations are matched by normalized exact name,
+not verified legal entity identifiers.
+
+1. Obtain a USPTO Open Data Portal API key and set it as the environment variable
+   `USPTO_API_KEY` (never commit it). Public NIH and NSF APIs require no key.
+2. Run `python3 landscape/ip_refresh.py --days 42` from the repository root.
+   The first 42-day overlap is a preflight, not a complete quarter or year.
+   Verify the source status, date range, catalog listings, row counts and sample
+   geography. On failure, the command exits nonzero and retains the previous good
+   source snapshots. Raw files go in ~/.cache/rbia-ip, outside the repository.
+3. Download official PatentsView grant and pregrant data (both from consistent
+   releases per family). Get the patent/application, disambiguated location,
+   assignee and inventor tables. Place the original .tsv or .tsv.zip files
+   named g_patent, g_location_disambiguated, g_assignee_disambiguated,
+   g_inventor_disambiguated, pg_published_application, pg_location_disambiguated,
+   pg_assignee_disambiguated and pg_inventor_disambiguated in one folder.
+   Run:
+
+       python3 landscape/ip_patentsview.py ~/patentsview --start 2021-10-01 --end 2026-12-24 --output /tmp/rbia-ip-history.json
+       python3 landscape/ip_refresh.py --history /tmp/rbia-ip-history.json --days 42
+
+   Historical count uses county FIPS of inventor or assignee; applicant-only
+   applications may be missed. Compare release coverage against known totals,
+   including complete publication weeks at the junction with weekly XML. Do not
+   claim that the two geography methods are identical or that every quarter is complete.
+4. Run `python3 landscape/build.py && python3 landscape/check_assets.py`,
+   review the generated issue and Admin, then commit successful compact snapshots
+   and generated reports. No raw national archives or credentials belong in Git.
+5. After a validated baseline, copy .github/workflows/landscape-ip.yml to main,
+   add the repository Actions secret USPTO_API_KEY, and set repository Actions
+   variable LANDSCAPE_IP_AUTOMATION_ENABLED=true. This workflow is disabled by
+   default; failed collection blocks automatic publication. Verify a manual run,
+   then the Monday schedule and deployment. Before enabling, assess runner storage,
+   run time and the ODP archive access limits. Add its live job health to Admin
+   after verifying the workflow is installed on main.
+
+Pending: validated live collection, completeness auditing, publication-to-grant
+family matching, assignment/trademark feeds, institution licensing catalog feeds,
+controlled organization alias mapping, and Novi access enforcement. The demo
+should remain marked partial until these coverage boundaries are understood.

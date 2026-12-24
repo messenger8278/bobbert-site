@@ -75,7 +75,7 @@ def method_policy(kind, row, key):
     if kind == "qcew":
         return ("Official CSV / API","monthly") if key == "bls-qcew" else ("Reference","unscheduled")
     if kind == "ip":
-        return row["method"], "weekly_planned" if row["status"]=="pending" else "unscheduled"
+        return row["method"], ("quarterly" if row["name"]=="PatentsView historical data" else "weekly_planned" if row["name"] in {"USPTO Open Data Portal","NIH RePORTER","NSF Award Search"} or row["status"]=="pending" else "unscheduled")
     if kind == "sbir":
         return row["method"], ("weekly" if row["name"] in {"SBA SBIR/STTR awards","USAspending SBIR supplement"} else "unscheduled" if row["status"]=="reference" or row["name"] in {"SBIR Census county match","Census ZCTA county relationship"} else "weekly_planned")
     if kind == "capital":

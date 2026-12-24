@@ -637,6 +637,211 @@
         "geography": "Assignee: Ponte Vedra, FL; regional inventor: Roanoke, VA",
         "geo_type": "Regional inventor"
       }
+    ],
+    "research_sources": {
+      "nih": {
+        "status": "pending",
+        "count": 0
+      },
+      "nsf": {
+        "status": "pending",
+        "count": 0
+      }
+    },
+    "analytics": {
+      "quarter": "2026 Q4",
+      "grants": 4,
+      "applications": 4,
+      "research": 2,
+      "commercialization": 3,
+      "organizations": 9,
+      "signals": 5,
+      "trend": [
+        {
+          "period": "2026 Q1",
+          "grants": 6,
+          "applications": 0
+        },
+        {
+          "period": "2026 Q2",
+          "grants": 1,
+          "applications": 1
+        },
+        {
+          "period": "2026 Q3",
+          "grants": 8,
+          "applications": 1
+        },
+        {
+          "period": "2026 Q4",
+          "grants": 4,
+          "applications": 4
+        }
+      ]
+    },
+    "profiles": [
+      {
+        "id": "e4d499d31cbcc099",
+        "organization": "Virginia Tech Intellectual Properties, Inc.",
+        "events": [
+          {
+            "kind": "Granted patent",
+            "date": "2026-12-15",
+            "title": "Designing dynamically corrected gates robust to multiple noise sources using geometric space curves",
+            "url": "https://patents.justia.com/patent/12832087"
+          },
+          {
+            "kind": "Granted patent",
+            "date": "2026-12-08",
+            "title": "Structured document access for electronic documents",
+            "url": "https://patents.justia.com/patent/12824508"
+          },
+          {
+            "kind": "Published application",
+            "date": "2026-10-01",
+            "title": "Multi-camera wearable augmented reality device with multimodal eye tracking",
+            "url": "https://patents.google.com/patent/US20260301242A1"
+          },
+          {
+            "kind": "Granted patent",
+            "date": "2026-09-22",
+            "title": "Planar current sensor for power conversion applications",
+            "url": "https://patents.google.com/patent/US12742798B2/en"
+          },
+          {
+            "kind": "Published application",
+            "date": "2026-09-17",
+            "title": "Physics-guided thermal history control and microstructure prediction for laser powder bed fusion additive manufacturing",
+            "url": "https://patents.google.com/patent/US20260273866A1/en"
+          },
+          {
+            "kind": "Published application",
+            "date": "2026-05-07",
+            "title": "Optoelectrode arrays by hierarchical modular design",
+            "url": "https://patents.google.com/patent/US20260126409A1/en"
+          }
+        ]
+      },
+      {
+        "id": "183232d5879d9353",
+        "organization": "Carilion Clinic",
+        "events": [
+          {
+            "kind": "Advertised employment",
+            "date": "2026-12-15",
+            "title": "Physical Therapist- Homecare",
+            "url": "/landscape-reports/2026-12-22-employment/"
+          },
+          {
+            "kind": "Granted patent",
+            "date": "2026-10-20",
+            "title": "Personalized device baseplate using 3D scanning and subtractive manufacturing",
+            "url": "https://patents.justia.com/patent/12766028"
+          }
+        ]
+      },
+      {
+        "id": "fb23aa00213df85f",
+        "organization": "NANOSONIC INC.",
+        "events": [
+          {
+            "kind": "Federal award evidence",
+            "date": "2026-09-30",
+            "title": "SBIR PHASE I HYDRAZINE AND RADIATION DURABLE ELASTOMERS FOR LONG-DURATION SPACE PROPULSION SYSTEMS",
+            "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC26C0279_8000_-NONE-_-NONE-"
+          },
+          {
+            "kind": "Federal award evidence",
+            "date": "2026-09-30",
+            "title": "SBIR PHASE II",
+            "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC26C0136_8000_-NONE-_-NONE-"
+          },
+          {
+            "kind": "SBIR/STTR award",
+            "date": "2026-01-03",
+            "title": "3D Printed Bimetallic Structures for Radio Frequency Devices, Topic 34a",
+            "url": "https://www.sbir.gov/awards/"
+          }
+        ]
+      },
+      {
+        "id": "301dbbd0dbfa7089",
+        "organization": "Torc Robotics, Inc.",
+        "events": [
+          {
+            "kind": "Granted patent",
+            "date": "2026-10-06",
+            "title": "Asymmetric redundancy system for computation on autonomous vehicles",
+            "url": "https://patents.justia.com/patent/12752804"
+          },
+          {
+            "kind": "Granted patent",
+            "date": "2026-02-17",
+            "title": "Determination of object trajectory from augmented image data",
+            "url": "https://patents.justia.com/patent/12555388"
+          }
+        ]
+      },
+      {
+        "id": "cea01023715fc28e",
+        "organization": "TECHNOLOGY IN BLACKSBURG, INC.",
+        "events": [
+          {
+            "kind": "Federal award evidence",
+            "date": "2026-09-30",
+            "title": "SBIR PHASE I HYBRID HIGH-FIDELITY AND DATA-DRIVEN PREDICTION FRAMEWORK FOR OPEN ROTOR AEROACOUSTICS",
+            "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC26C0351_8000_-NONE-_-NONE-"
+          },
+          {
+            "kind": "Federal award evidence",
+            "date": "2026-09-30",
+            "title": "STTR PHASE I ADVANCED AIR MOBILITY VTOL PROPULSION DESIGN AND AERODYNAMIC AND ACOUSTIC INVESTIGATIONS",
+            "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC26C0350_8000_-NONE-_-NONE-"
+          }
+        ]
+      }
+    ],
+    "engagement": [
+      {
+        "id": "vt-hokie-pitch-2026",
+        "name": "MiPeptoids / Virginia Tech",
+        "title": "Experimental breast cancer therapeutic",
+        "date": "2026-12-20",
+        "url": "https://news.vt.edu/articles/2026/12/research_fralinbiomed_hokiepitch2026.html",
+        "ecosystem": "Confirm the project's stage with the organization and offer a voluntary introduction to commercialization, customer discovery or technical resources.",
+        "business": "Review the public project description for potential research collaboration or pilot alignment; contact the institution through established partnership channels.",
+        "legal": "Consider general educational resources on innovation disclosure, collaboration agreements and licensing; verify context and representation before any outreach."
+      },
+      {
+        "id": "vt-vines",
+        "name": "Virginia Tech / NSF collaborators",
+        "title": "Wireless systems for extended reality",
+        "date": "2026-12-04",
+        "url": "https://news.vt.edu/articles/2026/12/eng-ece-nsf-extended-reality.html",
+        "ecosystem": "Confirm the project's stage with the organization and offer a voluntary introduction to commercialization, customer discovery or technical resources.",
+        "business": "Review the public project description for potential research collaboration or pilot alignment; contact the institution through established partnership channels.",
+        "legal": "Consider general educational resources on innovation disclosure, collaboration agreements and licensing; verify context and representation before any outreach."
+      },
+      {
+        "id": "vt-digital-twin",
+        "name": "Virginia Tech / Academy of Data Science",
+        "title": "Digital twin for hypersonic wind-tunnel experiments",
+        "date": "2026-12-02",
+        "url": "https://news.vt.edu/articles/2026/11/science-2627-ads-discovery-fund.html",
+        "ecosystem": "Confirm the project's stage with the organization and offer a voluntary introduction to commercialization, customer discovery or technical resources.",
+        "business": "Review the public project description for potential research collaboration or pilot alignment; contact the institution through established partnership channels.",
+        "legal": "Consider general educational resources on innovation disclosure, collaboration agreements and licensing; verify context and representation before any outreach."
+      },
+      {
+        "id": "vt-launch-2027",
+        "name": "Virginia Tech / LAUNCH",
+        "title": "LAUNCH Proof-of-Concept grant call",
+        "date": "2026-11-30",
+        "url": "https://news.vt.edu/notices/2026/12/research-launch-proof-of-concept-2027.html",
+        "ecosystem": "Coordinate a proof-of-concept information session with the program owner; offer relevant commercialization resources through the established application process.",
+        "business": "Assess whether the public program supports a relevant partnership or pilot; use the published program contact channel.",
+        "legal": "Offer general education on invention disclosure, licensing and research agreements through the program's established channels."
+      }
     ]
   }
 }
