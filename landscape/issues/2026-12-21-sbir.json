@@ -28,6 +28,33 @@
     },
     "changes": [],
     "baseline": true,
-    "as_of": "2026-12-23"
+    "as_of": "2026-12-23",
+    "spending": {
+      "status": "manual",
+      "checked": "",
+      "last_success": "",
+      "records": [
+        {
+          "id": "CONT_AWD_80NSSC26C0196_8000_-NONE-_-NONE-",
+          "award_id": "80NSSC26C0196",
+          "company": "ALBATROSS LLC",
+          "date": "2026-09-30",
+          "agency": "National Aeronautics and Space Administration",
+          "description": "SBIR Phase I: LunaNet–RoboLink, 5G/NTN-enabled robotic manipulation and autonomous surface operations",
+          "amount_cents": 22418500,
+          "source": "Reviewed award page"
+        },
+        {
+          "id": "CONT_AWD_80NSSC26C0351_8000_-NONE-_-NONE-",
+          "award_id": "80NSSC26C0351",
+          "company": "TECHNOLOGY IN BLACKSBURG, INC.",
+          "date": "2026-09-30",
+          "agency": "National Aeronautics and Space Administration",
+          "description": "SBIR Phase I: Hybrid high-fidelity and data-driven prediction framework for open rotor aeroacoustics",
+          "amount_cents": 22498300,
+          "source": "Reviewed award page"
+        }
+      ]
+    }
   }
 }

@@ -79,9 +79,11 @@ def sources_for(kind, issue):
     if kind == "sbir":
         d = issue["sbir"]
         c = d["coverage"]
+        spending=d.get("spending",{})
         return [source("SBA SBIR/STTR awards", "https://www.sbir.gov/awards/", d["status"], "Official bulk CSV", d["checked"], c.get("va_candidates"), "Monthly upstream files; checked weekly. Counts are Virginia candidate records, not regional totals."),
-                source("SBIR Census county match", "https://geocoding.geo.census.gov/", "partial" if c.get("va_unresolved") else "collected" if d["last_success"] else "not_run", "Batch geocoding API", c.get("geocoded_at",""), c.get("va_geocoded"), "Exact county matches only; conditional source checks reuse the previous geocodes."),
-                source("USAspending SBIR supplement", "https://www.usaspending.gov/", "pending", "API", note="Planned supplemental source; not collected."),
+                source("SBIR Census county match", "https://geocoding.geo.census.gov/", "partial" if c.get("va_geocoded",0)<c.get("va_candidates",0) else "collected" if d["last_success"] else "not_run", "Batch geocoding API", c.get("geocoded_at",""), c.get("va_geocoded"), "Exact address county matches only; ZIP proxy coverage is recorded separately."),
+                source("Census ZCTA county relationship","https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt",c.get("zcta_status","not_run"),"Official relationship file",c.get("zcta_checked",""),c.get("va_zcta_region"),"Conservative regional ZIP proxy; boundary-crossing ZIPs stay unresolved."),
+                source("USAspending SBIR supplement", "https://www.usaspending.gov/", spending.get("status","pending"), "API + reviewed evidence", spending.get("checked",""), len(spending.get("records",[])) if spending else None, "Separate keyword-based award evidence; obligations are not merged with SBA totals."),
                 source("NIH RePORTER supplement", "https://reporter.nih.gov/", "pending", "API", note="Planned researcher/award enrichment."),
                 source("NSF award supplement", "https://www.nsf.gov/funding/award-search", "pending", "API", note="Planned researcher/award enrichment.")]
     if kind == "capital":

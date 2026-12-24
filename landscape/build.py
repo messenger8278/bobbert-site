@@ -342,7 +342,7 @@ def build():
     archive_count = f"{len(archive)} archived briefing{'s' if len(archive) != 1 else ''} available. Enter a search or select a filter to view results." if archive else ""
     executive_empty = " hidden" if executive else ""
     events_empty = " hidden" if events else ""
-    tracker_card = ('<section class="executive-section"><h2>Intelligence Trackers</h2><ol class="archive"><li class="block"><h3><a href="/landscape-reports/sbir/">SBIR/STTR Intelligence Tracker | Region 2</a></h3><p>Quarterly commercialization activity and a searchable rolling 24-month award inventory.</p></li></ol></section>' if current_sbir else '')
+    tracker_card = ('<li class="block" data-type="sbir-tracker" data-date="'+current_sbir[:10]+'"><h3><a href="/landscape-reports/sbir/">SBIR/STTR Intelligence Tracker | Region 2</a></h3><p>Quarterly commercialization activity and a searchable rolling 24-month award inventory.</p></li>' if current_sbir else '')
     listing = (
         '<section aria-labelledby="executive-heading" class="executive-section"><h2 id="executive-heading">Latest Executive Briefings</h2>'
         f'<ol id="executive-reports" class="archive">{"".join(executive)}</ol>'
@@ -350,8 +350,8 @@ def build():
         '<section aria-labelledby="events-heading" class="executive-section"><h2 id="events-heading">Event Tracking</h2>'
         f'<ol id="event-reports" class="archive">{"".join(events)}</ol>'
         f'<p id="events-empty" class="archive-message"{events_empty}>No event tracking reports published yet.</p></section>'
-        + tracker_card + '<section aria-labelledby="latest-heading"><h2 id="latest-heading">Latest Briefings</h2>'
-        f'<ol id="latest-reports" class="archive">{"".join(latest)}</ol>'
+        '<section aria-labelledby="latest-heading"><h2 id="latest-heading">Latest Briefings</h2>'
+        f'<ol id="latest-reports" class="archive">{tracker_card}{"".join(latest)}</ol>'
         f'<p id="latest-empty" class="archive-message"{latest_empty}>No current briefings.</p></section>'
         '<section id="archive" class="archive-section" aria-labelledby="archive-heading">'
         '<h2 id="archive-heading">Archive</h2><p class="archive-intro">Search previous executive, event tracking and Investor Digest editions, and other briefings older than 30 days.</p>'
@@ -368,7 +368,7 @@ def build():
         f'<p id="archive-empty" class="archive-message"{archive_empty}>No archived briefings yet.</p>'
         f'<ol id="archived-reports" class="archive" hidden>{"".join(archive)}</ol>'
         '<noscript><p class="archive-message">Enable JavaScript to search archived briefings.</p></noscript>'
-        '</section><script src="/landscape-reports/archive-filter.js?v=7" defer></script>'
+        '</section><script src="/landscape-reports/archive-filter.js?v=8" defer></script>'
     )
     (OUTPUT / "index.html").write_text(page(TITLE, f'<h1>{TITLE}</h1><p class="intro">{intro}</p>{listing}'), encoding="utf-8")
     if current_sbir:

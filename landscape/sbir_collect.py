@@ -3,10 +3,11 @@ No personal contact details, street addresses or raw national files are publishe
 """
 import argparse
 import csv
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta
 from decimal import Decimal, InvalidOperation
 import hashlib
+import io
 import json
 import re
 import tempfile
@@ -21,6 +22,8 @@ ROOT = Path(__file__).resolve().parent
 STATE = ROOT / "sbir/latest.json"
 URL = "https://data.www.sbir.gov/mod_awarddatapublic_no_abstract/award_data_no_abstract.csv"
 PORTAL = "https://www.sbir.gov/awards/"
+ZCTA_URL = "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt"
+MATCH_VERSION = 2
 INSTITUTIONS = {
     "virginia tech": "Virginia Tech",
     "virginia polytechnic institute and state university": "Virginia Tech",
@@ -29,6 +32,10 @@ INSTITUTIONS = {
     "liberty university": "Liberty University",
     "university of lynchburg": "University of Lynchburg",
     "roanoke college": "Roanoke College",
+    "carilion clinic": "Carilion Clinic",
+    "virginia tech carilion research institute": "Fralin Biomedical Research Institute",
+    "fralin biomedical research institute at vtc": "Fralin Biomedical Research Institute",
+    "fralin biomedical research institute": "Fralin Biomedical Research Institute",
 }
 def name_key(value):
     return " ".join(re.sub(r"[^a-z0-9]+", " ", value.casefold()).split())
@@ -57,7 +64,10 @@ def amount(value):
     except (InvalidOperation,ValueError,OverflowError):
         return None
 
-def normalized_rows(path, day):
+def period_key(day, fy=""):
+    return f"{day.year} Q{(day.month-1)//3+1}" if day else "FY "+fy+" (undated)"
+
+def normalized_rows(path, day, audit=None):
     start = minus_months(day,24)
     # FY-only records are deliberately not assigned invented calendar dates.
     first_fy=start.year+(start.month>=10)
@@ -80,16 +90,19 @@ def normalized_rows(path, day):
             state=get("state").upper()
             partner= get("researchinstitution","researchinstitutionname","riname","researchinstitutionsttronly")
             local_partner=institution(partner)
-            if state not in {"VA","VIRGINIA"} and not local_partner: continue
             if state=="VIRGINIA": state="VA"
             program=get("program").upper()
             if program not in {"SBIR","STTR"}: continue
             if program!="STTR": local_partner=""
-            if state!="VA" and not local_partner: continue
             awarded=parse_date(get("proposalawarddate"))
             fy=get("awardyear")
             if awarded and not start<=awarded<=day: continue
             if not awarded and (not fy.isdigit() or not first_fy<=int(fy)<=last_fy): continue
+            if audit is not None:
+                bucket=period_key(awarded,fy)
+                audit.setdefault(bucket,{"national":0,"virginia":0})["national"]+=1
+                if state=="VA": audit[bucket]["virginia"]+=1
+            if state!="VA" and not local_partner: continue
             company=get("company"); title=get("awardtitle"); agency=get("agency")
             if not company or not title or not agency: continue
             phase=get("phase")
@@ -109,30 +122,60 @@ def normalized_rows(path, day):
             yield row
         if not seen: raise ValueError("Empty SBA bulk CSV")
 
-def regionalize(rows, geocoder=submit):
+def zcta_map(raw):
+    """2020 ZCTA land intersections. ZIP is a proxy, not an address match."""
+    groups=defaultdict(set)
+    reader=csv.DictReader(io.StringIO(raw.decode("utf-8-sig")),delimiter="|")
+    required={"GEOID_ZCTA5_20","GEOID_COUNTY_20","AREALAND_PART"}
+    if not required<=set(reader.fieldnames or []): raise ValueError("Unexpected Census ZCTA relationship schema")
+    for r in reader:
+        z=r["GEOID_ZCTA5_20"]; county=r["GEOID_COUNTY_20"]
+        if re.fullmatch(r"\d{5}",z) and re.fullmatch(r"\d{5}",county) and int(r["AREALAND_PART"])>0:
+            groups[z].add(county)
+    if not groups: raise ValueError("Empty Census ZCTA crosswalk")
+    return groups
+
+def get_zcta():
+    with urlopen(Request(ZCTA_URL,headers={"User-Agent":"RBIA Landscape Reports navigator@rbtc.tech"}),timeout=90) as r:
+        return zcta_map(r.read())
+
+def regionalize(rows, geocoder=submit, zctas=None):
     rows=list(rows)
-    # Batch exact Census matches, no ZIP/city-only assumption.
-    va=[dict(r,accession=r["id"]) for r in rows if r["state"]=="VA"]
+    va=[dict(r,accession=r["id"],zip=(re.match(r"^([0-9]{5})(?:-?[0-9]{4})?$",r["zip"]).group(1) if re.match(r"^([0-9]{5})(?:-?[0-9]{4})?$",r["zip"]) else r["zip"])) for r in rows if r["state"]=="VA"]
     addr, by_id=inputs(va)
     exact={}
     if by_id:
         if len(by_id)>10000: raise ValueError("Census batch exceeds limit")
         exact,_=parse(geocoder(addr),by_id)
-    out={}
-    conflicting=set()
+    out={}; conflicting=set(); counts=Counter(); periods={}
     for r in rows:
         fips=exact.get(r["id"],"")
         receiver=fips in REGION2
+        method="exact" if fips else "unresolved"
+        if r["state"]=="VA" and not fips and zctas:
+            z=re.match(r"^(\d{5})(?:-?\d{4})?$",r["zip"])
+            counties=zctas.get(z.group(1),set()) if z else set()
+            if counties and counties<=REGION2:
+                receiver=True; method="zcta_proxy"
+            elif counties and all(c.startswith("51") for c in counties) and not counties & REGION2:
+                method="zcta_outside"
+        if r["state"]=="VA":
+            counts[method]+=1
+            k=period_key(parse_date(r["date"]),r["fiscal_year"])
+            periods.setdefault(k,Counter())[method]+=1
         partner=bool(r["regional_institution"])
         if not receiver and not partner: continue
         clean={k:v for k,v in r.items() if k not in {"street","zip"}}
-        clean.update(county_fips=fips if receiver else "",recipient_region2=receiver,partner_region2=partner)
-        # Deterministic duplicate resolution; only exact ID duplicates collapse.
+        clean.update(county_fips=fips if receiver else "",recipient_region2=receiver,partner_region2=partner,
+                     region_method=method if receiver or r["state"]=="VA" else "external")
         old=out.get(r["id"])
         if old and old!=clean: conflicting.add(r["id"])
         out[r["id"]]=clean
     for aid in conflicting: out.pop(aid,None)
-    return sorted(out.values(),key=lambda r:(r["date"],r["id"]),reverse=True),dict(va_candidates=len(va),va_geocoded=sum(r["id"] in exact for r in va),va_unresolved=sum(r["id"] not in exact for r in va), conflicting_ids=len(conflicting))
+    return sorted(out.values(),key=lambda r:(r["date"],r["id"]),reverse=True),dict(
+        va_candidates=len(va),va_geocoded=counts["exact"],va_unresolved=counts["unresolved"],
+        va_zcta_region=counts["zcta_proxy"],va_zcta_outside=counts["zcta_outside"],
+        coverage_by_period={k:dict(v) for k,v in periods.items()},conflicting_ids=len(conflicting))
 
 def empty(day):
     return dict(as_of=day.isoformat(), last_success="", checked="", status="not_run", rows=[], coverage={}, etag="", modified="", baseline=False, new_ids=[], changed_ids=[], week="")
@@ -184,6 +227,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--csv",type=Path,help="Use official no-abstract bulk CSV instead of HTTP")
     p.add_argument("--as-of",type=date.fromisoformat)
+    p.add_argument("--force",action="store_true",help="Force bulk redownload and reclassification")
     p.add_argument("--bootstrap",action="store_true",help="Create an explicitly uncollected initial edition")
     a=p.parse_args()
     day=a.as_of or datetime.now(ZoneInfo("America/New_York")).date()
@@ -194,21 +238,35 @@ def main():
     try:
         with tempfile.TemporaryDirectory() as t:
             path=a.csv or Path(t)/"awards.csv"
-            headers=("","") if a.csv else download(path,old)
+            headers=("","") if a.csv else download(path,{} if a.force or old.get("coverage",{}).get("match_version")!=MATCH_VERSION or old.get("coverage",{}).get("zcta_status")!="collected" else old)
             if headers is None:
                 start=minus_months(day,24).isoformat()
                 retained=[r for r in old["rows"] if (r["date"]>=start if r["date"] else int(r["fiscal_year"])>=date.fromisoformat(start).year+(date.fromisoformat(start).month>=10))]
                 state=refresh(old, [{k:v for k,v in r.items() if k!="first_seen"} for r in retained],old["coverage"],day,(old["etag"],old["modified"]))
                 state.update(status="unchanged",last_success=day.isoformat())
             else:
-                rows,coverage=regionalize(normalized_rows(path,day))
-                coverage["geocoded_at"]=day.isoformat()
+                audit={}
+                zctas=None
+                try:
+                    zctas=get_zcta()
+                    zcta_status="collected"
+                except Exception as exc:
+                    print(f"ZCTA reference unavailable: {exc}")
+                    zcta_status="failed"
+                rows,coverage=regionalize(normalized_rows(path,day,audit),zctas=zctas)
+                coverage.update(geocoded_at=day.isoformat(),match_version=MATCH_VERSION,zcta_status=zcta_status,
+                                zcta_checked=day.isoformat(),source_period_counts=audit)
+                reclassifying=old.get("coverage",{}).get("match_version")!=MATCH_VERSION
                 state=refresh(old,rows,coverage,day,headers)
+                if reclassifying:
+                    state.update(baseline=True,new_ids=[],changed_ids=[])
     except Exception as exc:
         # Retain last good data, not a made-up empty result. Private error only in run log.
         print(f"Collection failed: {type(exc).__name__}: {exc}")
         state=dict(old,status="failed",checked=day.isoformat(),as_of=day.isoformat(),week=week_of(day))
         if old.get("week")!=week_of(day): state.update(new_ids=[],changed_ids=[],baseline=False)
+    from sbir_spending import refresh as refresh_spending
+    state["spending"]=refresh_spending(old.get("spending"),day,minus_months(day,24),REGION2)
     write(state,day)
 
 if __name__=="__main__": main()

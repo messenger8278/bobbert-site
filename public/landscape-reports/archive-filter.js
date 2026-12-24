@@ -46,7 +46,7 @@
         card.hidden = false;
         continue;
       }
-      const isArchived = card !== currentCapital && card !== currentSbir && (executiveTypes.has(card.dataset.type) || card.dataset.type === 'events' || card.dataset.type === 'capital' || card.dataset.type === 'sbir' || date < cutoffISO);
+      const isArchived = card.dataset.type !== 'sbir-tracker' && card !== currentCapital && card !== currentSbir && (executiveTypes.has(card.dataset.type) || card.dataset.type === 'events' || card.dataset.type === 'capital' || card.dataset.type === 'sbir' || date < cutoffISO);
       if (isArchived) {
         archive.append(card);
         archivedCount++;

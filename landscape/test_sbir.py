@@ -68,6 +68,36 @@ class SbirTest(unittest.TestCase):
     def test_not_collected(self):
         state=empty(DAY)
         self.assertIsNone(quarter_data(state))
-        self.assertIn("Awaiting source collection",render_tracker(state,""))
+        self.assertIn("No verified SBA records",render_tracker(state,""))
         self.assertIn("not zero",render_digest(digest(state,DAY)["sbir"]))
         self.assertEqual(minus_months(date(2024,2,29),24),date(2022,2,28))
+
+class CoverageV2Test(unittest.TestCase):
+    def test_zip_proxy_excludes_boundary_crossers_and_labels_estimates(self):
+        from sbir_collect import zcta_map
+        raw=b"GEOID_ZCTA5_20|GEOID_COUNTY_20|AREALAND_PART\n24060|51121|100\n24060|51155|200\n24001|51121|100\n24001|51035|1\n22030|51059|100\n"
+        crosswalk=zcta_map(raw)
+        def candidate(aid,zip):
+            return dict(id=aid,company="Firm",company_key="firm",title="Research",agency="NSF",branch="",program="SBIR",phase="Phase I",tracking=aid,contract=aid,date="2026-09-30",fiscal_year="2026",amount_cents=100,pi="",institution="",regional_institution="",city="Example",state="VA",website="",keywords="",street="",zip=zip)
+        rows,c=regionalize([candidate("a","24060-1234"),candidate("b","24001"),candidate("c","22030"),candidate("d","99999")],zctas=crosswalk)
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]["region_method"],"zcta_proxy")
+        self.assertEqual(rows[0]["county_fips"],"")
+        self.assertEqual(c["va_zcta_region"],1)
+        self.assertEqual(c["va_zcta_outside"],1)
+        self.assertEqual(c["va_unresolved"],2)
+        self.assertEqual(c["coverage_by_period"]["2026 Q3"]["unresolved"],2)
+
+    def test_supplement_separate_and_deduplicated(self):
+        from sbir_spending import collect, initial
+        from sbir_collect import REGION2
+        def request(payload):
+            self.assertEqual(len(payload["filters"]["recipient_locations"]),18)
+            return {"results":[{"generated_internal_id":"CONT_AWD_example","Award ID":"example","Start Date":"2026-09-30","Recipient Name":"Company","Description":"SBIR Phase I","Award Amount":12500,"Awarding Agency":"NASA"},
+                               {"generated_internal_id":"CONT_AWD_unrelated","Award ID":"other","Start Date":"2026-09-30","Recipient Name":"Other","Description":"unrelated","Award Amount":12500}],"page_metadata":{"hasNext":False}}
+        rows=collect(DAY,minus_months(DAY,24),REGION2,request)
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]["amount_cents"],1250000)
+        state=empty(DAY); state["spending"]=initial(DAY,minus_months(DAY,24))
+        self.assertIsNone(quarter_data(state))
+        self.assertIn("80NSSC26C0196",render_tracker(state,""))

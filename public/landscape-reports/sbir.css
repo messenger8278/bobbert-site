@@ -5,3 +5,8 @@
 #sbir-awards tr[hidden]{display:none}
 #sbir-awards td small{display:block;color:var(--muted);margin-top:5px}
 @media(max-width:900px){.sbir-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.sbir-section>summary{cursor:pointer;color:var(--ink);font-size:clamp(1.4rem,2.4vw,1.95rem);font-weight:700;line-height:1.4}
+.sbir-section[open]>summary{margin-bottom:16px}
+.sbir-section>summary:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+.sbir-coverage{border-left:3px solid #d97706;padding:10px 13px;background:var(--bg);font-size:.91rem;line-height:1.55}

@@ -108,3 +108,15 @@ test('current Investor Digest remains visible beyond 30 days and superseded edit
   assert.equal(ordinary.hidden,true);
   assert.equal(fields.get('archive-status').textContent,'Showing 1 of 2 archived briefings.');
 });
+
+test('persistent SBIR tracker remains in Latest Briefings regardless of its date', () => {
+  const fields = new Map();
+  for (const id of ['latest-reports','archived-reports','executive-reports','event-reports','archive-query','archive-from','archive-through','archive-type','archive-clear','latest-empty','executive-empty','events-empty','archive-empty','archive-status']) {
+    fields.set(id,{children:[],value:'',addEventListener(){},append(card){for(const field of fields.values()) field.children=field.children.filter(c=>c!==card);this.children.push(card);}});
+  }
+  const tracker={dataset:{type:'sbir-tracker',date:'2020-01-01'},textContent:'Tracker'};
+  fields.get('latest-reports').children=[tracker];
+  vm.runInNewContext(source,{document:{getElementById:id=>fields.get(id)},Date});
+  assert.deepEqual(fields.get('latest-reports').children,[tracker]);
+  assert.equal(tracker.hidden,false);
+});

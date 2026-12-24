@@ -73,7 +73,7 @@ def method_policy(kind, row, key):
     if kind == "qcew":
         return ("Official CSV / API","monthly") if key == "bls-qcew" else ("Reference","unscheduled")
     if kind == "sbir":
-        return row["method"], ("weekly" if row["name"]=="SBA SBIR/STTR awards" else "unscheduled" if row["name"]=="SBIR Census county match" else "weekly_planned")
+        return row["method"], ("weekly" if row["name"] in {"SBA SBIR/STTR awards","USAspending SBIR supplement"} else "unscheduled" if row["name"] in {"SBIR Census county match","Census ZCTA county relationship"} else "weekly_planned")
     if kind == "capital":
         return {
             "sec-form-d":("Quarterly ZIP / TSV","quarterly"),

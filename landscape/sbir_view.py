@@ -5,7 +5,8 @@ from html import escape
 import json
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit
-from sbir_collect import PORTAL, minus_months, week_of
+from sbir_collect import PORTAL, minus_months, week_of, ZCTA_URL
+from sbir_spending import award_url
 
 ROOT=Path(__file__).resolve().parent
 TRACKER="/landscape-reports/sbir/"
@@ -20,6 +21,7 @@ def summary(rows):
     return dict(awards=len(local),companies=len({r["company_key"] for r in local}),
                 dollars=sum(r["amount_cents"] for r in local if r["amount_cents"] is not None),
                 missing_amount=sum(r["amount_cents"] is None for r in local),external=len(external),
+                proxy=sum(r.get("region_method")=="zcta_proxy" for r in local),
                 external_dollars=sum(r["amount_cents"] for r in external if r["amount_cents"] is not None),
                 pi_names=len({(r["company_key"],r["pi"].casefold()) for r in local+external if r["pi"]}))
 def period_rows(rows,start,end):
@@ -38,7 +40,7 @@ def digest(state,day):
     rows=[dict(r,change="Newly discovered" if r["id"] in state["new_ids"] else "Changed") for r in state["rows"] if r["id"] in set(state["new_ids"]+state["changed_ids"])]
     return dict(report_type="sbir",title="SBIR/STTR Digest | Region 2",
                 summary=lead,lead=lead,items=[],source_health="failed" if state["status"]=="failed" else "partial",
-                sbir=dict(checked=state["checked"],last_success=state["last_success"],status=state["status"],coverage=state["coverage"],quarter=q,changes=rows,baseline=state["baseline"],as_of=day.isoformat()))
+                sbir=dict(checked=state["checked"],last_success=state["last_success"],status=state["status"],coverage=state["coverage"],quarter=q,changes=rows,baseline=state["baseline"],as_of=day.isoformat(),spending=state.get("spending",{})))
 
 def validate_sbir(d):
     if d["status"] not in {"not_run","failed","collected","unchanged"}: raise ValueError("Invalid SBIR status")
@@ -49,7 +51,7 @@ def validate_sbir(d):
 def metrics(q):
     if q is None: return '<p class="sources">Not yet collected. Totals are unavailable, not zero.</p>'
     return '<div class="sbir-metrics">'+''.join(f'<div><small>{escape(label)}</small><strong>{escape(str(value))}</strong></div>' for label,value in [
-        ("Regional recipient awards",q["awards"]),("Regional award recipients",q["companies"]),("Regional award value",money(q["dollars"])),("External awards with regional STTR partner",q["external"])])+'</div>'+ (f'<p class="sources">{q["missing_amount"]} regional award(s) missing reported amounts.</p>' if q["missing_amount"] else "")
+        ("Identified regional recipient awards",q["awards"]),("Identified regional companies",q["companies"]),("SBA award value identified",money(q["dollars"])),("Awards linked via regional STTR partner only",q["external"])])+'</div>'+ (f'<p class="sources">{q["missing_amount"]} regional award(s) missing reported amounts.</p>' if q["missing_amount"] else "")+(f'<p class="sources">{q["proxy"]} regional recipient record(s) are ZIP/ZCTA-based estimates, not exact street matches.</p>' if q.get("proxy") else "")
 
 def link(r):
     return PORTAL+"?"+urlencode({"company_name":r["company"]})
@@ -60,11 +62,11 @@ def safe_website(value):
     except ValueError:
         return ""
 def award_table(rows, searchable=False):
-    controls=('<div class="archive-filters"><label>Search awards<input id="sbir-search" type="search" placeholder="Company, researcher, agency, technology…"></label><label>Regional connection<select id="sbir-scope"><option value="">All connections</option><option value="recipient">Regional recipient</option><option value="partner">External recipient / regional partner</option></select></label><label>Phase<select id="sbir-phase"><option value="">All phases</option><option>Phase I</option><option>Phase II</option></select></label></div><p id="sbir-count" role="status"></p>' if searchable else "")
+    controls=('<div class="archive-filters"><label>Search awards<input id="sbir-search" type="search" placeholder="Company, researcher, agency, technology…"></label><label>Regional connection<select id="sbir-scope"><option value="">All connections</option><option value="recipient">Regional recipient</option><option value="partner">Regional partner only</option></select></label><label>Phase<select id="sbir-phase"><option value="">All phases</option><option>Phase I</option><option>Phase II</option></select></label></div><p id="sbir-count" role="status"></p>' if searchable else "")
     out=[]
     for r in rows:
         scope="recipient" if r["recipient_region2"] else "partner"
-        region=FIPS.get(r["county_fips"],"") if scope=="recipient" else "External recipient"
+        region=("Regional recipient · ZIP/ZCTA estimate" if r.get("region_method")=="zcta_proxy" else "Regional recipient · exact match") if scope=="recipient" else ("Regional recipient not established" if r["state"]=="VA" and r.get("region_method","unresolved")=="unresolved" else "Partner-only recipient")
         web=safe_website(r["website"])
         company=f'<a href="{escape(web,quote=True)}">{escape(r["company"])}</a>' if web else escape(r["company"])
         day=r["date"] or ("FY "+r["fiscal_year"]+" · date unavailable")
@@ -76,29 +78,59 @@ def award_table(rows, searchable=False):
     if not out: return '<p>No records to display.</p>'
     return controls+'<div class="table-scroll" tabindex="0" role="region" aria-label="Award inventory"><table'+(' id="sbir-awards"' if searchable else '')+'><thead><tr>'+''.join(f'<th>{s}</th>' for s in ["Award date","Company / location","Project","Agency / phase","Reported award value","Principal investigator","Research institution"])+'</tr></thead><tbody>'+''.join(out)+'</tbody></table></div>'+('<script src="/landscape-reports/sbir-filter.js" defer></script>' if searchable else "")
 
+def coverage_notice(c):
+    if not c: return '<p class="sources">Geographic coverage unavailable.</p>'
+    n=c.get("va_candidates",0); unresolved=c.get("va_unresolved",0)
+    return (f'<p class="sbir-coverage"><strong>Coverage: {n-unresolved:,} of {n:,} Virginia candidate records geographically classified.</strong> '
+            f'{c.get("va_geocoded",0):,} exact address matches; {c.get("va_zcta_region",0):,} estimated Region 2 and {c.get("va_zcta_outside",0):,} estimated outside Region 2 via ZIP/ZCTA; '
+            f'{unresolved:,} unresolved. Identified awards are not complete regional totals. A zero means no record identified in this source, not proof of no awards.</p>')
+
+def lapse_note():
+    return ('<p class="sources">Program authority expired September 30, 2025; reauthorization occurred April 13, 2026 through September 30, 2031. '
+            'New awards were suspended during the lapse and reporting can lag after restart. '
+            '<a href="https://www.govinfo.gov/content/pkg/PLAW-119publ83/html/PLAW-119publ83.htm">Public Law 119-83</a> · '
+            '<a href="https://www.everycrsreport.com/reports/R48629.html">Congressional Research Service</a>.</p>')
+
+def spending_table(spending, day=None):
+    rows=spending.get("records",[])
+    if not rows: return '<p>No independent records available yet.</p>'
+    status=spending.get("status","manual")
+    note=("Keyword-search results are independently reported prime-award candidates; the API was last checked "+escape(spending.get("checked",""))+f'. API candidates: {spending.get("api_count",0)}; separately reviewed records may also appear.' if status=="collected" else
+          "Latest API check failed; showing retained evidence." if status=="failed" else "Individually checked federal award pages (reviewed December 24, 2026); automated search has not yet run.")
+    out=['<p>'+note+'</p><p class="sources">These are USAspending obligated amounts, not SBA award values. Do not add them to SBA totals. Keyword identification may miss awards or include candidates requiring review.</p><div class="table-scroll"><table><thead><tr><th>Start date</th><th>Recipient</th><th>Project description</th><th>Agency</th><th>Reported obligations</th><th>Federal award record</th></tr></thead><tbody>']
+    for r in rows:
+        out.append(f'<tr><td>{escape(r["date"])}</td><td>{escape(r["company"])}</td><td>{escape(r["description"])}</td><td>{escape(r["agency"])}</td><td>{money(r["amount_cents"]) if r["amount_cents"] is not None else "Not reported"}</td><td><a href="{escape(award_url(r),quote=True)}">{escape(r["award_id"])}</a><br><small>{escape(r["source"])}</small></td></tr>')
+    return "".join(out)+'</tbody></table></div>'
+
+def supplemental_context(spending,day):
+    rows=spending.get("records",[])
+    if not rows: return ""
+    current=sum(qstart(day).isoformat()<=r["date"]<=day.isoformat() for r in rows)
+    year=sum(r["date"].startswith(str(day.year)) for r in rows)
+    return f'<p><strong>Independent USAspending evidence:</strong> {year} identified {day.year} award starts; {current} in the current calendar quarter. These records are reported separately below and are not included in SBA totals.</p>'
+
+def toggle(title,body,opened=False):
+    return '<details class="block sbir-section"'+(' open' if opened else '')+'><summary>'+escape(title)+'</summary>'+body+'</details>'
+
 def render_digest(d):
-    out=['<link rel="stylesheet" href="/landscape-reports/sbir.css">',f'<p class="sources">Reporting week beginning {week_of(date.fromisoformat(d["as_of"]))} · edition as of {escape(d["as_of"])}</p>',f'<p><a href="{TRACKER}">Open SBIR/STTR Intelligence Tracker →</a></p>']
+    out=['<link rel="stylesheet" href="/landscape-reports/sbir.css?v=2">',f'<p class="sources">Reporting week beginning {week_of(date.fromisoformat(d["as_of"]))} · edition as of {escape(d["as_of"])}</p>',f'<p><a href="{TRACKER}">Open SBIR/STTR Intelligence Tracker →</a></p>']
     q=d["quarter"]
-    out.append('<section class="block"><h2>Quarterly context'+(" | "+escape(q["label"]) if q else "")+'</h2>'+metrics(q)+'</section>')
-    out.append('<section class="block"><h2>New and changed awards</h2>')
+    out.append('<section class="block"><h2>Regional activity'+(" | "+escape(q["label"]) if q else "")+'</h2>'+metrics(q)+coverage_notice(d.get("coverage",{}))+supplemental_context(d.get("spending",{}),date.fromisoformat(d["as_of"]))+lapse_note()+'</section>')
+    out.append('<details class="block sbir-section"><summary>New and changed awards</summary>')
     if d["status"] in {"failed","not_run"}: out.append('<p>Weekly changes cannot be verified until collection succeeds.</p>')
     elif d["baseline"]: out.append('<p>Baseline edition; see the tracker for the complete inventory.</p>')
     elif not d["changes"]: out.append('<p>No new or changed records were found in the checked source this week.</p>')
     else: out.append(award_table(d["changes"]))
-    out.append('</section><section class="block"><h2>What Is RBIA/RBTC Doing</h2><p>Use the tracker to identify potential commercialization support and follow up with relevant awardees. No specific staff outreach is asserted.</p><h2>RBIA/RBTC Member Plays</h2><p>Explore award recipients, research partners and relevant technologies for potential collaboration, supplier relationships or commercialization support.</p></section>')
+    out.append('</details>')
+    spending=d.get("spending",{})
+    if spending.get("records"):
+        if spending.get("status")=="manual": shown=spending["records"]
+        else: shown=[r for r in spending["records"] if r["id"] in spending.get("new_ids",[])]
+        body=spending_table(dict(spending,records=shown)) if shown else '<p>No newly identified USAspending records in this edition. See the tracker for the complete separate evidence inventory and source status.</p>'
+        out.append(toggle("Independent federal award evidence (USAspending)",body))
+    out.append('<details class="block sbir-section"><summary>Member plays and regional follow-up</summary><h3>What Is RBIA/RBTC Doing</h3><p>Use the tracker to identify potential commercialization support and follow up with relevant awardees. No specific staff outreach is asserted.</p><h2>RBIA/RBTC Member Plays</h2><p>Explore award recipients, research partners and relevant technologies for potential collaboration, supplier relationships or commercialization support.</p></details>')
     out.append('<p class="sources">Source: <a href="'+PORTAL+'">SBA SBIR/STTR award database</a>. Reporting may lag; award value is not cash received. External collaborator awards are not counted as regional award dollars.</p>')
     return "".join(out)
-
-def map_view(rows):
-    counts=Counter(r["county_fips"] for r in rows if r["recipient_region2"])
-    geometry=json.loads((ROOT/"formation-boundaries.json").read_text())
-    peak=max(counts.values(),default=1)
-    paths=[]
-    for fips,path in geometry["paths"].items():
-        n=counts[fips]
-        opacity=.13+.8*n/peak if peak else .13
-        paths.append(f'<path d="{escape(path,quote=True)}" fill="var(--ink)" fill-opacity="{opacity:.3f}" stroke="var(--bg)" stroke-width="1"><title>{escape(FIPS.get(fips,fips))}: {n} awards</title></path>')
-    return f'<svg role="img" aria-label="Region 2 regional recipient award counts by locality" viewBox="{geometry["viewBox"]}" style="width:100%;max-width:520px;height:auto">'+''.join(paths)+'</svg><div class="table-scroll"><table><thead><tr><th>Locality</th><th>Quarter-to-date awards</th></tr></thead><tbody>'+''.join(f'<tr><td>{escape(FIPS[f])}</td><td>{counts[f]}</td></tr>' for f in sorted(FIPS,key=lambda f:(-counts[f],FIPS[f])))+'</tbody></table></div>'
 
 def rollup(rows,field,label):
     groups=Counter(r[field] for r in rows if r[field])
@@ -118,31 +150,40 @@ def company_profiles(rows):
     return '<div class="table-scroll"><table><thead><tr><th>Company</th><th>Awards</th><th>Phases observed</th><th>Named investigators</th><th>Research partners</th></tr></thead><tbody>'+''.join(out)+'</tbody></table></div>'
 
 def render_tracker(state, latest_slug):
-    out=['<link rel="stylesheet" href="/landscape-reports/sbir.css"><h1>SBIR/STTR Intelligence Tracker | Region 2</h1><p class="intro">Federal small-business research awards and regional research partnerships. Quarterly focus, rolling 24-month inventory.</p>']
+    out=['<link rel="stylesheet" href="/landscape-reports/sbir.css?v=2"><h1>SBIR/STTR Intelligence Tracker | Region 2</h1><p class="intro">Federal small-business research awards and regional research partnerships. Quarterly focus, rolling 24-month inventory.</p>']
     if latest_slug: out.append(f'<p><a href="/landscape-reports/{escape(latest_slug)}/">Latest weekly digest →</a></p>')
+    c=state.get("coverage",{})
     if not state["last_success"]:
-        out.append('<section class="block"><h2>Awaiting source collection</h2><p>No verified records or totals are available. This tracker will populate following the first successful SBA award import.</p></section>')
+        out.append('<section class="block"><h2>Regional activity</h2><p>No verified SBA records or totals are available yet.</p>'+supplemental_context(state.get("spending",{}),date.fromisoformat(state["as_of"]))+lapse_note()+'</section>')
     else:
         day=date.fromisoformat(state["last_success"])
         if state["status"]=="failed": out.append('<p class="best-move">Latest collection failed; displaying last verified snapshot.</p>')
         rows=state["rows"]; qr=period_rows(rows,qstart(day),day)
-        out.append(f'<p class="sources">Last successful source check: {day.isoformat()}. Dated award inventory: {minus_months(day,24)} through {day}.</p>')
-        out.append(f'<section class="block"><h2>Quarter-to-date | {quarter(day)}</h2>'+metrics(summary(qr))+'</section>')
-        out.append('<section class="block"><h2>Regional award activity by locality</h2>'+map_view(qr)+'</section>')
-        out.append('<section class="block"><h2>Quarterly trends | rolling 24 months</h2><div class="table-scroll"><table><thead><tr><th>Calendar quarter</th><th>Regional awards</th><th>Regional award value</th><th>External regional-partner awards</th></tr></thead><tbody>')
+        dated=[r for r in rows if r["date"]]
+        out.append(f'<p class="sources">Last successful SBA source check: {day.isoformat()}. Dated award inventory: {minus_months(day,24)} through {day}.</p>')
+        out.append(f'<section class="block"><h2>Regional activity</h2><h3>Quarter-to-date | {quarter(day)}</h3>'+metrics(summary(qr))+
+            '<h3>Trailing 24 months | identified records with dates</h3>'+metrics(summary(dated))+coverage_notice(c)+supplemental_context(state.get("spending",{}),day)+lapse_note()+'</section>')
+        trend=['<p>Counts reflect identified SBA records, not all awards. Virginia and nationwide columns count raw, dated source rows before geographic matching or deduplication. USAspending evidence is not included.</p><div class="table-scroll"><table><thead><tr><th>Calendar quarter</th><th>Identified regional awards</th><th>SBA award value</th><th>Partner-only awards</th><th>Virginia source rows</th><th>Nationwide source rows</th><th>Virginia unresolved</th></tr></thead><tbody>']
         start=qstart(minus_months(day,24))
         while start<=day:
             next_q=minus_months(start,-3)
             s=summary(period_rows(rows,start,date.fromordinal(min(day.toordinal(),next_q.toordinal()-1))))
-            label=quarter(start)+(" (partial)" if start==qstart(day) or start<minus_months(day,24) else "")
-            out.append(f'<tr><td>{label}</td><td>{s["awards"]}</td><td>{money(s["dollars"])}</td><td>{s["external"]}</td></tr>')
+            k=quarter(start)
+            label=k+(" (partial)" if start==qstart(day) or start<minus_months(day,24) else "")
+            raw=c.get("source_period_counts",{}).get(k,{"virginia":0,"national":0}) if "source_period_counts" in c else {}
+            unresolved=c.get("coverage_by_period",{}).get(k,{}).get("unresolved",0) if "coverage_by_period" in c else "—"
+            trend.append(f'<tr><td>{label}</td><td>{s["awards"]}</td><td>{money(s["dollars"])}</td><td>{s["external"]}</td><td>{raw.get("virginia","—")}</td><td>{raw.get("national","—")}</td><td>{unresolved}</td></tr>')
             start=next_q
-        out.append('</tbody></table></div></section>')
-        out.append('<section class="block"><h2>Award inventory</h2><p>Includes records with an award date inside the rolling window and separately labeled possible in-window fiscal-year-only records. Undated awards are excluded from quarterly metrics.</p>'+award_table(rows,True)+'</section>')
-        out.append('<section class="block"><h2>Company and researcher overlay</h2><p>Company identities use UEI, then DUNS, then normalized name/state. Named investigators and institutions come from the award record; independent affiliations and company matches have not yet been verified.</p>'+company_profiles(rows)+'</section>')
-        out.append('<section class="block"><h2>Quarter-to-date by agency</h2>'+rollup(qr,"agency","Agency")+'</section>')
-    c=state.get("coverage",{})
-    out.append('<section class="block"><h2>Sources and methodology</h2><p><a href="'+PORTAL+'">SBIR.gov Award Data</a> · <a href="https://www.sbir.gov/data-resources/data-dictionary/award">Data dictionary</a> · <a href="https://www.dhcd.virginia.gov/region-two">GO Virginia Region 2</a></p><p>Regional recipients use exact Census county geocoding of Virginia awardee addresses. External STTR connections use a conservative named-institution match; an institution name is not proof of a specific campus or research location. External awards are never included in regional recipient dollars.</p>')
-    if c: out.append(f'<p>Virginia candidate records: {c["va_candidates"]:,}; exact county matches: {c["va_geocoded"]:,}; unresolved: {c["va_unresolved"]:,}. Unresolved recipients are excluded from regional totals. Conflicting duplicate regional award IDs excluded: {c.get("conflicting_ids",0)}.</p>')
-    out.append('<p>The bulk award source is refreshed monthly; the weekly pipeline checks for changes. Award dates reflect reported contract starts, not announcement dates or cash disbursements. USAspending, NIH, NSF, SCC and RBTC/RAMP joins are planned, not collected in this MVP.</p></section>')
+        trend.append('</tbody></table></div>')
+        out.append(toggle("Quarterly trends | rolling 24 months","".join(trend)))
+        out.append(toggle("Award inventory",'<p>Includes records with an award date inside the rolling window and separately labeled possible in-window fiscal-year-only records. Undated awards are excluded from quarterly metrics.</p>'+award_table(rows,True),True))
+        out.append(toggle("Company and researcher overlay",'<p>Company identities use UEI, then DUNS, then normalized name/state. Named investigators and institutions come from the award record; independent affiliations and company matches have not yet been verified.</p>'+company_profiles(rows)))
+        out.append(toggle("Quarter-to-date by agency",rollup(qr,"agency","Agency")))
+    if state.get("spending",{}).get("records"):
+        out.append(toggle("Independent federal award evidence | USAspending",spending_table(state["spending"]),True))
+    methodology=['<p><a href="'+PORTAL+'">SBIR.gov Award Data</a> · <a href="https://www.sbir.gov/data-resources/data-dictionary/award">Data dictionary</a> · <a href="https://www.dhcd.virginia.gov/region-two">GO Virginia Region 2</a> · <a href="'+ZCTA_URL+'">Census ZCTA–county relationship file</a></p>',
+                 '<p>Regional recipients use exact Census county geocoding of Virginia awardee addresses, supplemented by a conservative ZIP/ZCTA proxy only when all intersecting land counties are in Region 2 (or all outside it). ZIPs crossing the boundary remain unresolved. ZCTA geography is an approximation, not a postal-address confirmation. STTR connections use a named-institution match; institutional name is not proof of a campus or research location. Partner-only award values are not regional recipient dollars.</p>']
+    methodology.append(coverage_notice(c))
+    methodology.append('<p>Bulk SBA files refresh monthly; weekly checks discover changes. Award dates reflect reported contract starts. USAspending is an independent keyword-based cross-check, not a merged total. NIH, NSF, SCC and RBTC/RAMP joins remain planned.</p>')
+    out.append(toggle("Sources and methodology","".join(methodology)))
     return "".join(out)
