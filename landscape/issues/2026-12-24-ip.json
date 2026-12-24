@@ -1,0 +1,392 @@
+{
+  "report_type": "ip",
+  "title": "Intellectual Property & Innovation Briefing",
+  "summary": "Demo edition: regional project and client-development signals, research commercialization, and selected patent activity.",
+  "lead": "Find organizations and projects moving through research, intellectual property development and commercialization. This demo uses real published records; it is not a comprehensive regional patent census.",
+  "source_health": "partial",
+  "items": [],
+  "ip": {
+    "as_of": "2026-12-24",
+    "cutoff": "2025-12-24",
+    "reviewed_on": "2026-12-24",
+    "sbir_checked": "2026-12-24",
+    "spending_checked": "2026-12-24",
+    "projects": [
+      {
+        "id": "vt-hokie-pitch-2026",
+        "date": "2026-12-20",
+        "organization": "MiPeptoids / Virginia Tech",
+        "location": "Roanoke",
+        "kind": "Research commercialization",
+        "stage": "Commercialization concept",
+        "title": "Experimental breast cancer therapeutic",
+        "description": "A graduate student team won the $2,500 Hokie Pitch prize for a commercialization proposal involving an experimental PRMT1 inhibitor. This is a student project, not a confirmed incorporated startup or licensed technology.",
+        "services": [
+          "IP strategy",
+          "Technology licensing",
+          "Company formation"
+        ],
+        "url": "https://news.vt.edu/articles/2026/12/research_fralinbiomed_hokiepitch2026.html",
+        "source": "Virginia Tech News",
+        "amount": "$2,500 competition prize"
+      },
+      {
+        "id": "vt-vines",
+        "date": "2026-12-04",
+        "organization": "Virginia Tech / NSF collaborators",
+        "location": "Virginia Tech regional affiliation",
+        "kind": "Research award",
+        "stage": "Research",
+        "title": "Wireless systems for extended reality",
+        "description": "NSF VINES Track 2 collaborative research aims to improve responsiveness of wireless networks for extended reality across education, healthcare and manufacturing.",
+        "services": [
+          "IP strategy",
+          "Research agreements",
+          "Technology licensing"
+        ],
+        "url": "https://news.vt.edu/articles/2026/12/eng-ece-nsf-extended-reality.html",
+        "source": "Virginia Tech News",
+        "amount": "$5.1M collaborative grant (not VT-only)"
+      },
+      {
+        "id": "vt-digital-twin",
+        "date": "2026-12-02",
+        "organization": "Virginia Tech / Academy of Data Science",
+        "location": "Virginia Tech regional affiliation",
+        "kind": "Research award",
+        "stage": "Pilot research",
+        "title": "Digital twin for hypersonic wind-tunnel experiments",
+        "description": "Steffen Werner and Liselle Joseph received a Discovery Fund award to develop a digital twin that predicts and extends experimental data.",
+        "services": [
+          "IP strategy",
+          "Research agreements"
+        ],
+        "url": "https://news.vt.edu/articles/2026/11/science-2627-ads-discovery-fund.html",
+        "source": "Virginia Tech News",
+        "amount": "$12,000 research award"
+      },
+      {
+        "id": "vt-launch-2027",
+        "date": "2026-11-30",
+        "organization": "Virginia Tech / LAUNCH",
+        "location": "Virginia Tech regional affiliation",
+        "kind": "Commercialization program",
+        "stage": "Proof of concept",
+        "title": "LAUNCH Proof-of-Concept grant call",
+        "description": "The program seeks disclosed university inventions for market validation and commercialization. Proposals are due January 22, 2027; awards have not yet been announced.",
+        "services": [
+          "IP strategy",
+          "Technology licensing"
+        ],
+        "url": "https://news.vt.edu/notices/2026/12/research-launch-proof-of-concept-2027.html",
+        "source": "Virginia Tech News",
+        "amount": "Up to $50,000 per competitive grant"
+      },
+      {
+        "id": "ASST_NON_2535860_049",
+        "date": "2026-10-01",
+        "organization": "WASTE2WEALTH INC.",
+        "location": "Regional recipient match (USAspending supplement)",
+        "kind": "Federal award evidence",
+        "stage": "Phase I",
+        "title": "STTR PHASE I: CONVERSION OF LOW-VALUE POLYETHYLENE INTO SURFACTANT-RELEVANT OLEFINS",
+        "description": "STTR PHASE I: CONVERSION OF LOW-VALUE POLYETHYLENE INTO SURFACTANT-RELEVANT OLEFINS -THE BROADER/COMMERCIAL IMPACT OF THIS SMALL BUSINESS TECHNOLOGY TRANSFER (STTR) PHASE I PROJECT IS THE DEVELOPMENT OF A THERMOCHEMICAL PROCESS THAT CONVERTS HIGH-VOLUME, LOW-VALUE PLASTICS INTO VALUABLE CHEMICALS AS RAW MATERIALS FOR SURFACTANT PRODUCTION. THIS TECHNOLOGY ESTABLISHES A PLASTICS-TO-SURFACTANT PATHWAY AND CREATES A CIRCULAR MATERIALS LOOP. THE PROCESS USES CONTROLLED TEMPERATURE GRADIENTS UNDER RELATIVELY MILD REACTION CONDITIONS TO SELECTIVELY DECONSTRUCT POLYETHYLENE INTO SMALLER POLYMERS WITH DEFINED CHAIN LENGTHS. THIS TECHNOLOGY WOULD PROVIDE A SCALABLE PATHWAY TO PRODUCE HIGH-VALUE ALPHA-OLEFINS AND RELATED HYDROCARBON PRODUCTS USED IN SURFACTANTS, LUBRICANTS, ADHESIVES, AND PLASTIC ADDITIVES. THIS PROJECT AIMS TO DESIGN AND DEVELOP A FULLY AUTOMATED, CONTINUOUS PROCESS-DEVELOPMENT REACTOR FOR CHAIN-LENGTH-SELECTIVE THERMAL DEGRADATION OF MIXED POLYOLEFIN PLASTICS. THE SYSTEM WILL UTILIZE A SPATIAL TEMPERATURE GRADIENT AND MILD DEGRADATION CONDITIONS TO PRECISELY CONTROL THE CHAIN-LENGTH DISTRIBUTION OF HYDROCARBON PRODUCTS. IT WILL ALSO INVESTIGATE THE TOLERANCE OF VARIOUS CONTAMINANTS AND ADDITIVES COMMONLY PRESENT IN LOW-VALUE PLASTICS, ASSESSING THEIR IMPACT ON PROCESS PERFORMANCE AT LARGER SCALES IN A CONTINUOUS CONFIGURATION. THE PROJECT WILL DEPLOY AN AUTOMATED TEMPERATURE GRADIENT CONTROL SYSTEM TO ENSURE PROCESS REPEATABILITY AND ENABLE HIGH-THROUGHPUT COMBINATORIAL SCREENING. BY REFINING CONTROL OVER THE TEMPERATURE GRADIENT, THE PROJECT SEEKS TO OPTIMIZE REACTION PRODUCT CHAIN LENGTH DISTRIBUTION AND ABUNDANCE. FURTHERMORE, IT WILL EXPLORE HOW DIFFERENT TEMPERATURE PROFILES INFLUENCE CHAIN SCISSION KINETICS AND THE RESULTING PRODUCT CHARACTERISTICS. FOLLOWING OPTIMIZATION OF YIELD AND PRODUCT PURITY, THE PROCESS WILL BE SCALED BY A FACTOR OF FIVE. THIS AWARD REFLECTS NSF'S STATUTORY MISSION AND HAS BEEN DEEMED WORTHY OF SUPPORT THROUGH EVALUATION USING THE FOUNDATION'S INTELLECTUAL MERIT AND BROADER IMPACTS REVIEW CRITERIA.- SUBAWARDS ARE PLANNED FOR THIS AWARD.",
+        "services": [
+          "IP strategy",
+          "Government contracting",
+          "Technology licensing"
+        ],
+        "url": "https://www.usaspending.gov/award/ASST_NON_2535860_049",
+        "source": "USAspending · USAspending keyword search · National Science Foundation",
+        "amount": "$305,000 reported obligation"
+      },
+      {
+        "id": "CONT_AWD_80NSSC26C0351_8000_-NONE-_-NONE-",
+        "date": "2026-09-30",
+        "organization": "TECHNOLOGY IN BLACKSBURG, INC.",
+        "location": "Regional recipient match (USAspending supplement)",
+        "kind": "Federal award evidence",
+        "stage": "Phase I",
+        "title": "SBIR PHASE I HYBRID HIGH-FIDELITY AND DATA-DRIVEN PREDICTION FRAMEWORK FOR OPEN ROTOR AEROACOUSTICS",
+        "description": "SBIR PHASE I HYBRID HIGH-FIDELITY AND DATA-DRIVEN PREDICTION FRAMEWORK FOR OPEN ROTOR AEROACOUSTICS",
+        "services": [
+          "IP strategy",
+          "Government contracting",
+          "Technology licensing"
+        ],
+        "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC26C0351_8000_-NONE-_-NONE-",
+        "source": "USAspending · USAspending keyword search · National Aeronautics and Space Administration",
+        "amount": "$224,983 reported obligation"
+      },
+      {
+        "id": "CONT_AWD_80NSSC26C0350_8000_-NONE-_-NONE-",
+        "date": "2026-09-30",
+        "organization": "TECHNOLOGY IN BLACKSBURG, INC.",
+        "location": "Regional recipient match (USAspending supplement)",
+        "kind": "Federal award evidence",
+        "stage": "Phase I",
+        "title": "STTR PHASE I ADVANCED AIR MOBILITY VTOL PROPULSION DESIGN AND AERODYNAMIC AND ACOUSTIC INVESTIGATIONS",
+        "description": "STTR PHASE I ADVANCED AIR MOBILITY VTOL PROPULSION DESIGN AND AERODYNAMIC AND ACOUSTIC INVESTIGATIONS",
+        "services": [
+          "IP strategy",
+          "Government contracting",
+          "Technology licensing"
+        ],
+        "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC26C0350_8000_-NONE-_-NONE-",
+        "source": "USAspending · USAspending keyword search · National Aeronautics and Space Administration",
+        "amount": "$224,870 reported obligation"
+      },
+      {
+        "id": "CONT_AWD_80NSSC26C0279_8000_-NONE-_-NONE-",
+        "date": "2026-09-30",
+        "organization": "NANOSONIC INC.",
+        "location": "Regional recipient match (USAspending supplement)",
+        "kind": "Federal award evidence",
+        "stage": "Phase I",
+        "title": "SBIR PHASE I HYDRAZINE AND RADIATION DURABLE ELASTOMERS FOR LONG-DURATION SPACE PROPULSION SYSTEMS",
+        "description": "SBIR PHASE I HYDRAZINE AND RADIATION DURABLE ELASTOMERS FOR LONG-DURATION SPACE PROPULSION SYSTEMS",
+        "services": [
+          "IP strategy",
+          "Government contracting",
+          "Technology licensing"
+        ],
+        "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC26C0279_8000_-NONE-_-NONE-",
+        "source": "USAspending · USAspending keyword search · National Aeronautics and Space Administration",
+        "amount": "$225,000 reported obligation"
+      },
+      {
+        "id": "CONT_AWD_80NSSC26C0196_8000_-NONE-_-NONE-",
+        "date": "2026-09-30",
+        "organization": "ALBATROSS LLC",
+        "location": "Regional recipient match (USAspending supplement)",
+        "kind": "Federal award evidence",
+        "stage": "Phase I",
+        "title": "SBIR PHASE I LUNANET - ROBOLINK 5G/NTN-ENABLED ROBOTIC MANIPULATION AND AUTONOMOUS SURFACE OPERATIONS FOR LUNAR AND PLANETARY EXPLORATION",
+        "description": "SBIR PHASE I LUNANET - ROBOLINK 5G/NTN-ENABLED ROBOTIC MANIPULATION AND AUTONOMOUS SURFACE OPERATIONS FOR LUNAR AND PLANETARY EXPLORATION",
+        "services": [
+          "IP strategy",
+          "Government contracting",
+          "Technology licensing"
+        ],
+        "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC26C0196_8000_-NONE-_-NONE-",
+        "source": "USAspending · USAspending keyword search · National Aeronautics and Space Administration",
+        "amount": "$224,185 reported obligation"
+      },
+      {
+        "id": "CONT_AWD_80NSSC26C0136_8000_-NONE-_-NONE-",
+        "date": "2026-09-30",
+        "organization": "NANOSONIC INC.",
+        "location": "Regional recipient match (USAspending supplement)",
+        "kind": "Federal award evidence",
+        "stage": "Phase II",
+        "title": "SBIR PHASE II",
+        "description": "SBIR PHASE II",
+        "services": [
+          "IP strategy",
+          "Government contracting",
+          "Technology licensing"
+        ],
+        "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC26C0136_8000_-NONE-_-NONE-",
+        "source": "USAspending · USAspending keyword search · National Aeronautics and Space Administration",
+        "amount": "$1,275,000 reported obligation"
+      },
+      {
+        "id": "CONT_AWD_70RSAT26C00000023_7001_-NONE-_-NONE-",
+        "date": "2026-09-30",
+        "organization": "DIGITAL BAZAAR INC",
+        "location": "Regional recipient match (USAspending supplement)",
+        "kind": "Federal award evidence",
+        "stage": "Phase III",
+        "title": "SBIR PHASE III TAK",
+        "description": "SBIR PHASE III TAK",
+        "services": [
+          "IP strategy",
+          "Government contracting",
+          "Technology licensing"
+        ],
+        "url": "https://www.usaspending.gov/award/CONT_AWD_70RSAT26C00000023_7001_-NONE-_-NONE-",
+        "source": "USAspending · USAspending keyword search · Department of Homeland Security",
+        "amount": "$2,999,830 reported obligation"
+      },
+      {
+        "id": "ASST_NON_2537879_049",
+        "date": "2026-07-01",
+        "organization": "HELIX ACOUSTICS, INC.",
+        "location": "Regional recipient match (USAspending supplement)",
+        "kind": "Federal award evidence",
+        "stage": "Phase I",
+        "title": "STTR PHASE I: THE DEVELOPMENT OF A BENCHTOP FOCUSED ULTRASOUND TRANSDUCER ARRAY FOR RAPID DNA EXTRACTION",
+        "description": "STTR PHASE I: THE DEVELOPMENT OF A BENCHTOP FOCUSED ULTRASOUND TRANSDUCER ARRAY FOR RAPID DNA EXTRACTION -THE BROADER/COMMERCIAL IMPACT OF THIS SMALL BUSINESS TECHNOLOGY TRANSFER PHASE I PROJECT WILL BE THE DEVELOPMENT OF A NOVEL DNA EXTRACTION SYSTEM DESIGNED TO MAKE GENETIC TESTING FASTER, EASIER, AND MORE ACCESSIBLE. DNA SAMPLE PREPARATION IS A CRITICAL AND UNIVERSAL STEP IN GENETIC TESTING WORKFLOWS, YET IT REMAINS TIME-CONSUMING, LABOR-INTENSIVE, AND DIFFICULT TO SCALE. THESE CHALLENGES ARE PARTICULARLY SEVERE FOR COMPLEX TISSUES, SUCH AS PLANT MATERIAL, DENSE TISSUES, OR COMPLEX BACTERIA, WHERE EXISTING METHODS OFTEN FAIL OR REQUIRE LENGTHY CHEMICAL PROCESSING. DUE TO THESE SAMPLE PREPARATION CHALLENGES, THE SPEED, RELIABILITY, AND IMPACT OF GENETIC TESTING IS LIMITED ACROSS SECTORS, RANGING FROM DIAGNOSTICS TO AGRICULTURE, FOOD SAFETY, AND FORENSICS. THIS PROJECT WILL ADDRESS THESE LIMITATIONS BY DEVELOPING A SOLUTION THAT USES SOUND WAVES TO RAPIDLY BREAK DOWN ROBUST TISSUES AND RELEASE HIGH-QUALITY DNA. BY REDUCING PROCESSING TIME AND INCREASING DNA QUALITY, THIS TECHNOLOGY CAN IMPROVE DIAGNOSTIC ACCURACY AND PROMOTE NEW APPLICATIONS OF GENETIC TESTING WHILE ALSO STRENGTHENING BIOSECURITY AND DEFENSE. THIS SMALL BUSINESS TECHNOLOGY TRANSFER PHASE I PROJECT WILL DEVELOP A DNA EXTRACTION PLATFORM POWERED BY A FOCUSED ULTRASOUND TRANSDUCER ARRAY THAT ENABLES SIMULTANEOUS TISSUE HOMOGENIZATION AND CELL LYSIS WITHIN A COMPACT, INTEGRATED SYSTEM. THIS TECHNOLOGY UTILIZES HIGH-PRESSURE FOCUSED ULTRASOUND PULSES THAT GENERATE A DENSE CAVITATION ?BUBBLE CLOUD? THAT MECHANICALLY DISINTEGRATES SAMPLES INTO AN ACELLULAR DEBRIS. THE CORE INNOVATION OF THIS PROJECT WILL BE THE REPLACEMENT OF CONVENTIONAL MULTI-STEP SAMPLE PREPARATION WORKFLOWS THAT RELY ON HARSH CHEMICALS WITH PRECISELY CONTROLLED ACOUSTIC CAVITATION TO ENABLE RAPID, HIGH-THROUGHPUT PROCESSING OF TOUGH TISSUE MATRICES. ACHIEVING THIS INTEGRATION WILL REQUIRE SIGNIFICANT ADVANCES IN TRANSDUCER ARRAY DESIGN, ACOUSTIC PULSING SCHEMES, AND SYSTEM MINIATURIZATION THAT ARE INHERENTLY DIFFICULT FOR CONVENTIONAL APPROACHES TO REPLICATE. THIS PROJECT WILL FOCUS ON DESIGNING AND FABRICATING A SCALABLE TRANSDUCER ARRAY OPTIMIZED FOR POWER EFFICIENCY, DEVELOPING DRIVING ELECTRONICS CAPABLE OF DELIVERING STABLE, REPEATABLE ACOUSTIC OUTPUT, AND INTEGRATING THESE COMPONENTS INTO A MODULAR PROTOTYPE SUITABLE FOR LABORATORY USE. THE RESEARCH OBJECTIVES WILL SYSTEMATICALLY CHARACTERIZE ELECTRICAL OUTPUT, ACOUSTIC PRESSURE PROFILES, AND CAVITATION BEHAVIOR, AND CORRELATE THESE PARAMETERS WITH DNA YIELD, PURITY, AND DOWNSTREAM AMPLIFICATION EFFICIENCY. THIS PROJECT WILL ESTABLISH THE TECHNICAL FEASIBILITY OF A HIGH-THROUGHPUT, FOCUSED ULTRASOUND EXTRACTION SYSTEM. THIS AWARD REFLECTS NSF'S STATUTORY MISSION AND HAS BEEN DEEMED WORTHY OF SUPPORT THROUGH EVALUATION USING THE FOUNDATION'S INTELLECTUAL MERIT AND BROADER IMPACTS REVIEW CRITERIA.- SUBAWARDS ARE PLANNED FOR THIS AWARD.",
+        "services": [
+          "IP strategy",
+          "Government contracting",
+          "Technology licensing"
+        ],
+        "url": "https://www.usaspending.gov/award/ASST_NON_2537879_049",
+        "source": "USAspending · USAspending keyword search · National Science Foundation",
+        "amount": "$304,948 reported obligation"
+      },
+      {
+        "id": "CONT_AWD_N0002426C3088_9700_-NONE-_-NONE-",
+        "date": "2026-06-26",
+        "organization": "INNOVATIVE WIRELESS TECHNOLOGIES, INC.",
+        "location": "Regional recipient match (USAspending supplement)",
+        "kind": "Federal award evidence",
+        "stage": "Award / contract",
+        "title": "SBIR N254-124 NEW AWARD PH I INNOVATIVE WIRELESS TECHNOLOGIES NAVSEA",
+        "description": "SBIR N254-124 NEW AWARD PH I INNOVATIVE WIRELESS TECHNOLOGIES NAVSEA",
+        "services": [
+          "IP strategy",
+          "Government contracting",
+          "Technology licensing"
+        ],
+        "url": "https://www.usaspending.gov/award/CONT_AWD_N0002426C3088_9700_-NONE-_-NONE-",
+        "source": "USAspending · USAspending keyword search · Department of Defense",
+        "amount": "$139,335 reported obligation"
+      },
+      {
+        "id": "CONT_AWD_W912HZ26CA020_9700_-NONE-_-NONE-",
+        "date": "2026-05-15",
+        "organization": "CLOUDFIT SOFTWARE, LLC",
+        "location": "Regional recipient match (USAspending supplement)",
+        "kind": "Federal award evidence",
+        "stage": "Phase III",
+        "title": "SBIR PHASE III CONTRACT WITH CLOUDFIT SOFTWARE, LLC (CAGE CODE 7Q6J0) FOR HPCMP GOVERNMENT TENANT FOR ZERO TRUST LICENSES",
+        "description": "SBIR PHASE III CONTRACT WITH CLOUDFIT SOFTWARE, LLC (CAGE CODE 7Q6J0) FOR HPCMP GOVERNMENT TENANT FOR ZERO TRUST LICENSES",
+        "services": [
+          "IP strategy",
+          "Government contracting",
+          "Technology licensing"
+        ],
+        "url": "https://www.usaspending.gov/award/CONT_AWD_W912HZ26CA020_9700_-NONE-_-NONE-",
+        "source": "USAspending · USAspending keyword search · Department of Defense",
+        "amount": "$653,405 reported obligation"
+      },
+      {
+        "id": "CONT_AWD_M6785426C6573_9700_-NONE-_-NONE-",
+        "date": "2026-04-09",
+        "organization": "MACROVATION LLC",
+        "location": "Regional recipient match (USAspending supplement)",
+        "kind": "Federal award evidence",
+        "stage": "Award / contract",
+        "title": "SBIR 25.4-P01 OPEN TOPIC FOR CERAMIC-REINFORCED MICROGEL FOAMS: REDEFINING NON-LETHAL VEHICLE INCAPACITATION",
+        "description": "SBIR 25.4-P01 OPEN TOPIC FOR CERAMIC-REINFORCED MICROGEL FOAMS: REDEFINING NON-LETHAL VEHICLE INCAPACITATION",
+        "services": [
+          "IP strategy",
+          "Government contracting",
+          "Technology licensing"
+        ],
+        "url": "https://www.usaspending.gov/award/CONT_AWD_M6785426C6573_9700_-NONE-_-NONE-",
+        "source": "USAspending · USAspending keyword search · Department of Defense",
+        "amount": "$139,073 reported obligation"
+      },
+      {
+        "id": "CONT_AWD_HDTRA226C0005_9700_-NONE-_-NONE-",
+        "date": "2026-03-02",
+        "organization": "GRAF RESEARCH CORPORATION",
+        "location": "Regional recipient match (USAspending supplement)",
+        "kind": "Federal award evidence",
+        "stage": "Phase II",
+        "title": "SBIR PHASE II - AUTOMATING FAULT-INJECTION AND RADIATION TESTING WITH BENCHES",
+        "description": "SBIR PHASE II - AUTOMATING FAULT-INJECTION AND RADIATION TESTING WITH BENCHES",
+        "services": [
+          "IP strategy",
+          "Government contracting",
+          "Technology licensing"
+        ],
+        "url": "https://www.usaspending.gov/award/CONT_AWD_HDTRA226C0005_9700_-NONE-_-NONE-",
+        "source": "USAspending · USAspending keyword search · Department of Defense",
+        "amount": "$1,099,987 reported obligation"
+      },
+      {
+        "id": "CONT_AWD_M6785426C6563_9700_-NONE-_-NONE-",
+        "date": "2026-01-27",
+        "organization": "MARANON, INC.",
+        "location": "Regional recipient match (USAspending supplement)",
+        "kind": "Federal award evidence",
+        "stage": "Award / contract",
+        "title": "THIS AWARD IS FOR A SMALL BUSINESS INNOVATION RESEARCH CONTRACT FOR 25.2 TOPIC 078.",
+        "description": "THIS AWARD IS FOR A SMALL BUSINESS INNOVATION RESEARCH CONTRACT FOR 25.2 TOPIC 078.",
+        "services": [
+          "IP strategy",
+          "Government contracting",
+          "Technology licensing"
+        ],
+        "url": "https://www.usaspending.gov/award/CONT_AWD_M6785426C6563_9700_-NONE-_-NONE-",
+        "source": "USAspending · USAspending keyword search · Department of Defense",
+        "amount": "$146,476 reported obligation"
+      },
+      {
+        "id": "b7ae4fde4f0aa59be566781d",
+        "date": "2026-01-03",
+        "organization": "NANOSONIC INC.",
+        "location": "PEMBROKE, VA (ZIP proxy)",
+        "kind": "SBIR/STTR award",
+        "stage": "Phase II",
+        "title": "3D Printed Bimetallic Structures for Radio Frequency Devices, Topic 34a",
+        "description": "SBIR award recorded by Department of Energy.",
+        "services": [
+          "IP strategy",
+          "Government contracting",
+          "Technology licensing"
+        ],
+        "url": "https://www.sbir.gov/awards/",
+        "source": "SBA award inventory · DE-SC0022482",
+        "amount": "$1,150,000 recorded award amount",
+        "website": "https://www.nanosonic.com"
+      }
+    ],
+    "patents": [
+      {
+        "id": "US20260301242A1",
+        "date": "2026-10-01",
+        "title": "Multi-camera wearable augmented reality device with multimodal eye tracking",
+        "organization": "Virginia Tech Intellectual Properties Inc.; Montclair State University",
+        "kind": "Published application",
+        "sector": "AI & computing",
+        "inventors": "Matthew Corbett; Brendan Matthew David-John; Jiacheng Shang; Bo Ji",
+        "url": "https://patents.google.com/patent/US20260301242A1"
+      },
+      {
+        "id": "US12742798B2",
+        "date": "2026-09-22",
+        "title": "Planar current sensor for power conversion applications",
+        "organization": "Virginia Tech Intellectual Properties Inc.",
+        "kind": "Granted patent",
+        "sector": "Energy & electronics",
+        "inventors": "Matthias Spieler; Dong Dong; Rolando Burgos",
+        "url": "https://patents.google.com/patent/US12742798B2/en"
+      },
+      {
+        "id": "US20260273866A1",
+        "date": "2026-09-17",
+        "title": "Physics-guided thermal history control and microstructure prediction for laser powder bed fusion additive manufacturing",
+        "organization": "Virginia Tech Intellectual Properties Inc.; NuTech Ventures Inc.",
+        "kind": "Published application",
+        "sector": "Advanced materials & manufacturing",
+        "inventors": "Alexander Riensche; Kaustubh Deshmukh; Kevin D. Cole; Benjamin Bevans; Prahalada Rao",
+        "url": "https://patents.google.com/patent/US20260273866A1/en"
+      },
+      {
+        "id": "US12740093B2",
+        "date": "2026-09-15",
+        "title": "Quasi-vertical power device",
+        "organization": "Virginia Polytechnic Institute and State University",
+        "kind": "Granted patent",
+        "sector": "Energy & electronics",
+        "inventors": "Yuhao Zhang; Yuan Qin",
+        "url": "https://patents.google.com/patent/US12740093B2/en"
+      },
+      {
+        "id": "US20260126409A1",
+        "date": "2026-05-07",
+        "title": "Optoelectrode arrays by hierarchical modular design",
+        "organization": "Virginia Tech Intellectual Properties Inc.",
+        "kind": "Published application",
+        "sector": "Electronics",
+        "inventors": "Elieser Mejia; Wei Zhou",
+        "url": "https://patents.google.com/patent/US20260126409A1/en"
+      }
+    ]
+  }
+}

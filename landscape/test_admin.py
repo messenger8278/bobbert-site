@@ -6,7 +6,7 @@ class AdminTests(unittest.TestCase):
     def test_all_reports_and_real_job_inventory(self):
         issues = read_issues()
         result = render_admin(issues, report_type)
-        self.assertEqual(result.count('class="admin-report"'), 10)
+        self.assertEqual(result.count('class="admin-report"'), 11)
         job = next(i for _, _, i in issues if report_type(i) == "employment")
         rows = sources_for("employment", job)
         self.assertEqual(len(rows), len(job["employment"]["coverage"]))
@@ -47,7 +47,7 @@ class FreshnessAdminTests(unittest.TestCase):
         self.assertEqual(sources_for("events",events)[0]["status"], "healthy")
         self.assertEqual(health_status("events", {"event_coverage":{"novi":{"status":"failed"}}}, []), "failed")
         output = render_admin(issues,report_type)
-        self.assertEqual(output.count("Last Published Edition"), 10)
+        self.assertEqual(output.count("Last Published Edition"), 11)
         self.assertNotIn("Not instrumented", output)
         self.assertNotIn("Open latest report", output)
         self.assertIn("Rollup dependencies", output)

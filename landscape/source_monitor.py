@@ -27,6 +27,8 @@ def identity(row, kind):
         return "jobs:"+url.rstrip("/"), row["name"]
     if kind in {"capital","formations"} and row["name"] == "Census TIGERweb locality boundaries":
         return "census-tigerweb", row["name"]
+    if kind == "ip":
+        return "ip:"+row["name"],row["name"]
     if kind == "sbir":
         return "sbir:"+row["name"],row["name"]
     if kind == "capital":
@@ -72,6 +74,8 @@ def method_policy(kind, row, key):
         return ("Data snapshot import","monthly") if key == "mapper" else ("Upstream registry","monthly")
     if kind == "qcew":
         return ("Official CSV / API","monthly") if key == "bls-qcew" else ("Reference","unscheduled")
+    if kind == "ip":
+        return row["method"], "weekly_planned" if row["status"]=="pending" else "unscheduled"
     if kind == "sbir":
         return row["method"], ("weekly" if row["name"] in {"SBA SBIR/STTR awards","USAspending SBIR supplement"} else "unscheduled" if row["status"]=="reference" or row["name"] in {"SBIR Census county match","Census ZCTA county relationship"} else "weekly_planned")
     if kind == "capital":

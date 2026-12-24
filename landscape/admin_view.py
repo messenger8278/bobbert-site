@@ -14,6 +14,7 @@ REPORTS = [
     ("nofo", "NOFO Briefing", "Weekly", 8, 16, False),
     ("startup", "Startup Briefing", "Weekly", 8, 16, False),
     ("formations", "Business Formation Briefing", "Monthly", 32, 64, True),
+    ("ip", "Intellectual Property & Innovation Briefing", "Demo · weekly planned", 0, 0, False),
     ("sbir", "SBIR | STTR Tracker", "Weekly", 8, 16, False),
     ("capital", "Investor Digest", "Quarterly · weekly supplement planned", 96, 192, True),
     ("employment", "Jobs Report | Region 2", "Weekly", 8, 16, False),
@@ -77,6 +78,9 @@ def sources_for(kind, issue):
                        "Intended scope: six-week outlook; upstream feed capped at six listings within 60 days."),
                 source("Slack partner events",status="manual",method="Reviewed inventory",
                        note="No independent collection timestamp is recorded.")]
+    if kind == "ip":
+        d=issue["ip"]
+        return [source("IP reviewed public evidence","https://patents.google.com/","manual","Reviewed patent / university records",d["reviewed_on"],len(d["patents"]), "Selected sample only; no regional census."),source("IP shared SBA award snapshot","https://www.sbir.gov/awards/","snapshot","Existing report snapshot",d["sbir_checked"],note="Reuses SBIR collection; no independent refresh."),source("IP shared USAspending snapshot","https://www.usaspending.gov/","snapshot","Existing report snapshot",d["spending_checked"],note="Reuses keyword supplement; no independent refresh."),source("USPTO Open Data Portal","https://data.uspto.gov/","pending","API / bulk data",note="Patent grants, applications, assignment and trademark collectors not yet installed."),source("NIH RePORTER and NSF research feeds","https://reporter.nih.gov/","pending","API",note="Planned upstream research coverage.")]
     if kind == "sbir":
         d = issue["sbir"]
         c = d["coverage"]
@@ -202,7 +206,7 @@ def executive_dependencies(issue, by_slug, report_type):
         if kind == "executive":
             continue
         entry = selected.get(kind)
-        if not entry and kind in {"legislative", "capital", "sbir"}:  # As-needed or not yet included in the rollup schema.
+        if not entry and kind in {"legislative", "capital", "sbir", "ip"}:  # As-needed or not yet included in the rollup schema.
             continue
         if not entry:
             deps.append((kind, title, None, "", "not_collected"))

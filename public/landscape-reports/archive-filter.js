@@ -19,6 +19,7 @@
   const executiveTypes = new Set(['executive', 'legislative']);
   const currentExecutives = new Set([...executiveTypes].map(kind => all.find(card => card.dataset.type === kind)).filter(Boolean));
   const currentEvent = all.find(card => card.dataset.type === 'events');
+  const currentIp = all.find(card => card.dataset.type === 'ip');
   const currentSbir = all.find(card => card.dataset.type === 'sbir');
   const currentCapital = all.find(card => card.dataset.type === 'capital');
   const localDate = d => [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
@@ -26,7 +27,7 @@
     const today = new Date();
     const cutoff = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 30);
     const cutoffISO = localDate(cutoff);
-    const previousDedicated = all.filter(card => (executiveTypes.has(card.dataset.type) && !currentExecutives.has(card)) || (card.dataset.type === 'events' && card !== currentEvent) || (card.dataset.type === 'capital' && card !== currentCapital) || (card.dataset.type === 'sbir' && card !== currentSbir));
+    const previousDedicated = all.filter(card => (executiveTypes.has(card.dataset.type) && !currentExecutives.has(card)) || (card.dataset.type === 'events' && card !== currentEvent) || (card.dataset.type === 'capital' && card !== currentCapital) || (card.dataset.type === 'sbir' && card !== currentSbir) || (card.dataset.type === 'ip' && card !== currentIp));
     const ordinaryArchiveMax = localDate(new Date(cutoff.getFullYear(), cutoff.getMonth(), cutoff.getDate() - 1));
     const archiveMax = [ordinaryArchiveMax, ...previousDedicated.map(card => card.dataset.date)].sort().at(-1);
     from.max = through.max = archiveMax;
@@ -46,7 +47,7 @@
         card.hidden = false;
         continue;
       }
-      const isArchived = card.dataset.type !== 'sbir-tracker' && card !== currentCapital && card !== currentSbir && (executiveTypes.has(card.dataset.type) || card.dataset.type === 'events' || card.dataset.type === 'capital' || card.dataset.type === 'sbir' || date < cutoffISO);
+      const isArchived = card.dataset.type !== 'sbir-tracker' && card !== currentCapital && card !== currentSbir && card !== currentIp && (executiveTypes.has(card.dataset.type) || card.dataset.type === 'events' || card.dataset.type === 'capital' || card.dataset.type === 'sbir' || card.dataset.type === 'ip' || date < cutoffISO);
       if (isArchived) {
         archive.append(card);
         archivedCount++;

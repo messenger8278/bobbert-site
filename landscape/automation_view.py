@@ -9,6 +9,7 @@ TASKS = [
     ("startup", "Startup Briefing", "ChatGPT task", "Monday · 7:00 a.m. CT", "scheduled", "Editorial research; task execution and publication are not connected to Admin."),
     ("formations", "Business Formation Briefing", "Mapper snapshot / importer", "Not scheduled", "blocked", "Requires an approved current Mapper export and unattended import path."),
     ("sbir", "SBIR | STTR Tracker + weekly digest", "GitHub Actions", "Monday · 13:30 UTC", "github", "Public SBA and USAspending collection, build, checks and deployment."),
+    ("ip", "Intellectual Property & Innovation Briefing", "Reviewed records / Python preparation", "Not scheduled", "blocked", "Demo only; USPTO, research and commercialization ingestion need live validation before enabling weekly publication."),
     ("capital", "Investor Digest", "SEC archive / private pipeline", "Not scheduled", "blocked", "Quarterly archive preparation exists; incremental EDGAR collector and scheduler are not implemented."),
     ("employment", "Aggregated Regional Employment Opportunities", "Python collector / importer", "Not scheduled", "blocked", "Collection scripts exist; source reuse permission and approved publication path are required."),
     ("qcew", "Jobs Report | Region 2", "ChatGPT task", "Monday · 9:00 a.m. ET", "scheduled", "BLS checks require release and reconciliation validation; task execution and publication are not connected to Admin."),
@@ -44,7 +45,7 @@ def render_automation_monitor():
             'GitHub status is checked on page load from the public Actions API; an unavailable response is not evidence of failure or success.</p>'
             '<div class="admin-metrics automation-metrics"><div><small>ChatGPT schedules confirmed</small><strong>5</strong></div>'
             '<div><small>GitHub scheduled pipeline</small><strong id="automation-github-state">—</strong></div>'
-            '<div><small>Unscheduled pipelines</small><strong>3</strong></div>'
+            '<div><small>Unscheduled pipelines</small><strong>4</strong></div>'
             '<div><small>Last successful Labs deploy</small><strong id="automation-deploy">Not checked</strong></div></div>'
             '<p class="admin-notice" id="automation-deploy-note">Deployment is site-wide, not proof of an individual report refresh.</p>'
             '<div class="table-scroll" tabindex="0" role="region" aria-label="Automation health"><table><thead><tr>'

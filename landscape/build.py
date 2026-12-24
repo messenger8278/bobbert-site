@@ -14,6 +14,7 @@ from qcew_view import render_qcew, validate_qcew
 from event_view import render_events, validate_events
 from admin_view import render_admin
 from capital_view import render_capital, validate_capital
+from ip_view import render_ip, validate_ip
 from sbir_view import render_digest as render_sbir, render_tracker, validate_sbir
 
 ROOT = Path(__file__).resolve().parent
@@ -37,6 +38,7 @@ REPORT_ELIGIBILITY = {
     "executive": ("Ecosystem Partner", "Gold Partner", "Platinum Partner", "Titanium Partner"),
     "nofo": ("Tech Company", "Ecosystem Partner", "Gold Partner", "Platinum Partner", "Titanium Partner"),
     "capital": ("Investor", "Ecosystem Partner"),
+    "ip": None,  # Demo; membership eligibility not yet assigned.
     "sbir": None,  # Eligibility to be confirmed before membership gating.
     "formations": ("Investor", "Ecosystem Partner", "Gold Partner", "Platinum Partner", "Titanium Partner"),
 }
@@ -136,6 +138,9 @@ def read_issues():
             if issue["items"]:
                 raise ValueError("QCEW data belong in qcew")
             validate_qcew(issue["qcew"])
+        elif kind == "ip":
+            if issue["items"]: raise ValueError("IP evidence belongs in ip")
+            validate_ip(issue["ip"])
         elif kind == "sbir":
             if issue["items"]:
                 raise ValueError("SBIR data belong in sbir")
@@ -222,6 +227,7 @@ def build():
     executive_types = {"executive", "legislative"}
     current_executive_types = set()
     current_capital = False
+    current_ip = False
     current_sbir = None
     archive = []
     # Deterministic build-time fallback. The browser updates this rolling cutoff
@@ -242,6 +248,9 @@ def build():
             current_executive_types.add(kind)
         elif kind == "events":
             destination_list = archive if events else events
+        elif kind == "ip":
+            destination_list = archive if current_ip else latest
+            current_ip = True
         elif kind == "sbir":
             destination_list = archive if current_sbir else latest
             current_sbir = current_sbir or slug
@@ -269,6 +278,8 @@ def build():
             article.append(render_employment(issue["employment"]))
         if kind == "qcew":
             article.append(render_qcew(issue["qcew"]))
+        if kind == "ip":
+            article.append(render_ip(issue["ip"]))
         if kind == "sbir":
             article.append(render_sbir(issue["sbir"]))
         if kind == "capital":
@@ -322,7 +333,7 @@ def build():
         destination.mkdir(exist_ok=True)
         (destination / "index.html").write_text(page(display_title, "".join(article)), encoding="utf-8")
         # Never put restricted analysis into the general-purpose feeds.
-        if kind in {"legislative", "events", "capital", "sbir"}:
+        if kind in {"legislative", "events", "capital", "sbir", "ip"}:
             continue
         entry = ET.SubElement(channel, "item")
         timestamp = (day - date(1970, 1, 1)).days * 86400
@@ -361,14 +372,14 @@ def build():
         '<label for="archive-through">Through<input type="date" id="archive-through"></label>'
         '<label for="archive-type">Report type<select id="archive-type">'
         '<option value="">All report types</option><option value="nofo">NOFO Briefing</option>'
-        '<option value="startup">Startup Briefing</option><option value="formations">Business Formation Briefing</option><option value="capital">Investor Digest</option><option value="sbir">SBIR/STTR Digest</option>'
+        '<option value="startup">Startup Briefing</option><option value="formations">Business Formation Briefing</option><option value="capital">Investor Digest</option><option value="sbir">SBIR/STTR Digest</option><option value="ip">Intellectual Property &amp; Innovation Briefing</option>'
         '<option value="legislative">Legislative Intelligence</option><option value="executive">Executive Briefing</option><option value="employment">Aggregated Regional Employment Opportunities</option><option value="qcew">Region 2 Employment Growth Briefing</option><option value="events">Regional Ecosystem Events</option><option value="other">Other reports</option></select></label>'
         '<button type="button" id="archive-clear">Clear filters</button></div>'
         f'<p id="archive-status" class="archive-message" role="status">{archive_count}</p>'
         f'<p id="archive-empty" class="archive-message"{archive_empty}>No archived briefings yet.</p>'
         f'<ol id="archived-reports" class="archive" hidden>{"".join(archive)}</ol>'
         '<noscript><p class="archive-message">Enable JavaScript to search archived briefings.</p></noscript>'
-        '</section><script src="/landscape-reports/archive-filter.js?v=8" defer></script>'
+        '</section><script src="/landscape-reports/archive-filter.js?v=9" defer></script>'
     )
     (OUTPUT / "index.html").write_text(page(TITLE, f'<h1>{TITLE}</h1><p class="intro">{intro}</p>{listing}'), encoding="utf-8")
     if current_sbir:
