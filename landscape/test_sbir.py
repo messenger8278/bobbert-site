@@ -123,3 +123,26 @@ class NationalComparisonTest(unittest.TestCase):
         self.assertIn('<th scope="row">2026 Q3</th><td>0</td><td>4</td><td>112</td>',html)
         missing=national_comparison(quarterly_series([],DAY,{}))
         self.assertIn('<td>0</td><td>—</td><td>—</td>',missing)
+
+
+class SpendingLayoutTest(unittest.TestCase):
+    def test_long_description_as_collapsed_details(self):
+        from sbir_view import spending_table
+        long="STTR PHASE I: MATERIALS RESEARCH -THE BROADER/COMMERCIAL IMPACT " + "Long source paragraph. "*160
+        record=dict(id="ASST_NON_123",award_id="123",company="Example",date="2026-10-01",agency="NSF",description=long,amount_cents=30500000,source="USAspending keyword search")
+        html=spending_table(dict(records=[record],status="collected",checked="2026-12-24",api_count=1))
+        self.assertIn('class="table-scroll sbir-spending"',html)
+        self.assertIn('<span class="sbir-spending-title">STTR PHASE I: MATERIALS RESEARCH</span>',html)
+        self.assertIn('<details class="sbir-award-description"><summary>Full project description</summary>',html)
+        self.assertIn("Long source paragraph.",html)
+        self.assertIn("$305,000",html)
+        self.assertNotIn('sbir-award-description" open',html)
+        self.assertIn("ASST_NON_123",html)
+    def test_short_description_and_missing_amount(self):
+        from sbir_view import spending_table
+        record=dict(id="CONT_AWD_example",award_id="123",company="Example",date="2026-10-01",agency="NASA",description="SBIR Phase II",amount_cents=None,source="Reviewed award page")
+        html=spending_table(dict(records=[record],status="manual"))
+        self.assertIn("SBIR Phase II",html)
+        self.assertNotIn("Full project description",html)
+        self.assertIn("Not reported",html)
+        self.assertIn("Reviewed award page",html)

@@ -17,3 +17,26 @@
 .sbir-comparison table{min-width:32rem}
 .sbir-comparison td{font-variant-numeric:tabular-nums;text-align:right}
 .sbir-comparison thead th:not(:first-child){text-align:right}
+
+/* Keep the federal evidence inventory scannable, even for long NSF abstracts. */
+.sbir-spending table{table-layout:fixed;min-width:52rem}
+.sbir-spending col.sbir-spending-date{width:14%}
+.sbir-spending col.sbir-spending-recipient{width:22%}
+.sbir-spending col.sbir-spending-project{width:34%}
+.sbir-spending col.sbir-spending-agency{width:17%}
+.sbir-spending col.sbir-spending-amount{width:13%}
+.sbir-spending th,.sbir-spending td{padding:12px 10px;line-height:1.45}
+.sbir-spending tbody th{font-weight:650;overflow-wrap:anywhere}
+.sbir-spending-recipient strong{display:block;color:var(--ink)}
+.sbir-spending-id,.sbir-spending-provenance{display:block;font-size:.79rem;font-weight:400;margin-top:5px;overflow-wrap:anywhere}
+.sbir-spending-provenance{color:var(--muted)}
+.sbir-spending td.sbir-spending-date{white-space:nowrap;font-variant-numeric:tabular-nums}
+.sbir-spending td.sbir-spending-amount,.sbir-spending thead th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.sbir-spending td.sbir-spending-amount{font-weight:650;white-space:nowrap}
+.sbir-spending-title{display:block;overflow-wrap:anywhere}
+.sbir-award-description{margin-top:7px}
+.sbir-award-description>summary{cursor:pointer;color:var(--accent);font-size:.8rem;font-weight:600}
+.sbir-award-description>summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.sbir-award-description>p{margin:8px 0 0;font-size:.84rem;line-height:1.55;color:var(--muted);white-space:normal;overflow-wrap:anywhere}
+@media(max-width:760px){.sbir-spending th,.sbir-spending td{padding:10px 8px}}
+@media print{.sbir-spending table{min-width:0}}

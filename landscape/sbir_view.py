@@ -3,6 +3,7 @@ from collections import Counter
 from datetime import date
 from html import escape
 import json
+import re
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit
 from sbir_collect import PORTAL, minus_months, week_of, ZCTA_URL
@@ -95,15 +96,41 @@ def lapse_note():
             '<a href="https://www.govinfo.gov/content/pkg/PLAW-119publ83/html/PLAW-119publ83.htm">Public Law 119-83</a> · '
             '<a href="https://www.everycrsreport.com/reports/R48629.html">Congressional Research Service</a>.</p>')
 
+def spending_description(value):
+    """Compact source-text preview, preserving the complete description in a disclosure."""
+    full=" ".join((value or "").split())
+    if not full:
+        return '<span class="sources">Not reported</span>'
+    # NSF abstracts commonly begin with a title followed by a broader-impact paragraph.
+    # Keep a source-derived title when possible, rather than displaying the full abstract.
+    title=re.split(r"\s*[-–—]\s*(?=the broader(?:/commercial)? impact|the broader/commercial impact)",full,maxsplit=1,flags=re.I)[0].strip()
+    if len(title)>170:
+        cut=title[:167].rsplit(" ",1)[0] or title[:167]
+        title=cut+"…"
+    if title==full:
+        return f'<span class="sbir-spending-title">{escape(full)}</span>'
+    return (f'<span class="sbir-spending-title">{escape(title)}</span>'
+            '<details class="sbir-award-description"><summary>Full project description</summary>'
+            f'<p>{escape(full)}</p></details>')
+
 def spending_table(spending, day=None):
     rows=spending.get("records",[])
     if not rows: return '<p>No independent records available yet.</p>'
     status=spending.get("status","manual")
-    note=("Keyword-search results are independently reported prime-award candidates; the API was last checked "+escape(spending.get("checked",""))+f'. API candidates: {spending.get("api_count",0)}; separately reviewed records may also appear.' if status=="collected" else
-          "Latest API check failed; showing retained evidence." if status=="failed" else "Individually checked federal award pages (reviewed December 24, 2026); automated search has not yet run.")
-    out=['<p>'+note+'</p><p class="sources">These are USAspending obligated amounts, not SBA award values. Do not add them to SBA totals. Keyword identification may miss awards or include candidates requiring review.</p><div class="table-scroll"><table><thead><tr><th>Start date</th><th>Recipient</th><th>Project description</th><th>Agency</th><th>Reported obligations</th><th>Federal award record</th></tr></thead><tbody>']
+    note=(f'{len(rows):,} award records · Last API check: '+escape(spending.get("checked","")) if status=="collected" else
+          "Latest API check failed; showing retained evidence." if status=="failed" else "Individually checked federal award pages; automated search has not yet run.")
+    out=['<p class="sources">'+note+'</p><p class="sources">USAspending obligations are reported separately from SBA award values. Keyword matches may be incomplete or require review.</p>',
+         '<div class="table-scroll sbir-spending" tabindex="0" role="region" aria-label="Independent federal award evidence">',
+         '<table><colgroup><col class="sbir-spending-date"><col class="sbir-spending-recipient"><col class="sbir-spending-project"><col class="sbir-spending-agency"><col class="sbir-spending-amount"></colgroup>',
+         '<thead><tr><th scope="col">Start date</th><th scope="col">Recipient / award ID</th><th scope="col">Project</th><th scope="col">Agency</th><th scope="col">Obligated</th></tr></thead><tbody>']
     for r in rows:
-        out.append(f'<tr><td>{escape(r["date"])}</td><td>{escape(r["company"])}</td><td>{escape(r["description"])}</td><td>{escape(r["agency"])}</td><td>{money(r["amount_cents"]) if r["amount_cents"] is not None else "Not reported"}</td><td><a href="{escape(award_url(r),quote=True)}">{escape(r["award_id"])}</a><br><small>{escape(r["source"])}</small></td></tr>')
+        link=f'<a href="{escape(award_url(r),quote=True)}">{escape(r["award_id"])}</a>'
+        provenance='<small class="sbir-spending-provenance">Reviewed award page</small>' if r.get("source")=="Reviewed award page" else ""
+        out.append(f'<tr><td class="sbir-spending-date">{escape(r["date"])}</td>'
+                   f'<th scope="row" class="sbir-spending-recipient"><strong>{escape(r["company"])}</strong><small class="sbir-spending-id">{link}</small>{provenance}</th>'
+                   f'<td class="sbir-spending-project">{spending_description(r.get("description",""))}</td>'
+                   f'<td class="sbir-spending-agency">{escape(r["agency"])}</td>'
+                   f'<td class="sbir-spending-amount">{money(r["amount_cents"]) if r["amount_cents"] is not None else "Not reported"}</td></tr>')
     return "".join(out)+'</tbody></table></div>'
 
 def supplemental_context(spending,day,show_notes=True):
@@ -117,7 +144,7 @@ def toggle(title,body):
     return '<details class="block sbir-section"><summary>'+escape(title)+'</summary>'+body+'</details>'
 
 def render_digest(d):
-    out=['<link rel="stylesheet" href="/landscape-reports/sbir.css?v=4">',f'<p class="sources">Reporting week beginning {week_of(date.fromisoformat(d["as_of"]))} · edition as of {escape(d["as_of"])}</p>',f'<p><a href="{TRACKER}">Open SBIR | STTR Tracker →</a></p>']
+    out=['<link rel="stylesheet" href="/landscape-reports/sbir.css?v=5">',f'<p class="sources">Reporting week beginning {week_of(date.fromisoformat(d["as_of"]))} · edition as of {escape(d["as_of"])}</p>',f'<p><a href="{TRACKER}">Open SBIR | STTR Tracker →</a></p>']
     q=d["quarter"]
     out.append('<section class="block"><h2>Regional activity'+(" | "+escape(q["label"]) if q else "")+'</h2>'+metrics(q)+coverage_notice(d.get("coverage",{}))+supplemental_context(d.get("spending",{}),date.fromisoformat(d["as_of"]))+lapse_note()+'</section>')
     out.append('<details class="block sbir-section"><summary>New and changed awards</summary>')
@@ -177,7 +204,7 @@ def national_comparison(periods):
     return "".join(out)+'</tbody></table></div>'
 
 def render_tracker(state, latest_slug):
-    out=['<link rel="stylesheet" href="/landscape-reports/sbir.css?v=4"><h1>SBIR | STTR Tracker</h1><p class="intro">Federal small-business research awards and regional research partnerships. Quarterly focus, rolling 24-month inventory.</p><p class="sbir-lapse">New awards under the SBIR / STTR grant programs were suspended from October 1, 2025, through April 12, 2026. Reporting data will be limited during this period. Existing awards continued; the programs were reauthorized April 13, 2026.</p>']
+    out=['<link rel="stylesheet" href="/landscape-reports/sbir.css?v=5"><h1>SBIR | STTR Tracker</h1><p class="intro">Federal small-business research awards and regional research partnerships. Quarterly focus, rolling 24-month inventory.</p><p class="sbir-lapse">New awards under the SBIR / STTR grant programs were suspended from October 1, 2025, through April 12, 2026. Reporting data will be limited during this period. Existing awards continued; the programs were reauthorized April 13, 2026.</p>']
     if latest_slug: out.append(f'<p><a href="/landscape-reports/{escape(latest_slug)}/">Latest weekly digest →</a></p>')
     c=state.get("coverage",{})
     if not state["last_success"]:
