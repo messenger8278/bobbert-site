@@ -13,3 +13,7 @@
 
 .sbir-lapse{color:#b91c1c;font-weight:650;line-height:1.55;margin:0 0 18px}
 :root[data-theme=dark] .sbir-lapse{color:#fca5a5}
+
+.sbir-comparison table{min-width:32rem}
+.sbir-comparison td{font-variant-numeric:tabular-nums;text-align:right}
+.sbir-comparison thead th:not(:first-child){text-align:right}

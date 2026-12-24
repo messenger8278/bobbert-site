@@ -52,6 +52,11 @@ class SbirTest(unittest.TestCase):
         self.assertIn('class="sbir-lapse"',html)
         self.assertIn("October 1, 2025, through April 12, 2026",html)
         self.assertNotIn('sbir-section" open',html)
+        regional=html.split('<h2>Regional activity</h2>',1)[1].split('</section>',1)[0]
+        self.assertIn("How does VA Region 2 stack up nationally?",regional)
+        self.assertNotIn("geographically classified",regional)
+        self.assertIn("geographically classified",html.split("<summary>Sources and methodology</summary>",1)[1])
+        self.assertIn("—",regional)
     def test_weekly_changes_and_failure(self):
         rows,c=self.get_rows()
         old=refresh(empty(DAY),rows,c,DAY,("",""))
@@ -106,3 +111,15 @@ class CoverageV2Test(unittest.TestCase):
         self.assertIsNone(quarter_data(state))
         self.assertIn("80NSSC26C0196",render_tracker(state,""))
         self.assertNotIn('sbir-section" open',render_tracker(state,""))
+
+
+class NationalComparisonTest(unittest.TestCase):
+    def test_zero_vs_unavailable_and_national_counts(self):
+        from sbir_view import quarterly_series,national_comparison
+        c={"source_period_counts":{"2025 Q3":{"virginia":150,"national":2677},"2026 Q3":{"virginia":4,"national":112}}}
+        html=national_comparison(quarterly_series([],DAY,c))
+        self.assertIn('<th scope="row">2026 Q4 (partial)</th><td>0</td><td>0</td><td>0</td>',html)
+        self.assertIn('<th scope="row">2025 Q3</th><td>0</td><td>150</td><td>2,677</td>',html)
+        self.assertIn('<th scope="row">2026 Q3</th><td>0</td><td>4</td><td>112</td>',html)
+        missing=national_comparison(quarterly_series([],DAY,{}))
+        self.assertIn('<td>0</td><td>—</td><td>—</td>',missing)
