@@ -9,7 +9,7 @@ TASKS = [
     ("startup", "Startup Briefing", "ChatGPT task", "Monday · 7:00 a.m. CT", "scheduled", "Editorial research; task execution and publication are not connected to Admin."),
     ("formations", "Business Formation Briefing", "Mapper snapshot / importer", "Not scheduled", "blocked", "Requires an approved current Mapper export and unattended import path."),
     ("sbir", "SBIR | STTR Tracker + weekly digest", "GitHub Actions", "Monday · 13:30 UTC", "github", "Public SBA and USAspending collection, build, checks and deployment."),
-    ("ip", "Intellectual Property & Innovation Briefing", "Reviewed records / Python preparation", "Not scheduled", "blocked", "Demo only; USPTO, research and commercialization ingestion need live validation before enabling weekly publication."),
+    ("ip", "Translation and Commercialization Activity Digest", "Reviewed records / Python preparation", "Not scheduled", "blocked", "Demo only; USPTO, research and commercialization ingestion need live validation before enabling quarterly editions and weekly updates."),
     ("capital", "Investor Digest", "SEC archive / private pipeline", "Not scheduled", "blocked", "Quarterly archive preparation exists; incremental EDGAR collector and scheduler are not implemented."),
     ("employment", "Aggregated Regional Employment Opportunities", "Python collector / importer", "Not scheduled", "blocked", "Collection scripts exist; source reuse permission and approved publication path are required."),
     ("qcew", "Jobs Report | Region 2", "ChatGPT task", "Monday · 9:00 a.m. ET", "scheduled", "BLS checks require release and reconciliation validation; task execution and publication are not connected to Admin."),

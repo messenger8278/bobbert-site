@@ -14,7 +14,7 @@ REPORTS = [
     ("nofo", "NOFO Briefing", "Weekly", 8, 16, False),
     ("startup", "Startup Briefing", "Weekly", 8, 16, False),
     ("formations", "Business Formation Briefing", "Monthly", 32, 64, True),
-    ("ip", "Intellectual Property & Innovation Briefing", "Demo · weekly planned", 0, 0, False),
+    ("ip", "Translation and Commercialization Activity Digest", "Quarterly digest · weekly updates planned", 0, 0, False),
     ("sbir", "SBIR | STTR Tracker", "Weekly", 8, 16, False),
     ("capital", "Investor Digest", "Quarterly · weekly supplement planned", 96, 192, True),
     ("employment", "Jobs Report | Region 2", "Weekly", 8, 16, False),
@@ -80,7 +80,7 @@ def sources_for(kind, issue):
                        note="No independent collection timestamp is recorded.")]
     if kind == "ip":
         d=issue["ip"]
-        return [source("IP reviewed public evidence","https://patents.google.com/","manual","Reviewed patent / university records",d["reviewed_on"],len(d["patents"]), "Selected sample only; no regional census."),source("IP shared SBA award snapshot","https://www.sbir.gov/awards/","snapshot","Existing report snapshot",d["sbir_checked"],note="Reuses SBIR collection; no independent refresh."),source("IP shared USAspending snapshot","https://www.usaspending.gov/","snapshot","Existing report snapshot",d["spending_checked"],note="Reuses keyword supplement; no independent refresh."),source("USPTO Open Data Portal","https://data.uspto.gov/","pending","API / bulk data",note="Patent grants, applications, assignment and trademark collectors not yet installed."),source("NIH RePORTER and NSF research feeds","https://reporter.nih.gov/","pending","API",note="Planned upstream research coverage.")]
+        return [source("IP reviewed public evidence","https://patents.google.com/","manual","Reviewed patent / university records",d["reviewed_on"],len(d["patents"]), "Selected public-document inventory; includes corporate and inventor-linked records. No regional census."),source("IP shared SBA award snapshot","https://www.sbir.gov/awards/","snapshot","Existing report snapshot",d["sbir_checked"],note="Reuses SBIR collection; no independent refresh."),source("IP shared USAspending snapshot","https://www.usaspending.gov/","snapshot","Existing report snapshot",d["spending_checked"],note="Reuses keyword supplement; no independent refresh."),source("USPTO Open Data Portal","https://data.uspto.gov/","pending","API / bulk data",note="Offline weekly XML import adapter installed; no live USPTO pull validated. Assignment and trademark collectors pending."),source("NIH RePORTER and NSF research feeds","https://reporter.nih.gov/","pending","API",note="Planned upstream research coverage.")]
     if kind == "sbir":
         d = issue["sbir"]
         c = d["coverage"]

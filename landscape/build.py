@@ -38,7 +38,7 @@ REPORT_ELIGIBILITY = {
     "executive": ("Ecosystem Partner", "Gold Partner", "Platinum Partner", "Titanium Partner"),
     "nofo": ("Tech Company", "Ecosystem Partner", "Gold Partner", "Platinum Partner", "Titanium Partner"),
     "capital": ("Investor", "Ecosystem Partner"),
-    "ip": None,  # Demo; membership eligibility not yet assigned.
+    "ip": ("Gold Partner", "Platinum Partner", "Titanium Partner"),
     "sbir": None,  # Eligibility to be confirmed before membership gating.
     "formations": ("Investor", "Ecosystem Partner", "Gold Partner", "Platinum Partner", "Titanium Partner"),
 }
@@ -372,7 +372,7 @@ def build():
         '<label for="archive-through">Through<input type="date" id="archive-through"></label>'
         '<label for="archive-type">Report type<select id="archive-type">'
         '<option value="">All report types</option><option value="nofo">NOFO Briefing</option>'
-        '<option value="startup">Startup Briefing</option><option value="formations">Business Formation Briefing</option><option value="capital">Investor Digest</option><option value="sbir">SBIR/STTR Digest</option><option value="ip">Intellectual Property &amp; Innovation Briefing</option>'
+        '<option value="startup">Startup Briefing</option><option value="formations">Business Formation Briefing</option><option value="capital">Investor Digest</option><option value="sbir">SBIR/STTR Digest</option><option value="ip">Translation and Commercialization Activity Digest</option>'
         '<option value="legislative">Legislative Intelligence</option><option value="executive">Executive Briefing</option><option value="employment">Aggregated Regional Employment Opportunities</option><option value="qcew">Region 2 Employment Growth Briefing</option><option value="events">Regional Ecosystem Events</option><option value="other">Other reports</option></select></label>'
         '<button type="button" id="archive-clear">Clear filters</button></div>'
         f'<p id="archive-status" class="archive-message" role="status">{archive_count}</p>'

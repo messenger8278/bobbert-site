@@ -1,8 +1,8 @@
 {
   "report_type": "ip",
-  "title": "Intellectual Property & Innovation Briefing",
-  "summary": "Demo edition: regional project and client-development signals, research commercialization, and selected patent activity.",
-  "lead": "Find organizations and projects moving through research, intellectual property development and commercialization. This demo uses real published records; it is not a comprehensive regional patent census.",
+  "title": "Translation and Commercialization Activity Digest",
+  "summary": "Latest business intelligence on regional intellectual property development, translation and commercialization activity.  Quarterly digest with weekly updates.",
+  "lead": "Latest business intelligence on regional intellectual property development, translation and commercialization activity.  Quarterly digest with weekly updates.\n\nDemo edition: This report uses real published records; coverage is partial and scheduled weekly updates are not yet active.",
   "source_health": "partial",
   "items": [],
   "ip": {
@@ -338,6 +338,90 @@
     ],
     "patents": [
       {
+        "id": "US20260407693A1",
+        "date": "2026-12-17",
+        "title": "Signal-to-noise ratio adjustment",
+        "organization": "Applicant not captured",
+        "kind": "Published application",
+        "sector": "Communications",
+        "inventors": "Chengzhang Li; Yan Huang; Christian Ibars Casas; James Hansen Delfeld; Nidhi Tomar",
+        "url": "https://patents.justia.com/patent/20260407693",
+        "geography": "Regional inventor: Blacksburg, VA",
+        "geo_type": "Regional inventor"
+      },
+      {
+        "id": "US20260404753A1",
+        "date": "2026-12-17",
+        "title": "Methods and systems for high-definition map generation",
+        "organization": "Applicant not captured",
+        "kind": "Published application",
+        "sector": "Autonomous systems",
+        "inventors": "Ryan Chilton",
+        "url": "https://patents.justia.com/patent/20260404753",
+        "geography": "Inventor: Blacksburg, VA",
+        "geo_type": "Regional inventor"
+      },
+      {
+        "id": "US12832087",
+        "date": "2026-12-15",
+        "title": "Designing dynamically corrected gates robust to multiple noise sources using geometric space curves",
+        "organization": "Virginia Tech Intellectual Properties, Inc.",
+        "kind": "Granted patent",
+        "sector": "Quantum computing",
+        "inventors": "Edwin Barnes; Hunter Nelson; Evangelos Piliouras",
+        "url": "https://patents.justia.com/patent/12832087",
+        "geography": "Assignee and inventors: Blacksburg, VA",
+        "geo_type": "Regional assignee and inventor"
+      },
+      {
+        "id": "US12824508",
+        "date": "2026-12-08",
+        "title": "Structured document access for electronic documents",
+        "organization": "Virginia Tech Intellectual Properties, Inc.",
+        "kind": "Granted patent",
+        "sector": "Software & computing",
+        "inventors": "Edward A. Fox; Aman Ahuja; William A. Ingram; Bipasha Banerjee; Satvik Chekuri",
+        "url": "https://patents.justia.com/patent/12824508",
+        "geography": "Assignee and inventors: Blacksburg, VA",
+        "geo_type": "Regional assignee and inventor"
+      },
+      {
+        "id": "US20260336664A1",
+        "date": "2026-10-29",
+        "title": "Methods and systems for learning safe driving paths",
+        "organization": "Applicant not captured",
+        "kind": "Published application",
+        "sector": "Autonomous systems",
+        "inventors": "Ryan Chilton",
+        "url": "https://patents.justia.com/patent/20260336664",
+        "geography": "Inventor: Blacksburg, VA",
+        "geo_type": "Regional inventor"
+      },
+      {
+        "id": "US12766028",
+        "date": "2026-10-20",
+        "title": "Personalized device baseplate using 3D scanning and subtractive manufacturing",
+        "organization": "Carilion Clinic",
+        "kind": "Granted patent",
+        "sector": "Medical devices",
+        "inventors": "Adam Goode; Christopher Arena; Robert Fippinger",
+        "url": "https://patents.justia.com/patent/12766028",
+        "geography": "Assignee: Roanoke, VA; inventor cities: Roanoke, Blacksburg",
+        "geo_type": "Regional assignee and inventor"
+      },
+      {
+        "id": "US12752804",
+        "date": "2026-10-06",
+        "title": "Asymmetric redundancy system for computation on autonomous vehicles",
+        "organization": "Torc Robotics, Inc.",
+        "kind": "Granted patent",
+        "sector": "Autonomous systems",
+        "inventors": "Akshay Pai Raikar; Makarand Phatak; Joseph R. Fox-Rabinovitz",
+        "url": "https://patents.justia.com/patent/12752804",
+        "geography": "Assignee and inventors: Blacksburg, VA",
+        "geo_type": "Regional assignee and inventor"
+      },
+      {
         "id": "US20260301242A1",
         "date": "2026-10-01",
         "title": "Multi-camera wearable augmented reality device with multimodal eye tracking",
@@ -345,7 +429,9 @@
         "kind": "Published application",
         "sector": "AI & computing",
         "inventors": "Matthew Corbett; Brendan Matthew David-John; Jiacheng Shang; Bo Ji",
-        "url": "https://patents.google.com/patent/US20260301242A1"
+        "url": "https://patents.google.com/patent/US20260301242A1",
+        "geography": "Institutional affiliation (Virginia Tech); document address not reviewed",
+        "geo_type": "Institutional affiliation"
       },
       {
         "id": "US12742798B2",
@@ -355,7 +441,21 @@
         "kind": "Granted patent",
         "sector": "Energy & electronics",
         "inventors": "Matthias Spieler; Dong Dong; Rolando Burgos",
-        "url": "https://patents.google.com/patent/US12742798B2/en"
+        "url": "https://patents.google.com/patent/US12742798B2/en",
+        "geography": "Institutional affiliation (Virginia Tech); document address not reviewed",
+        "geo_type": "Institutional affiliation"
+      },
+      {
+        "id": "US12742342",
+        "date": "2026-09-22",
+        "title": "Key and key blanks operable in vertically and horizontally oriented keyways",
+        "organization": "ASSA ABLOY High Security Group Inc.",
+        "kind": "Granted patent",
+        "sector": "Advanced manufacturing",
+        "inventors": "Thomas Duckwall; Peter H. Field; Clyde T. Roberson; Douglas E. Trent",
+        "url": "https://patents.justia.com/patent/12742342",
+        "geography": "Assignee: Salem, VA; inventor cities: Roanoke, Salem",
+        "geo_type": "Regional assignee and inventor"
       },
       {
         "id": "US20260273866A1",
@@ -365,7 +465,9 @@
         "kind": "Published application",
         "sector": "Advanced materials & manufacturing",
         "inventors": "Alexander Riensche; Kaustubh Deshmukh; Kevin D. Cole; Benjamin Bevans; Prahalada Rao",
-        "url": "https://patents.google.com/patent/US20260273866A1/en"
+        "url": "https://patents.google.com/patent/US20260273866A1/en",
+        "geography": "Institutional affiliation (Virginia Tech); document address not reviewed",
+        "geo_type": "Institutional affiliation"
       },
       {
         "id": "US12740093B2",
@@ -375,7 +477,81 @@
         "kind": "Granted patent",
         "sector": "Energy & electronics",
         "inventors": "Yuhao Zhang; Yuan Qin",
-        "url": "https://patents.google.com/patent/US12740093B2/en"
+        "url": "https://patents.google.com/patent/US12740093B2/en",
+        "geography": "Institutional affiliation (Virginia Tech); document address not reviewed",
+        "geo_type": "Institutional affiliation"
+      },
+      {
+        "id": "US12732052",
+        "date": "2026-09-08",
+        "title": "High speed axial air gap motor",
+        "organization": "Novanta Corporation",
+        "kind": "Granted patent",
+        "sector": "Energy & electronics",
+        "inventors": "David Coulson; Elliot Helms; Jackson Lamb",
+        "url": "https://patents.justia.com/patent/12732052",
+        "geography": "Assignee: Bedford, MA; regional inventor: Radford, VA",
+        "geo_type": "Regional inventor"
+      },
+      {
+        "id": "US12708391",
+        "date": "2026-08-18",
+        "title": "Endoscopic open wire snare system",
+        "organization": "Assignee name not listed",
+        "kind": "Granted patent",
+        "sector": "Medical devices",
+        "inventors": "Varun Kesar",
+        "url": "https://patents.justia.com/patent/12708391",
+        "geography": "Inventor: Roanoke, VA",
+        "geo_type": "Regional inventor"
+      },
+      {
+        "id": "US12702862",
+        "date": "2026-08-11",
+        "title": "Filtering eyewear and optics for ocular photo-bio-stimulation",
+        "organization": "NEURORAYS, LLC",
+        "kind": "Granted patent",
+        "sector": "Medical devices & optics",
+        "inventors": "Ronald Blum; Jack Loeb; Anita Broach",
+        "url": "https://patents.justia.com/patent/12702862",
+        "geography": "Assignee: Atlanta, GA; regional inventor: Christiansburg, VA",
+        "geo_type": "Regional inventor"
+      },
+      {
+        "id": "US12690138",
+        "date": "2026-07-21",
+        "title": "Solder joint inspection features",
+        "organization": "Kollmorgen Corporation",
+        "kind": "Granted patent",
+        "sector": "Electronics & manufacturing",
+        "inventors": "Jeffery Todd Brewster; Heather Cassidy Hawley; William Edward Anderson IV; Tyler William Wood; George Edward Midkiff; Elizabeth Cantando",
+        "url": "https://patents.justia.com/patent/12690138",
+        "geography": "Assignee: Radford, VA; inventor cities: Dublin, Blacksburg, Radford, Pulaski",
+        "geo_type": "Regional assignee and inventor"
+      },
+      {
+        "id": "US12681470",
+        "date": "2026-07-14",
+        "title": "Devices and methods for sensor data analysis of transient errors",
+        "organization": "GE Vernova Infrastructure Technology LLC",
+        "kind": "Granted patent",
+        "sector": "Energy & electronics",
+        "inventors": "Jordan Peeples; Brian E. Lindholm",
+        "url": "https://patents.justia.com/patent/12681470",
+        "geography": "Assignee: Greenville, SC; regional inventor: Roanoke, VA",
+        "geo_type": "Regional inventor"
+      },
+      {
+        "id": "US12645196",
+        "date": "2026-06-02",
+        "title": "System for generating customized orthopedic pillow",
+        "organization": "Foot Levelers, Inc.",
+        "kind": "Granted patent",
+        "sector": "Medical devices",
+        "inventors": "Kent S. Greenawalt; Jamie L. Greenawalt; Chad Warren",
+        "url": "https://patents.justia.com/patent/12645196",
+        "geography": "Assignee and inventors: Roanoke, VA",
+        "geo_type": "Regional assignee and inventor"
       },
       {
         "id": "US20260126409A1",
@@ -385,7 +561,81 @@
         "kind": "Published application",
         "sector": "Electronics",
         "inventors": "Elieser Mejia; Wei Zhou",
-        "url": "https://patents.google.com/patent/US20260126409A1/en"
+        "url": "https://patents.google.com/patent/US20260126409A1/en",
+        "geography": "Institutional affiliation (Virginia Tech); document address not reviewed",
+        "geo_type": "Institutional affiliation"
+      },
+      {
+        "id": "US12583255",
+        "date": "2026-03-24",
+        "title": "Systems and methods for automated container wheel assembly manufacturing",
+        "organization": "Melancon Holdings, LLC",
+        "kind": "Granted patent",
+        "sector": "Advanced manufacturing",
+        "inventors": "Dennis Wayne Melancon, Jr.; Charles Hendricksen",
+        "url": "https://patents.justia.com/patent/12583255",
+        "geography": "Assignee: Lynchburg, VA; regional inventor: Lynchburg",
+        "geo_type": "Regional assignee and inventor"
+      },
+      {
+        "id": "US12555388",
+        "date": "2026-02-17",
+        "title": "Determination of object trajectory from augmented image data",
+        "organization": "Torc Robotics, Inc.",
+        "kind": "Granted patent",
+        "sector": "Autonomous systems",
+        "inventors": "Tianyi Yang; Dalong Li; Alex Smith",
+        "url": "https://patents.justia.com/patent/12555388",
+        "geography": "Assignee and inventors: Blacksburg, VA",
+        "geo_type": "Regional assignee and inventor"
+      },
+      {
+        "id": "US12537835",
+        "date": "2026-01-27",
+        "title": "Typed security information and event management (SIEM) triage processing components system",
+        "organization": "Morgan Stanley Services Group Inc.",
+        "kind": "Granted patent",
+        "sector": "Cybersecurity",
+        "inventors": "Joseph T. Edmonds; Russell A. Moriarty; Alec R. Kerr",
+        "url": "https://patents.justia.com/patent/12537835",
+        "geography": "Assignee: New York, NY; regional inventor: Christiansburg, VA",
+        "geo_type": "Regional inventor"
+      },
+      {
+        "id": "US12531166",
+        "date": "2026-01-20",
+        "title": "Carbide-based fuel assembly for thermal propulsion applications",
+        "organization": "BWXT Nuclear Energy, Inc.",
+        "kind": "Granted patent",
+        "sector": "Energy & materials",
+        "inventors": "Eric A. Barringer; Russell R. Jensen; Jeremy L. Gustafson; Ryan T. Swanson; others",
+        "url": "https://patents.justia.com/patent/12531166",
+        "geography": "Assignee: Charlotte, NC; regional inventor cities: Rustburg, Lynchburg, Forest",
+        "geo_type": "Regional inventor"
+      },
+      {
+        "id": "US12519908",
+        "date": "2026-01-06",
+        "title": "Interaction management system for multiple kiosk devices and multiple virtual receptionist devices",
+        "organization": "Mill Mountain Technologies",
+        "kind": "Granted patent",
+        "sector": "Software & computing",
+        "inventors": "Wendy T. Lucas; Mark S. Lucas; Josh A. Amos; Timothy J. Eichblatt",
+        "url": "https://patents.justia.com/patent/12519908",
+        "geography": "Assignee: Roanoke, VA; inventor cities: Roanoke, Salem",
+        "geo_type": "Regional assignee and inventor"
+      },
+      {
+        "id": "US12517376",
+        "date": "2026-01-06",
+        "title": "Fabrication of see-through near eye optical module and ophthalmic lens",
+        "organization": "NewSight Reality, Inc.",
+        "kind": "Granted patent",
+        "sector": "Optics & computing",
+        "inventors": "Ronald Blum; Philip Nathan Garfinkle",
+        "url": "https://patents.justia.com/patent/12517376",
+        "geography": "Assignee: Ponte Vedra, FL; regional inventor: Roanoke, VA",
+        "geo_type": "Regional inventor"
       }
     ]
   }
