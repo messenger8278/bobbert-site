@@ -13,7 +13,7 @@ REPORTS = [
     ("nofo", "NOFO Briefing", "Weekly", 8, 16, False),
     ("startup", "Startup Briefing", "Weekly", 8, 16, False),
     ("formations", "Business Formation Briefing", "Monthly", 32, 64, True),
-    ("sbir", "SBIR/STTR Digest | Region 2", "Weekly", 8, 16, False),
+    ("sbir", "SBIR | STTR Tracker", "Weekly", 8, 16, False),
     ("capital", "Investor Digest", "Quarterly · weekly supplement planned", 96, 192, True),
     ("employment", "Jobs Report | Region 2", "Weekly", 8, 16, False),
     ("qcew", "Employment Growth | QCEW", "Monthly", 32, 64, True),
@@ -80,12 +80,18 @@ def sources_for(kind, issue):
         d = issue["sbir"]
         c = d["coverage"]
         spending=d.get("spending",{})
-        return [source("SBA SBIR/STTR awards", "https://www.sbir.gov/awards/", d["status"], "Official bulk CSV", d["checked"], c.get("va_candidates"), "Monthly upstream files; checked weekly. Counts are Virginia candidate records, not regional totals."),
+        return [dict(source("SBA SBIR/STTR awards", "https://www.sbir.gov/awards/", d["status"], "Official bulk CSV", d["checked"], c.get("va_candidates"), "Monthly upstream files; checked weekly. Counts are Virginia candidate records, not regional totals."),last_success=d.get("last_success","")),
                 source("SBIR Census county match", "https://geocoding.geo.census.gov/", "partial" if c.get("va_geocoded",0)<c.get("va_candidates",0) else "collected" if d["last_success"] else "not_run", "Batch geocoding API", c.get("geocoded_at",""), c.get("va_geocoded"), "Exact address county matches only; ZIP proxy coverage is recorded separately."),
                 source("Census ZCTA county relationship","https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt",c.get("zcta_status","not_run"),"Official relationship file",c.get("zcta_checked",""),c.get("va_zcta_region"),"Conservative regional ZIP proxy; boundary-crossing ZIPs stay unresolved."),
-                source("USAspending SBIR supplement", "https://www.usaspending.gov/", spending.get("status","pending"), "API + reviewed evidence", spending.get("checked",""), len(spending.get("records",[])) if spending else None, "Separate keyword-based award evidence; obligations are not merged with SBA totals."),
+                dict(source("USAspending SBIR supplement", "https://www.usaspending.gov/", spending.get("status","pending"), "API + reviewed evidence", spending.get("checked",""), len(spending.get("records",[])) if spending else None, "Separate keyword-based award evidence; obligations are not merged with SBA totals."),last_success=spending.get("last_success","")),
                 source("NIH RePORTER supplement", "https://reporter.nih.gov/", "pending", "API", note="Planned researcher/award enrichment."),
-                source("NSF award supplement", "https://www.nsf.gov/funding/award-search", "pending", "API", note="Planned researcher/award enrichment.")]
+                source("NSF award supplement", "https://www.nsf.gov/funding/award-search", "pending", "API", note="Planned researcher/award enrichment."),
+                source("Virginia SCC business registrations","https://cis.scc.virginia.gov/","pending","Entity matching / registry",note="Planned SBIR company enrichment; not yet joined."),
+                source("RBTC / RAMP company records",status="pending",method="Internal data join",note="Planned SBIR membership and accelerator enrichment; not yet joined."),
+                source("SBA award data dictionary","https://www.sbir.gov/data-resources/data-dictionary/award","reference","Schema documentation"),
+                source("GO Virginia Region 2 definition","https://www.dhcd.virginia.gov/region-two","reference","Geographic reference",note="18 localities; no recurring boundary refresh."),
+                source("SBIR/STTR reauthorization law","https://www.govinfo.gov/content/pkg/PLAW-119publ83/html/PLAW-119publ83.htm","reference","Statutory reference"),
+                source("Congressional Research Service: authorization lapse","https://www.everycrsreport.com/reports/R48629.html","reference","Policy reference")]
     if kind == "capital":
         d = issue["capital"]
         rate = d["matched"]/d["va"]["filings"] if d["va"]["filings"] else 0
@@ -146,7 +152,7 @@ def report_status(kind, issue, rows):
         return "collected" if rows and statuses <= {"collected","imported"} else "unknown"
     if kind == "events":
         return "healthy" if issue.get("event_coverage",{}).get("novi",{}).get("status") in {"partial","collected"} else issue.get("event_coverage",{}).get("novi",{}).get("status","not_collected")
-    if kind == "capital":
+    if kind in {"capital","sbir"}:
         assessment = issue.get("source_health","unverified")
         states={r["status"] for r in rows}
         if assessment=="failed" or states & {"failed","error"}:
@@ -257,6 +263,27 @@ def render_capital_operations(d):
             '<div class="table-scroll" tabindex="0" role="region" aria-label="Investor Digest operational coverage"><table class="admin-capital-ops"><tbody>'+cells+'</tbody></table></div>'
             '<p class="admin-notice">Coverage is measured from the approved publication snapshot, not live scheduler telemetry. The locality map and transaction rankings are derived outputs, not independent sources. Regional counts represent verified address matches only. Zero eligible regional transactions is not proof of zero regional investment.</p>')
 
+def render_sbir_operations(d):
+    c=d.get("coverage",{}); spending=d.get("spending",{})
+    n=c.get("va_candidates"); unresolved=c.get("va_unresolved")
+    coverage=(f"{n-unresolved:,} / {n:,} classified" if n is not None and unresolved is not None else "Not recorded")
+    metrics=[
+        ("SBA last successful collection",d.get("last_success") or "Not recorded"),
+        ("SBA upstream file last modified",d.get("source_modified") or "Not recorded"),
+        ("Virginia geographic coverage",coverage),
+        ("Exact address matches",str(c.get("va_geocoded","—"))),
+        ("ZIP/ZCTA proxy · Region 2",str(c.get("va_zcta_region","—"))),
+        ("ZIP/ZCTA proxy · outside Region 2",str(c.get("va_zcta_outside","—"))),
+        ("Unresolved Virginia records",str(c.get("va_unresolved","—"))),
+        ("Conflicting award IDs excluded",str(c.get("conflicting_ids","—"))),
+        ("USAspending last successful check",spending.get("last_success") or "Not recorded"),
+        ("USAspending API candidates",str(spending.get("api_count","—"))),
+    ]
+    cells="".join(f'<tr><th scope="row">{escape(label)}</th><td>{escape(value)}</td></tr>' for label,value in metrics)
+    return ('<h3>SBIR | STTR Tracker operations</h3><p><a href="/landscape-reports/sbir/">Open tracker</a> · Weekly digest and tracker share the same collection pipeline.</p>'
+            '<div class="table-scroll" tabindex="0" role="region" aria-label="SBIR/STTR operational coverage"><table class="admin-capital-ops"><tbody>'+cells+'</tbody></table></div>'
+            '<p class="admin-notice">Geographic classification includes ZIP estimates; award-source completeness is not established. Reference and planned sources are distinguished from active collectors. Source health and freshness use recorded publication data, not live GitHub Actions telemetry.</p>')
+
 def render_admin(issues, report_type):
     cards = []
     totals = {"good":0,"warning":0,"neutral":0,"bad":0}
@@ -285,7 +312,8 @@ def render_admin(issues, report_type):
         history = "".join(f'<li><a href="/landscape-reports/{s}/">{d.isoformat()}</a></li>' for d,s,_ in editions[:12])
         freshness = "As needed" if not stale else "—"
         note = (f'<p class="admin-notice">{LEGISLATIVE_NOTE}</p>' if kind == "legislative" else
-                render_capital_operations(issue["capital"]) if kind == "capital" else "")
+                render_capital_operations(issue["capital"]) if kind == "capital" else
+                render_sbir_operations(issue["sbir"]) if kind == "sbir" else "")
         refresh = (issue.get("employment",{}).get("collected_at") if kind == "employment" else
                    issue.get("event_coverage",{}).get("novi",{}).get("checked_at") if kind == "events" else
                    issue.get("qcew",{}).get("monthly_checked") if kind == "qcew" else

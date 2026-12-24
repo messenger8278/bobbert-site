@@ -10,3 +10,6 @@
 .sbir-section[open]>summary{margin-bottom:16px}
 .sbir-section>summary:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
 .sbir-coverage{border-left:3px solid #d97706;padding:10px 13px;background:var(--bg);font-size:.91rem;line-height:1.55}
+
+.sbir-lapse{color:#b91c1c;font-weight:650;line-height:1.55;margin:0 0 18px}
+:root[data-theme=dark] .sbir-lapse{color:#fca5a5}

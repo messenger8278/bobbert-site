@@ -73,7 +73,7 @@ def method_policy(kind, row, key):
     if kind == "qcew":
         return ("Official CSV / API","monthly") if key == "bls-qcew" else ("Reference","unscheduled")
     if kind == "sbir":
-        return row["method"], ("weekly" if row["name"] in {"SBA SBIR/STTR awards","USAspending SBIR supplement"} else "unscheduled" if row["name"] in {"SBIR Census county match","Census ZCTA county relationship"} else "weekly_planned")
+        return row["method"], ("weekly" if row["name"] in {"SBA SBIR/STTR awards","USAspending SBIR supplement"} else "unscheduled" if row["status"]=="reference" or row["name"] in {"SBIR Census county match","Census ZCTA county relationship"} else "weekly_planned")
     if kind == "capital":
         return {
             "sec-form-d":("Quarterly ZIP / TSV","quarterly"),
@@ -113,6 +113,8 @@ def normalize(kind, issue, row):
     if state == "snapshot" and not checked:
         state = "unverified"
     success = checked if state in SUCCESS and day_stamp(checked) else ""
+    if kind=="sbir" and day_stamp(row.get("last_success","")):
+        success=max(success,row["last_success"])
     # Jobs snapshot timestamps are batch-level. Only result statuses that
     # actually imply an attempt may use the date, not referral/permission rows.
     attempt = checked if state in ATTEMPT and day_stamp(checked) else ""

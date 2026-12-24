@@ -342,7 +342,7 @@ def build():
     archive_count = f"{len(archive)} archived briefing{'s' if len(archive) != 1 else ''} available. Enter a search or select a filter to view results." if archive else ""
     executive_empty = " hidden" if executive else ""
     events_empty = " hidden" if events else ""
-    tracker_card = ('<li class="block" data-type="sbir-tracker" data-date="'+current_sbir[:10]+'"><h3><a href="/landscape-reports/sbir/">SBIR/STTR Intelligence Tracker | Region 2</a></h3><p>Quarterly commercialization activity and a searchable rolling 24-month award inventory.</p></li>' if current_sbir else '')
+    tracker_card = ('<li class="block" data-type="sbir-tracker" data-date="'+current_sbir[:10]+'"><h3><a href="/landscape-reports/sbir/">SBIR | STTR Tracker</a></h3><p>Quarterly commercialization activity and a searchable rolling 24-month award inventory.</p></li>' if current_sbir else '')
     listing = (
         '<section aria-labelledby="executive-heading" class="executive-section"><h2 id="executive-heading">Latest Executive Briefings</h2>'
         f'<ol id="executive-reports" class="archive">{"".join(executive)}</ol>'
@@ -375,7 +375,7 @@ def build():
         tracker = OUTPUT / "sbir"
         tracker.mkdir(exist_ok=True)
         state = json.loads((ROOT / "sbir/latest.json").read_text())
-        (tracker / "index.html").write_text(page("SBIR/STTR Intelligence Tracker | Region 2", render_tracker(state, current_sbir)), encoding="utf-8")
+        (tracker / "index.html").write_text(page("SBIR | STTR Tracker", render_tracker(state, current_sbir)), encoding="utf-8")
     admin = OUTPUT / "admin"
     admin.mkdir(exist_ok=True)
     (admin / "index.html").write_text(page("Landscape Reports Admin", render_admin(issues, report_type), admin=True).replace("</head>", '<meta name="robots" content="noindex, nofollow">\n</head>'), encoding="utf-8")

@@ -48,6 +48,10 @@ class SbirTest(unittest.TestCase):
         self.assertIn("Photonics &lt;test&gt;",html)
         self.assertIn("FY 2026 · date unavailable",html)
         self.assertIn("sbir-filter.js",html)
+        self.assertIn("<h1>SBIR | STTR Tracker</h1>",html)
+        self.assertIn('class="sbir-lapse"',html)
+        self.assertIn("October 1, 2025, through April 12, 2026",html)
+        self.assertNotIn('sbir-section" open',html)
     def test_weekly_changes_and_failure(self):
         rows,c=self.get_rows()
         old=refresh(empty(DAY),rows,c,DAY,("",""))
@@ -101,3 +105,4 @@ class CoverageV2Test(unittest.TestCase):
         state=empty(DAY); state["spending"]=initial(DAY,minus_months(DAY,24))
         self.assertIsNone(quarter_data(state))
         self.assertIn("80NSSC26C0196",render_tracker(state,""))
+        self.assertNotIn('sbir-section" open',render_tracker(state,""))

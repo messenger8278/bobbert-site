@@ -68,6 +68,27 @@ class SourceMonitorTests(unittest.TestCase):
         self.assertEqual(len([r for r in self.rows.values() if "capital" in r["reports"]]),5)
 
 
+    def test_sbir_sources_and_health(self):
+        issue=next(i for _,_,i in self.issues if report_type(i)=="sbir")
+        rows=sources_for("sbir",issue)
+        names={r["name"]:r for r in rows}
+        for name in ("SBA SBIR/STTR awards","USAspending SBIR supplement","SBIR Census county match","Census ZCTA county relationship"):
+            self.assertIn(name,names)
+            self.assertIn("sbir",self.rows["sbir:"+name]["reports"])
+        for name in ("SBA award data dictionary","GO Virginia Region 2 definition","SBIR/STTR reauthorization law","Congressional Research Service: authorization lapse"):
+            self.assertEqual(self.rows["sbir:"+name]["health"],"reference")
+            self.assertEqual(self.rows["sbir:"+name]["policy"],"unscheduled")
+        for name in ("NIH RePORTER supplement","NSF award supplement","Virginia SCC business registrations","RBTC / RAMP company records"):
+            self.assertEqual(self.rows["sbir:"+name]["health"],"pending")
+        self.assertIn("SBIR | STTR Tracker operations",render_admin(self.issues,report_type))
+        from admin_view import health_status
+        from source_monitor import normalize
+        self.assertEqual(health_status("sbir",issue,[*rows,{"status":"failed"}]),"failed")
+        failed=dict(names["USAspending SBIR supplement"],status="failed",checked="2026-12-28",last_success="2026-12-24")
+        obs=normalize("sbir",issue,failed)
+        self.assertEqual(obs["attempt"],"2026-12-28")
+        self.assertEqual(obs["success"],"2026-12-24")
+
     def test_render(self):
         html=render_admin(self.issues,report_type)
         self.assertIn("Used in Reports",html)

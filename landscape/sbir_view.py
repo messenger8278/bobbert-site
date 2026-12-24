@@ -40,7 +40,7 @@ def digest(state,day):
     rows=[dict(r,change="Newly discovered" if r["id"] in state["new_ids"] else "Changed") for r in state["rows"] if r["id"] in set(state["new_ids"]+state["changed_ids"])]
     return dict(report_type="sbir",title="SBIR/STTR Digest | Region 2",
                 summary=lead,lead=lead,items=[],source_health="failed" if state["status"]=="failed" else "partial",
-                sbir=dict(checked=state["checked"],last_success=state["last_success"],status=state["status"],coverage=state["coverage"],quarter=q,changes=rows,baseline=state["baseline"],as_of=day.isoformat(),spending=state.get("spending",{})))
+                sbir=dict(checked=state["checked"],last_success=state["last_success"],status=state["status"],coverage=state["coverage"],quarter=q,changes=rows,baseline=state["baseline"],as_of=day.isoformat(),spending=state.get("spending",{}),source_modified=state.get("modified","")))
 
 def validate_sbir(d):
     if d["status"] not in {"not_run","failed","collected","unchanged"}: raise ValueError("Invalid SBIR status")
@@ -109,11 +109,11 @@ def supplemental_context(spending,day):
     year=sum(r["date"].startswith(str(day.year)) for r in rows)
     return f'<p><strong>Independent USAspending evidence:</strong> {year} identified {day.year} award starts; {current} in the current calendar quarter. These records are reported separately below and are not included in SBA totals.</p>'
 
-def toggle(title,body,opened=False):
-    return '<details class="block sbir-section"'+(' open' if opened else '')+'><summary>'+escape(title)+'</summary>'+body+'</details>'
+def toggle(title,body):
+    return '<details class="block sbir-section"><summary>'+escape(title)+'</summary>'+body+'</details>'
 
 def render_digest(d):
-    out=['<link rel="stylesheet" href="/landscape-reports/sbir.css?v=2">',f'<p class="sources">Reporting week beginning {week_of(date.fromisoformat(d["as_of"]))} · edition as of {escape(d["as_of"])}</p>',f'<p><a href="{TRACKER}">Open SBIR/STTR Intelligence Tracker →</a></p>']
+    out=['<link rel="stylesheet" href="/landscape-reports/sbir.css?v=3">',f'<p class="sources">Reporting week beginning {week_of(date.fromisoformat(d["as_of"]))} · edition as of {escape(d["as_of"])}</p>',f'<p><a href="{TRACKER}">Open SBIR | STTR Tracker →</a></p>']
     q=d["quarter"]
     out.append('<section class="block"><h2>Regional activity'+(" | "+escape(q["label"]) if q else "")+'</h2>'+metrics(q)+coverage_notice(d.get("coverage",{}))+supplemental_context(d.get("spending",{}),date.fromisoformat(d["as_of"]))+lapse_note()+'</section>')
     out.append('<details class="block sbir-section"><summary>New and changed awards</summary>')
@@ -150,11 +150,11 @@ def company_profiles(rows):
     return '<div class="table-scroll"><table><thead><tr><th>Company</th><th>Awards</th><th>Phases observed</th><th>Named investigators</th><th>Research partners</th></tr></thead><tbody>'+''.join(out)+'</tbody></table></div>'
 
 def render_tracker(state, latest_slug):
-    out=['<link rel="stylesheet" href="/landscape-reports/sbir.css?v=2"><h1>SBIR/STTR Intelligence Tracker | Region 2</h1><p class="intro">Federal small-business research awards and regional research partnerships. Quarterly focus, rolling 24-month inventory.</p>']
+    out=['<link rel="stylesheet" href="/landscape-reports/sbir.css?v=3"><h1>SBIR | STTR Tracker</h1><p class="intro">Federal small-business research awards and regional research partnerships. Quarterly focus, rolling 24-month inventory.</p><p class="sbir-lapse">New awards under the SBIR / STTR grant programs were suspended from October 1, 2025, through April 12, 2026. Reporting data will be limited during this period. Existing awards continued; the programs were reauthorized April 13, 2026.</p>']
     if latest_slug: out.append(f'<p><a href="/landscape-reports/{escape(latest_slug)}/">Latest weekly digest →</a></p>')
     c=state.get("coverage",{})
     if not state["last_success"]:
-        out.append('<section class="block"><h2>Regional activity</h2><p>No verified SBA records or totals are available yet.</p>'+supplemental_context(state.get("spending",{}),date.fromisoformat(state["as_of"]))+lapse_note()+'</section>')
+        out.append('<section class="block"><h2>Regional activity</h2><p>No verified SBA records or totals are available yet.</p>'+supplemental_context(state.get("spending",{}),date.fromisoformat(state["as_of"]))+'</section>')
     else:
         day=date.fromisoformat(state["last_success"])
         if state["status"]=="failed": out.append('<p class="best-move">Latest collection failed; displaying last verified snapshot.</p>')
@@ -162,7 +162,7 @@ def render_tracker(state, latest_slug):
         dated=[r for r in rows if r["date"]]
         out.append(f'<p class="sources">Last successful SBA source check: {day.isoformat()}. Dated award inventory: {minus_months(day,24)} through {day}.</p>')
         out.append(f'<section class="block"><h2>Regional activity</h2><h3>Quarter-to-date | {quarter(day)}</h3>'+metrics(summary(qr))+
-            '<h3>Trailing 24 months | identified records with dates</h3>'+metrics(summary(dated))+coverage_notice(c)+supplemental_context(state.get("spending",{}),day)+lapse_note()+'</section>')
+            '<h3>Trailing 24 months | identified records with dates</h3>'+metrics(summary(dated))+coverage_notice(c)+supplemental_context(state.get("spending",{}),day)+'</section>')
         trend=['<p>Counts reflect identified SBA records, not all awards. Virginia and nationwide columns count raw, dated source rows before geographic matching or deduplication. USAspending evidence is not included.</p><div class="table-scroll"><table><thead><tr><th>Calendar quarter</th><th>Identified regional awards</th><th>SBA award value</th><th>Partner-only awards</th><th>Virginia source rows</th><th>Nationwide source rows</th><th>Virginia unresolved</th></tr></thead><tbody>']
         start=qstart(minus_months(day,24))
         while start<=day:
@@ -176,14 +176,15 @@ def render_tracker(state, latest_slug):
             start=next_q
         trend.append('</tbody></table></div>')
         out.append(toggle("Quarterly trends | rolling 24 months","".join(trend)))
-        out.append(toggle("Award inventory",'<p>Includes records with an award date inside the rolling window and separately labeled possible in-window fiscal-year-only records. Undated awards are excluded from quarterly metrics.</p>'+award_table(rows,True),True))
+        out.append(toggle("Award inventory",'<p>Includes records with an award date inside the rolling window and separately labeled possible in-window fiscal-year-only records. Undated awards are excluded from quarterly metrics.</p>'+award_table(rows,True)))
         out.append(toggle("Company and researcher overlay",'<p>Company identities use UEI, then DUNS, then normalized name/state. Named investigators and institutions come from the award record; independent affiliations and company matches have not yet been verified.</p>'+company_profiles(rows)))
         out.append(toggle("Quarter-to-date by agency",rollup(qr,"agency","Agency")))
     if state.get("spending",{}).get("records"):
-        out.append(toggle("Independent federal award evidence | USAspending",spending_table(state["spending"]),True))
+        out.append(toggle("Independent federal award evidence | USAspending",spending_table(state["spending"])))
     methodology=['<p><a href="'+PORTAL+'">SBIR.gov Award Data</a> · <a href="https://www.sbir.gov/data-resources/data-dictionary/award">Data dictionary</a> · <a href="https://www.dhcd.virginia.gov/region-two">GO Virginia Region 2</a> · <a href="'+ZCTA_URL+'">Census ZCTA–county relationship file</a></p>',
                  '<p>Regional recipients use exact Census county geocoding of Virginia awardee addresses, supplemented by a conservative ZIP/ZCTA proxy only when all intersecting land counties are in Region 2 (or all outside it). ZIPs crossing the boundary remain unresolved. ZCTA geography is an approximation, not a postal-address confirmation. STTR connections use a named-institution match; institutional name is not proof of a campus or research location. Partner-only award values are not regional recipient dollars.</p>']
     methodology.append(coverage_notice(c))
+    methodology.append(lapse_note())
     methodology.append('<p>Bulk SBA files refresh monthly; weekly checks discover changes. Award dates reflect reported contract starts. USAspending is an independent keyword-based cross-check, not a merged total. NIH, NSF, SCC and RBTC/RAMP joins remain planned.</p>')
     out.append(toggle("Sources and methodology","".join(methodology)))
     return "".join(out)
