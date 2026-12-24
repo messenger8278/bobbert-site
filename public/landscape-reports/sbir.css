@@ -1,0 +1,7 @@
+.sbir-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
+.sbir-metrics>div{border:1px solid var(--line);border-radius:8px;padding:14px;min-width:0;background:var(--bg)}
+.sbir-metrics strong{display:block;font-size:clamp(1.3rem,2.6vw,2rem);font-variant-numeric:tabular-nums;line-height:1.2;margin-top:8px;overflow-wrap:anywhere}
+.sbir-metrics small{display:block;color:var(--muted);font-size:.83rem}
+#sbir-awards tr[hidden]{display:none}
+#sbir-awards td small{display:block;color:var(--muted);margin-top:5px}
+@media(max-width:900px){.sbir-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}

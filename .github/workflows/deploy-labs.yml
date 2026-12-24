@@ -19,6 +19,7 @@ jobs:
           python3 landscape/check_assets.py
           python3 -m unittest discover -s landscape -p test_admin.py
           python3 -m unittest discover -s landscape -p test_source_monitor.py
+          python3 -m unittest discover -s landscape -p test_sbir.py
           python3 -m unittest discover -s landscape -p test_capital.py
           python3 -m unittest discover -s landscape/capital
           python3 -m unittest discover -s landscape -p test_executive.py

@@ -27,6 +27,8 @@ def identity(row, kind):
         return "jobs:"+url.rstrip("/"), row["name"]
     if kind in {"capital","formations"} and row["name"] == "Census TIGERweb locality boundaries":
         return "census-tigerweb", row["name"]
+    if kind == "sbir":
+        return "sbir:"+row["name"],row["name"]
     if kind == "capital":
         key = {
             "SEC Form D quarterly archives":"sec-form-d",
@@ -70,6 +72,8 @@ def method_policy(kind, row, key):
         return ("Data snapshot import","monthly") if key == "mapper" else ("Upstream registry","monthly")
     if kind == "qcew":
         return ("Official CSV / API","monthly") if key == "bls-qcew" else ("Reference","unscheduled")
+    if kind == "sbir":
+        return row["method"], ("weekly" if row["name"]=="SBA SBIR/STTR awards" else "unscheduled" if row["name"]=="SBIR Census county match" else "weekly_planned")
     if kind == "capital":
         return {
             "sec-form-d":("Quarterly ZIP / TSV","quarterly"),
@@ -123,7 +127,7 @@ def registry(issues, report_type, sources_for):
     active = {}
     for day,slug,issue in issues:
         kind = report_type(issue)
-        if kind not in {"nofo","startup","formations","employment","qcew","events","legislative","capital"}:
+        if kind not in {"nofo","startup","formations","employment","qcew","events","legislative","capital","sbir"}:
             continue
         is_latest = kind not in latest
         if is_latest:

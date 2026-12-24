@@ -13,6 +13,7 @@ REPORTS = [
     ("nofo", "NOFO Briefing", "Weekly", 8, 16, False),
     ("startup", "Startup Briefing", "Weekly", 8, 16, False),
     ("formations", "Business Formation Briefing", "Monthly", 32, 64, True),
+    ("sbir", "SBIR/STTR Digest | Region 2", "Weekly", 8, 16, False),
     ("capital", "Investor Digest", "Quarterly · weekly supplement planned", 96, 192, True),
     ("employment", "Jobs Report | Region 2", "Weekly", 8, 16, False),
     ("qcew", "Employment Growth | QCEW", "Monthly", 32, 64, True),
@@ -75,6 +76,14 @@ def sources_for(kind, issue):
                        "Intended scope: six-week outlook; upstream feed capped at six listings within 60 days."),
                 source("Slack partner events",status="manual",method="Reviewed inventory",
                        note="No independent collection timestamp is recorded.")]
+    if kind == "sbir":
+        d = issue["sbir"]
+        c = d["coverage"]
+        return [source("SBA SBIR/STTR awards", "https://www.sbir.gov/awards/", d["status"], "Official bulk CSV", d["checked"], c.get("va_candidates"), "Monthly upstream files; checked weekly. Counts are Virginia candidate records, not regional totals."),
+                source("SBIR Census county match", "https://geocoding.geo.census.gov/", "partial" if c.get("va_unresolved") else "collected" if d["last_success"] else "not_run", "Batch geocoding API", c.get("geocoded_at",""), c.get("va_geocoded"), "Exact county matches only; conditional source checks reuse the previous geocodes."),
+                source("USAspending SBIR supplement", "https://www.usaspending.gov/", "pending", "API", note="Planned supplemental source; not collected."),
+                source("NIH RePORTER supplement", "https://reporter.nih.gov/", "pending", "API", note="Planned researcher/award enrichment."),
+                source("NSF award supplement", "https://www.nsf.gov/funding/award-search", "pending", "API", note="Planned researcher/award enrichment.")]
     if kind == "capital":
         d = issue["capital"]
         rate = d["matched"]/d["va"]["filings"] if d["va"]["filings"] else 0
@@ -184,7 +193,7 @@ def executive_dependencies(issue, by_slug, report_type):
         if kind == "executive":
             continue
         entry = selected.get(kind)
-        if not entry and kind in {"legislative", "capital"}:  # As-needed or not yet included in the rollup schema.
+        if not entry and kind in {"legislative", "capital", "sbir"}:  # As-needed or not yet included in the rollup schema.
             continue
         if not entry:
             deps.append((kind, title, None, "", "not_collected"))
@@ -279,7 +288,8 @@ def render_admin(issues, report_type):
                    issue.get("event_coverage",{}).get("novi",{}).get("checked_at") if kind == "events" else
                    issue.get("qcew",{}).get("monthly_checked") if kind == "qcew" else
                    issue.get("formations",{}).get("snapshot") if kind == "formations" else
-                   issue.get("capital",{}).get("sec_checked") if kind == "capital" else None)
+                   issue.get("capital",{}).get("sec_checked") if kind == "capital" else
+                   issue.get("sbir",{}).get("last_success") if kind == "sbir" else None)
         refresh_label = "Last SEC archive check" if kind == "capital" else "Last recorded data refresh"
         refresh_note = f'<small>{refresh_label}: {escape(refresh)}</small>' if refresh else ""
         cards.append(f'<details id="admin-report-{kind}" class="admin-report" {freshness_attrs(kind, day.isoformat())} data-kind="{kind}" data-health="{status}" data-tone="{tone}">'

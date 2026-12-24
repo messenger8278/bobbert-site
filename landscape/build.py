@@ -14,6 +14,7 @@ from qcew_view import render_qcew, validate_qcew
 from event_view import render_events, validate_events
 from admin_view import render_admin
 from capital_view import render_capital, validate_capital
+from sbir_view import render_digest as render_sbir, render_tracker, validate_sbir
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT.parent / "public" / "landscape-reports"
@@ -36,6 +37,7 @@ REPORT_ELIGIBILITY = {
     "executive": ("Ecosystem Partner", "Gold Partner", "Platinum Partner", "Titanium Partner"),
     "nofo": ("Tech Company", "Ecosystem Partner", "Gold Partner", "Platinum Partner", "Titanium Partner"),
     "capital": ("Investor", "Ecosystem Partner"),
+    "sbir": None,  # Eligibility to be confirmed before membership gating.
     "formations": ("Investor", "Ecosystem Partner", "Gold Partner", "Platinum Partner", "Titanium Partner"),
 }
 
@@ -134,6 +136,10 @@ def read_issues():
             if issue["items"]:
                 raise ValueError("QCEW data belong in qcew")
             validate_qcew(issue["qcew"])
+        elif kind == "sbir":
+            if issue["items"]:
+                raise ValueError("SBIR data belong in sbir")
+            validate_sbir(issue["sbir"])
         elif kind == "capital":
             if issue["items"]:
                 raise ValueError("Capital statistics belong in capital")
@@ -216,6 +222,7 @@ def build():
     executive_types = {"executive", "legislative"}
     current_executive_types = set()
     current_capital = False
+    current_sbir = None
     archive = []
     # Deterministic build-time fallback. The browser updates this rolling cutoff
     # against today's date without requiring a fresh deployment.
@@ -235,6 +242,9 @@ def build():
             current_executive_types.add(kind)
         elif kind == "events":
             destination_list = archive if events else events
+        elif kind == "sbir":
+            destination_list = archive if current_sbir else latest
+            current_sbir = current_sbir or slug
         elif kind == "capital":
             destination_list = archive if current_capital else latest
             current_capital = True
@@ -259,6 +269,8 @@ def build():
             article.append(render_employment(issue["employment"]))
         if kind == "qcew":
             article.append(render_qcew(issue["qcew"]))
+        if kind == "sbir":
+            article.append(render_sbir(issue["sbir"]))
         if kind == "capital":
             article.append(render_capital(issue["capital"]))
         if kind == "executive":
@@ -310,7 +322,7 @@ def build():
         destination.mkdir(exist_ok=True)
         (destination / "index.html").write_text(page(display_title, "".join(article)), encoding="utf-8")
         # Never put restricted analysis into the general-purpose feeds.
-        if kind in {"legislative", "events", "capital"}:
+        if kind in {"legislative", "events", "capital", "sbir"}:
             continue
         entry = ET.SubElement(channel, "item")
         timestamp = (day - date(1970, 1, 1)).days * 86400
@@ -322,7 +334,7 @@ def build():
                         "date_published": f"{iso_day}T00:00:00Z",
                         "_landscape": {"developments": issue["items"], **({"employment": issue["employment"]} if kind == "employment" else {}), **({"qcew": issue["qcew"]} if kind == "qcew" else {}), **({"executive": issue["executive"]} if kind == "executive" and not issue["executive"].get("schema_version") == 2 else {})}})
     for folder in OUTPUT.iterdir():
-        if folder.is_dir() and folder.name not in {slug for _, slug, _ in issues} | {"admin"}:
+        if folder.is_dir() and folder.name not in {slug for _, slug, _ in issues} | {"admin", "sbir"}:
             raise ValueError(f"Remove the obsolete generated issue directory: {folder}")
     intro = escape(DESCRIPTION).replace("navigator@rbtc.tech", '<a href="mailto:navigator@rbtc.tech">navigator@rbtc.tech</a>')
     latest_empty = " hidden" if latest else ""
@@ -330,6 +342,7 @@ def build():
     archive_count = f"{len(archive)} archived briefing{'s' if len(archive) != 1 else ''} available. Enter a search or select a filter to view results." if archive else ""
     executive_empty = " hidden" if executive else ""
     events_empty = " hidden" if events else ""
+    tracker_card = ('<section class="executive-section"><h2>Intelligence Trackers</h2><ol class="archive"><li class="block"><h3><a href="/landscape-reports/sbir/">SBIR/STTR Intelligence Tracker | Region 2</a></h3><p>Quarterly commercialization activity and a searchable rolling 24-month award inventory.</p></li></ol></section>' if current_sbir else '')
     listing = (
         '<section aria-labelledby="executive-heading" class="executive-section"><h2 id="executive-heading">Latest Executive Briefings</h2>'
         f'<ol id="executive-reports" class="archive">{"".join(executive)}</ol>'
@@ -337,7 +350,7 @@ def build():
         '<section aria-labelledby="events-heading" class="executive-section"><h2 id="events-heading">Event Tracking</h2>'
         f'<ol id="event-reports" class="archive">{"".join(events)}</ol>'
         f'<p id="events-empty" class="archive-message"{events_empty}>No event tracking reports published yet.</p></section>'
-        '<section aria-labelledby="latest-heading"><h2 id="latest-heading">Latest Briefings</h2>'
+        + tracker_card + '<section aria-labelledby="latest-heading"><h2 id="latest-heading">Latest Briefings</h2>'
         f'<ol id="latest-reports" class="archive">{"".join(latest)}</ol>'
         f'<p id="latest-empty" class="archive-message"{latest_empty}>No current briefings.</p></section>'
         '<section id="archive" class="archive-section" aria-labelledby="archive-heading">'
@@ -348,16 +361,21 @@ def build():
         '<label for="archive-through">Through<input type="date" id="archive-through"></label>'
         '<label for="archive-type">Report type<select id="archive-type">'
         '<option value="">All report types</option><option value="nofo">NOFO Briefing</option>'
-        '<option value="startup">Startup Briefing</option><option value="formations">Business Formation Briefing</option><option value="capital">Investor Digest</option>'
+        '<option value="startup">Startup Briefing</option><option value="formations">Business Formation Briefing</option><option value="capital">Investor Digest</option><option value="sbir">SBIR/STTR Digest</option>'
         '<option value="legislative">Legislative Intelligence</option><option value="executive">Executive Briefing</option><option value="employment">Aggregated Regional Employment Opportunities</option><option value="qcew">Region 2 Employment Growth Briefing</option><option value="events">Regional Ecosystem Events</option><option value="other">Other reports</option></select></label>'
         '<button type="button" id="archive-clear">Clear filters</button></div>'
         f'<p id="archive-status" class="archive-message" role="status">{archive_count}</p>'
         f'<p id="archive-empty" class="archive-message"{archive_empty}>No archived briefings yet.</p>'
         f'<ol id="archived-reports" class="archive" hidden>{"".join(archive)}</ol>'
         '<noscript><p class="archive-message">Enable JavaScript to search archived briefings.</p></noscript>'
-        '</section><script src="/landscape-reports/archive-filter.js?v=6" defer></script>'
+        '</section><script src="/landscape-reports/archive-filter.js?v=7" defer></script>'
     )
     (OUTPUT / "index.html").write_text(page(TITLE, f'<h1>{TITLE}</h1><p class="intro">{intro}</p>{listing}'), encoding="utf-8")
+    if current_sbir:
+        tracker = OUTPUT / "sbir"
+        tracker.mkdir(exist_ok=True)
+        state = json.loads((ROOT / "sbir/latest.json").read_text())
+        (tracker / "index.html").write_text(page("SBIR/STTR Intelligence Tracker | Region 2", render_tracker(state, current_sbir)), encoding="utf-8")
     admin = OUTPUT / "admin"
     admin.mkdir(exist_ok=True)
     (admin / "index.html").write_text(page("Landscape Reports Admin", render_admin(issues, report_type), admin=True).replace("</head>", '<meta name="robots" content="noindex, nofollow">\n</head>'), encoding="utf-8")

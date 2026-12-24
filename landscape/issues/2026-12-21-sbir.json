@@ -1,0 +1,18 @@
+{
+  "report_type": "sbir",
+  "title": "SBIR/STTR Digest | Region 2",
+  "summary": "Awaiting the first federal award collection. No award totals are available yet.",
+  "lead": "Awaiting the first federal award collection. No award totals are available yet.",
+  "items": [],
+  "source_health": "partial",
+  "sbir": {
+    "checked": "",
+    "last_success": "",
+    "status": "not_run",
+    "coverage": {},
+    "quarter": null,
+    "changes": [],
+    "baseline": false,
+    "as_of": "2026-12-23"
+  }
+}

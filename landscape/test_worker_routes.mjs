@@ -55,3 +55,10 @@ test('admin resolves with or without slash', async () => {
   }
   assert.ok(existsSync(new URL('landscape-reports/admin/index.html',publicDir)));
 });
+
+test('SBIR tracker resolves with or without slash', async () => {
+  for (const path of ['/landscape-reports/sbir','/landscape-reports/sbir/','/landscape-reports/sbir/index.html']) {
+    assert.equal((await routed(path)).pathname,'/landscape-reports/sbir/index.html');
+  }
+  assert.ok(existsSync(new URL('landscape-reports/sbir/index.html',publicDir)));
+});

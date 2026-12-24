@@ -1,0 +1,41 @@
+name: Refresh SBIR/STTR intelligence
+on:
+  schedule:
+    - cron: "30 13 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: landscape-sbir-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: labs-site
+      - name: Refresh federal award snapshot and weekly edition
+        run: |
+          python3 landscape/sbir_collect.py
+          PYTHONDONTWRITEBYTECODE=1 python3 landscape/build.py
+          python3 landscape/check_assets.py
+          python3 -m unittest discover -s landscape -p test_sbir.py
+      - name: Commit new snapshot and deploy using existing Labs workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "Landscape Reports"
+          git config user.email "actions@users.noreply.github.com"
+          git add landscape/sbir/latest.json 'landscape/issues/*-sbir.json' public/landscape-reports
+          if git diff --cached --quiet; then
+            echo "No changed snapshot or edition"
+            exit 0
+          fi
+          git commit -m "Refresh weekly SBIR/STTR intelligence"
+          git push origin HEAD:labs-site
+          gh workflow run deploy-labs.yml --ref labs-site
+      - name: Flag failed source checks
+        run: |
+          python3 -c 'import json; d=json.load(open("landscape/sbir/latest.json")); assert d["status"] != "failed", "SBIR source collection failed; last good snapshot retained and published with warning"'

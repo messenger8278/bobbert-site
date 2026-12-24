@@ -2,8 +2,8 @@ export default {
   fetch(request, env) {
     const url = new URL(request.url);
 
-    if (/^\/landscape-reports\/admin\/?$/.test(url.pathname)) {
-      url.pathname = "/landscape-reports/admin/index.html";
+    if (/^\/landscape-reports\/(admin|sbir)\/?$/.test(url.pathname)) {
+      url.pathname = "/landscape-reports/" + url.pathname.split("/")[2] + "/index.html";
       return env.ASSETS.fetch(new Request(url, request));
     }
 
