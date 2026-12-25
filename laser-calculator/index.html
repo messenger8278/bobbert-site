@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Laser feeds and speeds, material test patterns, and focus calibration.">
+<title>Laser Workshop | Chip Bobbert</title>
+<link rel="canonical" href="https://bobbert.com/laser-calculator/">
+<script src="/theme-init.js"></script>
+<link rel="stylesheet" href="/styles.css?v=spacing4">
+<link rel="stylesheet" href="laser-calculator.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="laser-calculator.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+      <a class="brand" href="/#home">
+        Chip Bobbert<span class="brand-dot">.</span>
+      </a>
+      <button class="theme-toggle" type="button" aria-label="Switch color theme" aria-pressed="false">
+        Dark mode
+      </button>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="navigation">
+        Menu
+        <span aria-hidden="true">
+          ☰
+        </span>
+      </button>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="/#about">
+          About Me
+        </a>
+        <a href="/engagements.html">
+          Engagements
+        </a>
+        <a href="/#current">
+          Current Projects &amp; Programs
+        </a>
+        <a href="/#laboratory">
+          Laboratory
+        </a>
+        <a href="/cv.html">CV</a>
+        <a href="/portfolio.html">Portfolio</a>
+      </nav>
+    </header>
+<div class="breadcrumb-bar"><div class="site-breadcrumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">&gt;</span><a href="/#laboratory">Laboratory</a><span aria-hidden="true">&gt;</span><a href="/tools-for-teachers/#makerspace-title">Tools 4 Teachers</a><span aria-hidden="true">&gt;</span><span aria-current="page">Laser Workshop</span></div></div>
+<main class="laser-app" id="home">
+  <div class="app-heading">
+    <div><div class="eyebrow">Workshop / Laser cutting</div><h1>Laser Workshop<span class="accent">.</span></h1><p>Calculate feeds and speeds, build material tests, and find your focal plane.</p></div>
+    <div class="unit-mark"><span class="status-dot"></span> Metric workspace <strong>mm · W · s</strong></div>
+  </div>
+  <div class="tool-tabs" role="group" aria-label="Laser tools">
+    <button type="button" data-tab="calculator" aria-selected="true"><span>01</span> Feeds &amp; speeds</button>
+    <button type="button" data-tab="material" aria-selected="false"><span>02</span> Material test</button>
+    <button type="button" data-tab="focus" aria-selected="false"><span>03</span> Focus calibration</button>
+    <button type="button" data-tab="log" aria-selected="false"><span>04</span> Test log</button>
+  </div>
+  <section class="tool-panel" id="calculator">
+    <div class="workspace">
+      <div class="column">
+        <article class="panel">
+          <div class="panel-title"><h2>Machine &amp; material</h2><span class="pill">Profile</span></div>
+          <div class="fields">
+            <label>Laser type<select id="laserType"><option>CO₂ glass tube</option><option>Diode</option><option>CO₂ RF</option><option>Fiber</option><option>Other</option></select></label>
+            <label>Machine name<input id="machine" value="CO₂ laser"></label>
+            <label>Optical output at ceiling (W)<input id="watts" type="number" min="0.1" max="10000" step="any" placeholder="Enter measured or estimated"></label>
+            <label>Output basis<select id="basis"><option>Estimated</option><option>Measured</option></select></label>
+            <label>Safe command ceiling (%)<input id="ceiling" type="number" min="1" max="100" value="80" step="1"></label>
+            <label>Lens focal length (mm)<input id="lens" type="number" min="1" max="1000" step="any" placeholder="Unknown"></label>
+            <label>Material<select id="materialName">
+              <optgroup label="Plywood">
+                <option value="Common pine plywood">Common pine plywood</option>
+                <option value="Birch laser plywood">Birch plywood</option>
+              </optgroup>
+              <optgroup label="American light woods">
+                <option value="Pine">Pine</option>
+                <option value="Poplar">Yellow poplar</option>
+              </optgroup>
+              <optgroup label="American medium hardwoods">
+                <option>Red oak</option>
+                <option value="American walnut">Black walnut</option>
+                <option>White ash</option>
+              </optgroup>
+              <optgroup label="American heavy hardwoods">
+                <option>White oak</option>
+                <option>Hard maple</option>
+                <option>American beech</option>
+              </optgroup>
+              <optgroup label="Other approved materials">
+                <option>Approved cast acrylic</option>
+                <option>Approved MDF</option>
+                <option value="custom">Custom material…</option>
+              </optgroup>
+            </select></label>
+            <label>Thickness (mm)<input id="thickness" type="number" min="0.1" max="1000" step="any" value="3.175"></label>
+            <label class="full" id="customMaterialField" hidden>Custom material<input id="customMaterial" maxlength="120" placeholder="Enter the approved material or wood species"></label>
+          </div>
+          <p class="panel-note" id="materialNote"></p>
+          <div class="panel-note"><strong>Optical watts, not electrical input.</strong> Enter output at your manufacturer-approved current/power ceiling. The 80% placeholder is not a safe rating for every machine; verify it before use.</div>
+          <div class="button-row"><button type="button" class="secondary" data-power="50">Explore 50 W</button><button type="button" class="secondary" data-power="55">Explore 55 W</button><button type="button" class="secondary" id="clearWatts">Output unknown</button></div>
+        </article>
+        <article class="panel">
+          <div class="panel-title"><h2>Candidate settings</h2><span class="pill">Manual entry</span></div>
+          <div class="fields">
+            <label>Operation<select id="operation"><option>Vector cut</option><option>Line engraving</option></select></label>
+            <label>Power command (%)<input id="power" type="number" min="1" max="100" value="40" step="any"></label>
+            <label>Feed rate (mm/s)<input id="speed" type="number" min="0.01" max="100000" step="any" value="20"></label>
+            <label>Passes<input id="passes" type="number" min="1" max="100" value="1" step="1"></label>
+            <label>Toolpath length (mm)<input id="length" type="number" min="0" max="100000000" value="100" step="any"></label>
+            <label>Air assist / setup<input id="setup" value="Air assist on; focus unverified"></label>
+          </div>
+          <div class="panel-note" id="candidateNote">Test on suitable scrap before committing to a job.</div>
+          <div class="button-row"><button type="button" class="primary" id="toMatrix">Build matrix around these settings →</button></div>
+        </article>
+      </div>
+      <div class="column">
+        <article class="panel results">
+          <div class="panel-title"><h2>Exposure estimate</h2><span class="pill" id="estimateBasis">Output unknown</span></div>
+          <div class="metrics">
+            <div class="metric hero-metric"><span>Energy per mm, all passes</span><strong id="totalDose">—</strong><small>J/mm · optical energy estimate</small></div>
+            <div class="metric"><span>Estimated beam power</span><strong id="beamPower">—</strong><small>W</small></div>
+            <div class="metric"><span>Energy per pass</span><strong id="perDose">—</strong><small>J/mm</small></div>
+            <div class="metric"><span>Feed rate</span><strong id="convertedSpeed">1,200</strong><small>mm/min</small></div>
+            <div class="metric"><span>Ideal beam-on travel</span><strong id="travel">5 s</strong><small>Excludes acceleration &amp; pauses</small></div>
+          </div>
+          <div class="formula">E = ( optical watts ÷ feed rate ) × passes</div>
+          <p class="muted compact">Command percentage is modeled as proportional to output at the chosen ceiling. Real tubes, controllers and pulse regimes can be nonlinear. Lens and spot size affect delivery but are not inferred from focal length.</p>
+        </article>
+        <article class="panel">
+          <div class="panel-title"><h2>Compare a measured reference</h2><button class="text-button" id="walnutReference" type="button">Load example: walnut</button></div>
+          <div class="fields">
+            <label>Reference material / setup<input id="refMaterial" value="Same material and setup"></label>
+            <label>Reference optical power (W, measured or estimated)<input id="refWatts" type="number" min="0.1" max="10000" step="any" placeholder="At reference setting"></label>
+            <label>Reference feed (mm/s)<input id="refSpeed" type="number" min="0.01" max="100000" step="any" value="20"></label>
+            <label>Reference passes<input id="refPasses" type="number" min="1" max="100" step="1" value="10"></label>
+            <label>Reference thickness (mm)<input id="refThickness" type="number" min="0.1" max="1000" step="any" placeholder="Stock thickness"></label>
+            <label>Result<select id="refResult"><option value="unknown">Not recorded</option><option value="partial">Partial penetration</option><option value="through">Clean through-cut</option><option value="mark">Engraved mark</option></select></label>
+            <label>Measured depth (mm, optional)<input id="refDepth" type="number" min="0" max="1000" step="any" placeholder="Measured depth"></label>
+            <label>Reference power command (%)<input id="refCommand" type="number" min="1" max="100" step="any" placeholder="Recorded setting"></label>
+            <label class="full check-label"><input id="sameMachine" type="checkbox"> Same machine, optics and controller response (allow command-only comparison if optical watts are unknown)</label>
+          </div>
+          <div class="compare-result"><div><span>Candidate / reference exposure <small id="comparisonBasis"></small></span><strong id="doseRatio">—</strong></div><div><span>Equivalent feed at candidate passes</span><strong id="equalSpeed">—</strong></div><div><span>Equivalent passes at candidate feed</span><strong id="equalPasses">—</strong></div></div>
+          <p id="referenceNote" class="panel-note">Enter reference optical power to make a comparable energy calculation. No depth or through-cut prediction is made.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="tool-panel" id="material" hidden>
+    <div class="workspace matrix-workspace">
+      <article class="panel column">
+        <div class="panel-title"><h2>Material test generator</h2><span class="pill">Line test / cut</span></div>
+        <p class="compact">Bracket a known setting. Start with the fastest, lowest-power coupon and inspect before moving toward more exposure.</p>
+        <div class="fields">
+          <label>Slowest feed (mm/s)<input id="minSpeed" type="number" min=".01" max="100000" step="any" value="15"></label>
+          <label>Fastest feed (mm/s)<input id="maxSpeed" type="number" min=".01" max="100000" step="any" value="25"></label>
+          <label>Minimum command (%)<input id="minPower" type="number" min="1" max="100" step="any" value="25"></label>
+          <label>Maximum command (%)<input id="maxPower" type="number" min="1" max="100" step="any" value="50"></label>
+          <label>Speed rows<input id="rows" type="number" min="2" max="8" step="1" value="5"></label>
+          <label>Power columns<input id="cols" type="number" min="2" max="8" step="1" value="5"></label>
+          <label>Coupon side (mm)<input id="cell" type="number" min="3" max="100" step="any" value="10"></label>
+          <label>Gap (mm)<input id="gap" type="number" min="2" max="100" step="any" value="4"></label>
+          <label>Passes per coupon<input id="testPasses" type="number" min="1" max="100" step="1" value="1"></label>
+          <label>Coupon geometry<select id="shape"><option value="square">Square</option><option value="circle">Circle</option><option value="line">Line</option></select></label>
+        </div>
+        <p class="panel-note" id="matrixError"></p>
+        <div class="button-row"><button id="matrixCsv" class="secondary" type="button">Download CSV settings</button><button id="couponSvg" class="primary" type="button">Download selected coupon SVG</button><button id="matrixSvg" class="secondary" type="button">Download grid geometry SVG</button></div>
+        <details><summary>Use in LightBurn</summary><ol><li>Recommended: Laser Tools → Material Test. Copy the speed/power ranges, rows/columns, coupon size, passes and choose Line mode. Match units (mm/s).</li><li>Alternatively import the individual coupon SVG, verify its size, and manually assign the selected speed, command and passes.</li><li>The grid SVG is geometry only, not machine-ready; all shapes import without per-cell machine settings. Never run the whole grid as a settings test without explicitly setting each cell. Frame and preview first.</li></ol></details>
+      </article>
+      <article class="panel matrix-preview">
+        <div class="panel-title"><h2>Test layout</h2><span class="pill" id="gridSize">—</span></div>
+        <div class="matrix-overflow"><div id="matrixGrid" class="matrix-grid" aria-label="Select a test coupon"></div></div>
+        <div class="legend"><span>Less exposure</span><div></div><span>More exposure</span></div>
+        <p class="muted compact">Color encodes commanded power ÷ feed, not measured cut depth or burn darkness.</p>
+        <div class="selected-box"><div><span>Selected coupon</span><h3 id="selectedTitle">—</h3></div><div id="selectedSettings">—</div></div>
+        <div class="button-row"><button type="button" class="secondary" id="useSelected">Use selected settings in calculator</button></div>
+      </article>
+    </div>
+  </section>
+  <section class="tool-panel" id="focus" hidden>
+    <div class="workspace">
+      <article class="panel">
+        <div class="panel-title"><h2>Manual ramp focus test</h2><span class="pill">No motorized Z required</span></div>
+        <p class="compact">Use an approved flat scrap tilted on a secure ramp. With the beam off, confirm head clearance over the full travel and set the nozzle at a fixed height. Run one light, marking-only line from low to high end. Keep cooling, exhaust and air assist operating.</p>
+        <div class="fields">
+          <label>Horizontal test span (mm)<input id="rampLength" type="number" min="10" max="1000" value="100" step="any"></label>
+          <label>Low-end nozzle gap (mm)<input id="lowGap" type="number" min=".1" max="1000" value="12" step="any"></label>
+          <label>High-end nozzle gap (mm)<input id="highGap" type="number" min=".1" max="1000" value="3" step="any"></label>
+          <label>Thinnest mark from low end (mm)<input id="bestPos" type="number" min="0" max="1000" placeholder="Measure horizontal position" step="any"></label>
+        </div>
+        <div class="panel-note">Measure both gaps from the same nozzle reference. Ensure the entire ramp clears the nozzle and any fixtures; do not disable interlocks. Use a light marking recipe you have already verified, not a cutting recipe.</div>
+        <div class="button-row"><button type="button" class="primary" id="focusSvg">Download focus line SVG</button><button type="button" class="secondary" id="focusCsv">Download focus worksheet</button></div>
+        <details><summary>Motorized Z alternative</summary><p>If your Z axis is controlled by LightBurn, use Laser Tools → Focus Test and enter a machine-verified, collision-free range of Z heights. Compare the narrowest visible marks.</p></details>
+      </article>
+      <article class="panel">
+        <div class="panel-title"><h2>Focal plane finder</h2><span class="pill" id="rampAngle">—</span></div>
+        <div id="rampDiagram" class="ramp-diagram" aria-label="Ramp geometry preview"></div>
+        <div class="metrics focus-metrics"><div class="metric hero-metric"><span>Estimated nozzle-to-surface gap at focus</span><strong id="focalGap">—</strong><small>mm · measured from nozzle, not lens</small></div><div class="metric"><span>Ramp rise</span><strong id="rampRise">—</strong><small>mm</small></div><div class="metric"><span>Measured position</span><strong id="focusPosition">—</strong><small>mm from low end</small></div></div>
+        <p class="panel-note" id="focusNote">The narrowest mark is your observable focal position. Repeat with a finer ramp or height steps to confirm. Focal length and nozzle standoff are different measurements.</p>
+      </article>
+    </div>
+  </section>
+  <section class="tool-panel" id="log" hidden>
+    <div class="workspace">
+      <article class="panel">
+        <div class="panel-title"><h2>Record a test</h2></div>
+        <p class="compact">Captures the current calculator's machine, stock and settings. Keep a record of both wins and failed tests.</p>
+        <div id="logSnapshot" class="panel-note"></div>
+        <div class="fields">
+          <label>Outcome<select id="logResult"><option value="partial">Partial penetration</option><option value="through">Clean through-cut</option><option value="mark">Engraved mark</option><option value="char">Excessive charring</option><option value="fail">No useful result</option></select></label>
+          <label>Depth (mm, optional)<input id="logDepth" type="number" min="0" max="1000" step="any"></label>
+          <label class="full">Notes<textarea id="logNotes" rows="4" placeholder="Kerf, edge quality, lens, nozzle gap, material batch…"></textarea></label>
+        </div>
+        <div class="button-row"><button class="primary" id="saveLog" type="button">Save test result</button><button class="secondary" id="exportLog" type="button">Export test log CSV</button></div>
+        <p role="status" id="logStatus" class="muted compact"></p>
+      </article>
+      <article class="panel"><div class="panel-title"><h2>Saved tests</h2><span class="pill" id="logCount">0</span></div><div id="logList"></div></article>
+    </div>
+  </section>
+  <aside class="safety"><strong>Before any laser test</strong><p>Use only machine-approved materials (never PVC/vinyl or unknown composites), verify cooling, exhaust, air assist, interlocks and manufacturer current limits. Remain present with fire protection available. Stop if material flames, smoke accumulates or behavior is abnormal. All outputs are planning aids, not verified machine instructions.</p></aside>
+  <div class="app-footer"><span>Settings and test results stay in this browser. No accounts or server required.</span><span><a href="https://docs.lightburnsoftware.com/latest/Reference/MaterialTest/" target="_blank" rel="noopener">Material Test guide ↗</a> · <a href="https://docs.lightburnsoftware.com/latest/Reference/FocusTest/" target="_blank" rel="noopener">Focus Test guide ↗</a></span></div>
+</main>
+<footer><span>© <span id="year">2026</span> Chip Bobbert</span><span><a href="/tools-for-teachers/#makerspace-title">Back to Tools 4 Teachers</a></span><a href="#home">Back to top ↑</a></footer>
+<script src="/script.js"></script>
+</body>
+</html>
