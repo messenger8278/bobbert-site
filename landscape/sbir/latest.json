@@ -1,8 +1,8 @@
 {
-  "as_of": "2026-12-24",
-  "last_success": "2026-12-24",
-  "checked": "2026-12-24",
-  "status": "collected",
+  "as_of": "2026-12-28",
+  "last_success": "2026-12-28",
+  "checked": "2026-12-28",
+  "status": "unchanged",
   "rows": [
     {
       "id": "b7ae4fde4f0aa59be566781d",
@@ -1245,14 +1245,14 @@
   },
   "etag": "\"a179a7b535189a9514d208ce11026937\"",
   "modified": "Tue, 01 Dec 2026 05:47:23 GMT",
-  "baseline": true,
+  "baseline": false,
   "new_ids": [],
   "changed_ids": [],
-  "week": "2026-12-21",
+  "week": "2026-12-28",
   "spending": {
     "status": "collected",
-    "checked": "2026-12-24",
-    "last_success": "2026-12-24",
+    "checked": "2026-12-28",
+    "last_success": "2026-12-28",
     "records": [
       {
         "id": "ASST_NON_2535860_049",
@@ -1322,6 +1322,16 @@
         "agency": "Department of Homeland Security",
         "description": "SBIR PHASE III TAK",
         "amount_cents": 299983019,
+        "source": "USAspending keyword search"
+      },
+      {
+        "id": "CONT_AWD_N0002426C3098_9700_-NONE-_-NONE-",
+        "award_id": "N0002426C3098",
+        "company": "NANOSONIC INC.",
+        "date": "2026-09-28",
+        "agency": "Department of Defense",
+        "description": "SBIR N251-045 NEW AWARD PH II NANOSONIC, INC. NAVSEA",
+        "amount_cents": 26131500,
         "source": "USAspending keyword search"
       },
       {
@@ -1545,7 +1555,9 @@
         "source": "USAspending keyword search"
       }
     ],
-    "api_count": 29,
-    "new_ids": []
+    "api_count": 30,
+    "new_ids": [
+      "CONT_AWD_N0002426C3098_9700_-NONE-_-NONE-"
+    ]
   }
 }
