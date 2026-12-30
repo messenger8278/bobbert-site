@@ -102,3 +102,57 @@ class CollectorTests(unittest.TestCase):
             self.assertEqual(state["last_success"],"2026-12-21")
             self.assertEqual(len(state["patents"]),1)
             self.assertTrue((root/"issues/2026-12-28-ip.json").exists())
+
+class NSFWindowTests(unittest.TestCase):
+    @staticmethod
+    def award(id,day,city="Roanoke"):
+        return {"id":str(id),"startDate":day,"awardeeStateCode":"VA","awardeeCity":city,"awardeeName":"Fixture University","title":"Fixture award","estimatedTotalAmt":1000}
+
+    @staticmethod
+    def page(rows,total=None,offset=0):
+        return {"response":{"award":rows,"metadata":{"offset":offset,"rpp":250,"totalCount":len(rows) if total is None else total}}}
+
+    def test_complete_window_uses_zero_offset_and_start_dates(self):
+        from ip_collect import nsf
+        from urllib.parse import parse_qs,urlsplit
+        rows=[self.award(n,"12/01/2026", "Roanoke" if n%2 else "Richmond") for n in range(212)]
+        calls=[]
+        def fetch(url):
+            q=parse_qs(urlsplit(url).query);calls.append(q)
+            self.assertEqual(q["offset"],["0"])
+            self.assertEqual(q["rpp"],["250"])
+            self.assertEqual(q["startDateStart"],["12/01/2026"])
+            self.assertEqual(q["startDateEnd"],["12/31/2026"])
+            self.assertNotIn("dateStart",q)
+            return self.page(rows)
+        result,count=nsf("2026-12-01","2026-12-31",fetch)
+        self.assertEqual(count,212)
+        self.assertEqual(len(result),106)
+        self.assertEqual(len(calls),1)
+
+    def test_split_over_capacity_never_pages_between_tied_dates(self):
+        from ip_collect import nsf
+        from urllib.parse import parse_qs,urlsplit
+        calls=[]
+        left=[self.award(n,"12/01/2026") for n in range(160)]
+        right=[self.award(n,"12/02/2026") for n in range(160,320)]
+        def fetch(url):
+            q=parse_qs(urlsplit(url).query)
+            lo,hi=q["startDateStart"][0],q["startDateEnd"][0]
+            calls.append((lo,hi))
+            self.assertEqual(q["offset"],["0"])
+            if lo!=hi: return self.page((left+right)[:250],320)
+            return self.page(left if lo=="12/01/2026" else right)
+        result,count=nsf("2026-12-01","2026-12-02",fetch)
+        self.assertEqual((len(result),count),(320,320))
+        self.assertEqual(calls,[("12/01/2026","12/02/2026"),("12/01/2026","12/01/2026"),("12/02/2026","12/02/2026")])
+
+    def test_reject_incomplete_duplicate_wrong_scope_and_service_error(self):
+        from ip_collect import nsf, NSFIntegrityError
+        r=self.award(1,"12/01/2026")
+        invalid=[self.page([r],2),self.page([r,r]),self.page([self.award(1,"12/02/2026")]),self.page([r],offset=1),{"response":{"award":[],"metadata":{"offset":0,"totalCount":0},"notification":[{"notificationType":"FATAL"}]}}]
+        for response in invalid:
+            with self.subTest(response=response):
+                with self.assertRaises(NSFIntegrityError):
+                    nsf("2026-12-01","2026-12-01",lambda _:response)
+        self.assertEqual(nsf("2026-12-01","2026-12-01",lambda _:self.page([])),([],0))

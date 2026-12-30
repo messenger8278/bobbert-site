@@ -29,6 +29,18 @@ unlisted places, missing geographies or unsupported names can be missed. Counts
 are for the supplied files only, not verified weekly completeness. The XML adapter
 has fixture tests but still requires live official-file validation. Missing credentials are reported separately from collection failure.
 
+## NSF award collection reliability
+
+The collector requests award start dates with `startDateStart` and
+`startDateEnd` and uses a zero-based offset. It requests complete response
+windows of up to 250 records. When the service reports more matches than it
+returns, the collector divides the date range into non-overlapping subranges
+until each can be retrieved in one response. This avoids unstable ordering
+of equal-date awards at offset-page boundaries. Returned counts, unique IDs,
+award dates and state are validated; a truncated or contradictory response
+retains the last good snapshot rather than silently publishing incomplete
+data. A single-day result that cannot fit fails closed.
+
 ## MVP upgrade: official-source preflight
 
 The dashboard is quarter-to-date from captured dated records. The report inventory
