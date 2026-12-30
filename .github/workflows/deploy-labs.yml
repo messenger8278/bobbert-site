@@ -14,21 +14,31 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Initialize structured diagnostics
+        id: diag_init
+        run: |
+          log="$RUNNER_TEMP/landscape-diagnostics.jsonl"
+          : > "$log"
+          echo "LANDSCAPE_DIAGNOSTICS_FILE=$log" >> "$GITHUB_ENV"
+          echo "LANDSCAPE_DIAGNOSTICS_REPORT=deploy" >> "$GITHUB_ENV"
+          echo "LANDSCAPE_DIAGNOSTICS_REVISION=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
       - name: Verify generated report pages and local theme fallback
         run: |
-          PYTHONDONTWRITEBYTECODE=1 python3 landscape/build.py
-          python3 landscape/check_assets.py
-          python3 -m unittest discover -s landscape -p test_admin.py
-          python3 -m unittest discover -s landscape -p test_source_monitor.py
-          python3 -m unittest discover -s landscape -p test_sbir.py
-          python3 -m unittest discover -s landscape -p test_ip.py
-          node --test landscape/test_ip.mjs
-          python3 -m unittest discover -s landscape -p test_capital.py
-          python3 -m unittest discover -s landscape/capital
-          python3 -m unittest discover -s landscape -p test_executive.py
-          node --test landscape/test_worker_routes.mjs landscape/test_archive_filter.mjs landscape/test_admin_freshness.mjs landscape/test_capital_map.mjs landscape/test_automation.mjs
-          git diff --exit-code -- public/landscape-reports
+          PYTHONDONTWRITEBYTECODE=1 python3 landscape/diagnostics.py run --stage build -- python3 landscape/build.py
+          python3 landscape/diagnostics.py run --stage asset-validation -- python3 landscape/check_assets.py
+          python3 landscape/diagnostics.py run --stage diagnostic-tests -- python3 -m unittest discover -s landscape -p test_diagnostics.py
+          python3 landscape/diagnostics.py run --stage admin-tests -- python3 -m unittest discover -s landscape -p test_admin.py
+          python3 landscape/diagnostics.py run --stage source-tests -- python3 -m unittest discover -s landscape -p test_source_monitor.py
+          python3 landscape/diagnostics.py run --stage sbir-tests -- python3 -m unittest discover -s landscape -p test_sbir.py
+          python3 landscape/diagnostics.py run --stage ip-tests -- python3 -m unittest discover -s landscape -p test_ip.py
+          python3 landscape/diagnostics.py run --stage ip-browser-tests -- node --test landscape/test_ip.mjs
+          python3 landscape/diagnostics.py run --stage capital-tests -- python3 -m unittest discover -s landscape -p test_capital.py
+          python3 landscape/diagnostics.py run --stage capital-data-tests -- python3 -m unittest discover -s landscape/capital
+          python3 landscape/diagnostics.py run --stage executive-tests -- python3 -m unittest discover -s landscape -p test_executive.py
+          python3 landscape/diagnostics.py run --stage site-browser-tests -- node --test landscape/test_worker_routes.mjs landscape/test_archive_filter.mjs landscape/test_admin_freshness.mjs landscape/test_capital_map.mjs landscape/test_automation.mjs
+          python3 landscape/diagnostics.py run --stage generated-consistency -- git diff --exit-code -- public/landscape-reports
       - name: Deploy to Cloudflare Workers
+        id: cloudflare
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.LABS_CLOUDFLARE_API_TOKEN }}
@@ -37,6 +47,7 @@ jobs:
           command: deploy
       - name: Check live endpoint
         run: |
+          python3 landscape/diagnostics.py run --stage live-endpoint -- bash -euo pipefail <<'LANDSCAPE_STAGE'
           status=$(curl --silent --show-error --retry 5 --max-time 15 \
             --output /tmp/cwa.html --write-out '%{http_code}' \
             https://labs.bobbert.com/cwa.html)
@@ -45,3 +56,15 @@ jobs:
             302) echo "The live endpoint requires Cloudflare Access sign-in." ;;
             *) echo "Unexpected HTTP status: $status"; exit 1 ;;
           esac
+          LANDSCAPE_STAGE
+      - name: Write diagnostic summary
+        if: always() && steps.diag_init.outcome == 'success'
+        run: python3 landscape/diagnostics.py finish --status "${{ job.status }}" --cloudflare "${{ steps.cloudflare.outcome }}"
+      - name: Archive public-safe diagnostic log
+        if: always() && steps.diag_init.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: landscape-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/landscape-diagnostics.jsonl
+          retention-days: 90
+          if-no-files-found: error
