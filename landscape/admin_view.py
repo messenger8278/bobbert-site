@@ -364,4 +364,4 @@ def render_admin(issues, report_type):
             'Source refresh dates are shown when recorded; no live job-run telemetry is implied.</p>'
             '<div class="admin-toolbar"><h2>Report monitor</h2><div><button type="button" id="admin-expand">Expand all</button> '
             '<button type="button" id="admin-collapse">Collapse all</button></div></div>'
-            + "".join(cards) + render_source_monitor(issues, report_type, sources_for, REPORTS, STATUS, badge) + render_automation_monitor() + '<script src="/landscape-reports/admin.js?v=5" defer></script><script src="/landscape-reports/automation.js?v=2" defer></script>')
+            + "".join(cards) + render_source_monitor(issues, report_type, sources_for, REPORTS, STATUS, badge) + render_automation_monitor() + '<script src="/landscape-reports/admin.js?v=5" defer></script><script src="/landscape-reports/automation.js?v=3" defer></script>')

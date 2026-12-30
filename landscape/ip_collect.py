@@ -9,6 +9,7 @@ from urllib.parse import urlencode
 from zoneinfo import ZoneInfo
 from ip_bulk_import import CITIES
 from capital.form_d import REGION2
+from diagnostics import emit, failure, retry, DiagnosticError
 
 ROOT=Path(__file__).resolve().parent
 STATE=ROOT/"ip/research.json"
@@ -18,7 +19,9 @@ NSF="https://api.nsf.gov/services/v1/awards.json"
 def request(url, payload=None):
     req=Request(url,data=json.dumps(payload).encode() if payload is not None else None,
                 headers={"Accept":"application/json","Content-Type":"application/json","User-Agent":"RBIA Landscape Reports navigator@rbtc.tech"})
-    with urlopen(req,timeout=90) as r: result=json.load(r)
+    def fetch():
+        with urlopen(req,timeout=90) as r: return json.load(r)
+    result=retry("nih" if payload is not None else "nsf",fetch)
     time.sleep(1.05)
     return result
 
@@ -44,14 +47,18 @@ def project(id,when,org,city,match,title,desc,amount,url,source,award_id):
     return dict(id=id,date=when,organization=org,location=f"{city}, VA ({match})",kind="Research award",stage="Research",title=title,description=desc or "No abstract supplied.",amount=money(amount),services=["IP strategy","Research agreements","Technology licensing"],url=url,source=source,award_id=award_id)
 
 def nih(start, end, fetch=request):
-    out={};offset=0; total=None
+    out={};offset=0; total=None; seen=set()
     while True:
         j=fetch(NIH,{"criteria":{"org_states":["VA"],"award_notice_date":{"from_date":start,"to_date":end},"exclude_subprojects":True},"offset":offset,"limit":500})
         rows=j["results"]; n=int(j["meta"]["total"])
+        emit("page","nih","success","NIH_PAGE",offset=offset,received=len(rows),expected=n,start=start,end=end)
         if total is None: total=n
-        if n!=total or offset+len(rows)>total: raise ValueError("NIH pagination changed")
-        if not rows and offset<total: raise ValueError("NIH incomplete pagination")
+        if n!=total or offset+len(rows)>total: raise DiagnosticError("NIH_PAGINATION_CHANGED",offset=offset,expected=total,received=len(rows))
+        if not rows and offset<total: raise DiagnosticError("NIH_INCOMPLETE_PAGE",offset=offset,expected=total)
         for r in rows:
+            aid=str(r["appl_id"] or "")
+            if not aid or aid in seen: raise DiagnosticError("NIH_DUPLICATE_OR_MISSING_ID",offset=offset,unique=len(seen),expected=total)
+            seen.add(aid)
             org=r["organization"]; city=org.get("org_city"); match=region(city,org.get("org_state"),org.get("org_fips"))
             if not match: continue
             when=day(r["award_notice_date"])
@@ -62,7 +69,7 @@ def nih(start, end, fetch=request):
         if offset>=total: break
     return list(out.values()),total
 
-class NSFIntegrityError(ValueError):
+class NSFIntegrityError(DiagnosticError):
     """Fixed, public-safe diagnostic for an incomplete NSF response."""
 
 def nsf(start,end,fetch=request):
@@ -73,7 +80,7 @@ def nsf(start,end,fetch=request):
     recursively split it if the returned count exceeds the page capacity.
     """
     first,last=date.fromisoformat(start),date.fromisoformat(end)
-    if first>last: raise NSFIntegrityError("Reversed NSF date range")
+    if first>last: raise NSFIntegrityError("NSF_REVERSED_RANGE")
     params={"awardeeStateCode":"VA","printFields":"id,title,awardeeName,awardeeCity,awardeeStateCode,startDate,estimatedTotalAmt,abstractText,awardeeZipCode","rpp":250,"offset":0}
     def window(lo,hi):
         query={**params,"startDateStart":lo.strftime("%m/%d/%Y"),"startDateEnd":hi.strftime("%m/%d/%Y")}
@@ -81,15 +88,16 @@ def nsf(start,end,fetch=request):
         # Metadata must confirm that a zero result is real, not an error or a missing page.
         rows=d["award"]; meta=d["metadata"]; total=int(meta["totalCount"])
         if not isinstance(rows,list) or total<0 or int(meta["offset"])!=0 or len(rows)>total:
-            raise NSFIntegrityError("Invalid NSF page metadata")
+            raise NSFIntegrityError("NSF_INVALID_METADATA")
+        emit("page","nsf","success","NSF_WINDOW",start=lo.isoformat(),end=hi.isoformat(),received=len(rows),expected=total,offset=0,page_size=250)
         if d.get("notification") or d.get("notifications"):
-            raise NSFIntegrityError("NSF returned a service notice")
+            raise NSFIntegrityError("NSF_SERVICE_NOTICE")
         if len(rows)<total:
-            if lo==hi: raise NSFIntegrityError("NSF day exceeds complete-response capacity")
+            if lo==hi: raise NSFIntegrityError("NSF_DAY_OVER_CAPACITY",expected=total,received=len(rows),start=lo.isoformat(),end=hi.isoformat())
             mid=lo+(hi-lo)//2
             left=window(lo,mid); right=window(mid+timedelta(days=1),hi)
             if len(left)+len(right)!=total:
-                raise NSFIntegrityError("NSF parent and child counts differ")
+                raise NSFIntegrityError("NSF_COUNT_MISMATCH",expected=total,received=len(left)+len(right),start=lo.isoformat(),end=hi.isoformat())
             return left+right
         # Every result must respect this window and state — do not silently drop
         # off-window records caused by an incorrect API filter.
@@ -97,16 +105,16 @@ def nsf(start,end,fetch=request):
         for r in rows:
             aid=str(r["id"] or "")
             when=date.fromisoformat(day(r["startDate"]))
-            if not aid or aid in ids: raise NSFIntegrityError("NSF duplicate or missing award identifier")
+            if not aid or aid in ids: raise NSFIntegrityError("NSF_DUPLICATE_OR_MISSING_ID",expected=total,unique=len(ids),start=lo.isoformat(),end=hi.isoformat())
             if not lo<=when<=hi or str(r.get("awardeeStateCode","")).upper()!="VA":
-                raise NSFIntegrityError("NSF returned an out-of-scope award")
+                raise NSFIntegrityError("NSF_OUT_OF_SCOPE")
             ids.add(aid)
         return rows
     rows=window(first,last)
     out={};seen=set()
     for r in rows:
         aid=str(r["id"])
-        if aid in seen: raise NSFIntegrityError("NSF duplicate across date windows")
+        if aid in seen: raise NSFIntegrityError("NSF_DUPLICATE_WINDOWS")
         seen.add(aid)
         when=day(r["startDate"]); city=r.get("awardeeCity"); match=region(city,r.get("awardeeStateCode"))
         if match: out[aid]=project("nsf:"+aid,when,r["awardeeName"],city,match,r["title"],r.get("abstractText"),r.get("estimatedTotalAmt"),"https://www.nsf.gov/awardsearch/showAward?AWD_ID="+aid,"NSF Award Search",aid)
@@ -118,13 +126,17 @@ def collect(as_of,old,adapters=None):
     result={}
     for key,adapter in adapters.items():
         previous=old.get(key,{})
+        t=time.monotonic()
+        emit("source",key,"started","COLLECTION_START",start=start,end=as_of)
         try:
             records,scanned=adapter(start,as_of)
             if not isinstance(records,list) or scanned<len(records): raise ValueError("Invalid coverage")
             result[key]=dict(status="collected",checked=as_of,last_success=as_of,start=start,end=as_of,scanned=scanned,records=records)
+            emit("source",key,"success","COLLECTION_OK",start=start,end=as_of,statewide=scanned,regional=len(records),last_success=as_of,duration_ms=int((time.monotonic()-t)*1000))
         except Exception as exc:
             # Do not print API response bodies or secrets. Preserve last good results.
             detail=str(exc) if isinstance(exc,NSFIntegrityError) else type(exc).__name__
+            failure(key,exc,start=start,end=as_of,retained=len(previous.get("records",[])),last_success=previous.get("last_success",""),duration_ms=int((time.monotonic()-t)*1000))
             print(f"{key}: {detail}; retained previous snapshot")
             result[key]={**previous,"status":"failed","checked":as_of,"records":previous.get("records",[])}
     return result

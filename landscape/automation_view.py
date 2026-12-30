@@ -32,21 +32,22 @@ def render_automation_monitor():
             weekday,hour,zone = scheduled[kind]
             live += f' data-weekday="{weekday}" data-hour="{hour}" data-zone="{zone}"'
         unknown = "Not synced" if state == "scheduled" else "Not recorded"
+        diagnostics = '<small><a class="automation-diagnostics" hidden>Latest run diagnostics</a></small>' if state=="github" else ""
         rows.append(f'<tr{live}><th scope="row"><a href="#admin-report-{kind}">{escape(name)}</a><small>{escape(method)}</small></th>'
                     f'<td><span class="admin-badge {tone} automation-status">{label}</span></td>'
                     f'<td>{escape(cadence)}<small class="automation-next">{next_run}</small></td>'
                     f'<td class="automation-attempt">{unknown}</td><td class="automation-success">{unknown}</td>'
-                    f'<td>{escape(note)}</td></tr>')
+                    f'<td>{escape(note)}{diagnostics}</td></tr>')
     return ('<section class="admin-automation" aria-labelledby="automation-heading">'
             '<div class="admin-toolbar"><h2 id="automation-heading">Automation Health</h2>'
             '<a href="https://github.com/messenger8278/bobbert-site/actions">GitHub Actions history</a></div>'
             '<p class="admin-notice">Scheduler configuration, execution and publication are separate from report and source freshness. '
             f'ChatGPT task schedules were verified {AUDIT_DATE}; their run history is not synced to this public console. '
-            'GitHub status is checked on page load from the public Actions API; an unavailable response is not evidence of failure or success.</p>'
+            'GitHub status is checked on page load from the public Actions API; an unavailable response is not evidence of failure or success. Latest run diagnostics link to a compact job summary and 90-day sanitized JSONL artifact when recorded.</p>'
             '<div class="admin-metrics automation-metrics"><div><small>ChatGPT schedules confirmed</small><strong>5</strong></div>'
             '<div><small>GitHub pipelines healthy / monitored</small><strong id="automation-github-state">Checking 2</strong></div>'
             '<div><small>Unscheduled pipelines</small><strong>3</strong></div>'
-            '<div><small>Last successful Labs deploy</small><strong id="automation-deploy">Not checked</strong></div></div>'
+            '<div><small>Last successful Labs deploy</small><strong id="automation-deploy">Not checked</strong><small><a id="automation-deploy-diagnostics" hidden>Deploy diagnostics</a></small></div></div>'
             '<p class="admin-notice" id="automation-deploy-note">Deployment is site-wide, not proof of an individual report refresh.</p>'
             '<div class="table-scroll" tabindex="0" role="region" aria-label="Automation health"><table><thead><tr>'
             '<th>Report / mechanism</th><th>Scheduler status</th><th>Cadence / next run</th><th>Last attempt</th>'

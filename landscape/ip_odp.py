@@ -9,6 +9,7 @@ from urllib.parse import urlencode, quote, urlsplit
 from urllib.request import Request,urlopen
 from ip_bulk_import import scan
 from ip_collect import atomic_json
+from diagnostics import emit, retry, DiagnosticError
 
 BASE="https://api.uspto.gov/api/v1/datasets/products"
 PRODUCTS=("PTBLXML","APPXML")
@@ -18,7 +19,7 @@ def request(url,key):
     # unredirected header prevents key forwarding to download redirect destination
     req=Request(url,headers={"Accept":"application/json","User-Agent":"RBIA Landscape Reports"})
     req.add_unredirected_header("X-API-KEY",key)
-    return urlopen(req,timeout=120)
+    return retry("uspto",lambda: urlopen(req,timeout=120))
 
 def catalog(product,key,start,end):
     offset=0; files={}
@@ -28,13 +29,14 @@ def catalog(product,key,start,end):
         bags=d["bulkDataProductBag"]
         if len(bags)!=1 or bags[0]["productIdentifier"].upper()!=product: raise ValueError("Unexpected product catalog")
         b=bags[0]["productFileBag"];rows=b["fileDataBag"]
+        emit("page","uspto","success","USPTO_CATALOG_PAGE",offset=offset,received=len(rows),expected=int(b["count"]),start=start,end=end)
         if not rows: break
         before=len(files)
         for r in rows:
             n=r["fileName"]
             if Path(n).name!=n: raise ValueError("Unsafe filename")
             files[n]=r
-        if len(files)==before: raise ValueError("Repeated product catalog page")
+        if len(files)==before: raise DiagnosticError("USPTO_REPEATED_CATALOG_PAGE",offset=offset,received=len(rows))
         offset+=len(rows)
         if offset>=int(b["count"]): break
     else: raise ValueError("Catalog pagination exhausted")
@@ -47,7 +49,7 @@ def download(product,r,key,cache):
     tmp=p.with_suffix(".part")
     url=BASE+"/files/"+product+"/"+quote(p.name,safe="")
     with request(url,key) as f,tmp.open("wb") as out: shutil.copyfileobj(f,out,1024*1024)
-    if tmp.stat().st_size!=size: raise ValueError("Download size mismatch")
+    if tmp.stat().st_size!=size: raise DiagnosticError("USPTO_FILE_SIZE_MISMATCH",expected=size,received=tmp.stat().st_size)
     tmp.replace(p);return p
 
 def refresh(start,end,cache,key,previous=None):

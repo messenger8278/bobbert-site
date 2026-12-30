@@ -11,12 +11,14 @@ import io
 import json
 import re
 import tempfile
+import time
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 from zoneinfo import ZoneInfo
 from capital.geocode import inputs, parse, submit
 from capital.form_d import REGION2
+from diagnostics import emit, failure, retry, DiagnosticError
 
 ROOT = Path(__file__).resolve().parent
 STATE = ROOT / "sbir/latest.json"
@@ -77,11 +79,11 @@ def normalized_rows(path, day, audit=None):
         fields={key(x) for x in (reader.fieldnames or [])}
         required={"company","awardtitle","agency","phase","program","proposalawarddate","awardyear","awardamount","city","state","address1","zip"}
         if not required<=fields or not fields.intersection({"agencytrackingnumber","contract"}):
-            raise ValueError("Unexpected SBA bulk CSV schema: missing required fields")
+            raise DiagnosticError("SBA_SCHEMA_MISSING_FIELDS")
         if not fields.intersection({"piname","principalinvestigator","principalinvestigatorname"}):
-            raise ValueError("Missing principal investigator column; review SBA schema")
+            raise DiagnosticError("SBA_SCHEMA_MISSING_PI")
         if not fields.intersection({"researchinstitution","researchinstitutionname","riname","researchinstitutionsttronly"}):
-            raise ValueError("Missing STTR research institution column; review SBA schema")
+            raise DiagnosticError("SBA_SCHEMA_MISSING_INSTITUTION")
         seen=0
         for raw in reader:
             seen+=1
@@ -145,8 +147,12 @@ def regionalize(rows, geocoder=submit, zctas=None):
     addr, by_id=inputs(va)
     exact={}
     if by_id:
-        if len(by_id)>10000: raise ValueError("Census batch exceeds limit")
-        exact,_=parse(geocoder(addr),by_id)
+        if len(by_id)>10000: raise DiagnosticError("CENSUS_BATCH_LIMIT",count=len(by_id))
+        try:
+            exact,_=parse(retry("census-geocoder",lambda:geocoder(addr)),by_id)
+            emit("source","census-geocoder","success","GEOCODE_OK",count=len(by_id),matched=len(exact))
+        except Exception as exc:
+            failure("census-geocoder",exc,count=len(by_id)); raise
     out={}; conflicting=set(); counts=Counter(); periods={}
     for r in rows:
         fips=exact.get(r["id"],"")
@@ -235,10 +241,12 @@ def main():
     if a.bootstrap:
         if old["last_success"]: p.error("Will not replace collected data")
         write(empty(day),day); return
+    t0=time.monotonic()
+    emit("source","sba","started","COLLECTION_START",as_of=day.isoformat())
     try:
         with tempfile.TemporaryDirectory() as t:
             path=a.csv or Path(t)/"awards.csv"
-            headers=("","") if a.csv else download(path,{} if a.force or old.get("coverage",{}).get("match_version")!=MATCH_VERSION or old.get("coverage",{}).get("zcta_status")!="collected" else old)
+            headers=("","") if a.csv else retry("sba",lambda:download(path,{} if a.force or old.get("coverage",{}).get("match_version")!=MATCH_VERSION or old.get("coverage",{}).get("zcta_status")!="collected" else old))
             if headers is None:
                 start=minus_months(day,24).isoformat()
                 retained=[r for r in old["rows"] if (r["date"]>=start if r["date"] else int(r["fiscal_year"])>=date.fromisoformat(start).year+(date.fromisoformat(start).month>=10))]
@@ -248,10 +256,12 @@ def main():
                 audit={}
                 zctas=None
                 try:
-                    zctas=get_zcta()
+                    zctas=retry("census-zcta",get_zcta)
                     zcta_status="collected"
+                    emit("source","census-zcta","success","CROSSWALK_OK",count=len(zctas))
                 except Exception as exc:
-                    print(f"ZCTA reference unavailable: {exc}")
+                    failure("census-zcta",exc)
+                    print("ZCTA reference unavailable; see diagnostics")
                     zcta_status="failed"
                 rows,coverage=regionalize(normalized_rows(path,day,audit),zctas=zctas)
                 coverage.update(geocoded_at=day.isoformat(),match_version=MATCH_VERSION,zcta_status=zcta_status,
@@ -262,9 +272,12 @@ def main():
                     state.update(baseline=True,new_ids=[],changed_ids=[])
     except Exception as exc:
         # Retain last good data, not a made-up empty result. Private error only in run log.
-        print(f"Collection failed: {type(exc).__name__}: {exc}")
+        failure("sba",exc,retained=len(old["rows"]),last_success=old.get("last_success",""),duration_ms=int((time.monotonic()-t0)*1000))
+        print(f"Collection failed: {type(exc).__name__}; see diagnostics")
         state=dict(old,status="failed",checked=day.isoformat(),as_of=day.isoformat(),week=week_of(day))
         if old.get("week")!=week_of(day): state.update(new_ids=[],changed_ids=[],baseline=False)
+    if state["status"]!="failed":
+        emit("source","sba","unchanged" if state["status"]=="unchanged" else "success","SBA_SNAPSHOT_OK",regional=len(state["rows"]),statewide=state.get("coverage",{}).get("va_candidates",0),matched=state.get("coverage",{}).get("va_geocoded",0),last_success=state.get("last_success",""),duration_ms=int((time.monotonic()-t0)*1000))
     from sbir_spending import refresh as refresh_spending
     state["spending"]=refresh_spending(old.get("spending"),day,minus_months(day,24),REGION2)
     write(state,day)

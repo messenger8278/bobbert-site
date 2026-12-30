@@ -23,7 +23,10 @@ function schedulerHealth(workflow, run, now) {
   if (now - new Date(run.created_at) > 8*86400000) return {label:'Run overdue',tone:'warning'};
   return {label:'Last run successful',tone:'good'};
 }
-if (typeof module !== 'undefined') module.exports = {nextMondayUtc,nextLocalDay,schedulerHealth};
+function diagnosticUrl(id) {
+  return Number.isSafeInteger(id) && id > 0 ? 'https://github.com/messenger8278/bobbert-site/actions/runs/'+id : null;
+}
+if (typeof module !== 'undefined') module.exports = {nextMondayUtc,nextLocalDay,schedulerHealth,diagnosticUrl};
 if (typeof document !== 'undefined') {
   for (const task of document.querySelectorAll('.admin-automation tr[data-zone]')) {
     task.querySelector('.automation-next').textContent='Next expected: '+nextLocalDay(new Date(),+task.dataset.weekday,+task.dataset.hour,task.dataset.zone);
@@ -55,10 +58,14 @@ if (typeof document !== 'undefined') {
       show(row,health.label,health.tone);
       row.querySelector('.automation-next').textContent=date(nextMondayUtc(new Date(),+row.dataset.utcHour,+row.dataset.utcMinute));
       row.querySelector('.automation-attempt').textContent=date(latest?.created_at);
+      const link=row.querySelector('.automation-diagnostics'),url=diagnosticUrl(latest?.id);
+      if (link && url) {link.href=url;link.hidden=false;}
       row.querySelector('.automation-success').textContent=date(success?.updated_at);
     }).catch(error => show(row,error.status===404?'Scheduler not verified on main':'Execution status unavailable','warning'));
   }
   get('deploy-labs.yml/runs?branch=labs-site&status=success&per_page=1').then(data => {
     deploy.textContent=date(data.workflow_runs[0]?.updated_at);
+    const link=document.querySelector('#automation-deploy-diagnostics'), url=diagnosticUrl(data.workflow_runs[0]?.id);
+    if (link && url) {link.href=url;link.hidden=false;}
   }).catch(()=>{deploy.textContent='Status unavailable';});
 }
