@@ -5,17 +5,17 @@ from html import escape
 # No task IDs, prompts, private destinations or logs are exported.
 AUDIT_DATE = "2026-12-24"
 TASKS = [
-    ("nofo", "NOFO Briefing", "ChatGPT task", "Monday · 8:00 a.m. ET", "scheduled", "Editorial research; task execution and publication are not connected to Admin."),
-    ("startup", "Startup Briefing", "ChatGPT task", "Monday · 7:00 a.m. CT", "scheduled", "Editorial research; task execution and publication are not connected to Admin."),
+    ("nofo", "NOFO Briefing", "AI Agent", "Monday · 8:00 a.m. ET", "scheduled", "Editorial research; task execution and publication are not connected to Admin."),
+    ("startup", "Startup Briefing", "AI Agent", "Monday · 7:00 a.m. CT", "scheduled", "Editorial research; task execution and publication are not connected to Admin."),
     ("formations", "Business Formation Briefing", "Mapper snapshot / importer", "Not scheduled", "blocked", "Requires an approved current Mapper export and unattended import path."),
     ("sbir", "SBIR | STTR Tracker + weekly digest", "GitHub Actions", "Monday · 13:30 UTC", "github", "Public SBA and USAspending collection, build, checks and deployment."),
     ("ip", "Translation and Commercialization Activity Digest", "GitHub Actions", "Monday · 15:30 UTC", "github", "Weekly NIH/NSF and shared award snapshots; USPTO runs when its API key is configured. Check source health separately; historical imports remain manual."),
     ("capital", "Investor Digest", "SEC archive / private pipeline", "Not scheduled", "blocked", "Quarterly archive preparation exists; incremental EDGAR collector and scheduler are not implemented."),
     ("employment", "Aggregated Regional Employment Opportunities", "Python collector / importer", "Not scheduled", "blocked", "Collection scripts exist; source reuse permission and approved publication path are required."),
-    ("qcew", "Jobs Report | Region 2", "ChatGPT task", "Monday · 9:00 a.m. ET", "scheduled", "BLS checks require release and reconciliation validation; task execution and publication are not connected to Admin."),
-    ("events", "Regional Ecosystem Events", "ChatGPT task", "Monday · 8:00 a.m. ET", "scheduled", "Novi intake plus reviewed Slack inventory; task execution and publication are not connected to Admin."),
+    ("qcew", "Jobs Report | Region 2", "AI Agent", "Monday · 9:00 a.m. ET", "scheduled", "BLS checks require release and reconciliation validation; task execution and publication are not connected to Admin."),
+    ("events", "Regional Ecosystem Events", "AI Agent", "Monday · 8:00 a.m. ET", "scheduled", "Novi intake plus reviewed Slack inventory; task execution and publication are not connected to Admin."),
     ("legislative", "Legislative Intelligence", "Manual email intake", "As needed", "manual", "Reviewed email input is intentional; no recurring execution expected."),
-    ("executive", "Executive Briefing", "ChatGPT task", "Tuesday · 3:00 p.m. ET", "scheduled", "Rollup follows weekly briefings; task execution and publication are not connected to Admin."),
+    ("executive", "Executive Briefing", "AI Agent", "Tuesday · 3:00 p.m. ET", "scheduled", "Rollup follows weekly briefings; task execution and publication are not connected to Admin."),
 ]
 
 def render_automation_monitor():
@@ -42,9 +42,9 @@ def render_automation_monitor():
             '<div class="admin-toolbar"><h2 id="automation-heading">Automation Health</h2>'
             '<a href="https://github.com/messenger8278/bobbert-site/actions">GitHub Actions history</a></div>'
             '<p class="admin-notice">Scheduler configuration, execution and publication are separate from report and source freshness. '
-            f'ChatGPT task schedules were verified {AUDIT_DATE}; their run history is not synced to this public console. '
+            f'AI Agent schedules were verified {AUDIT_DATE}; their run history is not synced to this public console. '
             'GitHub status is checked on page load from the public Actions API; an unavailable response is not evidence of failure or success. Latest run diagnostics link to a compact job summary and 90-day sanitized JSONL artifact when recorded.</p>'
-            '<div class="admin-metrics automation-metrics"><div><small>ChatGPT schedules confirmed</small><strong>5</strong></div>'
+            '<div class="admin-metrics automation-metrics"><div><small>AI Agent schedules confirmed</small><strong>5</strong></div>'
             '<div><small>GitHub pipelines healthy / monitored</small><strong id="automation-github-state">Checking 2</strong></div>'
             '<div><small>Unscheduled pipelines</small><strong>3</strong></div>'
             '<div><small>Last successful Labs deploy</small><strong id="automation-deploy">Not checked</strong><small><a id="automation-deploy-diagnostics" hidden>Deploy diagnostics</a></small></div></div>'
